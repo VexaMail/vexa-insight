@@ -2,11 +2,14 @@
   "tadu": 2,
   "id": "t-132cf922-07c3-42f3-905e-d0cc61c1f6a0",
   "title": "Generate copy-ready DNS examples from the inspected domain's real values",
-  "state": "pending",
+  "state": "cancelled",
   "category": "future-ideas",
   "type": "untriaged",
   "priority": "untriaged",
   "notes": [
     "    instead of generic placeholders."
-  ]
+  ],
+  "closed": "2026-12-08",
+  "resolution": "Duplicate of t-ac9ea1fe-d232-47b8-9d2f-ed4d6b09fb14.",
+  "duplicate_of": "t-ac9ea1fe-d232-47b8-9d2f-ed4d6b09fb14"
 }

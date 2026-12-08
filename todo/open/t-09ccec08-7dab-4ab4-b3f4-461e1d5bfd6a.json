@@ -4,8 +4,9 @@
   "title": "Microsoft Graph and Gmail API with OAuth (M365",
   "state": "pending",
   "category": "more-intake-paths",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "    blocks basic IMAP auth), IMAP IDLE, `.eml` upload with `message/rfc822`",
     "    unwrapping (parsedmarc, parse-dmarc)."

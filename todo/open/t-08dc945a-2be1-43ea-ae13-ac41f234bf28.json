@@ -4,11 +4,13 @@
   "title": "Keep raw mail and replay",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "after parser fixes, with a quarantine for",
     "",
-    "    unparsed mail (pescheckit). Reports cannot be re-requested."
+    "    unparsed mail (pescheckit). Reports cannot be re-requested.",
+    "2026-12-08 triage: parsed reports already keep `raw_reports.raw_xml`, so replay of parsed reports needs no new storage; left: a quarantine for mail that never parsed, and a replay command."
   ]
 }

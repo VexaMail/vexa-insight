@@ -4,13 +4,15 @@
   "title": "P3 — Useful individual tool pages and an embeddable checker",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    Reference: EasyDMARC's free-tool library/widget and dmarcian's tool hub.",
     "    First step: add a dedicated page only when it has distinct behavior and",
     "    content; before an embed, implement a shared/edge request budget and",
     "    consent-aware embedding policy. Avoid duplicate keyword pages and keep",
-    "    acquisition pages indexable while reports remain noindex."
+    "    acquisition pages indexable while reports remain noindex.",
+    "2026-12-08 triage: candidate bot/f8eea9f1 (/dkim-checker page) was reviewed \"revise\": two P2 issues and a broken link."
   ]
 }

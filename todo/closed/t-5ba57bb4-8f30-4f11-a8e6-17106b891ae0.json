@@ -2,12 +2,15 @@
   "tadu": 2,
   "id": "t-5ba57bb4-8f30-4f11-a8e6-17106b891ae0",
   "title": "IP network context: ASN, organization, PTR and FCrDNS lookups ship on the",
-  "state": "in_progress",
+  "state": "cancelled",
   "category": "ui-redesign-2026-10-19",
   "type": "untriaged",
   "priority": "untriaged",
   "notes": [
     "source page (50b4d9b, 3dbc40b). Left: DNSBL, shown as \"Not checked\"; needs an",
     "outbound query policy, rate limits and a provider choice."
-  ]
+  ],
+  "closed": "2026-12-08",
+  "resolution": "Duplicate of t-5d592886-3c63-4595-9d35-fe4f51008f02.",
+  "duplicate_of": "t-5d592886-3c63-4595-9d35-fe4f51008f02"
 }

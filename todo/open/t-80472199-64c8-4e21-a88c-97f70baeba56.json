@@ -4,13 +4,15 @@
   "title": "Re-check `extract-zip`: the advisory names `>=2.0.2` and no such release",
   "state": "pending",
   "category": "baseline-gate-debt",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    exists. Closed here by overriding `@puppeteer/browsers` to `^3.2.1`, which",
     "    dropped the dependency for `modern-tar`. Drop the override if `@lhci/cli`",
     "    ever ships a version that no longer needs it. Re-checked 2026-09-10:",
     "    unchanged — `@lhci/cli` latest is still 0.15.1, pinning",
-    "    `lighthouse@12.6.1`; the override stays."
+    "    `lighthouse@12.6.1`; the override stays.",
+    "2026-12-08 triage: the override now looks removable: `@lhci/cli` is ^0.16.1 -> lighthouse 13.6.0 -> puppeteer-core ^25.16.0 -> `@puppeteer/browsers` 3.2.6 (npm view). Next: drop the `@puppeteer/browsers` override in pnpm-workspace.yaml, reinstall and run `lhci healthcheck`."
   ]
 }

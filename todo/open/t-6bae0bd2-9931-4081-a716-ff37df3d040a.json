@@ -4,8 +4,9 @@
   "title": "Reports list and detail: KPI tiles with trends, report identity header,",
   "state": "in_progress",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "links to domain, source and DNS diagnostics, and source/metadata/raw XML/TLS",
     "tabs shipped (120e19d, e68127f). Left: RUA grouping views (source, result,",

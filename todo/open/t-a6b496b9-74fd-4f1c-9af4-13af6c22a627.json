@@ -4,8 +4,9 @@
   "title": "SNDS: confirm the IP status CSV format",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "low",
+  "kind": "waiting",
   "notes": [
     "The status endpoint has",
     "",

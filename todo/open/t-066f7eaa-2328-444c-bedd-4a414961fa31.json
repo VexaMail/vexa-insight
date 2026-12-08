@@ -4,8 +4,9 @@
   "title": "P2 — Public scan history, comparison and exports",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Reference: MXToolbox",
     "",
@@ -13,6 +14,7 @@
     "    explicit persisted snapshots or local-only history, show freshness and",
     "    changed records, then add a printable/shareable export with retention",
     "    controls. The existing domain URL runs a current scan and is not a",
-    "    historical snapshot."
+    "    historical snapshot.",
+    "2026-12-08 triage: unmerged candidate bot/c7eaf395 (local-only history) was reviewed \"revise\": a failed clear leaves snapshots while the panel says nothing is kept."
   ]
 }

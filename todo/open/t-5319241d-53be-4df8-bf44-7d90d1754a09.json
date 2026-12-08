@@ -4,6 +4,7 @@
   "title": "Add expand/collapse controls to each protocol section",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged"
+  "type": "feature",
+  "priority": "low",
+  "kind": "later"
 }

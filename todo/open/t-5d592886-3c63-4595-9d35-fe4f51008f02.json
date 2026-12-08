@@ -4,8 +4,9 @@
   "title": "**P1 — Blocklist monitoring for the server and observed senders (app;",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    public lookup later).** Monitor explicitly configured outbound server IPs",
     "    and selected IPs observed in reports. Preserve asset role: web hosting,",
@@ -15,6 +16,7 @@
     "    query-denied states; store provider, timestamp, evidence and expiry, then",
     "    integrate scheduling, deduplicated alerts and delisting guidance. Verify",
     "    provider usage terms before enabling automated queries; never turn DNS",
-    "    query failure into a listing."
+    "    query failure into a listing.",
+    "2026-12-08 triage: absorbs the DNSBL leftover of the IP network context item (source page shows \"Not checked\")."
   ]
 }

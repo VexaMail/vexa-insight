@@ -4,12 +4,14 @@
   "title": "P2 — Full sender-specific SPF evaluation and void-lookup diagnostics",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    Public include/redirect expansion is implemented. Next: accept a verified",
     "    test message or explicit evaluation identity before evaluating macros,",
     "    A/MX/exists/ptr results and path-specific limits. Keep static upper bounds",
-    "    separate from actual SPF pass/fail."
+    "    separate from actual SPF pass/fail.",
+    "2026-12-08 triage: unreviewed candidate on bot/7c28f9e5 (\"evaluate SPF for a sender identity\")."
   ]
 }

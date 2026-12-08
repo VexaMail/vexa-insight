@@ -4,8 +4,9 @@
   "title": "Redesign the diagnostics page as one editorial narrative instead of",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "    stacked cards."
   ]

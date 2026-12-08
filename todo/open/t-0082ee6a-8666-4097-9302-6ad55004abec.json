@@ -4,7 +4,11 @@
   "title": "Re-upgrade `typescript` to a plain spec once typescript-eslint supports",
   "state": "blocked",
   "category": "infrastructure",
-  "type": "untriaged",
-  "priority": "untriaged",
-  "blocker": "TS >= 7.1 (their issue #10940). Until then the repo uses the dual-alias interop: `typescript` -> `@typescript/typescript6` (JS API for eslint/Next/prettier plugins) and `typescript-7` -> native `tsc` used by `type-check`. The `typescript-eslint` overrides in `pnpm-workspace.yaml` exist because `eslint-config-next` pins 8.59.x. Re-checked 2026-07-26: unchanged — 8.65.0 is still `latest` and both it and the 8.65.1-alpha.7 canary declare `typescript >=4.8.4 <6.1.0`. See ADR 0005."
+  "type": "chore",
+  "priority": "low",
+  "kind": "waiting",
+  "blocker": "TS >= 7.1 (their issue #10940). Until then the repo uses the dual-alias interop: `typescript` -> `@typescript/typescript6` (JS API for eslint/Next/prettier plugins) and `typescript-7` -> native `tsc` used by `type-check`. The `typescript-eslint` overrides in `pnpm-workspace.yaml` exist because `eslint-config-next` pins 8.59.x. Re-checked 2026-07-26: unchanged — 8.65.0 is still `latest` and both it and the 8.65.1-alpha.7 canary declare `typescript >=4.8.4 <6.1.0`. See ADR 0005.",
+  "notes": [
+    "2026-12-08 triage: typescript-eslint 8.75.0 still declares typescript \">=4.8.4 <6.1.0\" (npm view), so the dual alias stays."
+  ]
 }

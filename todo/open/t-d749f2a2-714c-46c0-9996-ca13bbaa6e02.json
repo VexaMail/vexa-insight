@@ -4,8 +4,9 @@
   "title": "multi-tenancy and",
   "state": "pending",
   "category": "larger-ideas-each-needing-a-brief-first",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "    white-label reports for MSPs, hosted MTA-STS policy, hosted/flattened SPF",
     "    (needs authoritative DNS), blocklist monitoring, lookalike domains, Google",

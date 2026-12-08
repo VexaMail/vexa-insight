@@ -4,8 +4,12 @@
   "title": "Verify the diagnostics AI rollout plan against a live provider call",
   "state": "blocked",
   "category": "artificial-intelligence",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "decision",
   "blocker": "(implemented 2026-07-24 with prompt+parser tests only; no end-to-end AI call was run). Blocked: needs a real provider API key and spends paid model quota, which this run has no authorization for.",
-  "unblock": "The user names the provider/key and authorizes one metered call."
+  "unblock": "The user names the provider/key and authorizes one metered call.",
+  "notes": [
+    "2026-12-08 triage: the env-configured AI gateway lane (e497748, 2d3046d) may make one live call cheap; still needs the owner to authorize it."
+  ]
 }

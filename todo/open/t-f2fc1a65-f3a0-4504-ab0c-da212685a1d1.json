@@ -4,8 +4,9 @@
   "title": "P1 — Real-message authentication test (app; landing test inbox later)",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    Reference: mail-tester and Red Sift Investigate. First step: design an",
     "    expiring per-test inbox address and receive a message from the user's",

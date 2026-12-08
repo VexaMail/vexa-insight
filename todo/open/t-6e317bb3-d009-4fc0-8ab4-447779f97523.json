@@ -4,8 +4,9 @@
   "title": "TOTP second factor",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "security",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "for local accounts (dmarcian, YADT)."
   ]

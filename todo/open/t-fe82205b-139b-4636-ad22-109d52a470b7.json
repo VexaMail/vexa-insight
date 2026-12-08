@@ -4,6 +4,10 @@
   "title": "Remediation verification history (new table)",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged"
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
+  "notes": [
+    "2026-12-08 triage: `issue_events` (874740f) already records acknowledge/resolve history; what is missing is re-checking that a remediation worked."
+  ]
 }

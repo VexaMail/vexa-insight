@@ -4,13 +4,15 @@
   "title": "Dashboard shows \"Compliance 96.8%\" and \"Global pass rate 83%\" at once, and",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    24,802 emails vs 24,699 on `/ips`; define each metric's denominator and",
     "    window, reconcile, and label them. The two \"last 30 days\" windows were",
     "    aligned on 2026-10-19 (`getFromDateFromDays` starts at 00:00 UTC;",
     "    overview, reports and sources agree at 24,612 messages and 1,334 reports)",
-    "    and tile hints name each scope. Left: compliance vs pass-rate labelling."
+    "    and tile hints name each scope. Left: compliance vs pass-rate labelling.",
+    "2026-12-08 triage: candidate bot/68d54276 was rejected: dashboard and /ips DMARC numerators still differ on demo data."
   ]
 }

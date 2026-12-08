@@ -4,8 +4,9 @@
   "title": "P1 — Controlled end-to-end send/receive checks (app)",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "Send only to",
     "",

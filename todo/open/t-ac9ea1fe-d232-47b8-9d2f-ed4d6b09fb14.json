@@ -4,11 +4,13 @@
   "title": "Record generator",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Copy-ready DMARC, SPF, `_smtp._tls` and MTA-STS",
     "",
-    "    records from a form (Mimecast, Cloudflare, parse-dmarc, YADT)."
+    "    records from a form (Mimecast, Cloudflare, parse-dmarc, YADT).",
+    "2026-12-08 triage: merged in the copy-ready DNS examples item: prefill the generator from the inspected domain's real values instead of placeholders."
   ]
 }

@@ -4,8 +4,9 @@
   "title": "Discord and generic chat adapters",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "alongside the Slack/Teams issues."
   ]

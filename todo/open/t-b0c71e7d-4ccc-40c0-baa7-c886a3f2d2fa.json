@@ -4,6 +4,10 @@
   "title": "DataTable: a flush/bare variant inside a Panel and a wider search option",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged"
+  "type": "refactor",
+  "priority": "low",
+  "kind": "task",
+  "notes": [
+    "2026-12-08 triage: candidate bot/d97212c7 (bare and wideSearch options) was rejected with check:ci not green."
+  ]
 }

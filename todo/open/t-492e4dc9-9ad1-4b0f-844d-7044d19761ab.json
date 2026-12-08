@@ -4,8 +4,9 @@
   "title": "Guided path to enforcement and policy simulation",
   "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
   "notes": [
     "Readiness card",
     "",

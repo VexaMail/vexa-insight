@@ -4,11 +4,13 @@
   "title": "DNSSEC, DANE/TLSA and MX STARTTLS/certificate",
   "state": "pending",
   "category": "deeper-dns-checks",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "    probing, BIMI VMC validation, `_report._dmarc` external authorization, SPF",
     "    void lookups, RFC 9989 tags (`np`/`psd`/`t`) and removed-tag warnings",
-    "    (checkdmarc, Spoofy, YADT)."
+    "    (checkdmarc, Spoofy, YADT).",
+    "2026-12-08 triage: umbrella; MX STARTTLS, SPF void lookups and RFC 9989 tags are tracked in their own items."
   ]
 }

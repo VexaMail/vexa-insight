@@ -4,9 +4,11 @@
   "title": "\"Since your last visit\" on the home reads \"since the previous period\":",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
-    "    nothing records a user's last visit (needs a column on users)."
+    "    nothing records a user's last visit (needs a column on users).",
+    "2026-12-08 triage: candidate bot/65a0b484 was reviewed \"revise\": the throttled write overwrites the previous visit, so a reload shows the new date."
   ]
 }

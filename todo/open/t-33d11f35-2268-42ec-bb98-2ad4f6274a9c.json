@@ -4,13 +4,15 @@
   "title": "Encrypt webhook signing secrets at rest. `webhook_endpoints.secret` is a",
   "state": "pending",
   "category": "security",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "security",
+  "priority": "high",
+  "kind": "task",
   "notes": [
     "    plain `text` column (found 2026-10-19 while building the Webhooks settings",
     "    UI); responses mask it, but a database copy exposes every secret, unlike",
     "    mailbox passwords, which are encrypted. Smallest step: reuse the mailbox",
     "    password encryption for this column, with a migration that encrypts",
-    "    existing rows."
+    "    existing rows.",
+    "2026-12-08 triage: still plain on main: `src/lib/db/schema/webhook-endpoints.ts` declares `secret: text('secret')`."
   ]
 }

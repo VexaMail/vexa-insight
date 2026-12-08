@@ -4,8 +4,9 @@
   "title": "P2 — Sender health overview combining evidence",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "Reuse existing source",
     "",

@@ -4,8 +4,9 @@
   "title": "P3 — Inbox-placement testing across providers",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "First step: assess",
     "",

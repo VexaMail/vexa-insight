@@ -4,11 +4,13 @@
   "title": "Retention settings",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "per data type (reports, events, mailbox, logs) with",
     "",
-    "    pruning (dmarc-srg, DmarcAnalyzerApp); pairs with table pruning."
+    "    pruning (dmarc-srg, DmarcAnalyzerApp); pairs with table pruning.",
+    "2026-12-08 triage: only sessions and poll events are pruned today (`src/services/retention/pruneTables.ts`); reports, events and mailbox have no retention."
   ]
 }

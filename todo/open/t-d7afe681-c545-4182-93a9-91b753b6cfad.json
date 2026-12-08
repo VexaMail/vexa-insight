@@ -4,11 +4,13 @@
   "title": "Source issue keys changed from `source:<ip>:<domain>` to",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "decision",
   "notes": [
     "    `source:<domain>:<ip>` (c5138af) so per-domain permission checks work;",
     "    acknowledgements saved under the old key no longer match. Decide whether",
-    "    to migrate existing `issue_events` rows."
+    "    to migrate existing `issue_events` rows.",
+    "2026-12-08 triage: the closing branch bot/5ffc2c5a was rejected: nothing proves no old-format acknowledgements were stored."
   ]
 }

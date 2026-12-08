@@ -4,11 +4,13 @@
   "title": "Burn down the 210 `code-policy/no-inline-types-in-runtime-files`",
   "state": "pending",
   "category": "baseline-gate-debt",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "refactor",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    (`anonymousTypeLiteral`) findings that `eslint-plugin-code-policy@0.8.0`",
     "    added to `eslint-suppressions.json` on 2026-10-07: name each inline object",
-    "    type in `src/types/<area>/`, then `pnpm lint:prune`."
+    "    type in `src/types/<area>/`, then `pnpm lint:prune`.",
+    "2026-12-08 triage: 181 `code-policy/no-inline-types-in-runtime-files` suppressions left across 149 files in `eslint-suppressions.json` (210 at start)."
   ]
 }

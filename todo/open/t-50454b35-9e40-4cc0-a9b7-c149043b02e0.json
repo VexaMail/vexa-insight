@@ -4,13 +4,15 @@
   "title": "**P2 — Email header analyzer (app; browser-only public version",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    possible).** Reference: dmarcian's tool library. First step: parse pasted",
     "    headers locally where possible, expose Received hops and identity",
     "    alignment, redact addresses and distinguish trusted receiver",
     "    Authentication-Results from sender-controlled text. Reuse the real-message",
-    "    evidence model."
+    "    evidence model.",
+    "2026-12-08 triage: candidate bot/b885cd54 was rejected: forged Authentication-Results trusted, comment parsing flaws, display-name alignment spoofing."
   ]
 }

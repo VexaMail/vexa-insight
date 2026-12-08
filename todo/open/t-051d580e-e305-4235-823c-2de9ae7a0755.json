@@ -4,8 +4,9 @@
   "title": "Decide whether the diagnostics prompt should stop the model emitting",
   "state": "pending",
   "category": "artificial-intelligence",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
+  "kind": "decision",
   "notes": [
     "    markdown fences. The rewritten prompt still says \"No markdown fences\", and",
     "    the parser strips them (`parseError` was null on all 10 eval runs), but 2",
@@ -17,6 +18,7 @@
     "    blocked item below. `test/parseDiagnosticsInsightsFromContent.test.ts` (5",
     "    cases, on `main` since 2026-09-10) pins today's behaviour either way: the",
     "    parser accepts fenced and unfenced JSON, so the wording can change without",
-    "    breaking the pipeline."
+    "    breaking the pipeline.",
+    "2026-12-08 triage: candidate bot/f4d82a7f only records the owner-approval blocker; nothing to merge."
   ]
 }

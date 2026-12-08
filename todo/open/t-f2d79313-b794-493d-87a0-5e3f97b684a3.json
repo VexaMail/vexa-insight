@@ -4,8 +4,9 @@
   "title": "Global filters (date range, domain) kept in the URL across navigation, so",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    every cross-link opens with the same context."
   ]

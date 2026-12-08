@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f9827567-ff51-48a0-ba6b-05b7a6207c93",
   "title": "DNS change history",
-  "state": "pending",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "untriaged",
   "priority": "untriaged",
@@ -11,5 +11,10 @@
     "",
     "    schedule, show a timeline and alert on change (PowerDMARC, EasyDMARC,",
     "    URIports, Sendmarc)."
+  ],
+  "closed": "2026-12-08",
+  "result": "DNS change history",
+  "evidence": [
+    "80b4bcb: daily dns_snapshots change history, GET /api/v1/domains/[domainId]/dns/history, dns_change timeline events and a dns.record_changed webhook"
   ]
 }

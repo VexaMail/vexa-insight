@@ -4,9 +4,11 @@
   "title": "`Sparkline` scales from zero, so rate lines look flat (home works around",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
   "notes": [
-    "    it); add a domain option. Chart x-axes print ISO dates."
+    "    it); add a domain option. Chart x-axes print ISO dates.",
+    "2026-12-08 triage: candidate bot/da730496 was rejected: its formatShortDate test sits outside the Vitest include glob and invalid dates are mishandled."
   ]
 }

@@ -4,9 +4,11 @@
   "title": "Ingest run duration, ingest \"+n% vs previous\" and StatTile deltas on the",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
-    "    reports list need a previous-window query and a run duration column."
+    "    reports list need a previous-window query and a run duration column.",
+    "2026-12-08 triage: candidate bot/480fde62 was rejected: -100% delta for an empty window and 0.0% for 0.06% -> 0.14%."
   ]
 }

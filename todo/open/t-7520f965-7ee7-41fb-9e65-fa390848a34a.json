@@ -4,8 +4,9 @@
   "title": "Domains list, Upload, Settings, Users and Login restyled (0f33cf5,",
   "state": "in_progress",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "b98f8e3, e5458d2). Left: check Install and Docs against the new palette in the",
     "final coherence review."

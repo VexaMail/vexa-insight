@@ -4,8 +4,9 @@
   "title": "`test/getTriageOverview.test.ts` (\"counts the same messages in the KPIs,",
   "state": "pending",
   "category": "diagnostics-load-time-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    the domains and the trend\") hits the 5 s vitest timeout in the full suite",
     "    under machine load (load average 25-56 on 2026-10-19) and passes alone.",
@@ -13,6 +14,7 @@
     "    test exceeded its timeout. All 1,031 assertions passed with four workers",
     "    and a 30-second test/hook budget. Next: profile fixture imports/seeding",
     "    and set a justified per-test budget rather than changing application",
-    "    logic."
+    "    logic.",
+    "2026-12-08 triage: candidate bot/54b31bde raised timeouts to 30 s without profiling and was rejected."
   ]
 }

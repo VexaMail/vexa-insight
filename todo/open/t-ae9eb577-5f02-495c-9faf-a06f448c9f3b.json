@@ -4,8 +4,9 @@
   "title": "SNDS: keep the \"<\" of \"< 0.1%\" complaint rates",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "The SNDS CSV reports",
     "",

@@ -4,8 +4,9 @@
   "title": "Revisit rollup-style pre-aggregation for `getTopIpSenders` once the",
   "state": "pending",
   "category": "performance",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "perf",
+  "priority": "low",
+  "kind": "later",
   "notes": [
     "    dataset justifies it. Measured 2026-07-26 against the local dev DB (6,901",
     "    `normalized_events`, 2,178 `raw_reports`, 899 IPs, 51 domains): the query",

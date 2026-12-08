@@ -4,12 +4,14 @@
   "title": "`POST /api/v1/admin/webhooks/[id]` (test ping) ignores the id and sends",
   "state": "pending",
   "category": "security",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
   "notes": [
     "    `test.ping` to every enabled endpoint subscribed to it. Found 2026-10-19;",
     "    the settings UI says so and disables Test unless the endpoint is",
     "    subscribed. Smallest step: dispatch to the endpoint in the URL only, with",
-    "    a test."
+    "    a test.",
+    "2026-12-08 triage: still broken on main (`dispatchWebhookEvent` sends to every subscribed endpoint). Fix plus route test on bot/b88e81c9-...-revision, whose first review asked for UI copy and route coverage; re-review and merge."
   ]
 }

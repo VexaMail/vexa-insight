@@ -4,8 +4,9 @@
   "title": "P2 — DKIM key diagnostics (app/public)",
   "state": "in_progress",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Private diagnostics now",
     "",

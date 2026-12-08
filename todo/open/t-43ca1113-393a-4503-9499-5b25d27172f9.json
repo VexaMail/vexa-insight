@@ -4,12 +4,14 @@
   "title": "Source approval workflow",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Mark a sender approved / unknown / threat",
     "",
     "    (Cloudflare, Valimail, MxToolbox) so alerts and dashboards stop repeating",
-    "    known senders; dmarcian also buckets forwarders separately."
+    "    known senders; dmarcian also buckets forwarders separately.",
+    "2026-12-08 triage: verdicts shipped in 874740f (`source_reviews`: legitimate, forwarder, unauthorized) and unauthorized-source alerts skip trusted IPs (`notifyUnauthorizedSources`). Left: the issue queue and dashboards ignore verdicts."
   ]
 }

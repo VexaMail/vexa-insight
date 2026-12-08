@@ -4,8 +4,9 @@
   "title": "Scheduled email digests",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Weekly/monthly summary mail per domain",
     "",

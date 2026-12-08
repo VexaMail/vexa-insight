@@ -4,8 +4,9 @@
   "title": "Mail the parser does not recognise is re-downloaded on every poll",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    Checked 2026-09-30 (`processOneMessageUid` ->",
     "    `collectMessageAttachments`): a message whose candidate parts fail to",

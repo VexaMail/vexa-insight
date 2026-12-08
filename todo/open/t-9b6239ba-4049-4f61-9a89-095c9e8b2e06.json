@@ -4,8 +4,9 @@
   "title": "CSV/JSON export",
   "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Domain sources CSV shipped 2026-09-30. Still to do:",
     "",

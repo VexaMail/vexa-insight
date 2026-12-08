@@ -4,13 +4,15 @@
   "title": "`/diagnostics/[domain]` still runs a live DNS check with no cache on every",
   "state": "pending",
   "category": "diagnostics-load-time-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "perf",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "    visit, which takes several seconds; a spinner shows meanwhile. The index",
     "    no longer waits on DNS: it reads stored runs and refreshes stale ones in",
     "    batches. Next: time `getDomainDnsRecords` per protocol on one domain to",
     "    find the slow lookups, then decide between lower resolver timeouts or",
-    "    serving the stored run first."
+    "    serving the stored run first.",
+    "2026-12-08 triage: bot/626e3ea8 recorded per-protocol DNS timings in its TODO diff; read them before profiling again."
   ]
 }

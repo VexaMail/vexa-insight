@@ -4,9 +4,11 @@
   "title": "Shared DropdownMenu, SplitButton and ScoreRing in `src/components/ui`;",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "refactor",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
-    "    domain, source, diagnostics and settings each built menus on Popover."
+    "    domain, source, diagnostics and settings each built menus on Popover.",
+    "2026-12-08 triage: DropdownMenu shipped (62693dc) and menus are being moved onto it; SplitButton does not exist and ScoreRing still lives in `src/components/diagnostics/summary`."
   ]
 }

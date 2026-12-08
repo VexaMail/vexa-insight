@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-556e66c2-61f3-4461-874f-b887645b46cc",
   "title": "`event_rollup_daily.passed` counts SPF-or-DKIM _auth_ pass, not aligned",
-  "state": "pending",
+  "state": "cancelled",
   "category": "ui-redesign-2026-10-19",
   "type": "untriaged",
   "priority": "untriaged",
@@ -12,5 +12,7 @@
     "    the domain redesign, whose bar charts show volume only for this reason.",
     "    Smallest step: add a DMARC-pass column to the rollup with a migration and",
     "    backfill, then switch those readers."
-  ]
+  ],
+  "closed": "2026-12-08",
+  "resolution": "Premise wrong: computeDailyRollupDeltas counts spfResult/dkimResult, which recordToEvent reads from policy_evaluated (readPolicyEvaluated), so passed is already aligned DMARC pass. Doc-comment fix waits on bot/f312105d."
 }

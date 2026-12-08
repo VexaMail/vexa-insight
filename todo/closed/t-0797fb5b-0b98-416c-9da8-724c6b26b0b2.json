@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0797fb5b-0b98-416c-9da8-724c6b26b0b2",
   "title": "ASN / AS name enrichment",
-  "state": "pending",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "untriaged",
   "priority": "untriaged",
@@ -10,5 +10,10 @@
     "of source IPs (parsedmarc via IPinfo,",
     "",
     "    Open-DMARC-Analyzer), next to the existing country."
+  ],
+  "closed": "2026-12-08",
+  "result": "ASN / AS name enrichment",
+  "evidence": [
+    "50b4d9b ships ASN and organization lookups on the source page (src/types/ip-network/AsnInfo.ts, src/components/ips/IpAsnFacts.tsx)"
   ]
 }

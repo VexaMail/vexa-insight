@@ -4,6 +4,10 @@
   "title": "`Navigator` uses raw zinc palette classes instead of tokens",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
-  "type": "untriaged",
-  "priority": "untriaged"
+  "type": "refactor",
+  "priority": "low",
+  "kind": "task",
+  "notes": [
+    "2026-12-08 triage: zinc classes still on main in `NavigatorScopeToggle.tsx`, `NavigatorPosition.tsx` and `navigatorScopeButtonClassName.ts`; bot/4f8f2cda-...-revision answers the \"revise\" review and awaits re-review."
+  ]
 }

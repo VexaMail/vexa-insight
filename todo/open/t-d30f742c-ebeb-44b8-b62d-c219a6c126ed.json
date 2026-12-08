@@ -4,12 +4,14 @@
   "title": "**P2 — PTR / forward-confirmed reverse DNS checks for sender IPs (app;",
   "state": "pending",
   "category": "email-observability-expansion",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
   "notes": [
     "    public IP lookup later).** Reference: Red Sift Investigate and MXToolbox",
     "    PTR. First step: reuse the existing hostname enrichment to compare reverse",
     "    and forward answers, record resolver failures and show the last successful",
-    "    check; attach changes to the sender timeline."
+    "    check; attach changes to the sender timeline.",
+    "2026-12-08 triage: PTR, FCrDNS and ASN already show on the source page (50b4d9b). Left: record resolver failures, last successful check and timeline changes; bot/623f98c9 was reviewed \"revise\" (five P2 findings)."
   ]
 }

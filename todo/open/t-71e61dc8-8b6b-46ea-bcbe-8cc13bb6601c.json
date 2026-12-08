@@ -4,8 +4,12 @@
   "title": "Build a machine-first access surface so agents can query the instance",
   "state": "pending",
   "category": "agent-access",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "high",
+  "kind": "decision",
+  "related": [
+    "t-b5583e84-9bda-4ad8-b0d1-dfafbc1285af"
+  ],
   "notes": [
     "    without driving the UI (owner request, 2026-08-18). Concrete first",
     "    consumer: the hosting-estate sessions, where an agent answered \"is the",
@@ -27,6 +31,7 @@
     "    the 2026-08-18 hosting-estate session actually ran (they are the demand,",
     "    written down in that repo's `scripts/dmarc-report-summary.sh` and",
     "    `TODO_LOG.md`), and decide whether the agent key rides the existing",
-    "    shared-key model or waits for ADR 0001's successor."
+    "    shared-key model or waits for ADR 0001's successor.",
+    "2026-12-08 triage: layer (a) largely exists: `/api/v1` serves domains, ips, reports, sources, stats and issues with `openapi.json` and `/docs`. What remains is the scoped read-only key and an MCP or CLI layer."
   ]
 }

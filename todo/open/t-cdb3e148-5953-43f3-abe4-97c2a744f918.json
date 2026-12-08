@@ -4,8 +4,9 @@
   "title": "Named sender classification",
   "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
   "notes": [
     "Done 2026-09-30 for a domain's sources",
     "",
