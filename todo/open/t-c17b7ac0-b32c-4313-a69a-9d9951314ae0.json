@@ -12,6 +12,7 @@
     "t-ffa6b580-fe9e-4683-82be-be5c9fd7a2b5"
   ],
   "notes": [
-    "Found 2026-12-08 from the push banner and the Dependabot alerts API. Runtime: fast-xml-parser 5.12.0 (lockfile) has a quadratic-time ReDoS fixed in 5.12.1, and the app parses untrusted report XML from mail, so raise package.json to ^5.12.1 first. Development only: cross-spawn (1 critical, 2 high, Windows-only command injection, fixed 7.1.1), minimatch (3, fixed 11.0.10), glob (fixed 14.0.6); find which tools pull them with pnpm why, then bump or override. The grouped Dependabot PRs may already carry some of these."
+    "Found 2026-12-08 from the push banner and the Dependabot alerts API. Runtime: fast-xml-parser 5.12.0 (lockfile) has a quadratic-time ReDoS fixed in 5.12.1, and the app parses untrusted report XML from mail, so raise package.json to ^5.12.1 first. Development only: cross-spawn (1 critical, 2 high, Windows-only command injection, fixed 7.1.1), minimatch (3, fixed 11.0.10), glob (fixed 14.0.6); find which tools pull them with pnpm why, then bump or override. The grouped Dependabot PRs may already carry some of these.",
+    "2026-12-08: design spec docs/specs/2026-12-08-dependabot-alerts.md. Security review B-11 rates the XML parser advisory Medium until its trigger is known; the parser reads mail-supplied XML."
   ]
 }

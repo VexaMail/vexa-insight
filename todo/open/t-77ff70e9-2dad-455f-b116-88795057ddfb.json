@@ -11,6 +11,7 @@
     "    and the index now stores that run for up to a day. Seen locally on",
     "    2026-10-19: under resolver load busirocket.com scored 3 instead of 40.",
     "    Next: have the resolvers report a timeout separately and skip storing a",
-    "    run that had any, keeping the previous one."
+    "    run that had any, keeping the previous one.",
+    "2026-12-08: design spec docs/specs/2026-12-08-dns-timeout-vs-missing-record.md. Also: recordDnsSnapshot stores a timeout as a removed record and fires dns.record_changed."
   ]
 }

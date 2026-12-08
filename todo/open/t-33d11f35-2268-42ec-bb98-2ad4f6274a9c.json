@@ -13,6 +13,7 @@
     "    mailbox passwords, which are encrypted. Smallest step: reuse the mailbox",
     "    password encryption for this column, with a migration that encrypts",
     "    existing rows.",
-    "2026-12-08 triage: still plain on main: `src/lib/db/schema/webhook-endpoints.ts` declares `secret: text('secret')`."
+    "2026-12-08 triage: still plain on main: `src/lib/db/schema/webhook-endpoints.ts` declares `secret: text('secret')`.",
+    "2026-12-08: design spec docs/specs/2026-12-08-webhook-secret-encryption.md (encrypt on write at boot, extend reencryptStoredSecrets, no schema change)."
   ]
 }

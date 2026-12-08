@@ -13,6 +13,7 @@
     "    and t=y while retaining conservative pct scoring. Next: audit private",
     "    diagnostics and document compatibility before changing its persisted score",
     "    semantics.",
-    "2026-12-08 triage: unmerged audit docs on bot/d42b7827 (and its -revision) describe the RFC 9989 gap; read them before starting."
+    "2026-12-08 triage: unmerged audit docs on bot/d42b7827 (and its -revision) describe the RFC 9989 gap; read them before starting.",
+    "2026-12-08: design spec docs/specs/2026-12-08-private-diagnostics-dmarc-tags.md; VALID_DMARC_TAGS lacks t/np/psd and the p= regex matches inside sp=."
   ]
 }

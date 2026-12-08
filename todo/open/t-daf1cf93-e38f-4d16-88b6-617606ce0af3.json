@@ -8,5 +8,8 @@
   "priority": "high",
   "kind": "waiting",
   "blocker": "rewritten and force-pushed on 2026-09-10 to strip client screenshots and assistant trailers, and the remote repository was recreated, but the clone on the laptop was offline through the whole operation, so it may still hold the old objects. This Mac and the Mac mini were both cleaned. Blocked on reaching the machine: it answers ping but refuses SSH on port 22, so Remote Login is off.",
-  "unblock": "Enable Remote Login there, or run this in a local terminal on it: `git fetch --prune --prune-tags --force && git reset --hard origin/main &&     git reflog expire --expire=now --all && git gc --prune=now`."
+  "unblock": "Enable Remote Login there, or run this in a local terminal on it: `git fetch --prune --prune-tags --force && git reset --hard origin/main &&     git reflog expire --expire=now --all && git gc --prune=now`.",
+  "notes": [
+    "2026-12-08: runbook docs/specs/2026-12-08-purge-prerewrite-history-laptop.md. This Mac's clone still holds refs/original/refs/heads/main (11 pre-rewrite commits), so it is not fully cleaned either; the runbook covers it."
+  ]
 }

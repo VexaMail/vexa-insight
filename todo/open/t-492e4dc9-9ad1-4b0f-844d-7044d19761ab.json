@@ -13,6 +13,7 @@
     "shipped 2026-09-30 (30-day simulation, legitimate/forwarded/unknown split,",
     "verdict). Still to do: read the published policy (`p`, `sp`, `pct`) from the",
     "reports so the advice names the next step from where the domain is, and a",
-    "`pct` simulation."
+    "`pct` simulation.",
+    "2026-12-08: design spec docs/specs/2026-12-08-enforcement-path-policy-simulation.md; policy and pct are already read at render time, missing are next-step advice and a pct simulation."
   ]
 }

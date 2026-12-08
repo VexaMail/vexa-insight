@@ -11,6 +11,7 @@
     "Per domain done 2026-09-30 (Last report column,",
     "",
     "`reports.stopped` webhook). Still to do: per reporting organisation, so a",
-    "domain that loses Microsoft but keeps Google is flagged (pescheckit)."
+    "domain that loses Microsoft but keeps Google is flagged (pescheckit).",
+    "2026-12-08: design spec docs/specs/2026-12-08-coverage-gaps-per-reporter.md; per-reporter detection already exists on the domain page, missing is the notification."
   ]
 }

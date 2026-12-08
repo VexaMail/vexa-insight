@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-a729f85a-cae9-4ded-8bce-a0f6a9aee5c5",
+  "title": "Decide whether to strip the session-link trailers from 50 commits on main",
+  "state": "pending",
+  "category": "security",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-08",
+  "notes": [
+    "Found 2026-12-08: 50 commits on main (2026-09-11 to 2026-10-07) still end with the assistant session-link trailer (a line ending in -Session: followed by a URL) that the owner's rule forbids and that the 2026-09-10 cleanup removed from older commits. Count it with git log main --grep='-Session: https' | wc -l. Removing them means rewriting and force-pushing public main again; that needs the owner's decision."
+  ]
+}

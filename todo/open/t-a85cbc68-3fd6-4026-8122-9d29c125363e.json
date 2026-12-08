@@ -13,6 +13,7 @@
     "    aligned on 2026-10-19 (`getFromDateFromDays` starts at 00:00 UTC;",
     "    overview, reports and sources agree at 24,612 messages and 1,334 reports)",
     "    and tile hints name each scope. Left: compliance vs pass-rate labelling.",
-    "2026-12-08 triage: candidate bot/68d54276 was rejected: dashboard and /ips DMARC numerators still differ on demo data."
+    "2026-12-08 triage: candidate bot/68d54276 was rejected: dashboard and /ips DMARC numerators still differ on demo data.",
+    "2026-12-08: design spec docs/specs/2026-12-08-compliance-vs-pass-rate.md; the demo seeder computes pass as spf||dkim while /ips counts aligned columns, and /ips drops reports ending after 00:00 UTC on the end date."
   ]
 }

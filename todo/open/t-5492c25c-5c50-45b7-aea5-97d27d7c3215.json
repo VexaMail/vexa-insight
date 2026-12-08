@@ -12,6 +12,7 @@
     "    the settings UI says so and disables Test unless the endpoint is",
     "    subscribed. Smallest step: dispatch to the endpoint in the URL only, with",
     "    a test.",
-    "2026-12-08 triage: still broken on main (`dispatchWebhookEvent` sends to every subscribed endpoint). Fix plus route test on bot/b88e81c9-...-revision, whose first review asked for UI copy and route coverage; re-review and merge."
+    "2026-12-08 triage: still broken on main (`dispatchWebhookEvent` sends to every subscribed endpoint). Fix plus route test on bot/b88e81c9-...-revision, whose first review asked for UI copy and route coverage; re-review and merge.",
+    "2026-12-08: design spec docs/specs/2026-12-08-webhook-test-ping-scope.md; take only the code and tests from the revision branch, add a 404 when the id matches no eligible endpoint."
   ]
 }

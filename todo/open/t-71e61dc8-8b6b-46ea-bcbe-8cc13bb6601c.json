@@ -32,6 +32,7 @@
     "    written down in that repo's `scripts/dmarc-report-summary.sh` and",
     "    `TODO_LOG.md`), and decide whether the agent key rides the existing",
     "    shared-key model or waits for ADR 0001's successor.",
-    "2026-12-08 triage: layer (a) largely exists: `/api/v1` serves domains, ips, reports, sources, stats and issues with `openapi.json` and `/docs`. What remains is the scoped read-only key and an MCP or CLI layer."
+    "2026-12-08 triage: layer (a) largely exists: `/api/v1` serves domains, ips, reports, sources, stats and issues with `openapi.json` and `/docs`. What remains is the scoped read-only key and an MCP or CLI layer.",
+    "2026-12-08: decision brief docs/specs/2026-12-08-machine-access-surface.md; openapi.json documents only a few routes, and the shared token cannot be read-only today."
   ]
 }
