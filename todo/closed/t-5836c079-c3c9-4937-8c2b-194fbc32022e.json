@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5836c079-c3c9-4937-8c2b-194fbc32022e",
   "title": "Decide how the dev-only Max OAuth lane can consume the private max-lane library",
-  "state": "pending",
+  "state": "done",
   "category": "ai",
   "type": "task",
   "priority": "normal",
@@ -10,5 +10,10 @@
   "created": "2026-12-08",
   "notes": [
     "Blocked 2026-12-08: this repo is public and CI (ci.yml, 3x pnpm install --frozen-lockfile) and the Dockerfile install with no sibling ../max-lane checkout, so a file: or workspace dependency on the private @cristiandeluxe/max-lane breaks them. Also the library skips expired tokens and has no refresh, unlike src/services/ai/maxOAuth/refreshMaxOAuthToken.ts. Options: publish the library, keep the private copy, or move the lane out of this repo."
+  ],
+  "closed": "2026-12-08",
+  "result": "Decide how the dev-only Max OAuth lane can consume the private max-lane library",
+  "evidence": [
+    "Moot: owner chose the AI gateway over the library on 2026-12-08. e497748 removes the Max OAuth lane, 2d3046d routes the app through AI_GATEWAY_URL/AI_GATEWAY_KEY (AI_GATEWAY_MODEL optional, default claude-best) when both are set; no gateway hostname in the repo. type-check, lint, knip, format:check and 1049 tests passed; live call through the gateway returned 'ok' and /v1/models listed 14 models."
   ]
 }
