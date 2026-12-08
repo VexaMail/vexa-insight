@@ -1,25 +1,39 @@
-# AI gateway lane for the prompt harness
+# AI gateway lane
 
-Iterating on the AI prompts means running the same request dozens of times. The
-offline harness (`pnpm run eval:ai`) sends those runs to an AI gateway that you
-operate, so they do not spend a metered provider key.
+An AI gateway you operate can serve both the running app and the offline prompt
+harness (`pnpm run eval:ai`), so neither spends a metered provider key.
 
-This is optional. Production and the running app use the provider key configured
-in Settings; nothing here changes that.
+This is optional. With the variables unset, the app uses the provider key
+configured in Settings, exactly as before.
 
 ## Configuration
 
-Both values come from the environment only. Nothing about the gateway is stored
+All values come from the environment only. Nothing about the gateway is stored
 in the repository.
 
-| Variable         | Value                                                |
-| ---------------- | ---------------------------------------------------- |
-| `AI_GATEWAY_URL` | `<gateway URL>`, the base URL without a path         |
-| `AI_GATEWAY_KEY` | The per-app key your gateway issued for this project |
+| Variable           | Value                                                          |
+| ------------------ | -------------------------------------------------------------- |
+| `AI_GATEWAY_URL`   | `<gateway URL>`, the base URL without a path                   |
+| `AI_GATEWAY_KEY`   | The per-app key your gateway issued for this project           |
+| `AI_GATEWAY_MODEL` | Optional. Model or alias to request. Defaults to `claude-best` |
 
 The gateway must accept the Anthropic Messages API at
-`<gateway URL>/v1/messages` with the key in `x-api-key`. If either variable is
-missing the harness fails with an error; it never falls back to a provider key.
+`<gateway URL>/v1/messages` and list models at `<gateway URL>/v1/models`, with
+the key in `x-api-key`.
+
+## In the running app
+
+When `AI_GATEWAY_URL` and `AI_GATEWAY_KEY` are both set, `resolveProvider()`
+returns the Anthropic adapter pointed at the gateway. Settings are not read: no
+provider, key or model needs to be entered, and the AI panels count as
+configured. The model catalog endpoint (`/api/v1/admin/ai-models`) lists
+`<gateway URL>/v1/models` with the same key. If only one variable is set the
+gateway is ignored and Settings apply.
+
+## In the harness
+
+`pnpm run eval:ai` always uses the gateway and fails with an error when either
+variable is missing; it never falls back to a provider key.
 
 ## Running the harness
 

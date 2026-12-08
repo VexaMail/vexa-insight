@@ -14,6 +14,7 @@ import { parseAnthropicMessagesResponse } from './parseAnthropicMessagesResponse
 export function createAnthropicAdapter(
   apiKey: string,
   model?: string | null,
+  baseUrl = 'https://api.anthropic.com',
 ): AIProviderAdapter {
   const resolvedModel = resolveEffectiveModel('anthropic', model)
 
@@ -32,7 +33,7 @@ export function createAnthropicAdapter(
         options,
       )
       const { response, durationMs } = await postJsonWithTiming(
-        'https://api.anthropic.com/v1/messages',
+        `${baseUrl}/v1/messages`,
         {
           'Content-Type': 'application/json',
           'anthropic-version': '2023-06-01',

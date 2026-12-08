@@ -8,13 +8,14 @@ import { sortProviderModels } from '../shared/normalize/sortProviderModels'
  */
 export async function fetchAnthropicModels(
   apiKey: string,
+  baseUrl = 'https://api.anthropic.com',
 ): Promise<ProviderModelInfo[]> {
   const allModels: ProviderModelInfo[] = []
   let hasMore = true
   let afterId: string | undefined
 
   while (hasMore) {
-    const url = new URL('https://api.anthropic.com/v1/models')
+    const url = new URL(`${baseUrl}/v1/models`)
     url.searchParams.set('limit', '100')
     if (afterId) {
       url.searchParams.set('after_id', afterId)

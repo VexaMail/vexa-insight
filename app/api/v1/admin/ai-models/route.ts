@@ -1,8 +1,9 @@
-import { fetchProviderModels } from '@/services/ai'
+import { fetchProviderModels, isAiGatewayConfigured } from '@/services/ai'
 import { requireAdminAuth } from '@/services/api'
 import { aiModelsRequestSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { listGatewayModels } from './listGatewayModels'
 import { resolveModelsApiKey } from './resolveModelsApiKey'
 import { validationErrorResponse } from './validationErrorResponse'
 
@@ -10,6 +11,7 @@ import { validationErrorResponse } from './validationErrorResponse'
  * POST /api/v1/admin/ai-models
  *
  * Fetches the available model catalog from a provider API.
+ * Uses the AI gateway when it is configured in the environment.
  * Accepts an optional apiKey in the body; falls back to the DB-stored key.
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -34,6 +36,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       parsed.error.issues[0]?.message ?? 'A valid providerId is required',
     )
   }
+
+  if (isAiGatewayConfigured()) return listGatewayModels()
 
   const providerId = parsed.data.providerId
   const apiKey = resolveModelsApiKey(parsed.data.apiKey)
