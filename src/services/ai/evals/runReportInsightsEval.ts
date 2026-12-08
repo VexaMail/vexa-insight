@@ -10,8 +10,8 @@ import { runOneEvalCall } from './runOneEvalCall'
  *
  * Uses the production prompt builder and the production parser, so an edit to
  * `reportAnalysisSystem.ts` shows up here on the next run with nothing else to
- * change. Samples run in sequence rather than in parallel: the subscription
- * lane rate-limits bursts, and a sweep that trips the limit measures the limit
+ * change. Samples run in sequence rather than in parallel: the gateway
+ * lane may rate-limit bursts, and a sweep that trips the limit measures the limit
  * instead of the prompt.
  */
 export async function runReportInsightsEval(

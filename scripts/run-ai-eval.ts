@@ -2,10 +2,10 @@
 /**
  * Vexa Insight - offline AI prompt eval entrypoint.
  *
- * Runs a production prompt N times on the free Claude Max lane (the Claude Code
- * OAuth token in the macOS Keychain) against real rows in the local database,
+ * Runs a production prompt N times through the AI gateway lane (AI_GATEWAY_URL and
+ * AI_GATEWAY_KEY) against real rows in the local database,
  * and writes one artifact under `evals/results/`. Edit the prompt, re-run, diff
- * the artifacts - no metered API key is involved at any point.
+ * the artifacts - no metered provider key is involved at any point.
  *
  * Usage:
  *   pnpm run eval:ai report <reportId> [flags]
@@ -17,7 +17,7 @@
  *   --max-tokens <n>    default 2048 for report, 3072 for diagnostics
  *   --timeout <ms>      default 120000
  *
- * Requires macOS with Claude Code signed in. Refuses to run with
+ * Requires AI_GATEWAY_URL and AI_GATEWAY_KEY. Refuses to run with
  * NODE_ENV=production.
  */
 import type { AiEvalArtifact, AiEvalRunOptions } from '@/services/ai/contracts'

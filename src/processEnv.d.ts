@@ -15,7 +15,8 @@ declare namespace NodeJS {
   interface ProcessEnv {
     DATABASE_URL?: string
     GEODATADIR?: string
-    LLM_BACKEND?: string
+    AI_GATEWAY_KEY?: string
+    AI_GATEWAY_URL?: string
     NEXT_RUNTIME?: string
     SECRET_KEY?: string
     VEXA_ALLOWED_ORIGINS?: string

@@ -94,13 +94,10 @@ pnpm run eval:ai report <reportId>
 pnpm run eval:ai diagnostics <domainId> <domainName>
 ```
 
-The harness deliberately spends no API credit, so it does not read your provider
-settings at all: it calls Anthropic with a Claude subscription OAuth token from
-the macOS Keychain, which means it currently requires macOS with Claude Code
-signed in. See [docs/ai-max-oauth-backend.md](docs/ai-max-oauth-backend.md) for
-the setup, the safety gate, and how to read an artifact. Without that setup,
-prompt changes still need review through the normal app path with a provider key
-configured.
+The harness deliberately spends no provider API credit: it calls an AI gateway
+configured through `AI_GATEWAY_URL` and `AI_GATEWAY_KEY`. See
+[docs/ai-gateway-lane.md](docs/ai-gateway-lane.md) for the setup and how to read
+an artifact.
 
 Artifacts land in `evals/results/` and are gitignored — they embed real report
 contents and domain names from your database. Never commit one.

@@ -4,22 +4,13 @@ import type {
   ProviderRawResponse,
   ProviderRequestOptions,
 } from '../../contracts'
-import { applyMaxOAuthRequestShape } from '../../maxOAuth/applyMaxOAuthRequestShape'
-import { buildAnthropicAuthHeaders } from '../../maxOAuth/buildAnthropicAuthHeaders'
-import { isMaxOAuthBackendEnabled } from '../../maxOAuth/isMaxOAuthBackendEnabled'
 import { postJsonWithTiming } from '../shared/postJsonWithTiming'
 import { mapProviderError } from '../shared/providerError'
 import { resolveEffectiveModel } from '../shared/resolveEffectiveModel'
 import { buildAnthropicMessagesRequest } from './buildAnthropicMessagesRequest'
 import { parseAnthropicMessagesResponse } from './parseAnthropicMessagesResponse'
 
-/**
- * Anthropic (Claude) messages API adapter.
- *
- * Auth and request shape are chosen per call: the metered API key by default,
- * or the Claude Max subscription OAuth token when the dev-only `max-oauth`
- * backend is on. See `services/ai/maxOAuth`.
- */
+/** Anthropic (Claude) messages API adapter. */
 export function createAnthropicAdapter(
   apiKey: string,
   model?: string | null,
@@ -45,11 +36,9 @@ export function createAnthropicAdapter(
         {
           'Content-Type': 'application/json',
           'anthropic-version': '2023-06-01',
-          ...(await buildAnthropicAuthHeaders(apiKey)),
+          'x-api-key': apiKey,
         },
-        isMaxOAuthBackendEnabled()
-          ? applyMaxOAuthRequestShape(request)
-          : request,
+        request,
         options.timeoutMs,
       )
       if (!response.ok) {

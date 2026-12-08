@@ -28,7 +28,6 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "dev:max": "LLM_BACKEND=max-oauth next dev",
     "build": "next build",
     "build:dev": "next build",
     "start": "next start",

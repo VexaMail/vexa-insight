@@ -1,6 +1,6 @@
 import { describeUnknownError } from '@/utils/errors'
 import type { AiEvalCallParams, AiEvalRun } from '../contracts'
-import { callMaxOAuthLane } from './callMaxOAuthLane'
+import { callAiGatewayLane } from './callAiGatewayLane'
 
 /**
  * Runs one sample and records it, including its failure.
@@ -15,7 +15,7 @@ export async function runOneEvalCall(
   parse: (content: string) => unknown,
 ): Promise<AiEvalRun> {
   try {
-    const raw = await callMaxOAuthLane(params)
+    const raw = await callAiGatewayLane(params)
     const parsed = parse(raw.content)
     return {
       run,
