@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-84460da3-fc04-4695-9d06-dd87d6538cf5",
+  "title": "Make format:check pass on the docs/specs markdown committed on 2026-12-08",
+  "state": "pending",
+  "category": "quality",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-10",
+  "notes": [
+    "2026-12-10: prettier --check fails on 11 committed files under docs/specs/ (e.g. 2026-12-08-webhook-test-ping-scope.md), so check:ci is red on main; the pre-push hook runs no gate, so nothing blocked them. Next: prettier --write docs/specs and commit."
+  ]
+}
