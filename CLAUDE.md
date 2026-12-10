@@ -55,6 +55,11 @@ particular embed report contents and domain names, and are gitignored for that
 reason. Keep real domains, IP addresses, and email addresses out of code, tests,
 docs, and commit messages; use `example.com` and documentation ranges.
 
+Unfixed security findings stay out of this repository too: a self-hosted install
+cannot patch what is published before the fix. Record them in the owner's
+private backlog and wiki, not in `todo/` or `docs/`, and commit only the fix and
+its test once it ships.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
