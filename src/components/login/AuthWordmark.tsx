@@ -10,7 +10,7 @@ export function AuthWordmark() {
         width={154}
         height={40}
         className="h-10 w-auto dark:hidden"
-        priority
+        preload
       />
       <Image
         src="/vexa-insight-logo-dark.svg"
@@ -18,7 +18,7 @@ export function AuthWordmark() {
         width={154}
         height={40}
         className="hidden h-10 w-auto dark:block"
-        priority
+        preload
       />
     </>
   )

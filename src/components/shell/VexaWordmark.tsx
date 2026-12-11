@@ -11,7 +11,7 @@ export function VexaWordmark({ alt }: Readonly<VexaWordmarkProps>) {
         width={123}
         height={32}
         className="h-10 w-auto dark:hidden"
-        priority
+        preload
       />
       <Image
         src="/vexa-insight-logo-dark.svg"
@@ -19,7 +19,7 @@ export function VexaWordmark({ alt }: Readonly<VexaWordmarkProps>) {
         width={123}
         height={32}
         className="hidden h-10 w-auto dark:block"
-        priority
+        preload
       />
     </>
   )
