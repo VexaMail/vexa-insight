@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e5d8cf2a-54b5-4392-8c0c-ac7c0ebcbeb0",
   "title": "Roll out test-quality 0.8.0 here once the checkout is clean",
-  "state": "blocked",
+  "state": "done",
   "category": "dependencies",
   "type": "chore",
   "priority": "normal",
@@ -16,5 +16,10 @@
   ],
   "done_when": [
     "@syntopica/test-quality 0.8.0 on origin/main with codeality-test check free of node-project-dom-setup"
+  ],
+  "closed": "2026-12-15",
+  "result": "Roll out test-quality 0.8.0 here once the checkout is clean",
+  "evidence": [
+    "Stale incomplete deletion of the domain menu item components (last touched 2026-11-17; DomainActionsMenu still imports them) preserved on branch wip/2026-11-17-domain-menu-items (8be9aaad, pushed). Bump 2b3bc10e (^0.8.1, which the @syntopica/* release-age wildcard allows; satisfies 0.8.0), stamp 6901b48d, plus 91673a86 formatting ten 2026-12-08 specs that failed format:check on main. check:ci by hand: 201 files/1049 tests, EXIT=0; pushed 91673a86. check prints no findings."
   ]
 }
