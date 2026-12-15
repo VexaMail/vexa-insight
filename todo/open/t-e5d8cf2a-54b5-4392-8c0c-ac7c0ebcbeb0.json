@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-e5d8cf2a-54b5-4392-8c0c-ac7c0ebcbeb0",
+  "title": "Roll out test-quality 0.8.0 here once the checkout is clean",
+  "state": "blocked",
+  "category": "dependencies",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-15",
+  "blocker": "another session's uncommitted component deletions in the main checkout",
+  "notes": [
+    "Blocked on 2026-12-15 during the codeality rollout of @syntopica/test-quality 0.8.0 (released 2026-12-15, codeality 48f7a3f7): the main checkout has another session's uncommitted refactor: deleted src/components/domains/MenuButtonItem.tsx, MenuButtonItemProps.ts, MenuLinkItem.tsx, MenuLinkItemProps.ts, src/constants/domains/menuItemClass.ts and a modified src/constants/domains/index.ts. The new rule did not fire here.",
+    "Smallest next step: commit or discard that refactor, then run the rollout steps below.",
+    "Rollout steps: add '|| 0.8.0' to the test-quality minimumReleaseAgeExclude entry until 2026-12-18, pnpm add -D @syntopica/test-quality@0.8.0, run codeality-test check (node-project-dom-setup must stay silent), commit, push through the gate. Reference: verticagtm 3813208b, cc4fc7c2."
+  ],
+  "done_when": [
+    "@syntopica/test-quality 0.8.0 on origin/main with codeality-test check free of node-project-dom-setup"
+  ]
+}
