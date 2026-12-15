@@ -6,13 +6,12 @@
 parses the id and then ignores it: `dispatchWebhookEvent` sends `test.ping` to
 every enabled endpoint subscribed to that event, so testing one endpoint
 delivers a signed payload to all of them. A candidate fix already exists on
-`bot/b88e81c9-post-api-v1-admin-webhooks-id-te-revision` (two commits, built
-on an old base). It adds an optional `onlyEndpointId` argument, passes the id
-from the route, corrects the UI copy and adds two tests. The recommended path
-is to land that source change on current `main` (cherry-picking the code and
-test files only, because its backlog edits target files that no longer exist),
-and add one missing piece: an explicit result when the id matches nothing
-eligible.
+`bot/b88e81c9-post-api-v1-admin-webhooks-id-te-revision` (two commits, built on
+an old base). It adds an optional `onlyEndpointId` argument, passes the id from
+the route, corrects the UI copy and adds two tests. The recommended path is to
+land that source change on current `main` (cherry-picking the code and test
+files only, because its backlog edits target files that no longer exist), and
+add one missing piece: an explicit result when the id matches nothing eligible.
 
 ## Current state
 
@@ -20,18 +19,17 @@ eligible.
   `app/api/v1/admin/webhooks/[id]/route.ts:72-98` the `POST` handler computes
   `numericId` (lines 80-86) and then calls
   `dispatchWebhookEvent('test.ping', { note, endpointId: numericId }, [])`
-  (lines 88-95). `numericId` only appears in the payload data, not as a
-  filter. The response is always `{ data: { dispatched: true } }` (line 96).
+  (lines 88-95). `numericId` only appears in the payload data, not as a filter.
+  The response is always `{ data: { dispatched: true } }` (line 96).
 - `src/services/notifications/dispatchWebhookEvent.ts:13-26` takes
   `(event, data, retryDelaysMs?)` and builds its target list with
-  `listWebhookEndpoints().filter(...)` over `e.enabled` and the `e.events`
-  list.
+  `listWebhookEndpoints().filter(...)` over `e.enabled` and the `e.events` list.
   There is no per-endpoint parameter. It returns early with no result when the
   list is empty (line 26).
 - The only other caller is
   `src/services/notifications/fireAndForgetDispatch.ts:11`, which must keep
-  broadcasting. No test file for `dispatchWebhookEvent` or the
-  route exists on `main` (`git ls-files test` finds no `dispatchWebhookEvent` or
+  broadcasting. No test file for `dispatchWebhookEvent` or the route exists on
+  `main` (`git ls-files test` finds no `dispatchWebhookEvent` or
   `webhookTestPing` file).
 - UI copy states the broadcast behaviour:
   - `src/components/settings/WebhookTestButton.tsx:5-8` (doc comment) says the
@@ -52,8 +50,8 @@ eligible.
 
 Branch `bot/b88e81c9-post-api-v1-admin-webhooks-id-te` has one commit
 (`afa7463`); the `-revision` branch adds `01a0061` on top. Both sit on merge
-base `ef2faf9`, which is 20 commits behind `main` (`git rev-list --count`).
-Read with `git diff main...<branch>`:
+base `ef2faf9`, which is 20 commits behind `main` (`git rev-list --count`). Read
+with `git diff main...<branch>`:
 
 - `afa7463` ("send the test ping only to the endpoint in the URL"):
   - `dispatchWebhookEvent.ts`: new fourth parameter `onlyEndpointId?: number`
@@ -73,9 +71,9 @@ Read with `git diff main...<branch>`:
     `POST` with `withApiAuth` and `requirePermission` mocked, two eligible
     endpoints, id `2` in the URL, expects status 200 and exactly one delivery to
     the second URL.
-- Net effect of the `-revision` branch against `main` (`git diff --stat
-  main...<branch>`): 8 files, 115 insertions and 10 deletions, of which only
-  the two TODO files are unusable on current `main`.
+- Net effect of the `-revision` branch against `main`
+  (`git diff --stat main...<branch>`): 8 files, 115 insertions and 10 deletions,
+  of which only the two TODO files are unusable on current `main`.
 - Not covered by the branch: an id that does not exist, is disabled or is not
   subscribed still returns 200 and `dispatched: true` with nothing sent; the
   OpenAPI document is unchanged; the 400 path for a non-numeric id has no test.
@@ -93,9 +91,9 @@ Read with `git diff main...<branch>`:
    the number of endpoints it attempted (`Promise<number>`; the early return at
    line 26 returns `0`). The route answers `404` with a `NOT_FOUND` style error
    when the count is `0`, and `{ dispatched: true }` otherwise. The current
-   unconditional success hides "nothing was sent", which is the situation a
-   user hits when the endpoint is paused. Check the project's existing error
-   code names in `app/api/v1/**` before choosing one.
+   unconditional success hides "nothing was sent", which is the situation a user
+   hits when the endpoint is paused. Check the project's existing error code
+   names in `app/api/v1/**` before choosing one.
 4. Update the three UI strings as the candidate does, and add `404` to the
    OpenAPI response list in `webhookPaths.ts:80-86`.
 5. Keep the test ping single-attempt (`[]` retry list), as it is now.
@@ -119,13 +117,12 @@ involved.
 
 1. Cherry-pick, onto current `main`, only the code and test files of the two
    branch commits (`dispatchWebhookEvent.ts`, the route,
-   `WebhookTestButton.tsx`, `useWebhooksSection.ts` and the two new tests),
-   for example with
-   `git cherry-pick -n` and then dropping `TODO.md` and `TODO_LOG.md` from the
-   index. Resolve any conflict in `dispatchWebhookEvent.ts` against the current
-   file.
-2. Add the attempted-count return value and the `404` branch from design
-   point 3; add the `404` entry to `webhookPaths.ts`.
+   `WebhookTestButton.tsx`, `useWebhooksSection.ts` and the two new tests), for
+   example with `git cherry-pick -n` and then dropping `TODO.md` and
+   `TODO_LOG.md` from the index. Resolve any conflict in
+   `dispatchWebhookEvent.ts` against the current file.
+2. Add the attempted-count return value and the `404` branch from design point
+   3; add the `404` entry to `webhookPaths.ts`.
 3. Extend `test/webhookTestPingRoute.test.ts` with: unknown id returns 404 and
    nothing is delivered; disabled endpoint returns 404; endpoint not subscribed
    to `test.ping` returns 404; non-numeric id returns 400.
@@ -154,9 +151,9 @@ involved.
   `fireAndForgetDispatch.ts:11`, which awaits it and ignores the value; this
   should compile unchanged, but it is not verified.
 - A `404` for a paused endpoint changes the API contract slightly (previously
-  200). The settings UI already blocks the call for ineligible endpoints, so
-  the visible effect should be confined to direct API callers. Decide between
-  `404` and `409` for "exists but not eligible".
+  200). The settings UI already blocks the call for ineligible endpoints, so the
+  visible effect should be confined to direct API callers. Decide between `404`
+  and `409` for "exists but not eligible".
 - The route and dispatch tests mock the database module, which couples them to
   its shape; the branch tests use the same approach, so this spec keeps it. A
   real in-memory database (`test/setup/setupTestDb`) is the alternative.

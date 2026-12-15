@@ -25,8 +25,8 @@ return agent-relevant JSON (every one wrapped in `withApiAuth`):
 - `GET /api/v1/domains/summary`, `app/api/v1/domains/summary/route.ts:7-15`,
   takes `from`/`to` and calls `getDomainsSummaryAll`.
 - `GET /api/v1/domains/{id}/stats`,
-  `app/api/v1/domains/[domainId]/stats/route.ts:20-34`, returns
-  `totalMessages`, `passedCount`, `failedCount`, `passRatePercent`.
+  `app/api/v1/domains/[domainId]/stats/route.ts:20-34`, returns `totalMessages`,
+  `passedCount`, `failedCount`, `passRatePercent`.
 - `GET /api/v1/domains/{id}/sources`,
   `app/api/v1/domains/[domainId]/sources/route.ts:30-43`, returns source IPs
   with message counts, `?days=` and `?format=csv`.
@@ -44,8 +44,7 @@ return agent-relevant JSON (every one wrapped in `withApiAuth`):
   ingestion health feed, and `GET /api/v1/metrics` (Prometheus text,
   `app/api/v1/metrics/route.ts:6-18`).
 - `GET /api/v1/sources/reviews` and `GET /api/v1/issues/events` also call
-  `requirePermission('reports:read')`
-  (`app/api/v1/sources/reviews/route.ts:20`,
+  `requirePermission('reports:read')` (`app/api/v1/sources/reviews/route.ts:20`,
   `app/api/v1/issues/events/route.ts:15`).
 
 Documentation. `/api/v1/openapi.json` is served by `buildOpenApiDocument`
@@ -53,15 +52,16 @@ Documentation. `/api/v1/openapi.json` is served by `buildOpenApiDocument`
 groups: observability, admin jobs, webhooks and TLS-RPT
 (`src/services/api/buildOpenApiDocument.ts:38-43`). The path files declare
 health, metrics, `admin/webhooks` (and `admin/webhooks/{id}`),
-`admin/trigger-poll`, `admin/update-check`, `admin/apply-update` and `tlsrpt` (`src/services/api/openapi/*Paths.ts`). None
-of the domain, stats, reports or sources routes listed above is in the
-document. The backlog triage note (2026-12-08) that says `/api/v1` "serves
-domains, ips, reports, sources, stats and issues with openapi.json and /docs" is
-true for the routes and false for the specification. There is also no
-`/api/v1/ips` list route: only `ips/[ip]/network` and `ips/[ip]/hostname` exist.
-`/docs` is a public route (`src/utils/proxy/publicRoutes.ts:1`) rendering that
-document (`src/utils/docs/mountApiReference.ts:8`); the viewer's own MCP and
-agent features are explicitly disabled (`:11-15`).
+`admin/trigger-poll`, `admin/update-check`, `admin/apply-update` and `tlsrpt`
+(`src/services/api/openapi/*Paths.ts`). None of the domain, stats, reports or
+sources routes listed above is in the document. The backlog triage note
+(2026-12-08) that says `/api/v1` "serves domains, ips, reports, sources, stats
+and issues with openapi.json and /docs" is true for the routes and false for the
+specification. There is also no `/api/v1/ips` list route: only
+`ips/[ip]/network` and `ips/[ip]/hostname` exist. `/docs` is a public route
+(`src/utils/proxy/publicRoutes.ts:1`) rendering that document
+(`src/utils/docs/mountApiReference.ts:8`); the viewer's own MCP and agent
+features are explicitly disabled (`:11-15`).
 
 Authentication today.
 
@@ -75,8 +75,8 @@ Authentication today.
   any role passes this gate.
 - Permission checks are separate. `requirePermission` checks a session role, or
   for a valid key checks `API_KEY_PERMISSIONS`
-  (`src/services/auth/requirePermission.ts:22-42`). That list is
-  `reports:read`, `reports:write`, `settings:read`, `ai:invoke`
+  (`src/services/auth/requirePermission.ts:22-42`). That list is `reports:read`,
+  `reports:write`, `settings:read`, `ai:invoke`
   (`src/constants/auth/apiKeyPermissions.ts:20-25`).
 - A key request is unrestricted over domains: `getAllowedDomainIds` returns null
   for a valid key (`src/services/auth/domainAccess.ts:24`).
@@ -90,10 +90,9 @@ Authentication today.
   (`test/apiRbacSmoke.test.ts:11-13`), which is stale since the fixed
   `API_KEY_PERMISSIONS` set replaced that.
 
-Consequence: the one key an agent can hold today can also call
-`reports:write` routes (source reviews `PUT`, issue events `POST`) and
-`ai:invoke`, which spends the operator's AI quota. A "read-only" agent cannot
-be expressed.
+Consequence: the one key an agent can hold today can also call `reports:write`
+routes (source reviews `PUT`, issue events `POST`) and `ai:invoke`, which spends
+the operator's AI quota. A "read-only" agent cannot be expressed.
 
 Related items. t-b5583e84 (per-user API keys) is blocked on four owner answers:
 scoping model, rotation and revocation UX, migration of the shared key, and
@@ -101,8 +100,8 @@ where hashed keys live in the schema. Its notes say the shared key stopped
 mapping to `admin` on 2026-07-26.
 
 No MCP code and no CLI exist in the repository. The only `mcp` hits outside
-backlog files are the changelog, the disabled viewer option and its option
-type (`CHANGELOG.md:725`, `src/utils/docs/mountApiReference.ts:15`,
+backlog files are the changelog, the disabled viewer option and its option type
+(`CHANGELOG.md:725`, `src/utils/docs/mountApiReference.ts:15`,
 `src/types/docs/ApiReferenceOptions.ts`) and the repository guidance files.
 
 ## Design
@@ -119,8 +118,8 @@ Layer A, REST. Keep `/api/v1` as the contract. Work needed:
 2. Add `GET /api/v1/domains/{id}/failing-sources` only if the owner confirms
    `sources` does not answer "failing sources with alignment detail". Verified:
    `DomainSource` (`src/types/reports/DomainSource.ts`) has only `sourceIp`,
-   `count`, `countryCode`, `countryName`, `hostname` and `sender`, and the
-   query selects ip, country, summed count and hostname
+   `count`, `countryCode`, `countryName`, `hostname` and `sender`, and the query
+   selects ip, country, summed count and hostname
    (`src/services/reports/getDomainSources.ts:34-40`). There is no pass/fail
    split or alignment detail, so add `failedCount` and an alignment breakdown to
    that query rather than a new route.
@@ -141,19 +140,19 @@ Credential, the actual coupling. Options:
   operator who already holds `SECRET_KEY`.
 - Option 2, a second derived token with a read-only permission set: HKDF with a
   distinct info label (the mechanism of `deriveApiToken`), checked in
-  `hasValidApiKey` and mapped to `['reports:read']`. No migration, no
-  revocation except rotating `SECRET_KEY`, which also destroys stored
-  credentials (ADR 0010 consequences), so rotation is a poor control. Cheap and
-  delivers read-only scope.
+  `hasValidApiKey` and mapped to `['reports:read']`. No migration, no revocation
+  except rotating `SECRET_KEY`, which also destroys stored credentials (ADR 0010
+  consequences), so rotation is a poor control. Cheap and delivers read-only
+  scope.
 - Option 3, stored hashed per-client keys with scope, label and revocation. This
   is t-b5583e84 and needs its ADR. It is the correct end state and the only one
   with attribution.
 
 Recommendation: ship Layer A documentation now (no decision needed), and choose
 Option 2 as an interim only if the owner wants agent access before the
-per-client key ADR (not yet written; the last ADR is 0010); else go straight
-to Option 3 and build B and C on top of it. Option 2 was rejected as the end
-state because it cannot be revoked per client.
+per-client key ADR (not yet written; the last ADR is 0010); else go straight to
+Option 3 and build B and C on top of it. Option 2 was rejected as the end state
+because it cannot be revoked per client.
 
 ## Data model
 
@@ -174,10 +173,10 @@ this spec.
 4. Owner decides the credential model (see below).
 5. If Option 2: add a `deriveAgentToken` in `src/services/crypto/`, a branch in
    `src/services/credentials/hasValidApiKey.ts` returning the key kind, and a
-   read-only permission list in `src/constants/auth/`; keep
-   `requireAdminAccess` and `requireAdminAuth` in step. `hasValidApiKey`
-   currently returns a boolean, so returning the kind is a signature change. If
-   Option 3: write the ADR first.
+   read-only permission list in `src/constants/auth/`; keep `requireAdminAccess`
+   and `requireAdminAuth` in step. `hasValidApiKey` currently returns a boolean,
+   so returning the kind is a signature change. If Option 3: write the ADR
+   first.
 6. Publish `docs/` recipes for `curl` and then the MCP server as a separate
    package or `scripts/` entry.
 
@@ -205,8 +204,8 @@ this spec.
   `failedCount` and `passRatePercent` (`src/types/reports/DomainSummary.ts`),
   not a failing-source count.
 - Rate limiting: `rejectWhenRateLimited` is called only by
-  `app/api/v1/domains/[domainId]/dns/spf-plan/route.ts`; none of the read
-  routes above call it. Not verified: any limit applied elsewhere (proxy).
+  `app/api/v1/domains/[domainId]/dns/spf-plan/route.ts`; none of the read routes
+  above call it. Not verified: any limit applied elsewhere (proxy).
 - Callers of `hasValidApiKey`: `requirePermission` and `getAllowedDomainIds`
   (`src/services/auth/domainAccess.ts:24`); Option 2 must update both.
 

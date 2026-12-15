@@ -8,10 +8,10 @@ five-step enforcement guide already uses it. What is missing is narrower: the
 guide's hints are static text rather than advice that names the concrete next
 step from where the domain is, and nothing simulates a `pct` rollout. The
 recommended change is small and needs no schema change: one pure function that
-turns (published policy, readiness) into a next-step recommendation, and a
-`pct` simulation that scales the existing 30-day failing-message counts. The
-newer tags (`np`, `t`/testing, `psd`) are handled only in the public checker,
-not in this path; this spec leaves them out of the first change and says why.
+turns (published policy, readiness) into a next-step recommendation, and a `pct`
+simulation that scales the existing 30-day failing-message counts. The newer
+tags (`np`, `t`/testing, `psd`) are handled only in the public checker, not in
+this path; this spec leaves them out of the first change and says why.
 
 ## Current state
 
@@ -42,10 +42,10 @@ Published policy (already read):
 
 - `parsePolicyPublished` reads `p`, `sp`, `pct`, `adkim`, `aspf` out of the
   `<policy_published>` block of one report's XML
-  (`src/utils/domains/parsePolicyPublished.ts:9-22`). `pct` is null when
-  missing or not numeric (`:13-18`). The block is found with `indexOf` of the
-  opening and closing tags (`:10-12`); when the closing tag is absent the block
-  is empty and every field is null. `<p>` does not match inside `<sp>`, because
+  (`src/utils/domains/parsePolicyPublished.ts:9-22`). `pct` is null when missing
+  or not numeric (`:13-18`). The block is found with `indexOf` of the opening
+  and closing tags (`:10-12`); when the closing tag is absent the block is empty
+  and every field is null. `<p>` does not match inside `<sp>`, because
   `readXmlTag` matches whole element names
   (`src/utils/domains/readXmlTag.ts:4`).
 - `getLatestDomainReports` picks the newest report per domain and slices 800
@@ -57,10 +57,10 @@ Published policy (already read):
 - It is not stored: the table has no policy column
   (`src/lib/db/schema/domain.ts:3-9`; the XML lives in `raw_reports`), and
   ingestion reads only the `domain` element of `policy_published`
-  (`src/utils/dmarc/parseDmarcXml.ts:30-31`). It is
-  recomputed per page load, and only from the single latest report, so it
-  reflects one reporter's view and the DNS record may have changed since (the
-  docstring says so, `getPublishedPolicies.ts:5-9`).
+  (`src/utils/dmarc/parseDmarcXml.ts:30-31`). It is recomputed per page load,
+  and only from the single latest report, so it reflects one reporter's view and
+  the DNS record may have changed since (the docstring says so,
+  `getPublishedPolicies.ts:5-9`).
 - Consumers: the domains list (`app/(app)/domains/page.tsx:8,24`), the domain
   page (`app/(app)/domains/[domain]/getDomainDetail.tsx:32,39`), `PolicyTile`
   (`src/components/domains/PolicyTile.tsx:11-32`) and `policySubtitle`
@@ -76,19 +76,19 @@ The guide (partly the requested feature):
   `insufficient-data` is 0 and anything else is 3
   (`src/utils/domains/currentStageIndex.ts:7-17`).
 - Stage hints are fixed strings
-  (`src/constants/domains/enforcementStageDefs.ts:8-32`), for example
-  "Publish p=quarantine, optionally with pct= to start gradually."
+  (`src/constants/domains/enforcementStageDefs.ts:8-32`), for example "Publish
+  p=quarantine, optionally with pct= to start gradually."
 - It is rendered by `DomainDetail`
   (`src/components/domains/DomainDetail.tsx:19-23`).
 - The readiness tile states the loss in terms of a full `p=quarantine` or
   `p=reject` only (`src/components/enforcement/ReadinessTile.tsx:36-41`).
 - `sp` is read but nothing in the guide uses it. The stage logic ignores `sp`
   entirely.
-- Existing tests: `test/domainDetailUtils.test.ts` covers
-  `parsePolicyPublished` (`:34-50`) and `deriveEnforcementStages` (`:52-84`,
-  including `p=quarantine` at `pct` 25). `currentStageIndex` has no direct
-  test; the enforcement tests are `test/computeEnforcementReadiness.test.ts`
-  and `test/getEnforcementReadiness.test.ts`.
+- Existing tests: `test/domainDetailUtils.test.ts` covers `parsePolicyPublished`
+  (`:34-50`) and `deriveEnforcementStages` (`:52-84`, including `p=quarantine`
+  at `pct` 25). `currentStageIndex` has no direct test; the enforcement tests
+  are `test/computeEnforcementReadiness.test.ts` and
+  `test/getEnforcementReadiness.test.ts`.
 
 Newer tags:
 
@@ -107,8 +107,8 @@ Newer tags:
   (`src/services/public-check/parsePublicDmarcPolicy.ts:18-20`). How that value
   is scored is not verified.
 - Whether aggregate-report `policy_published` carries `np`, `testing` or
-  `discovery_method` in the new specification: to confirm against the RFC
-  text. The parser here does not read them.
+  `discovery_method` in the new specification: to confirm against the RFC text.
+  The parser here does not read them.
 
 ## Design
 
@@ -119,8 +119,8 @@ Smallest change that closes the item:
    `PublishedDmarcPolicy | null` and `EnforcementReadiness`. It reuses
    `currentStageIndex` for the stage and composes advice from data already
    present:
-   - no policy yet: "No report has quoted a policy; confirm `rua=` is
-     published and reports arrive."
+   - no policy yet: "No report has quoted a policy; confirm `rua=` is published
+     and reports arrive."
    - `fix-first`: name the count of legitimate failing sources and the top one
      from `topFailingSources`.
    - `ready` with `p=none`: recommend `p=quarantine; pct=` at the largest step
@@ -131,9 +131,10 @@ Smallest change that closes the item:
 2. A `pct` simulation as a pure function `simulatePct(readiness, pct)` returning
    `{ pct, quarantinedMessages, legitimateMessagesAffected }` where each is the
    corresponding failing count times `pct / 100`. The receiver applies the
-   policy to that share of failing mail, so a linear scale is the expected value,
-   not a guarantee: receivers sample, and the exact sampling method is to confirm
-   against the RFC text. Offer fixed steps `[10, 25, 50, 100]` in a constant.
+   policy to that share of failing mail, so a linear scale is the expected
+   value, not a guarantee: receivers sample, and the exact sampling method is to
+   confirm against the RFC text. Offer fixed steps `[10, 25, 50, 100]` in a
+   constant.
 3. Show both in the existing `ReadinessTile` or a short block under
    `EnforcementStageTrack`; no new page.
 
@@ -148,9 +149,9 @@ Alternatives rejected:
   network call to a server-rendered decision page. Surface a "policy in DNS
   differs from the last report" hint later.
 - Handling `np`, `t` and `psd` now: the guide's inputs come from report XML, and
-  the parser does not read these tags, so supporting them is a parser change plus
-  a decision on semantics that needs the RFC text. Keep out of scope; track as an
-  open question.
+  the parser does not read these tags, so supporting them is a parser change
+  plus a decision on semantics that needs the RFC text. Keep out of scope; track
+  as an open question.
 
 ## Data model
 
@@ -167,13 +168,13 @@ table would only duplicate that.
 2. `src/utils/enforcement/nextEnforcementStep.ts` and type
    `src/types/enforcement/NextEnforcementStep.ts`, reusing
    `src/utils/domains/currentStageIndex.ts`. Check the import direction:
-   `enforcement` utilities importing from `domains` utilities may create a
-   cycle (the reverse import already exists in
-   `src/utils/domains/toDomainSourceRow.ts:3`); if so, move
-   `currentStageIndex` or pass the stage index in as an argument.
+   `enforcement` utilities importing from `domains` utilities may create a cycle
+   (the reverse import already exists in
+   `src/utils/domains/toDomainSourceRow.ts:3`); if so, move `currentStageIndex`
+   or pass the stage index in as an argument.
 3. Render in `src/components/domains/DomainDecisionRow.tsx` or
-   `src/components/enforcement/ReadinessTile.tsx`, passing `data.policy` (already
-   on `DomainDetailData`, `getDomainDetail.tsx:39`).
+   `src/components/enforcement/ReadinessTile.tsx`, passing `data.policy`
+   (already on `DomainDetailData`, `getDomainDetail.tsx:39`).
 4. Extend `test/domainDetailUtils.test.ts` with the new stage cases.
 5. Add a `TODO_LOG.md` entry and close the backlog item with `tadu close`.
 
@@ -186,8 +187,8 @@ table would only duplicate that.
   added to the `parsePolicyPublished` block of `test/domainDetailUtils.test.ts`.
 - `pnpm run check:ci` passes.
 - Observable: on a seeded domain with `p=none` and a ready verdict the domain
-  page names a `pct` step and the messages it would affect; at `p=quarantine;
-  pct=25` it names the next step.
+  page names a `pct` step and the messages it would affect; at
+  `p=quarantine; pct=25` it names the next step.
 
 ## Risks and open questions
 

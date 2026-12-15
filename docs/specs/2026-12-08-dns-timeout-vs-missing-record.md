@@ -3,23 +3,23 @@
 ## Summary
 
 The diagnostics resolvers catch every error and return an empty list, so a
-timeout, a SERVFAIL or a refused query reads exactly like a record that does
-not exist. The scored result of that run is then stored as the domain's latest
-DNS check and is only re-run after a day, and the DNS history job records the
-same false "record removed" as a change and fires a webhook for it. The fix
-has three parts: classify lookup errors (a missing name or record is an
-answer; anything else is a failure), carry the failed hostnames in the
-`DnsDiagnostics` result, and refuse to store or announce a run that had any
-failure, keeping the previous stored run instead. The change is confined to
-`src/services/diagnostics`, `src/services/dns-history` and one UI condition.
+timeout, a SERVFAIL or a refused query reads exactly like a record that does not
+exist. The scored result of that run is then stored as the domain's latest DNS
+check and is only re-run after a day, and the DNS history job records the same
+false "record removed" as a change and fires a webhook for it. The fix has three
+parts: classify lookup errors (a missing name or record is an answer; anything
+else is a failure), carry the failed hostnames in the `DnsDiagnostics` result,
+and refuse to store or announce a run that had any failure, keeping the previous
+stored run instead. The change is confined to `src/services/diagnostics`,
+`src/services/dns-history` and one UI condition.
 
 ## Current state
 
 Resolvers, all of which swallow errors:
 
-- `src/services/diagnostics/resolveTxtSafe.ts:5-11` wraps
-  `dns.resolveTxt` in `withTimeout(..., DNS_TIMEOUT_MS)` and returns `[]` from a
-  bare `catch`. `DNS_TIMEOUT_MS` is 5000 (`dnsTimeoutMs.ts:1`).
+- `src/services/diagnostics/resolveTxtSafe.ts:5-11` wraps `dns.resolveTxt` in
+  `withTimeout(..., DNS_TIMEOUT_MS)` and returns `[]` from a bare `catch`.
+  `DNS_TIMEOUT_MS` is 5000 (`dnsTimeoutMs.ts:1`).
   `src/services/diagnostics/withTimeout.ts:1-13` rejects with
   `new Error('DNS timeout')`, which carries no `code`; it does not abort the
   underlying lookup or clear its timer.
@@ -41,14 +41,14 @@ Callers of `resolveTxtSafe` (found with `git grep`):
   its work in `withDiagnosticsCache(..., 5 * 60 * 1000, loader)` with the
   default `shouldCache` (always true), so an empty result caused by a timeout is
   remembered for 5 minutes (`withDiagnosticsCache.ts:24-30`).
-- `buildSpfTreeNode.ts:29`: a TXT failure becomes a `'missing'` leaf
-  (`:30-32`); `resolveSpfTree.ts:8-10` caches the tree for 5 minutes.
+- `buildSpfTreeNode.ts:29`: a TXT failure becomes a `'missing'` leaf (`:30-32`);
+  `resolveSpfTree.ts:8-10` caches the tree for 5 minutes.
 - `resolveARecords` and `resolveNsRecords` already pass
-  `(records) => records.length > 0` as `shouldCache`
-  (`resolveARecords.ts:17`, `resolveNsRecords.ts:17`) with the comment in
-  `withDiagnosticsCache.ts:29` "A failed lookup is not remembered", so the
-  intent exists for two of the resolvers but is based on emptiness, not on
-  failure (a genuinely empty answer is retried too).
+  `(records) => records.length > 0` as `shouldCache` (`resolveARecords.ts:17`,
+  `resolveNsRecords.ts:17`) with the comment in `withDiagnosticsCache.ts:29` "A
+  failed lookup is not remembered", so the intent exists for two of the
+  resolvers but is based on emptiness, not on failure (a genuinely empty answer
+  is retried too).
 
 How a run is aggregated, scored and stored:
 
@@ -59,9 +59,9 @@ How a run is aggregated, scored and stored:
   `scoreSpf`, `scoreDkim`, `scoreDmarc` and the bonus checks. This is how a
   domain under resolver load drops from 40 to 3 (backlog note, 2026-10-19; the
   figures were not reproduced here).
-- `buildDiagnosticsOverviewCheck.ts:12-23` sets `resolved:
-  input.dns.nsRecords.length > 0`, so a timed-out NS lookup also marks the
-  domain "unresolved".
+- `buildDiagnosticsOverviewCheck.ts:12-23` sets
+  `resolved: input.dns.nsRecords.length > 0`, so a timed-out NS lookup also
+  marks the domain "unresolved".
 - `runDiagnosticsOverviewCheck.ts:8-18` always calls
   `storeDiagnosticsOverviewCheck` (`:16`).
   `storeDiagnosticsOverviewCheck.ts:16-19` upserts one row per domain into
@@ -69,8 +69,9 @@ How a run is aggregated, scored and stored:
   `checked_at`, `resolved`, `grade`, `percentage`, `protocols`).
 - Three writers reach that store:
   - the daily cron `runScheduledDiagnosticsCheck.ts:10-31`, registered at
-    `src/services/job/startScheduler.ts:78` with `DIAGNOSTICS_CHECK_CRON =
-    '41 5 * * *'` (`src/constants/diagnostics/diagnosticsCheckCron.ts:2`);
+    `src/services/job/startScheduler.ts:78` with
+    `DIAGNOSTICS_CHECK_CRON = '41 5 * * *'`
+    (`src/constants/diagnostics/diagnosticsCheckCron.ts:2`);
   - the stale refresh: `refreshDiagnosticsOverview.ts:12-29` (concurrency 6,
     `diagnosticsOverviewConcurrency.ts:6`), called from
     `app/api/v1/diagnostics/overview/refresh/route.ts:34`, driven by
@@ -119,29 +120,28 @@ How a run is aggregated, scored and stored:
   includes `nsRecords: []` at line 38). The `getDomainDnsRecords.test.ts` mock
   (`:8-13`) defines only `resolveTxt` and `resolveMx`, so `dns.resolve4` and
   `dns.resolveNs` are undefined there; reading the code, the call throws a
-  `TypeError` inside the resolver's `try` and the bare `catch` returns `[]`
-  (not run). Under this design that `TypeError` is not a missing-record code,
-  so those two lookups would be counted as failures in that test file: add
+  `TypeError` inside the resolver's `try` and the bare `catch` returns `[]` (not
+  run). Under this design that `TypeError` is not a missing-record code, so
+  those two lookups would be counted as failures in that test file: add
   `resolve4` and `resolveNs` to the mock, or assert on `lookupFailures` only in
   a new test file with a full mock.
 
 ## Design
 
-Smallest complete change: classify, report, and refuse to persist a partial
-run.
+Smallest complete change: classify, report, and refuse to persist a partial run.
 
 1. New `src/utils/diagnostics/isDnsMissingError.ts`: true for an error whose
-   `code` is `ENODATA` or `ENOTFOUND` (the two codes the codebase already
-   treats as "the name or record is not there"). Everything else, including the
-   code-less `Error('DNS timeout')`, `ETIMEOUT`, `ESERVFAIL`, `ECONNREFUSED`
-   and `EREFUSED`, is a failure. This reuses the convention of
+   `code` is `ENODATA` or `ENOTFOUND` (the two codes the codebase already treats
+   as "the name or record is not there"). Everything else, including the
+   code-less `Error('DNS timeout')`, `ETIMEOUT`, `ESERVFAIL`, `ECONNREFUSED` and
+   `EREFUSED`, is a failure. This reuses the convention of
    `publicDnsFailure.ts`; do not import from `public-check`, which is a
    different feature area.
 2. New type `src/types/diagnostics/DnsLookupReport.ts`:
    `{ readonly failed: string[] }` (hostnames whose lookup failed).
 3. The four resolvers (`resolveTxtSafe`, `resolveMxSafe`, `resolveARecords`,
-   `resolveNsRecords`) take an optional last parameter `report?:
-   DnsLookupReport`. In the `catch`, they push the hostname when
+   `resolveNsRecords`) take an optional last parameter
+   `report?: DnsLookupReport`. In the `catch`, they push the hostname when
    `!isDnsMissingError(error)` and still return `[]`, so every caller keeps
    working unchanged. This was chosen over throwing because the ten lookups run
    in one `Promise.all` and one rejection would discard the nine good answers
@@ -157,9 +157,9 @@ run.
    skips caching, which is harmless. `resolveARecords` and `resolveNsRecords`
    keep their `records.length > 0` predicate and may also add the failure check.
 6. Skip persistence when `lookupFailures.length > 0`:
-   - `runDiagnosticsOverviewCheck`: do not call
-     `storeDiagnosticsOverviewCheck`. Return the previous stored check when one
-     exists (read it through the same query used by
+   - `runDiagnosticsOverviewCheck`: do not call `storeDiagnosticsOverviewCheck`.
+     Return the previous stored check when one exists (read it through the same
+     query used by
      `listDiagnosticsOverviewRows`/`diagnosticsOverviewCheckFromRow`), otherwise
      return the partial check unstored. The index therefore keeps showing the
      previous score; the row's old `checked_at` keeps it in the stale queue, so
@@ -168,13 +168,13 @@ run.
      `storeDiagnosticsOverviewCheck` call (`:36-39`), while the live page still
      renders the partial data.
    - `recordDnsSnapshot`: when `lookupFailures` is non-empty return `[]` before
-     diffing, so no snapshot row and no `dns.record_changed` webhook is
-     produced from a failed lookup. Log `dns_history.snapshot_incomplete` with
-     the domain and failure count, in the style of `runScheduledDnsSnapshot.ts`.
+     diffing, so no snapshot row and no `dns.record_changed` webhook is produced
+     from a failed lookup. Log `dns_history.snapshot_incomplete` with the domain
+     and failure count, in the style of `runScheduledDnsSnapshot.ts`.
 7. UI: show `UnresolvedDomainNotice` when `nsRecords.length === 0` or
-   `lookupFailures.length > 0`, with copy that names the failed hostnames
-   count. Optional but cheap; without it the live page still shows false
-   "missing" with no hint outside the NS case.
+   `lookupFailures.length > 0`, with copy that names the failed hostnames count.
+   Optional but cheap; without it the live page still shows false "missing" with
+   no hint outside the NS case.
 
 Alternatives rejected:
 
@@ -186,8 +186,8 @@ Alternatives rejected:
   flow, and the cache `shouldCache` check cannot see it cleanly.
 - Retry inside the resolver: reduces false failures but not their consequence;
   it can be added later, and under load it lengthens a run by the timeout again.
-- Store failed runs with a flag: the index would need new columns and UI for
-  a state that is better represented by "keep the last good run".
+- Store failed runs with a flag: the index would need new columns and UI for a
+  state that is better represented by "keep the last good run".
 - Raise `DNS_TIMEOUT_MS`: treats the symptom and slows every page.
 
 ## Data model
@@ -211,8 +211,8 @@ index; that is an open question below, not part of this fix.
    `test/setup/makeDnsDiagnostics.ts` (`[]`) so the type-check passes.
 4. Guard persistence in `runDiagnosticsOverviewCheck.ts`,
    `loadDomainDiagnostics.ts` and `recordDnsSnapshot.ts` as in design point 6.
-   If reading the previous check needs a new query, add it as its own file
-   (for example `getStoredDiagnosticsOverviewCheck.ts`) rather than growing an
+   If reading the previous check needs a new query, add it as its own file (for
+   example `getStoredDiagnosticsOverviewCheck.ts`) rather than growing an
    existing one.
 5. Update `DiagnosticsView.tsx:23` and the notice copy.
 6. Add the tests below, then run `pnpm run check:ci`.
@@ -231,8 +231,8 @@ New tests (names are proposals):
   `{ code: 'ETIMEOUT' }` for the apex name, `lookupFailures` contains it; with
   `{ code: 'ENODATA' }` it is empty and `spf` is `null`.
 - `test/diagnosticsOverviewStore.test.ts` style: `runDiagnosticsOverviewCheck`
-  with a run that has failures leaves the stored row and `checked_at`
-  unchanged, and returns the previous check; with a clean run it upserts.
+  with a run that has failures leaves the stored row and `checked_at` unchanged,
+  and returns the previous check; with a clean run it upserts.
 - `test/recordDnsSnapshot.test.ts`: with `lookupFailures: ['example.com']` and a
   previously stored SPF, no `dns_snapshots` row is inserted and `dispatch` is
   not called.
@@ -260,14 +260,14 @@ Commands and observable behaviour:
   (`diagnosticsOverviewBatchSize` 12, concurrency 6) bound the load, but a
   per-session retry limit may be wanted.
 - `probeDkim` looks up 28 guessed selectors plus reported ones. Counting every
-  failed guess as an incomplete run may block storage too often under load;
-  the alternative is to count failures only for reported selectors, the wildcard
+  failed guess as an incomplete run may block storage too often under load; the
+  alternative is to count failures only for reported selectors, the wildcard
   probe and the other protocols. This spec recommends counting all and
   revisiting if it proves too strict.
 - A failed lookup on a name that legitimately returns `SERVFAIL` for a broken
-  zone (a real misconfiguration) would be reported as a lookup failure and
-  never stored. Treat repeated failure of the same hostname across runs as a
-  possible follow-up finding rather than silently ignoring it.
+  zone (a real misconfiguration) would be reported as a lookup failure and never
+  stored. Treat repeated failure of the same hostname across runs as a possible
+  follow-up finding rather than silently ignoring it.
 - `withTimeout` leaves the lookup running and its timer pending; not in scope,
   but it adds load during the very condition being fixed.
 - Which of the three candidate branches (`bot/626e3ea8-...`, `bot/d42b7827-...`,

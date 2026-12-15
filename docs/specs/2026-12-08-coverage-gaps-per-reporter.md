@@ -23,11 +23,10 @@ Per domain (shipped 2026-09-30, commit `1884906`):
   `REPORT_STALE_DAYS + 1` days old and dispatches `reports.stopped` with
   `domain`, `lastReportDate` and `silentDays`
   (`src/services/gaps/checkReportCoverage.ts:12-31`). The equality test is the
-  dedup: with a once-a-day run, each silence is announced one time
-  (`:8-10`).
-- `runScheduledCoverageCheck` wraps it, logs `coverage.reports_stopped` and never
-  throws (`src/services/gaps/runScheduledCoverageCheck.ts:5-14`). It is scheduled
-  with `REPORT_COVERAGE_CRON = '41 9 * * *'`
+  dedup: with a once-a-day run, each silence is announced one time (`:8-10`).
+- `runScheduledCoverageCheck` wraps it, logs `coverage.reports_stopped` and
+  never throws (`src/services/gaps/runScheduledCoverageCheck.ts:5-14`). It is
+  scheduled with `REPORT_COVERAGE_CRON = '41 9 * * *'`
   (`src/constants/gaps/reportCoverageCron.ts:2`,
   `src/services/job/startScheduler.ts:69`).
 - `REPORT_STALE_DAYS = 3` (`src/constants/gaps/reportStaleDays.ts:6`).
@@ -45,17 +44,17 @@ Per domain (shipped 2026-09-30, commit `1884906`):
 Per organisation (already shipped, display only, commit `d183358`, 2026-10-19):
 
 - `getReporterCoverage(domainName)` selects distinct
-  `(rawReports.id, orgName, endDate)` for the domain through
-  `normalizedEvents`, then calls `summarizeReporterCoverage`
-  (`src/services/gaps/getReporterCoverage.ts:11-29`). It reads the domain's whole
-  report history with no date bound.
+  `(rawReports.id, orgName, endDate)` for the domain through `normalizedEvents`,
+  then calls `summarizeReporterCoverage`
+  (`src/services/gaps/getReporterCoverage.ts:11-29`). It reads the domain's
+  whole report history with no date bound.
 - `summarizeReporterCoverage` groups report end dates by `orgName`, takes the
   latest, counts reports in the 30 days up to that latest one
   (`recentReportCount`), computes `daysSilent` and sets
   `silent = isReporterSilent(...)`
   (`src/utils/gaps/summarizeReporterCoverage.ts:6-37`).
-- `isReporterSilent` is `recentReportCount >= REGULAR_REPORTER_MIN_REPORTS`
-  (7) and `daysSilent > REPORT_STALE_DAYS`
+- `isReporterSilent` is `recentReportCount >= REGULAR_REPORTER_MIN_REPORTS` (7)
+  and `daysSilent > REPORT_STALE_DAYS`
   (`src/utils/gaps/isReporterSilent.ts:7-15`,
   `src/constants/gaps/regularReporterMinReports.ts:6`). The constant's comment
   already states the intent: a receiver sending a few reports a month goes quiet
@@ -88,10 +87,11 @@ Gaps in what exists:
 1. Pure rule, adaptive threshold. Extend `ReporterCoverage` with
    `typicalGapDays` (median days between consecutive report ends within the
    30-day window). A receiver is silent when it is regular (existing test, 7 or
-   more recent reports) and `daysSilent > max(REPORT_STALE_DAYS,
-   ceil(2 * typicalGapDays))`. Daily reporters keep the three-day rule; a
-   four-day rhythm gets nine days. This is the smallest change that removes the
-   noise the backlog asks about and keeps the existing constants.
+   more recent reports) and
+   `daysSilent > max(REPORT_STALE_DAYS, ceil(2 * typicalGapDays))`. Daily
+   reporters keep the three-day rule; a four-day rhythm gets nine days. This is
+   the smallest change that removes the noise the backlog asks about and keeps
+   the existing constants.
 2. Bulk read. Add `getReporterSilences()` in `src/services/gaps/`, one query for
    all domains: distinct `(domainId, rawReportId)` joined to `rawReports`
    limited to reports ending in the last 60 days, grouped in code by domain and
@@ -163,12 +163,12 @@ the query plan before shipping (not verified).
 ## Acceptance checks
 
 - `test/reporterCoverage.test.ts`: add a four-day-cadence receiver (silent only
-  after nine days), keep the existing test, add a receiver with exactly
-  7 reports and one with 6.
+  after nine days), keep the existing test, add a receiver with exactly 7
+  reports and one with 6.
 - `test/reportGaps.test.ts`: seed a domain with two receivers, one of which
-  stops; assert exactly one `reports.reporter_stopped` dispatch on day
-  threshold plus one, none the next day, and none when the whole domain is
-  silent (that case yields only `reports.stopped`).
+  stops; assert exactly one `reports.reporter_stopped` dispatch on day threshold
+  plus one, none the next day, and none when the whole domain is silent (that
+  case yields only `reports.stopped`).
 - A test that the webhook enum, `allWebhookEvents` and the OpenAPI enum list the
   same events.
 - `pnpm run check:ci` passes.
@@ -184,5 +184,5 @@ the query plan before shipping (not verified).
   (grouping is by `orgName`, `summarizeReporterCoverage.ts:10-16`).
 - Holiday or provider incidents silence a receiver for days; the median-based
   threshold does not model that.
-- The panel's old fixed rule changes behaviour when step 2 lands: a receiver on a
-  slow rhythm stops showing as silent. State that in the changelog.
+- The panel's old fixed rule changes behaviour when step 2 lands: a receiver on
+  a slow rhythm stops showing as silent. State that in the changelog.

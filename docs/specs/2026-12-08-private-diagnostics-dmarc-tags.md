@@ -9,13 +9,13 @@ substring match that can pick up `sp=`, `pct` still costs points, and there is
 no policy discovery above `_dmarc.<domain>`. The public checker was updated
 earlier and already handles the testing flag `t`, the `np` and `psd` tags and
 the tree walk, but it reuses the private parser and so inherits part of the
-problem. An audit written on 2026-10-31 sits on two unmerged branches and
-lists the divergences with a proposed order. This spec turns that audit into a
-staged change, verified against the current code, and isolates the one part
-that changes persisted grade semantics so it ships on its own. Every statement
-about the standard comes from that audit document or from the public checker's
-code; it is marked "to confirm against the RFC text" where the repository does
-not establish it.
+problem. An audit written on 2026-10-31 sits on two unmerged branches and lists
+the divergences with a proposed order. This spec turns that audit into a staged
+change, verified against the current code, and isolates the one part that
+changes persisted grade semantics so it ships on its own. Every statement about
+the standard comes from that audit document or from the public checker's code;
+it is marked "to confirm against the RFC text" where the repository does not
+establish it.
 
 ## Current state
 
@@ -25,39 +25,40 @@ Sources read: the code cited below, and the audit document
 `bot/d42b7827-the-app-s-private-dmarc-diagnost-revision` (not on `main`; each
 branch also touches `TODO.md` and `TODO_LOG.md`). The `-revision` branch is the
 later of the two: it rewrites the "Visible effect" paragraph with exact point
-changes and merges the old steps 1 and 2 into one release, because accepting
-`t` without applying it would award 50 points to `p=reject; t=y`. Read with
+changes and merges the old steps 1 and 2 into one release, because accepting `t`
+without applying it would award 50 points to `p=reject; t=y`. Read with
 `git show <branch>:docs/dmarc-rfc9989-compatibility.md`.
 
-What the audit says the standard changed (taken from the document, not
-confirmed here): `pct` is removed and `t` replaces it, with `t=y` acting one
-level below the published policy; `np`, `psd` are new; a missing or invalid `p`
-with a valid `rua` is treated as `p=none`; discovery walks up the DNS tree
-instead of using the Public Suffix List; unknown tags must be ignored. All of
-this is "to confirm against the RFC text" (the audit cites sections 4.7, 4.10.1
-and appendices A.6, C.5.2 of the new specification).
+What the audit says the standard changed (taken from the document, not confirmed
+here): `pct` is removed and `t` replaces it, with `t=y` acting one level below
+the published policy; `np`, `psd` are new; a missing or invalid `p` with a valid
+`rua` is treated as `p=none`; discovery walks up the DNS tree instead of using
+the Public Suffix List; unknown tags must be ignored. All of this is "to confirm
+against the RFC text" (the audit cites sections 4.7, 4.10.1 and appendices A.6,
+C.5.2 of the new specification).
 
 Private path (what the code does today):
 
-- Entry: `deriveDmarcSummary` joins the TXT chunks, calls
-  `extractDmarcWarnings` and `parseDmarcPolicy`, and sets
+- Entry: `deriveDmarcSummary` joins the TXT chunks, calls `extractDmarcWarnings`
+  and `parseDmarcPolicy`, and sets
   `dmarcValid = dmarc !== null && dmarcWarnings.length === 0`
   (`src/services/diagnostics/deriveDmarcSummary.ts:7-18`).
-- Tag set: `VALID_DMARC_TAGS` is `v, p, sp, rua, ruf, adkim, aspf, pct, fo, rf,
-  ri` (`src/services/diagnostics/validDmarcTags.ts:1-13`). `t`, `np` and `psd`
-  are absent.
+- Tag set: `VALID_DMARC_TAGS` is
+  `v, p, sp, rua, ruf, adkim, aspf, pct, fo, rf, ri`
+  (`src/services/diagnostics/validDmarcTags.ts:1-13`). `t`, `np` and `psd` are
+  absent.
 - `extractDmarcWarnings` emits `Unknown tag "<name>"` for any other tag
-  (`src/services/diagnostics/extractDmarcWarnings.ts:38-40`), and `Required tag
-  "p" (policy) is missing.` when `p` is absent (`:46-48`). Both make the record
-  invalid.
+  (`src/services/diagnostics/extractDmarcWarnings.ts:38-40`), and
+  `Required tag "p" (policy) is missing.` when `p` is absent (`:46-48`). Both
+  make the record invalid.
 - Policy reading: `parseDmarcPolicy` is `/p=([a-z]+)/i` over the whole record
   (`src/services/diagnostics/parseDmarcPolicy.ts:1-4`), so in a record where
   `sp=` or `np=` comes first it can return that value. In `p=reject; sp=none`
   the first match is correct (`p=` appears first); the substring problem arises
   for `sp=none; p=reject` and `np=none; p=reject`, where the regex matches the
   `p=` inside `sp=` or `np=` first and returns `none` (derived from the regex;
-  the audit reports the same from a probe, which was not re-run here). The
-  regex has no anchor, so any `p=` inside another tag or value matches.
+  the audit reports the same from a probe, which was not re-run here). The regex
+  has no anchor, so any `p=` inside another tag or value matches.
 - `pct`: `parseDmarcPct` reads `pct=(\d{1,3})`, 100 when absent or out of range
   (`src/services/diagnostics/parseDmarcPct.ts:2-8`). `scoreDmarcPolicy`
   subtracts 10 when the policy is not `none` and `pct < 100`, and 5 without a
@@ -67,16 +68,16 @@ Private path (what the code does today):
 - Base points: reject 50, quarantine 35, none 15
   (`src/constants/diagnostics/dmarcPolicyPoints.ts:2-6`).
 - Score: `scoreDmarc` returns 0 for no record, a flat 5 for an invalid record,
-  else `scoreDmarcPolicy` (`src/services/diagnostics/scoreDmarc.ts:14-41`; the DMARC maximum is 50,
-  `src/constants/diagnostics/domainScoreWeights.ts:8`). The
-  invalid case returns before the policy is ever looked at, so every record
-  with `t`, `np` or `psd` gets 5.
+  else `scoreDmarcPolicy` (`src/services/diagnostics/scoreDmarc.ts:14-41`; the
+  DMARC maximum is 50, `src/constants/diagnostics/domainScoreWeights.ts:8`). The
+  invalid case returns before the policy is ever looked at, so every record with
+  `t`, `np` or `psd` gets 5.
 - Defaults shown to users still list `pct`, `rf`, `ri`
   (`src/services/diagnostics/dmarcDefaultTags.ts:2-9`).
 - Discovery: the record is read from `_dmarc.<domain>` only
   (`src/services/diagnostics/getDomainDnsRecords.ts:33`). No search above it.
-  (`getDomainDnsRecords.ts` was grepped for the query line; the rest of the
-  file was not read.)
+  (`getDomainDnsRecords.ts` was grepped for the query line; the rest of the file
+  was not read.)
 - Persistence: `domain_diagnostics` holds one row per domain with `grade`,
   `percentage`, `resolved`, `protocols` and `checked_at`
   (`src/lib/db/schema/domain-diagnostics.ts:10-21`) and
@@ -89,25 +90,26 @@ Private path (what the code does today):
 
 Public path (what is already handled):
 
-- `getEffectivePublicDmarcRecord` applies `t=y`: `reject` becomes
-  `quarantine`, anything else becomes `none`
+- `getEffectivePublicDmarcRecord` applies `t=y`: `reject` becomes `quarantine`,
+  anything else becomes `none`
   (`src/services/public-check/getEffectivePublicDmarcRecord.ts:3-9`).
 - `buildInheritedPublicDmarcCheck` leaves a record with `np` unscored with an
   explanatory note and otherwise applies `sp ?? p`
-  (`src/services/public-check/buildInheritedPublicDmarcCheck.ts:5-28`); the
-  tree walk honours `psd`
+  (`src/services/public-check/buildInheritedPublicDmarcCheck.ts:5-28`); the tree
+  walk honours `psd`
   (`src/services/public-check/discoverInheritedPublicDmarc.ts:23-33`,
   `src/services/public-check/getPublicDmarcPsdFlag.ts:4`).
 - `parsePublicDmarcPolicy` calls the private `deriveDmarcSummary`, drops
   `Unknown tag ` warnings and reads `p` and `pct` from the parsed tag list
   rather than by substring
   (`src/services/public-check/parsePublicDmarcPolicy.ts:4-27`, tag reads at
-  `:14-20`). `pct` is kept: `scorePublicDmarcPolicy` is `30 + round(bonus * pct /
-  100)` with bonus 20 for reject and 10 for quarantine
+  `:14-20`). `pct` is kept: `scorePublicDmarcPolicy` is
+  `30 + round(bonus * pct / 100)` with bonus 20 for reject and 10 for quarantine
   (`src/services/public-check/scorePublicDmarcPolicy.ts:3-8`), the "conservative
   pct scoring" the backlog item mentions.
 - `buildPublishedDmarcCheck` runs the testing-flag rewrite first and then the
-  parse and score (`src/services/public-check/buildPublishedDmarcCheck.ts:7-16`).
+  parse and score
+  (`src/services/public-check/buildPublishedDmarcCheck.ts:7-16`).
 
 So the two paths differ in three ways: the public path ignores unknown tags and
 applies `t=y`, the private one rejects them and ignores `t`; the public score
@@ -128,9 +130,9 @@ Release 1: correctness without moving grades for valid records.
 
 1. Accept `t`, `np`, `psd` in `VALID_DMARC_TAGS`, and downgrade `Unknown tag`
    from an invalidating warning to a note that does not set `dmarcValid` false.
-   Unknown tags must be ignored per the audit (to confirm against the RFC
-   text). `parsePublicDmarcPolicy` already filters those warnings, so the public
-   path is unchanged.
+   Unknown tags must be ignored per the audit (to confirm against the RFC text).
+   `parsePublicDmarcPolicy` already filters those warnings, so the public path
+   is unchanged.
 2. Read `p` from the parsed tag list (the technique `parsePublicDmarcPolicy`
    already uses), not by regex, in `parseDmarcPolicy`.
 3. Keep a record with `t` failing validation until Release 2 lands. The audit
@@ -205,8 +207,9 @@ Release 2:
    (`src/services/public-check/getPublicDmarcTags.ts`), which must move with it;
    `buildPublishedDmarcCheck.ts` is its only other caller.
 6. Apply it in `deriveDmarcSummary` or `scoreDmarc`, remove the `t` guard.
-7. Implement the `pct` decision in `src/services/diagnostics/scoreDmarcPolicy.ts`
-   and `describeDmarcDeductions.ts`.
+7. Implement the `pct` decision in
+   `src/services/diagnostics/scoreDmarcPolicy.ts` and
+   `describeDmarcDeductions.ts`.
 8. Update `dmarcDefaultTags.ts`, `dmarcTagDescriptions.ts` and the generator and
    AI prompt text.
 9. Write the changelog entry and a compatibility note (move the audit document
@@ -236,13 +239,13 @@ Release 2:
   lower; invalid records currently at 5 rise to their policy score) were not
   re-derived here beyond the constants cited; verify with the table test.
 - The audit's account of the standard is its own; to confirm against the RFC
-  text before shipping Release 2, in particular the effect of `t=y`, the
-  default for a missing `p`, and the treatment of an invalid `p`.
-- Whether aggregate reports from receivers on the new standard carry `t` or
-  `np` in `policy_published` is unresolved (the audit says it needs a separate
+  text before shipping Release 2, in particular the effect of `t=y`, the default
+  for a missing `p`, and the treatment of an invalid `p`.
+- Whether aggregate reports from receivers on the new standard carry `t` or `np`
+  in `policy_published` is unresolved (the audit says it needs a separate
   check). The report-side parser reads only `p`, `sp`, `pct`, `adkim`, `aspf`
   (`src/utils/domains/parsePolicyPublished.ts:15-21`).
-- The private diagnostics also feed AI prompts that forward warnings
-  (per the audit); a record that is valid but tells the model it is broken is
-  fixed by Release 1, but the prompt files were not opened here.
+- The private diagnostics also feed AI prompts that forward warnings (per the
+  audit); a record that is valid but tells the model it is broken is fixed by
+  Release 1, but the prompt files were not opened here.
 - Owner decision: which `pct` rubric (a, b or c) the app adopts.
