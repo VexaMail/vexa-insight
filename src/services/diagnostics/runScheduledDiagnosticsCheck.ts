@@ -11,9 +11,14 @@ export async function runScheduledDiagnosticsCheck(): Promise<void> {
   try {
     const rows = await listDiagnosticsOverviewRows(null)
     let failed = 0
+    let timedOut = 0
     for (const row of rows) {
       try {
-        await runDiagnosticsOverviewCheck(row.domainId, row.domainName)
+        const check = await runDiagnosticsOverviewCheck(
+          row.domainId,
+          row.domainName,
+        )
+        if (check === null) timedOut += 1
       } catch (err) {
         failed += 1
         log.warn('diagnostics.check_failed', {
@@ -22,7 +27,11 @@ export async function runScheduledDiagnosticsCheck(): Promise<void> {
         })
       }
     }
-    log.info('diagnostics.check_done', { domains: rows.length, failed })
+    log.info('diagnostics.check_done', {
+      domains: rows.length,
+      failed,
+      timedOut,
+    })
   } catch (err) {
     log.error('diagnostics.check_run_failed', {
       err: err instanceof Error ? err.message : String(err),

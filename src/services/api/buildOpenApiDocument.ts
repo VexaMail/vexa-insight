@@ -1,5 +1,6 @@
 import { APP_VERSION } from '@/constants/app'
 import { adminJobPaths } from './openapi/adminJobPaths'
+import { agentReadPaths } from './openapi/agentReadPaths'
 import { errorSchema } from './openapi/errorSchema'
 import { observabilityPaths } from './openapi/observabilityPaths'
 import { tlsrptPaths } from './openapi/tlsrptPaths'
@@ -37,6 +38,7 @@ export function buildOpenApiDocument(): Record<string, unknown> {
     security: [{ ApiKeyHeader: [] }, { BearerAuth: [] }, { SessionCookie: [] }],
     paths: {
       ...observabilityPaths,
+      ...agentReadPaths,
       ...adminJobPaths,
       ...webhookPaths,
       ...tlsrptPaths,

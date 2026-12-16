@@ -1,3 +1,5 @@
+import { trackDnsTimeouts } from './trackDnsTimeouts'
+
 export async function withDiagnosticsCache<T>(
   key: string,
   ttlMs: number,
@@ -25,9 +27,11 @@ export async function withDiagnosticsCache<T>(
     return cached.value
   }
 
-  const value = await loader()
-  // A failed lookup is not remembered, so the next run asks again.
-  if (shouldCache(value)) cache.set(key, { expiresAt: now + ttlMs, value })
+  const { value, timedOut } = await trackDnsTimeouts(loader)
+  // A failed or timed-out lookup is not remembered, so the next run asks again.
+  if (!timedOut && shouldCache(value)) {
+    cache.set(key, { expiresAt: now + ttlMs, value })
+  }
 
   return value
 }

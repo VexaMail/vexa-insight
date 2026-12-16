@@ -7,7 +7,8 @@ import { runDiagnosticsOverviewCheck } from './runDiagnosticsOverviewCheck'
 
 /**
  * Runs the DNS checks of the requested domains the caller may see, stores
- * them, and returns their rows. Unknown or hidden ids are left out.
+ * them, and returns their rows. A domain whose run timed out keeps its
+ * previous check. Unknown or hidden ids are left out.
  */
 export async function refreshDiagnosticsOverview(
   domainIds: readonly number[],
@@ -23,7 +24,9 @@ export async function refreshDiagnosticsOverview(
     diagnosticsOverviewConcurrency,
     async (row) => ({
       ...row,
-      check: await runDiagnosticsOverviewCheck(row.domainId, row.domainName),
+      check:
+        (await runDiagnosticsOverviewCheck(row.domainId, row.domainName)) ??
+        row.check,
     }),
   )
 }

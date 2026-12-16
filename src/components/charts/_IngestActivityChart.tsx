@@ -14,6 +14,7 @@ import { chartAxisTick } from './chartAxisTick'
 import { chartTooltipContentStyle } from './chartTooltipContentStyle'
 import { chartTooltipItemStyle } from './chartTooltipItemStyle'
 import { chartTooltipLabelStyle } from './chartTooltipLabelStyle'
+import { dateAxisProps } from './dateAxisProps'
 import { IngestActivityBars } from './IngestActivityBars'
 
 export default function IngestActivityChart({
@@ -31,12 +32,7 @@ export default function IngestActivityChart({
           stroke="hsl(var(--border))"
           vertical={false}
         />
-        <XAxis
-          dataKey="date"
-          tick={chartAxisTick}
-          axisLine={false}
-          tickLine={false}
-        />
+        <XAxis {...dateAxisProps} />
         <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
         <Tooltip
           contentStyle={chartTooltipContentStyle}

@@ -1,3 +1,5 @@
+import { DNS_TIMEOUT_CODE } from './dnsTimeoutCode'
+
 export async function withTimeout<T>(
   promise: Promise<T>,
   ms: number,
@@ -6,7 +8,9 @@ export async function withTimeout<T>(
     promise,
     new Promise<T>((_resolve, reject) =>
       setTimeout(() => {
-        reject(new Error('DNS timeout'))
+        reject(
+          Object.assign(new Error('DNS timeout'), { code: DNS_TIMEOUT_CODE }),
+        )
       }, ms),
     ),
   ])

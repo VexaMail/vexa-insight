@@ -8,12 +8,15 @@ import { SparklineLine } from './SparklineLine'
 export function Sparkline({
   values,
   kind = 'line',
+  domain = 'zero',
   tone = 'neutral',
   className,
   label,
 }: Readonly<SparklineProps>) {
   if (values.length < 2) return null
-  const max = Math.max(...values, 1)
+  const fit = domain === 'fit'
+  const max = Math.max(...values, fit ? -Infinity : 1)
+  const min = fit ? Math.min(...values) : 0
   return (
     <svg
       viewBox="0 0 100 32"
@@ -24,9 +27,9 @@ export function Sparkline({
       className={cn('h-8 w-24', SPARKLINE_TONE_CLASSES[tone], className)}
     >
       {kind === 'bars' ? (
-        <SparklineBars values={values} max={max} />
+        <SparklineBars values={values} min={min} max={max} />
       ) : (
-        <SparklineLine values={values} max={max} />
+        <SparklineLine values={values} min={min} max={max} />
       )}
     </svg>
   )
