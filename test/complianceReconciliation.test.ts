@@ -49,7 +49,12 @@ describe('DMARC compliance across pages', () => {
     const { getDomainSummary, getIpSources } =
       await import('@/services/reports')
 
-    const { kpis } = await getTriageOverview({ days, from, to, now })
+    const { kpis } = await getTriageOverview({
+      days,
+      now,
+      ...(from ? { from } : {}),
+      ...(to ? { to } : {}),
+    })
     const sources = computeIpsKpis(
       await getIpSources(buildIpDateRange(days, from, to, now)),
     )

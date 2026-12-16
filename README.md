@@ -537,6 +537,10 @@ The following endpoints are stable and meant for automation:
 - `POST /api/v1/domains/{id}/dns/spf-plan` — counts the DNS lookups of a
   candidate SPF record (`{"record": "v=spf1 ..."}`) against the published one
   and the limit of ten, resolving its includes; nothing is stored.
+- `POST /api/v1/domains/{id}/dns/spf-evaluation` — the SPF result a receiver
+  would reach for one sender (`{"ip": "…", "sender": "…", "helo": "…"}`, the
+  last two optional), with each term tried and the lookups it spent; nothing is
+  stored.
 - `GET /api/v1/metrics` — Prometheus-format metrics.
 - `GET /api/v1/health` — `200` if DB reachable, `503` otherwise (used by Docker
   `HEALTHCHECK`). The body's `ingest` field is `stale` when scheduled ingestion
