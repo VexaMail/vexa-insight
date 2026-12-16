@@ -12,6 +12,7 @@
     "    test message or explicit evaluation identity before evaluating macros,",
     "    A/MX/exists/ptr results and path-specific limits. Keep static upper bounds",
     "    separate from actual SPF pass/fail.",
-    "2026-12-08 triage: unreviewed candidate on bot/7c28f9e5 (\"evaluate SPF for a sender identity\")."
+    "2026-12-08 triage: unreviewed candidate on bot/7c28f9e5 (\"evaluate SPF for a sender identity\").",
+    "2026-12-16: POST /api/v1/domains/{id}/dns/spf-evaluation landed on main. It evaluates the live record for one sender (IP, MAIL FROM, HELO) with macros, the ten-lookup and two-void limits counted on every include, redirect, MX, PTR and macro query, and a 20 s budget that also ends a query in progress. Tests: test/spfEvaluation*.test.ts. Remaining: no screen calls it yet."
   ]
 }

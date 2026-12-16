@@ -13,6 +13,7 @@
     "    alignment, redact addresses and distinguish trusted receiver",
     "    Authentication-Results from sender-controlled text. Reuse the real-message",
     "    evidence model.",
-    "2026-12-08 triage: candidate bot/b885cd54 was rejected: forged Authentication-Results trusted, comment parsing flaws, display-name alignment spoofing."
+    "2026-12-08 triage: candidate bot/b885cd54 was rejected: forged Authentication-Results trusted, comment parsing flaws, display-name alignment spoofing.",
+    "2026-12-16: the header analyzer from branch bot/b885cd54 (16c8d658, kept in ~/Backups/git-archive-2026-12-16/vexa-insight.bundle) was not merged; see the review in triage/verdicts.json of that archive for what it gets wrong before reusing it."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a85cbc68-3fd6-4026-8122-9d29c125363e",
   "title": "Dashboard shows \"Compliance 96.8%\" and \"Global pass rate 83%\" at once, and",
-  "state": "pending",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,10 @@
     "    and tile hints name each scope. Left: compliance vs pass-rate labelling.",
     "2026-12-08 triage: candidate bot/68d54276 was rejected: dashboard and /ips DMARC numerators still differ on demo data.",
     "2026-12-08: design spec docs/specs/2026-12-08-compliance-vs-pass-rate.md; the demo seeder computes pass as spf||dkim while /ips counts aligned columns, and /ips drops reports ending after 00:00 UTC on the end date."
+  ],
+  "closed": "2026-12-16",
+  "result": "Dashboard shows \"Compliance 96.8%\" and \"Global pass rate 83%\" at once, and",
+  "evidence": [
+    "Landed on main: the dashboard, sources and domains pages compute one DMARC compliance rate. test/complianceReconciliation.test.ts compares the three and fails without the fix."
   ]
 }

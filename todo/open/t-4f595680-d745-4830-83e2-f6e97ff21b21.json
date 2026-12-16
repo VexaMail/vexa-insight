@@ -13,6 +13,7 @@
     "    destination/port restrictions, DNS-rebinding protection, timeouts and no",
     "    relay attempts. Store banner, TLS negotiation and certificate expiry as",
     "    transport evidence, separately from delivery claims.",
-    "2026-12-08 triage: candidate bot/73e79428 was rejected: an expanded IPv6 loopback passes public-address validation and reaches port 25, and DNS resolution runs before the deadline."
+    "2026-12-08 triage: candidate bot/73e79428 was rejected: an expanded IPv6 loopback passes public-address validation and reaches port 25, and DNS resolution runs before the deadline.",
+    "2026-12-16: the SMTP probe from branch bot/73e79428 (a42b2630, kept in ~/Backups/git-archive-2026-12-16/vexa-insight.bundle) was not merged because nothing called it. isPrivateIp now rejects every spelling of a private IPv6 address. Before reuse it needs one deadline covering DNS and connect, a guard for a DNS answer that arrives late, tests for STARTTLS, implicit TLS and certificate expiry, and a route or screen."
   ]
 }
