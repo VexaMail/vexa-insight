@@ -89,13 +89,13 @@ const config = defineConfig([
   // This is a self-hosted server whose stdout is its journal: the scheduler,
   // the ingestion job and the AI use-cases report what they did through
   // `console.info`, and operators grep those lines. `console.log` and
-  // `console.debug` stay banned as debugging leftovers; the two logging
-  // primitives are the only files allowed to reach them.
+  // `console.debug` stay banned as debugging leftovers.
   {
     files: ['src/services/**/*.ts', 'instrumentation.ts'],
     rules: { 'no-console': ['error', { allow: ['warn', 'error', 'info'] }] },
   },
   {
+    // The two logging primitives are the only files allowed to reach them.
     files: ['src/utils/log/emit.ts', 'src/utils/imap/createImapLogger.ts'],
     rules: { 'no-console': 'off' },
   },

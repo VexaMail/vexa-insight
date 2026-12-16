@@ -42,6 +42,9 @@ overrides:
   browserslist: ^4.28.9
   nanoid: ^3.3.18
   ws: ^8.21.0
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4: type-coverage and typescript-estree
+  # still ask for minimatch 10. Same `minimatch` export in 11.
+  'minimatch@>=10.0.0 <11.0.8': ^11.0.10
   uuid: ^11.1.1
   vite: ^8.3.5
   # extract-zip has no patched release at all: the advisory names >=2.0.2 and

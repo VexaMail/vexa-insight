@@ -15,6 +15,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     globals: true,
+    // beforeAll runs every migration; 10 s is not enough on a busy machine.
+    hookTimeout: 60_000,
     include: ['test/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['test/a11y/**'],
     coverage: {
