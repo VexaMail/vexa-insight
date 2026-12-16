@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-066f7eaa-2328-444c-bedd-4a414961fa31",
   "title": "P2 — Public scan history, comparison and exports",
-  "state": "pending",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "normal",
@@ -16,5 +16,10 @@
     "    controls. The existing domain URL runs a current scan and is not a",
     "    historical snapshot.",
     "2026-12-08 triage: unmerged candidate bot/c7eaf395 (local-only history) was reviewed \"revise\": a failed clear leaves snapshots while the panel says nothing is kept."
+  ],
+  "closed": "2026-12-16",
+  "result": "P2 — Public scan history, comparison and exports",
+  "evidence": [
+    "Local-only history (10 scans per domain) with a choice of older scan, JSON export of both and a printable report; storage, diff and component tests pass, and a printed test page shows the collapsed records"
   ]
 }

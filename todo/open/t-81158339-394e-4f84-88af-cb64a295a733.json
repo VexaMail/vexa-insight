@@ -13,6 +13,7 @@
     "    content; before an embed, implement a shared/edge request budget and",
     "    consent-aware embedding policy. Avoid duplicate keyword pages and keep",
     "    acquisition pages indexable while reports remain noindex.",
-    "2026-12-08 triage: candidate bot/f8eea9f1 (/dkim-checker page) was reviewed \"revise\": two P2 issues and a broken link."
+    "2026-12-08 triage: candidate bot/f8eea9f1 (/dkim-checker page) was reviewed \"revise\": two P2 issues and a broken link.",
+    "2026-12-16: /dkim-checker is on main, indexable and in the sitemap. The embed still needs the shared request budget and the consent policy."
   ]
 }

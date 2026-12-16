@@ -9,6 +9,7 @@
   "kind": "task",
   "notes": [
     "    domain, source, diagnostics and settings each built menus on Popover.",
-    "2026-12-08 triage: DropdownMenu shipped (62693dc) and menus are being moved onto it; SplitButton does not exist and ScoreRing still lives in `src/components/diagnostics/summary`."
+    "2026-12-08 triage: DropdownMenu shipped (62693dc) and menus are being moved onto it; SplitButton does not exist and ScoreRing still lives in `src/components/diagnostics/summary`.",
+    "2026-12-16: SplitButton and ScoreRing live in src/components/ui and six menus use DropdownMenu. IssueSnoozeMenu still uses Popover, because useIssueAction controls whether it is open."
   ]
 }
