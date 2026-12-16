@@ -13,6 +13,8 @@ export type ReportKpiTileDefinition = {
   readonly accent?: StatusTone
   readonly trend: readonly number[]
   readonly trendKind?: SparklineKind
+  /** Signed change against the previous window, e.g. "+12.0%"; null without one. */
+  readonly delta?: string | null
   /** A pass or fail pill after the figure. */
   readonly verdict?: ReportOutcomeLabel | undefined
 }

@@ -6,6 +6,7 @@ import { PageContainer, PageHeader } from '@/components/shell'
 import { PageSkeleton, Panel } from '@/components/ui'
 import { parseDateRangeParams } from '@/lib/utils'
 import {
+  getPreviousReportsWindowSummary,
   getReportsWindowSummary,
   getReportsWindowTrends,
 } from '@/services/reports'
@@ -28,8 +29,9 @@ export default async function ReportsPage(props: PageProps) {
   const unresolvedParams = await props.searchParams
   const { days, fromDate, toDate } = parseDateRangeParams(unresolvedParams)
   const filter = parseReportsWindowFilter(unresolvedParams)
-  const [summary, trends] = await Promise.all([
+  const [summary, previous, trends] = await Promise.all([
     getReportsWindowSummary(filter),
+    getPreviousReportsWindowSummary(filter),
     getReportsWindowTrends(filter),
   ])
   const windowLabel = describeReportsWindow(days, fromDate, toDate)
@@ -51,6 +53,7 @@ export default async function ReportsPage(props: PageProps) {
 
       <ReportsKpiStrip
         summary={summary}
+        previous={previous}
         trends={trends}
         windowLabel={windowLabel}
       />

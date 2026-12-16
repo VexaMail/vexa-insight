@@ -1,5 +1,6 @@
 export { DashboardDateRangeFilter } from './DashboardDateRangeFilter'
 export { default as DashboardFilterInitializer } from './DashboardFilterInitializer'
+export { DeltaText } from './DeltaText'
 export { TriageHeader } from './TriageHeader'
 export { TriageOverviewSkeleton } from './TriageOverviewSkeleton'
 export { TriageOverviewView } from './TriageOverviewView'
