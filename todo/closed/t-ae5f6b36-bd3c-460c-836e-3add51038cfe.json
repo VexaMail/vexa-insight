@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ae5f6b36-bd3c-460c-836e-3add51038cfe",
   "title": "`Sparkline` scales from zero, so rate lines look flat (home works around",
-  "state": "pending",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "bug",
   "priority": "low",
@@ -10,5 +10,10 @@
   "notes": [
     "    it); add a domain option. Chart x-axes print ISO dates.",
     "2026-12-08 triage: candidate bot/da730496 was rejected: its formatShortDate test sits outside the Vitest include glob and invalid dates are mishandled."
+  ],
+  "closed": "2026-12-17",
+  "result": "`Sparkline` scales from zero, so rate lines look flat (home works around",
+  "evidence": [
+    "Landed 563758e0: Sparkline takes domain='fit', chart day axes print Nov 3, formatShortDate returns invalid days unchanged; tests are in test/sparklineDomain.test.tsx and test/formatShortDate.test.ts."
   ]
 }

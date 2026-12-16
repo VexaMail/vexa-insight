@@ -15,6 +15,7 @@
     "    real-message testing flows above. First step: specify one opt-in mailbox",
     "    pair, expected message identifiers and timeout states. Never send mail to",
     "    arbitrary visitor-supplied recipients. Public execution remains",
-    "    unavailable until ownership verification and rate limits exist."
+    "    unavailable until ownership verification and rate limits exist.",
+    "2026-12-17, landed 563758e0: the specification is docs/delivery-checks.md, with pure types and functions under delivery-check. Nothing sends or reads mail yet."
   ]
 }

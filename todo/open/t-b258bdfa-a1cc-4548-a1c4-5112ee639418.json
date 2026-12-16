@@ -13,6 +13,7 @@
     "    owned seed accounts, provider permissions, operating cost and retention.",
     "    Keep the result limited to the tested mailboxes and message; no guarantee",
     "    for all recipients. This is broader than an accepted SMTP transaction or",
-    "    one received authentication test."
+    "    one received authentication test.",
+    "2026-12-17: the assessment is docs/inbox-placement-assessment.md."
   ]
 }

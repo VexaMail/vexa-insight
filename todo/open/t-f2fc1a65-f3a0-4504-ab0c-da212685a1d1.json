@@ -14,6 +14,7 @@
     "    signature, From alignment and trusted receiver authentication results.",
     "    Define retention/redaction, consent, message-size limits, expiry and abuse",
     "    budgets before exposing a public inbox. A score must not claim inbox",
-    "    placement."
+    "    placement.",
+    "2026-12-17, landed 563758e0: design in docs/real-message-test.md and the header reader in src/utils/message-test. The storage table, the mail intake and the screen wait for the owner's decision."
   ]
 }
