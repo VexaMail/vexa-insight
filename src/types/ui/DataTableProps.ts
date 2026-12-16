@@ -12,6 +12,10 @@ export type DataTableProps<TData extends RowData> = {
   readonly data: TData[]
   readonly hideToolbar?: boolean
   readonly hidePagination?: boolean
+  /** Drop the card chrome so the table can sit inside a flush Panel. */
+  readonly bare?: boolean
+  /** Let the search box grow past the default max-w-sm. */
+  readonly wideSearch?: boolean
   readonly onRowClick?: (row: Row<typeof dataTableFeatures, TData>) => void
   readonly selectedRowId?: string
   readonly toolbarActions?:

@@ -1,6 +1,7 @@
 'use client'
 
 import { useDataTable } from '@/hooks/ui'
+import { cn } from '@/lib/utils'
 import type { DataTableProps } from '@/types/ui'
 import type { RowData } from '@tanstack/react-table'
 import { DataTableBodyRows } from './DataTableBodyRows'
@@ -16,6 +17,8 @@ export function DataTable<TData extends RowData>(
     columns,
     hideToolbar = false,
     hidePagination = false,
+    bare = false,
+    wideSearch = false,
     onRowClick,
     selectedRowId,
     toolbarActions,
@@ -32,10 +35,11 @@ export function DataTable<TData extends RowData>(
           globalFilter={globalFilter}
           onGlobalFilterChange={setGlobalFilter}
           toolbarActions={toolbarActions}
+          wideSearch={wideSearch}
         />
       )}
 
-      <div className="glass-card overflow-hidden">
+      <div className={cn('overflow-hidden', !bare && 'glass-card')}>
         <Table>
           <DataTableHeaderRows table={table} />
           <DataTableBodyRows

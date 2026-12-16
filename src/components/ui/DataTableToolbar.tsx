@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import type { DataTableToolbarProps } from '@/types/ui'
 import type { RowData } from '@tanstack/react-table'
 import { SearchIcon } from 'lucide-react'
@@ -9,10 +10,13 @@ export function DataTableToolbar<TData extends RowData>({
   globalFilter,
   onGlobalFilterChange,
   toolbarActions,
+  wideSearch = false,
 }: DataTableToolbarProps<TData>) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="relative max-w-sm flex-1">
+      <div
+        className={cn('relative flex-1', wideSearch ? 'max-w-xl' : 'max-w-sm')}
+      >
         <SearchIcon className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
           placeholder="Search all columns..."
