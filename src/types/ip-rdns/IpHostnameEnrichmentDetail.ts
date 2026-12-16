@@ -6,5 +6,13 @@ import type { ipHostnameEnrichments } from '@/lib/db'
  */
 export type IpHostnameEnrichmentDetail = Pick<
   typeof ipHostnameEnrichments.$inferSelect,
-  'ip' | 'hostname' | 'lookupStatus' | 'lastLookupAt' | 'nextLookupAt'
+  | 'ip'
+  | 'hostname'
+  | 'lookupStatus'
+  | 'lastLookupAt'
+  | 'nextLookupAt'
+  | 'lastSuccessAt'
+  | 'fcrdnsStatus'
+  | 'fcrdnsName'
+  | 'fcrdnsCheckedAt'
 > & { error: string | null }

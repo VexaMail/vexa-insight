@@ -1,26 +1,17 @@
-import { getDb, ipHostnameEnrichments } from '@/lib/db'
+import { ipHostnameEnrichments } from '@/lib/db'
+import type { ReportTransaction } from '@/types/reports'
+import { buildLookupOutcomeRow } from './buildLookupOutcomeRow'
 import type { PersistLookupOutcomeInput } from './PersistLookupOutcomeInput'
 
 /** Upserts the enrichment row for one completed reverse-DNS lookup. */
-export async function persistLookupOutcome({
-  ip,
-  now,
-  lookup,
-  schedule,
-}: PersistLookupOutcomeInput): Promise<void> {
-  const row = {
-    hostname: lookup.hostname,
-    lookupStatus: lookup.status,
-    lastLookupAt: now,
-    nextLookupAt: schedule.nextLookupAt,
-    lastSuccessAt: schedule.lastSuccessAt,
-    lookupError: lookup.error,
-    retryCount: schedule.retryCount,
-    updatedAt: now,
-  }
+export function persistLookupOutcome(
+  tx: ReportTransaction,
+  { ip, ...outcome }: PersistLookupOutcomeInput,
+): void {
+  const row = buildLookupOutcomeRow(outcome)
 
-  await getDb()
-    .insert(ipHostnameEnrichments)
+  tx.insert(ipHostnameEnrichments)
     .values({ ip, ...row })
     .onConflictDoUpdate({ target: ipHostnameEnrichments.ip, set: row })
+    .run()
 }

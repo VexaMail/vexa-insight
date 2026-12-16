@@ -1,5 +1,6 @@
 import type { IpDateRange } from '@/types/filters'
 import type { IpRawRecord } from '@/types/ip-detail'
+import type { IpHostnameEnrichmentDetail, IpRdnsChange } from '@/types/ip-rdns'
 import type { SenderIdentity } from '@/types/senders'
 import type { SourceReview } from '@/types/source-reviews'
 import type { IpLogRow } from '../IpLogRow'
@@ -24,4 +25,6 @@ export type BuildIpDetailContextParams = {
   readonly reviews: readonly SourceReview[]
   readonly daily: readonly IpDailyPoint[]
   readonly rawRecords: readonly IpRawRecord[] | null
+  readonly rdns: IpHostnameEnrichmentDetail | null
+  readonly rdnsChanges: readonly IpRdnsChange[]
 }

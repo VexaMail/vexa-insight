@@ -4,8 +4,9 @@ import { formatRelativeDate } from '@/utils/format'
 import { History } from 'lucide-react'
 import { IpInfoRow } from './IpInfoRow'
 import { IpNetworkPanel } from './IpNetworkPanel'
+import { IpStoredRdnsRows } from './IpStoredRdnsRows'
 
-/** The stored PTR of the source next to the live network lookup. */
+/** The stored PTR check of the source next to the live network lookup. */
 export function IpDnsTab({ ctx }: Readonly<IpDetailContextProps>) {
   const { data } = ctx
   const lookup = data.hostnameLastLookupAt
@@ -17,7 +18,7 @@ export function IpDnsTab({ ctx }: Readonly<IpDetailContextProps>) {
       <Panel
         icon={<History />}
         title="Stored reverse DNS"
-        description="The PTR name saved when this source was first enriched; reports show it until the next lookup."
+        description="The PTR name and its forward confirmation from the last completed check; a failed lookup keeps them and shows its error."
       >
         <dl className="divide-border -my-1.5 divide-y">
           <IpInfoRow label="Hostname">
@@ -28,6 +29,7 @@ export function IpDnsTab({ ctx }: Readonly<IpDetailContextProps>) {
               <CopyIconButton value={data.hostname} label="hostname" />
             ) : null}
           </IpInfoRow>
+          <IpStoredRdnsRows rdns={ctx.rdns} />
           <IpInfoRow label="Looked up">
             <span title={lookup?.absolute}>
               {lookup?.relative ?? 'Not yet'}

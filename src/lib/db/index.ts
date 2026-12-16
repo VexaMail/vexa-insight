@@ -15,6 +15,7 @@ export {
   imapAccounts,
   ipAddresses,
   ipHostnameEnrichments,
+  ipRdnsChanges,
   issueEvents,
   jobPollEvents,
   jobRuns,

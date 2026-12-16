@@ -6,6 +6,7 @@ import {
   text,
   uniqueIndex,
 } from 'drizzle-orm/sqlite-core'
+import { fcrdnsStatusEnum } from './fcrdnsStatusEnum'
 import { lookupStatusEnum } from './lookupStatusEnum'
 
 export const ipHostnameEnrichments = sqliteTable(
@@ -23,6 +24,12 @@ export const ipHostnameEnrichments = sqliteTable(
     lookupError: text('lookup_error'),
     retryCount: integer('retry_count').notNull().default(0),
     resolverProvider: text('resolver_provider'),
+    /** Last completed FCrDNS outcome; kept when a later lookup fails. */
+    fcrdnsStatus: text('fcrdns_status', { enum: fcrdnsStatusEnum }),
+    /** The PTR name whose A/AAAA answer includes the address, if any. */
+    fcrdnsName: text('fcrdns_name'),
+    /** When the reverse and forward answers were last both obtained. */
+    fcrdnsCheckedAt: integer('fcrdns_checked_at', { mode: 'timestamp' }),
     createdAt: integer('created_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),

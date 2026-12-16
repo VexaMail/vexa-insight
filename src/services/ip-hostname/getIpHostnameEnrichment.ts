@@ -1,5 +1,5 @@
 import { getDb, ipHostnameEnrichments } from '@/lib/db'
-import type { IpHostnameEnrichmentDetail } from '@/types/ips'
+import type { IpHostnameEnrichmentDetail } from '@/types/ip-rdns'
 import { eq } from 'drizzle-orm'
 
 /**
@@ -17,6 +17,10 @@ export async function getIpHostnameEnrichment(
       lookupStatus: ipHostnameEnrichments.lookupStatus,
       lastLookupAt: ipHostnameEnrichments.lastLookupAt,
       nextLookupAt: ipHostnameEnrichments.nextLookupAt,
+      lastSuccessAt: ipHostnameEnrichments.lastSuccessAt,
+      fcrdnsStatus: ipHostnameEnrichments.fcrdnsStatus,
+      fcrdnsName: ipHostnameEnrichments.fcrdnsName,
+      fcrdnsCheckedAt: ipHostnameEnrichments.fcrdnsCheckedAt,
       error: ipHostnameEnrichments.lookupError,
     })
     .from(ipHostnameEnrichments)

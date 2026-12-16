@@ -1,9 +1,9 @@
-import type { executeDns } from './executeDns'
 import type { HostnameLookupSchedule } from './HostnameLookupSchedule'
+import type { RdnsCheckOutcome } from './RdnsCheckOutcome'
 
 export type PersistLookupOutcomeInput = {
   ip: string
   now: Date
-  lookup: Awaited<ReturnType<typeof executeDns>>
+  lookup: RdnsCheckOutcome
   schedule: HostnameLookupSchedule
 }

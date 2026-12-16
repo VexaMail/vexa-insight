@@ -1,4 +1,5 @@
 import { performDnsLookup } from './performDnsLookup'
+import type { ReverseDnsResult } from './ReverseDnsResult'
 
 /**
  * Executes reverse DNS and normalizes failures to hostname lookup states.
@@ -6,37 +7,49 @@ import { performDnsLookup } from './performDnsLookup'
 export async function executeDns(
   ip: string,
   timeoutMs: number,
-): Promise<{
-  hostname: string | null
-  status: 'success' | 'failed' | 'not_found'
-  error: string | null
-}> {
+): Promise<ReverseDnsResult> {
   try {
-    const hostnames = await performDnsLookup(ip, timeoutMs)
+    // Sorted, because resolvers rotate the answer and a new first name would
+    // read as a changed PTR.
+    const names = await performDnsLookup(ip, timeoutMs)
+    const hostnames = names.toSorted()
     if (hostnames.length > 0) {
       return {
         hostname: hostnames[0] ?? null,
+        hostnames,
         status: 'success',
         error: null,
       }
     }
-    return { hostname: null, status: 'not_found', error: 'No PTR record' }
+    return {
+      hostname: null,
+      hostnames: [],
+      status: 'not_found',
+      error: 'No PTR record',
+    }
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : String(error)
     const errorCode = (error as { code?: string }).code
 
-    if (errorCode === 'ENOTFOUND') {
-      return { hostname: null, status: 'not_found', error: 'ENOTFOUND' }
+    if (errorCode === 'ENOTFOUND' || errorCode === 'ENODATA') {
+      return {
+        hostname: null,
+        hostnames: [],
+        status: 'not_found',
+        error: errorCode,
+      }
     }
     if (errorMessage === 'TIMEOUT') {
       return {
         hostname: null,
+        hostnames: [],
         status: 'failed',
         error: 'Timeout resolving DNS',
       }
     }
     return {
       hostname: null,
+      hostnames: [],
       status: 'failed',
       error: errorMessage || 'Unknown DNS Error',
     }

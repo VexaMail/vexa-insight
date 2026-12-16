@@ -1,34 +1,15 @@
-import { getDb, ipHostnameEnrichments } from '@/lib/db'
-import { eq } from 'drizzle-orm'
-import { computeLookupSchedule } from './computeLookupSchedule'
-import { executeDns } from './executeDns'
 import type { HostnameLookupResult } from './HostnameLookupResult'
-import { persistLookupOutcome } from './persistLookupOutcome'
+import { persistRdnsCheck } from './persistRdnsCheck'
+import { runRdnsCheck } from './runRdnsCheck'
 
-/** Runs the reverse DNS and stores the outcome with its retry schedule. */
+/** Runs the reverse and forward DNS check of an address and stores it. */
 export async function lookupAndPersist(
   ip: string,
   now: Date,
   timeoutMs: number,
 ): Promise<HostnameLookupResult> {
-  const lookup = await executeDns(ip, timeoutMs)
-  const [existing] = await getDb()
-    .select()
-    .from(ipHostnameEnrichments)
-    .where(eq(ipHostnameEnrichments.ip, ip))
-    .limit(1)
-
-  await persistLookupOutcome({
-    ip,
-    now,
-    lookup,
-    schedule: computeLookupSchedule({
-      status: lookup.status,
-      now,
-      previousRetryCount: existing ? existing.retryCount : 0,
-      previousSuccessAt: existing?.lastSuccessAt ?? null,
-    }),
-  })
+  const lookup = await runRdnsCheck(ip, timeoutMs)
+  persistRdnsCheck({ ip, now, lookup })
 
   return {
     hostname: lookup.hostname,

@@ -1,5 +1,6 @@
 import type { IpDateRange } from '@/types/filters'
 import type { IpRawRecord } from '@/types/ip-detail'
+import type { IpHostnameEnrichmentDetail, IpRdnsChange } from '@/types/ip-rdns'
 import type { SenderIdentity } from '@/types/senders'
 import type { SourceReview } from '@/types/source-reviews'
 import type { TabNavItem } from '@/types/ui'
@@ -32,6 +33,10 @@ export type IpDetailContext = {
   readonly trend: IpTrendSeries
   /** Loaded only for the raw data tab; null elsewhere. */
   readonly rawRecords: readonly IpRawRecord[] | null
+  /** The stored reverse DNS check; null before the first lookup. */
+  readonly rdns: IpHostnameEnrichmentDetail | null
+  /** Completed checks whose PTR or FCrDNS outcome changed, newest first. */
+  readonly rdnsChanges: readonly IpRdnsChange[]
   readonly tabs: Readonly<Record<IpDetailTab, TabNavItem>>
   /** Which events the overview stepper shows (`?events=`). */
   readonly eventFilter: IpEventFilter

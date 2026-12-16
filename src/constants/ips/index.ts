@@ -1,4 +1,5 @@
 export { DNSBL_NOT_CHECKED } from './dnsblNotChecked'
+export { FCRDNS_CHANGE_LABELS } from './fcrdnsChangeLabels'
 export { ipAuthResultOptions } from './ipAuthResultOptions'
 export { IP_DETAIL_TAB_ICONS } from './ipDetailTabIcons'
 export { IP_DETAIL_TAB_LABELS } from './ipDetailTabLabels'

@@ -1,7 +1,7 @@
-import type { executeDns } from './executeDns'
+import type { RdnsCheckOutcome } from './RdnsCheckOutcome'
 
 export type ComputeLookupScheduleInput = {
-  status: Awaited<ReturnType<typeof executeDns>>['status']
+  status: RdnsCheckOutcome['status']
   now: Date
   previousRetryCount: number
   previousSuccessAt: Date | null
