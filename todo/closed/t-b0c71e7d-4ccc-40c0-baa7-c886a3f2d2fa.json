@@ -2,12 +2,17 @@
   "tadu": 2,
   "id": "t-b0c71e7d-4ccc-40c0-baa7-c886a3f2d2fa",
   "title": "DataTable: a flush/bare variant inside a Panel and a wider search option",
-  "state": "pending",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "refactor",
   "priority": "low",
   "kind": "task",
   "notes": [
     "2026-12-08 triage: candidate bot/d97212c7 (bare and wideSearch options) was rejected with check:ci not green."
+  ],
+  "closed": "2026-12-16",
+  "result": "DataTable: a flush/bare variant inside a Panel and a wider search option",
+  "evidence": [
+    "DataTable takes bare and wideSearch (04b40c6d); pnpm check:ci passes"
   ]
 }
