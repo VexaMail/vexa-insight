@@ -17,12 +17,12 @@ export function PublicHeader() {
           How it works
         </Link>
         <ThemeToggle />
-        <a
+        <Link
           href="/#monitor"
           className="text-foreground hover:bg-accent inline-flex min-h-11 items-center rounded-md border px-4 py-2 font-medium"
         >
           About the app
-        </a>
+        </Link>
       </nav>
     </header>
   )

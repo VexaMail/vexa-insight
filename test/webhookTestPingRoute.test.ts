@@ -41,7 +41,7 @@ describe('POST /api/v1/admin/webhooks/{id}', () => {
     deliver.mockResolvedValue({ status: 200, error: null, attempts: 1 })
   })
 
-  const ping = (id: string) =>
+  const ping = async (id: string) =>
     POST(
       new Request(`https://vexa.example.com/api/v1/admin/webhooks/${id}`, {
         method: 'POST',
