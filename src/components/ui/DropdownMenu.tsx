@@ -16,6 +16,7 @@ export function DropdownMenu({
   trigger,
   label,
   iconOnly = false,
+  triggerLabel,
   triggerClassName,
   contentClassName,
   align = 'end',
@@ -26,7 +27,9 @@ export function DropdownMenu({
     <Popover open={menu.open} onOpenChange={menu.onOpenChange}>
       <PopoverTrigger
         aria-haspopup="menu"
-        {...(iconOnly ? { 'aria-label': label } : {})}
+        {...(iconOnly || triggerLabel !== undefined
+          ? { 'aria-label': triggerLabel ?? label }
+          : {})}
         className={cn('cursor-pointer', triggerClassName)}
       >
         {trigger}

@@ -10,6 +10,7 @@ export function DropdownMenuLinkItem({
   children,
   external = false,
   download = false,
+  scroll = true,
   className,
 }: Readonly<DropdownMenuLinkItemProps>) {
   const classes = cn(DROPDOWN_MENU_ITEM_CLASS, className)
@@ -29,7 +30,13 @@ export function DropdownMenuLinkItem({
     )
   }
   return (
-    <Link href={href} role="menuitem" tabIndex={-1} className={classes}>
+    <Link
+      href={href}
+      scroll={scroll}
+      role="menuitem"
+      tabIndex={-1}
+      className={classes}
+    >
       {icon}
       {children}
     </Link>

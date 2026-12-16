@@ -1,8 +1,7 @@
-import { StatusPill } from '@/components/ui'
+import { ScoreRing, StatusPill } from '@/components/ui'
 import { scoreGradeTone } from '@/utils/diagnostics'
 import { CircleHelp, Loader2 } from 'lucide-react'
 import { GradePill } from '../summary/GradePill'
-import { ScoreRing } from '../summary/ScoreRing'
 import type { DiagnosticsOverviewRowProps } from './DiagnosticsOverviewRowProps'
 
 /** Score ring and grade pill of one domain. */

@@ -1,5 +1,5 @@
+import { ScoreRingArc } from '@/components/ui'
 import type { ScoreFigureProps } from './ScoreFigureProps'
-import { ScoreRingArc } from './ScoreRingArc'
 
 /** The ring out of 100 with the percentage beside it. */
 export function ScoreFigure({ percentage, tone }: Readonly<ScoreFigureProps>) {

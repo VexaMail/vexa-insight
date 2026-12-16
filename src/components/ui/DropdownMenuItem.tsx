@@ -8,13 +8,21 @@ export function DropdownMenuItem(props: Readonly<DropdownMenuItemProps>) {
   if (props.href !== undefined) {
     return <DropdownMenuLinkItem {...props} href={props.href} />
   }
-  const { icon, children, onSelect, disabled = false, className } = props
+  const {
+    icon,
+    children,
+    onSelect,
+    keepOpen = false,
+    disabled = false,
+    className,
+  } = props
   return (
     <button
       type="button"
       role="menuitem"
       tabIndex={-1}
       aria-disabled={disabled || undefined}
+      data-keep-open={keepOpen || undefined}
       onClick={disabled ? undefined : onSelect}
       className={cn(DROPDOWN_MENU_ITEM_CLASS, className)}
     >

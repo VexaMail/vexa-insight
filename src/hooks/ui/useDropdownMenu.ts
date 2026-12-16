@@ -44,6 +44,7 @@ export function useDropdownMenu(): UseDropdownMenuReturn {
   const onClick = useCallback((event: MouseEvent<HTMLDivElement>) => {
     const target = event.target
     if (target instanceof Element && target.closest(DROPDOWN_MENU_ITEM_QUERY)) {
+      if (target.closest('[data-keep-open]')) return
       setOpen(false)
     }
   }, [])
