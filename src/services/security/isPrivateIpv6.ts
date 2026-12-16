@@ -1,20 +1,13 @@
-import { isIpv6LinkLocal } from './isIpv6LinkLocal'
 import { isPrivateIpv4 } from './isPrivateIpv4'
-import { parseIpv4MappedHex } from './parseIpv4MappedHex'
+import { readIpv4Mapped } from './readIpv4Mapped'
+import { V6_PRIVATE_BLOCKS } from './v6PrivateBlocks'
 
 /**
- * Returns true for IPv6 loopback, link-local, ULA, multicast, and IPv4-mapped
- * addresses whose embedded IPv4 is private.
+ * Returns true for an IPv6 address in a range that is not public, and for an
+ * IPv4-mapped address whose embedded IPv4 is private, however it is written.
  */
 export function isPrivateIpv6(ip: string): boolean {
-  const lower = ip.toLowerCase()
-  if (lower === '::' || lower === '::1') return true
-  if (isIpv6LinkLocal(lower)) return true
-  if (lower.startsWith('fc') || lower.startsWith('fd')) return true
-  if (lower.startsWith('ff')) return true
-  const dottedMatch = /^::ffff:([0-9.]+)$/.exec(lower)
-  if (dottedMatch && dottedMatch[1]) return isPrivateIpv4(dottedMatch[1])
-  const hexMapped = parseIpv4MappedHex(lower)
-  if (hexMapped !== null) return isPrivateIpv4(hexMapped)
-  return false
+  const mapped = readIpv4Mapped(ip)
+  if (mapped !== null) return isPrivateIpv4(mapped)
+  return V6_PRIVATE_BLOCKS.check(ip, 'ipv6')
 }
