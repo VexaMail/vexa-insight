@@ -13,7 +13,7 @@ def purge_public_cache(config):
     origin = config['productionUrl'].rstrip('/')
     if origin != 'https://insight.vexamail.com':
         raise RuntimeError('Refusing to purge an unexpected public hostname.')
-    files = [origin + path for path in ['/', '/robots.txt', '/sitemap.xml', '/vexa-insight-dashboard-light.png']]
+    files = [origin + path for path in ['/', '/robots.txt', '/sitemap.xml', '/dkim-checker', '/vexa-insight-dashboard-light.png']]
     request = urllib.request.Request(
         'https://api.cloudflare.com/client/v4/zones/' + config['zoneId'] + '/purge_cache',
         data=json.dumps({'files': files}).encode(),

@@ -16,7 +16,7 @@ export function routePublicCrawlerFiles(
     )
   if (path === '/sitemap.xml')
     return new NextResponse(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${publicSiteUrl}/</loc></url></urlset>`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${publicSiteUrl}/</loc></url><url><loc>${publicSiteUrl}/dkim-checker</loc></url></urlset>`,
       {
         headers: {
           'Content-Type': 'application/xml; charset=utf-8',

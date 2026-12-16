@@ -1,5 +1,6 @@
 export const publicSitePaths = new Set([
   '/website',
+  '/website/dkim-checker',
   '/api/public/domain-check',
   '/favicon.ico',
   '/vexa-insight-dashboard.png',

@@ -15,6 +15,11 @@ export function routePublicSite(
       destination.pathname = '/website'
       return NextResponse.rewrite(destination)
     }
+    if (path === '/dkim-checker') {
+      const destination = request.nextUrl.clone()
+      destination.pathname = '/website/dkim-checker'
+      return NextResponse.rewrite(destination)
+    }
     const crawlerFile = routePublicCrawlerFiles(path)
     if (crawlerFile) return crawlerFile
     if (publicSitePaths.has(path) || path.startsWith('/_next/'))

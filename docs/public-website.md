@@ -91,9 +91,16 @@ budget.
 The indexable homepage targets DMARC checker, check DMARC, SPF checker and email
 authentication checker. It contains server-rendered protocol explanations,
 visible questions, public Open Graph/Twitter metadata and WebApplication
-structured data. The public sitemap contains the homepage only; domain snapshots
-remain noindex. Reserved filenames such as sitemap.xml must not enter
-domain-check routing.
+structured data. The public sitemap contains the homepage and `/dkim-checker`;
+domain snapshots remain noindex.
+
+`/dkim-checker` is the first dedicated tool page. Unlike the homepage it
+requires a selector, shows only the DKIM key result and explains where to find a
+selector and what a published key cannot prove. Add another tool page only when
+it has similarly distinct behavior and content. An embeddable widget is not
+provided: it needs a shared or edge-enforced request budget and a consent-aware
+embedding policy first, because the current limits are process-local. Reserved
+filenames such as sitemap.xml must not enter domain-check routing.
 
 Reports show the domain, score, prioritized next step and evidence before the
 collapsed change-domain form. Copy report link uses the canonical public origin,

@@ -1,7 +1,10 @@
 import { NextRequest } from 'next/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { register } from '../instrumentation'
+import { publicSiteUrl } from '../src/constants/public-site'
 import { routePublicSite } from '../src/utils/proxy/routePublicSite'
+
+const rewriteHeader = 'x-middleware-rewrite'
 
 afterEach(() => vi.unstubAllEnvs())
 
@@ -10,7 +13,7 @@ describe('public website boundary', () => {
     const response = routePublicSite(
       new NextRequest('https://insight.vexamail.com/'),
     )
-    expect(response?.headers.get('x-middleware-rewrite')).toBe(
+    expect(response?.headers.get(rewriteHeader)).toBe(
       'https://insight.vexamail.com/website',
     )
   })
@@ -67,7 +70,7 @@ describe('shareable public domain routes', () => {
     const response = routePublicSite(
       new NextRequest('https://insight.vexamail.com/teleporte.es'),
     )
-    expect(response?.headers.get('x-middleware-rewrite')).toBe(
+    expect(response?.headers.get(rewriteHeader)).toBe(
       'https://insight.vexamail.com/website/teleporte.es',
     )
   })
@@ -102,10 +105,20 @@ describe('public crawler metadata', () => {
       new NextRequest('https://insight.vexamail.com/sitemap.xml'),
     )
     expect(response?.headers.get('content-type')).toContain('application/xml')
-    expect(response?.headers.get('x-middleware-rewrite')).toBeNull()
+    expect(response?.headers.get(rewriteHeader)).toBeNull()
     expect(await response?.text()).toContain(
       '<loc>https://insight.vexamail.com/</loc>',
     )
+  })
+  it('lists the DKIM lookup page in the sitemap and rewrites it', async () => {
+    const origin = publicSiteUrl
+    const sitemap = routePublicSite(new NextRequest(`${origin}/sitemap.xml`))
+    expect(await sitemap?.text()).toContain(`<loc>${origin}/dkim-checker</loc>`)
+    expect(
+      routePublicSite(new NextRequest(`${origin}/dkim-checker`))?.headers.get(
+        rewriteHeader,
+      ),
+    ).toBe(`${origin}/website/dkim-checker`)
   })
   it('advertises only the public sitemap in robots', async () => {
     const response = routePublicSite(
