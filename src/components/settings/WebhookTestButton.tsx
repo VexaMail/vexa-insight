@@ -3,8 +3,8 @@ import { Send } from 'lucide-react'
 import type { WebhookTestButtonProps } from './WebhookTestButtonProps'
 
 /**
- * Sends `test.ping`. The API delivers it to every enabled endpoint subscribed
- * to that event, so the button is off for one that is not.
+ * Sends `test.ping` to this endpoint only; the button is off unless it is
+ * enabled and subscribed to that event.
  */
 export function WebhookTestButton({
   endpoint,
@@ -22,7 +22,7 @@ export function WebhookTestButton({
       onClick={onTest}
       title={
         ready
-          ? 'Send test.ping to every enabled endpoint subscribed to it'
+          ? 'Send test.ping to this endpoint'
           : 'Enable the endpoint and subscribe it to test.ping to send a test'
       }
       aria-label={`Send a test event to ${endpoint.name}`}

@@ -31,7 +31,7 @@ export function useWebhooksSection(): UseWebhooksSectionReturn {
     await collection.reload()
     actions.setNotice(
       result.ok
-        ? 'Sent test.ping to every enabled endpoint subscribed to it; the last delivery below shows the answer.'
+        ? 'Sent test.ping to this endpoint; the last delivery below shows the answer.'
         : result.message,
     )
   }

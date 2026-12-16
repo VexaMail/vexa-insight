@@ -82,6 +82,7 @@ export const webhookPaths = {
         '200': { description: 'OK' },
         '400': errorResponse,
         '401': errorResponse,
+        '404': errorResponse,
       },
     },
   },

@@ -85,14 +85,26 @@ export const POST = withApiAuth(
       )
     }
     // One attempt: the caller is waiting on the response.
-    await dispatchWebhookEvent(
+    const attempted = await dispatchWebhookEvent(
       'test.ping',
       {
         note: 'Test ping from /api/v1/admin/webhooks/<id> POST',
         endpointId: numericId,
       },
       [],
+      numericId,
     )
+    if (attempted === 0) {
+      return NextResponse.json(
+        {
+          error: {
+            code: 'NOT_FOUND',
+            message: 'No enabled endpoint with this id subscribes to test.ping',
+          },
+        },
+        { status: 404 },
+      )
+    }
     return NextResponse.json({ data: { dispatched: true } })
   },
 )

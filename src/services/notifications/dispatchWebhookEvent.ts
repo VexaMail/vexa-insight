@@ -9,21 +9,25 @@ import { signWebhookPayload } from './signWebhookPayload'
  * Sends an event to every enabled endpoint subscribed to it and records each
  * outcome on the endpoint row. `retryDelaysMs` defaults to the backoff
  * schedule; pass `[]` for a single attempt where a caller waits on the result.
+ * `onlyEndpointId` narrows delivery to that endpoint (still enabled and
+ * subscribed). Returns how many endpoints it tried.
  */
 export async function dispatchWebhookEvent(
   event: WebhookEvent,
   data: Record<string, unknown>,
   retryDelaysMs?: readonly number[],
-): Promise<void> {
+  onlyEndpointId?: number,
+): Promise<number> {
   const endpoints = listWebhookEndpoints().filter(
     (e) =>
+      (onlyEndpointId === undefined || e.id === onlyEndpointId) &&
       e.enabled &&
       e.events
         .split(',')
         .map((s) => s.trim())
         .includes(event),
   )
-  if (endpoints.length === 0) return
+  if (endpoints.length === 0) return 0
 
   const payload: WebhookPayload = {
     event,
@@ -56,4 +60,5 @@ export async function dispatchWebhookEvent(
         .run()
     }),
   )
+  return endpoints.length
 }
