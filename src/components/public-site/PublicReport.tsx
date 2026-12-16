@@ -1,6 +1,7 @@
 import type { PublicReportProps } from '../../types/public-check/PublicReportProps'
 import { PublicCheckCard } from './PublicCheckCard'
 import { PublicReportHeader } from './PublicReportHeader'
+import { PublicReportHistory } from './PublicReportHistory'
 import { PublicReportInterpretation } from './PublicReportInterpretation'
 import { PublicReportNote } from './PublicReportNote'
 import { PublicReportSummary } from './PublicReportSummary'
@@ -19,6 +20,7 @@ export function PublicReport({ report }: Readonly<PublicReportProps>) {
           <PublicCheckCard key={check.name} check={check} />
         ))}
       </div>
+      <PublicReportHistory report={report} />
       <PublicReportNote />
     </section>
   )

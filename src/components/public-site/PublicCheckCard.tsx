@@ -14,7 +14,7 @@ export function PublicCheckCard({ check }: Readonly<PublicCheckCardProps>) {
       <p className="font-medium">{check.summary}</p>
       <PublicCheckExplanation check={check} />
       {check.records.length > 0 && (
-        <details className="mt-4 text-sm">
+        <details className="mt-4 text-sm print:details-content:[content-visibility:visible]">
           <summary className="text-primary cursor-pointer py-3 font-medium">
             View DNS records ({check.records.length})
           </summary>
