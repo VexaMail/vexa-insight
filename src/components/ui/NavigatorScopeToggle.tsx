@@ -7,10 +7,11 @@ export function NavigatorScopeToggle({
   onAll,
 }: Readonly<NavigatorScopeToggleProps>) {
   return (
-    <div className="ml-2 flex items-center gap-2 border-l border-zinc-200 pl-4 dark:border-zinc-600">
-      <span className="text-xs text-zinc-500">Scope:</span>
+    <div className="border-border ml-2 flex items-center gap-2 border-l pl-4">
+      <span className="text-muted-foreground text-xs">Scope:</span>
       <button
         type="button"
+        aria-pressed={scopeMode === 'filtered'}
         onClick={onFiltered}
         className={navigatorScopeButtonClassName(scopeMode === 'filtered')}
       >
@@ -18,6 +19,7 @@ export function NavigatorScopeToggle({
       </button>
       <button
         type="button"
+        aria-pressed={scopeMode === 'all'}
         onClick={onAll}
         className={navigatorScopeButtonClassName(scopeMode === 'all')}
       >
