@@ -28,8 +28,17 @@ it is itself healthy: IMAP ingestion runs, job runs, parse failures.
 
 ## Screens
 
-- `/dashboard`: global KPIs (domains, reports, emails, compliance), global pass
-  rate, ingestion health, pass/fail and SPF/DKIM charts, pass/fail trend.
+**DMARC compliance** is the one headline rate: messages whose DMARC evaluation
+passed (aligned SPF or aligned DKIM) divided by all messages reported, over the
+window named in the tile hint (dashboard, `/ips`: selected range; `/domains`:
+all reports). A report belongs to the UTC day its period ends on, and a range
+includes the whole of its last day. "Pass rate" is the same figure; it is not a
+separate metric. Different windows give different values, so every tile names
+its scope. Raw SPF and DKIM authentication rates, which ignore alignment, are
+shown per source and are a different figure.
+
+- `/dashboard`: global KPIs (domains, reports, emails, DMARC compliance),
+  ingestion health, pass/fail and SPF/DKIM charts, pass/fail trend.
 - `/domains`: every monitored domain with compliance and status.
 - `/domains/<domain>`: per-domain totals, pass vs fail, enforcement readiness
   (legitimate / forwarded / unknown senders and what enforcement would lose),

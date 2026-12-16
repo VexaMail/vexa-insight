@@ -33,7 +33,7 @@ export default function IpsSummaryKpis({
       <StatTile
         variant="feature"
         icon={<ShieldCheck />}
-        label="DMARC pass"
+        label="DMARC compliance"
         value={`${passRate.toFixed(1)}%`}
         tone={rateVerdict(passRate, kpis.totalMessages).tone}
         hint={`${scope} · ${kpis.dmarcPassMessages.toLocaleString('en-US')} of ${kpis.totalMessages.toLocaleString('en-US')} messages`}

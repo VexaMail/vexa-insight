@@ -19,8 +19,8 @@ export function PassRateTrendPanel({
     <Panel
       className={className ?? ''}
       icon={<ChartColumn />}
-      title="Global DMARC pass rate trend"
-      description={`Messages passing DMARC per UTC report day, ${trendLabel}.`}
+      title="DMARC compliance trend"
+      description={`Share of messages passing DMARC (the compliance rate) per UTC report day, ${trendLabel}.`}
       actions={
         <span className="flex items-center gap-4">
           <PassRateTrendLegend />

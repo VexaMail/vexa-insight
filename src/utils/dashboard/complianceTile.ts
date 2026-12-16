@@ -17,7 +17,7 @@ export function complianceTile(
   const rate = dmarcPassRate(kpis.passCurrent)
   const delta = passRateDelta(kpis)
   return {
-    label: 'Overall compliance',
+    label: 'DMARC compliance',
     value: formatRate(rate),
     tone: passRateTone(rate),
     accent: 'success',

@@ -32,7 +32,7 @@ export function DomainsKpiStrip({
       <StatTile
         variant="feature"
         icon={<ShieldCheck />}
-        label="Compliance"
+        label="DMARC compliance"
         value={rate === null ? 'n/a' : `${rate.toFixed(1)}%`}
         tone={complianceTone(rate)}
         hint={`All reports · ${kpis.passed.toLocaleString('en-US')} of ${kpis.messages.toLocaleString('en-US')} pass DMARC`}

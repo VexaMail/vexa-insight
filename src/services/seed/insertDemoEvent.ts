@@ -40,5 +40,5 @@ export function insertDemoEvent(input: DemoEventInput): DemoEventTotals {
       createdAt: input.now,
     })
     .run()
-  return { count, passed: spfPass || dkimPass }
+  return { count, passed: dmarcPass }
 }

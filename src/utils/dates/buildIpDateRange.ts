@@ -1,9 +1,10 @@
 import type { IpDateRange } from '@/types/filters'
+import { endOfUtcDayTimestamp } from './endOfUtcDayTimestamp'
 import { ipRangeFromTimestamp } from './ipRangeFromTimestamp'
 
 /**
  * Turns the parsed `days`/`from`/`to` query into the range the IP pages pass
- * down.
+ * down. The last day counts whole, as it does on the dashboard.
  */
 export function buildIpDateRange(
   days: number | undefined,
@@ -17,7 +18,7 @@ export function buildIpDateRange(
     fromDate,
     toDate,
     fromTs,
-    toTs: toDate ? Math.floor(toDate.getTime() / 1000) : undefined,
+    toTs: toDate ? endOfUtcDayTimestamp(toDate) : undefined,
     hasDateFilter: fromTs != null || toDate != null,
   }
 }
