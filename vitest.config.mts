@@ -17,6 +17,8 @@ export default defineConfig({
     globals: true,
     // beforeAll runs every migration; 10 s is not enough on a busy machine.
     hookTimeout: 60_000,
+    // Same reason: tests that run migrations or read the tree pass 5 s there.
+    testTimeout: 30_000,
     include: ['test/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['test/a11y/**'],
     coverage: {
