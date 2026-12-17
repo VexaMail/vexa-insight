@@ -5,9 +5,10 @@ import { processZipEntry } from '../src/utils/dmarc/processZipEntry'
 
 describe('processZipEntry', () => {
   it.each([
-    ['refuses an entry declared over the limit', 1, 0, 1],
-    ['reads an entry at the limit', 0, 1, 0],
-  ])('%s without inflating first', (_name, over, opened, rejected) => {
+    ['refuses an entry declared over the limit', [], 1, false],
+    ['refuses an entry that passes the limit with earlier ones', [1], 0, false],
+    ['reads an entry at the limit', [], 0, true],
+  ])('%s without inflating first', (_name, earlier, over, isRead) => {
     const openReadStream = vi.fn()
     const reject = vi.fn()
     processZipEntry({
@@ -16,13 +17,13 @@ describe('processZipEntry', () => {
         fileName: 'report.xml',
         uncompressedSize: MAX_UNCOMPRESSED_SIZE + over,
       } as yauzl.Entry,
-      entries: [],
+      entries: earlier.map((uncompressedSize) => ({ uncompressedSize })),
       currentXmlBuffer: null,
       setXmlBuffer: vi.fn(),
       readNext: vi.fn(),
       reject,
     })
-    expect(openReadStream).toHaveBeenCalledTimes(opened)
-    expect(reject).toHaveBeenCalledTimes(rejected)
+    expect(openReadStream).toHaveBeenCalledTimes(isRead ? 1 : 0)
+    expect(reject).toHaveBeenCalledTimes(isRead ? 0 : 1)
   })
 })

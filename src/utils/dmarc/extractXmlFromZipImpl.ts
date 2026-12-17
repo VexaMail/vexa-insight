@@ -1,5 +1,4 @@
 import yauzl from 'yauzl'
-import { finalizeZipExtraction } from './finalizeZipExtraction'
 import { processZipEntry } from './processZipEntry'
 
 export async function extractXmlFromZipImpl(
@@ -40,7 +39,7 @@ export async function extractXmlFromZipImpl(
     })
 
     zipFile.on('end', () => {
-      finalizeZipExtraction(entries, xmlBuffer, resolve, reject)
+      resolve(xmlBuffer)
     })
 
     zipFile.readEntry()
