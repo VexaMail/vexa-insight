@@ -46,7 +46,7 @@ overrides:
   # still ask for minimatch 10. Same `minimatch` export in 11.
   'minimatch@>=10.0.0 <11.0.8': ^11.0.10
   uuid: ^11.1.1
-  vite: ^8.3.5
+  vite: ^8.3.7
   # extract-zip has no patched release at all: the advisory names >=2.0.2 and
   # 2.0.1 is the latest published version. @puppeteer/browsers 3.x dropped it
   # for modern-tar, so raising the consumer closes the advisory where
