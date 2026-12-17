@@ -19,6 +19,7 @@
     "    cases, on `main` since 2026-09-10) pins today's behaviour either way: the",
     "    parser accepts fenced and unfenced JSON, so the wording can change without",
     "    breaking the pipeline.",
-    "2026-12-08 triage: candidate bot/f4d82a7f only records the owner-approval blocker; nothing to merge."
+    "2026-12-08 triage: candidate bot/f4d82a7f only records the owner-approval blocker; nothing to merge.",
+    "2026-11-14: the next step is 4 baseline eval runs, which spend model quota and need the owner's approval. If fenced answers appear in about 1 of 3, close as no change; if baseline stays at 0, tighten the wording."
   ]
 }

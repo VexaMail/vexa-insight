@@ -12,6 +12,7 @@
     "    PTR. First step: reuse the existing hostname enrichment to compare reverse",
     "    and forward answers, record resolver failures and show the last successful",
     "    check; attach changes to the sender timeline.",
-    "2026-12-08 triage: PTR, FCrDNS and ASN already show on the source page (50b4d9b). Left: record resolver failures, last successful check and timeline changes; bot/623f98c9 was reviewed \"revise\" (five P2 findings)."
+    "2026-12-08 triage: PTR, FCrDNS and ASN already show on the source page (50b4d9b). Left: record resolver failures, last successful check and timeline changes; bot/623f98c9 was reviewed \"revise\" (five P2 findings).",
+    "2026-12-17, landed 954649cb: forward-confirmed reverse DNS is stored with its last check, failures and changes, and the changes show on the address timeline. Migration drizzle/0046 runs at the next release. The public IP lookup remains."
   ]
 }
