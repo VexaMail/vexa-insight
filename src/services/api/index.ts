@@ -1,5 +1,6 @@
 export { buildOpenApiDocument } from './buildOpenApiDocument'
 export { consumeStreamTicket } from './consumeStreamTicket'
+export { getCallerRateLimitKey } from './getCallerRateLimitKey'
 export { issueStreamTicket } from './issueStreamTicket'
 export { rejectWhenRateLimited } from './rejectWhenRateLimited'
 export { requireAdminAccess } from './requireAdminAccess'

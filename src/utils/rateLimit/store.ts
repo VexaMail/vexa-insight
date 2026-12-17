@@ -1,1 +1,1 @@
-export const store = new Map<string, { count: number; windowStartMs: number }>()
+export const store = new Map<string, { count: number; resetAtMs: number }>()

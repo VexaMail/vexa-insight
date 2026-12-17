@@ -1,6 +1,8 @@
 import type { ProcessZipEntryInput } from '@/types/dmarc'
+import { MAX_UNCOMPRESSED_SIZE } from './constants'
 import { handleReadStream } from './handleReadStream'
 import { isUnsafeZipEntryName } from './isUnsafeZipEntryName'
+import { zipTooLargeError } from './zipTooLargeError'
 
 /** Record one zip entry's size and read it when it is the XML we want. */
 export function processZipEntry({
@@ -10,6 +12,7 @@ export function processZipEntry({
   currentXmlBuffer,
   setXmlBuffer,
   readNext,
+  reject,
 }: ProcessZipEntryInput): void {
   entries.push({ uncompressedSize: entry.uncompressedSize })
 
@@ -21,6 +24,13 @@ export function processZipEntry({
   const isXml = entry.fileName.toLowerCase().endsWith('.xml')
   if (!isXml || currentXmlBuffer !== null) {
     readNext()
+    return
+  }
+
+  // Checked before inflating: yauzl fails the stream when an entry yields more
+  // bytes than it declares, so the declared size bounds the memory used.
+  if (entry.uncompressedSize > MAX_UNCOMPRESSED_SIZE) {
+    reject(zipTooLargeError())
     return
   }
 

@@ -1,3 +1,5 @@
 export * from './extractTlsJsonFromBuffer'
+export * from './maxTlsReportRows'
+export * from './maxTlsReportSize'
 export * from './parseTlsReportFileToResult'
 export * from './parseTlsReportJson'

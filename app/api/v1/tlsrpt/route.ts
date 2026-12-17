@@ -1,5 +1,5 @@
 import { hasKnownPolicyDomain, ingestTlsReport } from '@/services/tlsrpt'
-import { checkRateLimit, getRateLimitKey } from '@/utils/rateLimit'
+import { checkRateLimit, getRateLimitKeyFromHeaders } from '@/utils/rateLimit'
 import { parseTlsReportFileToResult } from '@/utils/tlsrpt'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -15,7 +15,7 @@ import { TLSRPT_RATE_LIMIT } from './tlsrptRateLimit'
  * kept, and each client address is rate limited.
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  const key = `tlsrpt:${getRateLimitKey(request)}`
+  const key = `tlsrpt:${getRateLimitKeyFromHeaders(request.headers)}`
   if (
     !checkRateLimit(key, TLSRPT_RATE_LIMIT.limit, TLSRPT_RATE_LIMIT.windowMs)
   ) {

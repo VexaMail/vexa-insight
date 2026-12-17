@@ -16,7 +16,7 @@ export const POST = withApiAuth(
   async (request: NextRequest): Promise<NextResponse> => {
     const denied = await requirePermission('ai:invoke')
     if (denied) return denied
-    const limited = checkAiRateLimit(request, 'ai-report')
+    const limited = await checkAiRateLimit(request, 'ai-report')
     if (limited) return limited
     try {
       const body: unknown = await request.json()

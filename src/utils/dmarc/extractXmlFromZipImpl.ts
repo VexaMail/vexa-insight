@@ -35,6 +35,7 @@ export async function extractXmlFromZipImpl(
         readNext: () => {
           zipFile.readEntry()
         },
+        reject,
       })
     })
 

@@ -1,10 +1,10 @@
-import { requireAdminAuth } from '@/services/api'
+import { getCallerRateLimitKey, requireAdminAuth } from '@/services/api'
 import {
   checkAndRecoverStuckJob,
   getPollStatus,
   runIngestJobDetached,
 } from '@/services/job'
-import { checkRateLimit, getRateLimitKey } from '@/utils/rateLimit'
+import { checkRateLimit } from '@/utils/rateLimit'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { parseFullRescanFlag } from './parseFullRescanFlag'
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (auth) {
     return NextResponse.json({ error: auth.error }, { status: auth.status })
   }
-  const key = getRateLimitKey(request)
+  const key = `trigger-poll:${await getCallerRateLimitKey(request)}`
   if (!checkRateLimit(key, TRIGGER_LIMIT, TRIGGER_WINDOW_MS)) {
     return NextResponse.json(
       { error: { code: 'TOO_MANY_REQUESTS', message: 'Rate limit exceeded' } },

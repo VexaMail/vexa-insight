@@ -1,5 +1,6 @@
 import { MAX_UNCOMPRESSED_SIZE } from './constants'
 import { MAX_FILES_IN_ARCHIVE } from './maxFilesInArchive'
+import { zipTooLargeError } from './zipTooLargeError'
 
 export function finalizeZipExtraction(
   entries: { uncompressedSize: number }[],
@@ -17,11 +18,7 @@ export function finalizeZipExtraction(
   }
   const total = entries.reduce((s, e) => s + e.uncompressedSize, 0)
   if (total > MAX_UNCOMPRESSED_SIZE) {
-    reject(
-      new Error(
-        `ZIP uncompressed size too large. Possible zip bomb. Max ${String(MAX_UNCOMPRESSED_SIZE / 1024 / 1024)} MB.`,
-      ),
-    )
+    reject(zipTooLargeError())
     return
   }
   resolve(xmlBuffer)

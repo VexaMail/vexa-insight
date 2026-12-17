@@ -1,14 +1,14 @@
 import type { TlsReport } from '@/types/tlsrpt'
-import { MAX_FILE_SIZE } from '@/utils/dmarc'
 import { extractTlsJsonFromBuffer } from './extractTlsJsonFromBuffer'
+import { MAX_TLS_REPORT_SIZE } from './maxTlsReportSize'
 import { parseTlsReportJson } from './parseTlsReportJson'
 
 /**
- * Parses a TLS report attachment (gzip or plain JSON) with the same size
- * limits as the aggregate reports; null when it is not a valid TLS report.
+ * Parses a TLS report attachment (gzip or plain JSON); null when it is over the
+ * size limit or not a valid TLS report.
  */
 export function parseTlsReportFileToResult(buffer: Buffer): TlsReport | null {
-  if (buffer.length > MAX_FILE_SIZE) return null
+  if (buffer.length > MAX_TLS_REPORT_SIZE) return null
   const json = extractTlsJsonFromBuffer(buffer)
   if (json === null) return null
   try {

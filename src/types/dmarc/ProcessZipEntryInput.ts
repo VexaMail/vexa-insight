@@ -8,4 +8,5 @@ export type ProcessZipEntryInput = {
   currentXmlBuffer: Buffer | null
   setXmlBuffer: (buffer: Buffer) => void
   readNext: () => void
+  reject: (reason: Error) => void
 }

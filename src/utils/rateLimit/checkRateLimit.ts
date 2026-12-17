@@ -1,3 +1,5 @@
+import { pruneExpiredEntries } from './pruneExpiredEntries'
+import { PRUNE_INTERVAL } from './pruneInterval'
 import { store } from './store'
 
 /**
@@ -11,12 +13,9 @@ export function checkRateLimit(
 ): boolean {
   const now = Date.now()
   const entry = store.get(key)
-  if (!entry) {
-    store.set(key, { count: 1, windowStartMs: now })
-    return true
-  }
-  if (now - entry.windowStartMs >= windowMs) {
-    store.set(key, { count: 1, windowStartMs: now })
+  if (!entry || now >= entry.resetAtMs) {
+    store.set(key, { count: 1, resetAtMs: now + windowMs })
+    if (store.size % PRUNE_INTERVAL === 0) pruneExpiredEntries(now)
     return true
   }
   if (entry.count >= limit) {

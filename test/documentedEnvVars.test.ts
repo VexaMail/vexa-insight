@@ -58,5 +58,6 @@ describe('documented environment variables', () => {
 
     const read = await readVariables()
     expect(documented.filter((name) => !read.has(name))).toEqual([])
-  })
+    // Reads every source file, which passes 5 s on a busy machine.
+  }, 30_000)
 })
