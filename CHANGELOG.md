@@ -8,6 +8,63 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+Upgrading from 0.5.0 applies one migration (`0046`) on start; no configuration
+change is required. Instances that accept reports by mail or over HTTPS, or that
+have users restricted to some domains, should upgrade.
+
+### Security
+
+- **Report archives are checked before they are inflated.** The limits on the
+  number of files and the total size of a ZIP now apply before any entry is
+  read. A crafted attachment could exhaust the memory of the process.
+- **TLS reports are bounded.** A report may hold up to 1 MB of JSON and 1000
+  policies and failure details together, on `POST /api/v1/tlsrpt`, on upload and
+  by mail.
+- **Rate limits count the real caller**: the signed-in user, the validated API
+  key or the client address. An arbitrary `x-api-key` or `Authorization` header
+  no longer starts a fresh count.
+- **Uploads follow the domain allow-list.** A user restricted to some domains
+  gets a `403` for a DMARC or TLS report about any other domain.
+- **AI diagnostics insights follow the domain allow-list**, and always use the
+  stored name of the requested domain.
+- Every spelling of a private IPv6 address is treated as private by the outbound
+  request filter.
+- Next.js 16.5.1, and a patched vite for the build (GHSA-p4f5-76q4-ffq7).
+
+### Added
+
+- **Forward-confirmed reverse DNS.** A source page stores whether the address's
+  hostname resolves back to it and lists the changes over time (migration
+  `0046`).
+- **SPF evaluation.** `POST /api/v1/domains/{id}/dns/spf-evaluation` returns the
+  SPF result a receiver would reach for one sender, with each term tried and the
+  lookups spent.
+- **Read-only routes for agents and scripts**: `GET /api/v1/sources`,
+  `GET /api/v1/ingest/health` and `GET /api/v1/domains/{id}/enforcement`. See
+  `docs/agent-access.md`.
+- **AI gateway.** With `AI_GATEWAY_URL` and `AI_GATEWAY_KEY` set, AI calls go
+  through your gateway and no provider key is needed in Settings. See
+  `docs/ai-gateway-lane.md`.
+- **Reports.** The KPI tiles compare the selected window with the previous one.
+- **Public website mode.** A DKIM lookup page for one selector, and a scan
+  history kept in the browser with comparison and export.
+
+### Changed
+
+- The dashboard, sources and domains pages show the same DMARC compliance rate.
+- The development-only `LLM_BACKEND=max-oauth` switch is gone; the AI gateway
+  replaces it.
+
+### Fixed
+
+- A DNS check that times out keeps the last stored result instead of replacing
+  it.
+- The webhook test ping goes only to the endpoint it was sent for, and answers
+  `404` when that endpoint cannot receive it.
+- Sparklines of rates use a fitted scale, so their changes are visible.
+
 ## [0.5.0] - 2026-11-01
 
 Upgrading from 0.4.x applies six migrations (`0040` to `0045`) on start; no
@@ -778,7 +835,8 @@ Recorded as the baseline of the codebase; no `v0.1.0` tag was ever pushed.
   `Authorization: Bearer`).
 - `/install` permanently locked after the first user exists.
 
-[Unreleased]: https://github.com/VexaMail/vexa-insight/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/VexaMail/vexa-insight/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/VexaMail/vexa-insight/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/VexaMail/vexa-insight/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/VexaMail/vexa-insight/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/VexaMail/vexa-insight/releases/tag/v0.3.3
