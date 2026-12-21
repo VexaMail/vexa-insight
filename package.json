@@ -70,7 +70,8 @@
     "test:audit": "codeality-test check",
     "audit:check": "baseline-audit --level moderate",
     "check:quality": "pnpm knip && pnpm deps:graph && pnpm type-coverage",
-    "check:security": "pnpm secrets:check && pnpm audit:check"
+    "check:security": "pnpm secrets:check && pnpm audit:check",
+    "ship": "pnpm dlx @syntopica/codeality ship"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.3.4",
