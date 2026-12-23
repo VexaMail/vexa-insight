@@ -1,12 +1,13 @@
 import { getDb, users } from '@/lib/db'
 import { and, count, eq, ne } from 'drizzle-orm'
+import { UserRuleError } from './UserRuleError'
 
 export function deleteUser(id: string) {
   const db = getDb()
 
   const currentUser = db.select().from(users).where(eq(users.id, id)).get()
   if (!currentUser) {
-    throw new Error('User not found.')
+    throw new UserRuleError('User not found.')
   }
 
   if (currentUser.role === 'admin') {
@@ -16,7 +17,7 @@ export function deleteUser(id: string) {
       .where(and(eq(users.role, 'admin'), ne(users.id, id)))
       .get()
     if (!admins || admins.count === 0) {
-      throw new Error('Cannot delete the last admin.')
+      throw new UserRuleError('Cannot delete the last admin.')
     }
   }
 

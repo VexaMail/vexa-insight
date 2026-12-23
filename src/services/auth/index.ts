@@ -20,6 +20,7 @@ export {
   takeOidcCallbackCookies,
 } from './oidc'
 export { recordLoginFailure } from './recordLoginFailure'
+export { recordSessionAuditEvent } from './recordSessionAuditEvent'
 export { requireActionPermission } from './requireActionPermission'
 export { requirePageSession } from './requirePageSession'
 export { requirePermission } from './requirePermission'

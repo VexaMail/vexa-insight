@@ -28,6 +28,12 @@ needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
 - The install token is spent before the installation starts.
 - **Users restricted to some domains** no longer see mail subjects or mailbox
   errors in the ingestion status.
+- The same users no longer see the SNDS reputation panel, and can refresh the
+  hostname only of addresses that sent mail for their domains.
+- **The audit log records** account creation, edits, role changes and deletion,
+  and settings changes.
+- Mail attachments over the size limit are skipped before they are downloaded.
+- User, GeoIP and hostname endpoints no longer return internal error text.
 - Values, periods and message counts in DMARC reports are bounded, and so is the
   size of a fetched MTA-STS policy.
 - **Webhooks caused by reports are bounded.** `unauthorizedIps` and `failures`

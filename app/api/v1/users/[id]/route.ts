@@ -1,9 +1,10 @@
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import { deleteUser, updateUser } from '@/services/users'
 import { updateUserInputSchema } from '@/validators/users'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { userErrorResponse } from '../userErrorResponse'
 
 export const PUT = withApiAuth(
   async (
@@ -42,15 +43,7 @@ export const PUT = withApiAuth(
       await updateUser(id, parsed.data)
       return NextResponse.json({ data: { success: true } })
     } catch (err: unknown) {
-      return NextResponse.json(
-        {
-          error: {
-            code: 'BAD_REQUEST',
-            message: err instanceof Error ? err.message : String(err),
-          },
-        },
-        { status: 400 },
-      )
+      return userErrorResponse(err)
     }
   },
 )
@@ -67,17 +60,14 @@ export const DELETE = withApiAuth(
 
     try {
       deleteUser(id)
+      await recordSessionAuditEvent({
+        action: 'user.deleted',
+        targetType: 'user',
+        targetId: id,
+      })
       return NextResponse.json({ data: { success: true } })
     } catch (err: unknown) {
-      return NextResponse.json(
-        {
-          error: {
-            code: 'BAD_REQUEST',
-            message: err instanceof Error ? err.message : String(err),
-          },
-        },
-        { status: 400 },
-      )
+      return userErrorResponse(err)
     }
   },
 )

@@ -1,9 +1,10 @@
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import { createUser, getUsers } from '@/services/users'
 import { createUserInputSchema } from '@/validators/users'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { userErrorResponse } from './userErrorResponse'
 
 export const GET = withApiAuth(async (): Promise<NextResponse> => {
   const denied = await requirePermission('users:read')
@@ -44,27 +45,15 @@ export const POST = withApiAuth(
 
     try {
       const result = await createUser(parsed.data)
+      await recordSessionAuditEvent({
+        action: 'user.created',
+        targetType: 'user',
+        targetId: result.id,
+        metadata: { role: parsed.data.role ?? 'user' },
+      })
       return NextResponse.json({ data: result })
     } catch (err: unknown) {
-      // If it's a unique constraint failure typically err.code === 'SQLITE_CONSTRAINT_UNIQUE'
-      const errorMessage = err instanceof Error ? err.message : String(err)
-      if (errorMessage.includes('UNIQUE')) {
-        return NextResponse.json(
-          {
-            error: { code: 'BAD_REQUEST', message: 'Username already exists' },
-          },
-          { status: 400 },
-        )
-      }
-      return NextResponse.json(
-        {
-          error: {
-            code: 'BAD_REQUEST',
-            message: err instanceof Error ? err.message : String(err),
-          },
-        },
-        { status: 400 },
-      )
+      return userErrorResponse(err)
     }
   },
 )

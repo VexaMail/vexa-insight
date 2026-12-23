@@ -38,10 +38,9 @@ export const POST = withApiAuth(
       const ipAddressId = await upsertIp(ip)
       return NextResponse.json({ data: { id: ipAddressId, ip } })
     } catch (error: unknown) {
-      const message =
-        error instanceof Error ? error.message : 'Failed to enrich IP'
+      console.error('[geoip:enrich] Unexpected error:', error)
       return NextResponse.json(
-        { error: { code: 'INTERNAL_ERROR', message } },
+        { error: { code: 'INTERNAL_ERROR', message: 'Failed to enrich IP' } },
         { status: 500 },
       )
     }

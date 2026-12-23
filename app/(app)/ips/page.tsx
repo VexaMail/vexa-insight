@@ -72,7 +72,7 @@ export default async function IpsPage(props: PageProps) {
       <Suspense fallback={<PageSkeleton />}>
         <IpsTable ips={filterSourcesByCause(sources, cause)} />
       </Suspense>
-      <SndsReputationPanel panel={getSndsReputationPanel()} />
+      <SndsReputationPanel panel={await getSndsReputationPanel()} />
     </PageContainer>
   )
 }

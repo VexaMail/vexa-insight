@@ -1,5 +1,6 @@
 import { getDb, users } from '@/lib/db'
 import { and, count, eq, ne } from 'drizzle-orm'
+import { UserRuleError } from './UserRuleError'
 
 /**
  * Refuses to lower the role of the only remaining admin.
@@ -20,6 +21,6 @@ export function assertNotLastAdminDowngrade(
     .where(and(eq(users.role, 'admin'), ne(users.id, id)))
     .get()
   if (!admins || admins.count === 0) {
-    throw new Error('Cannot downgrade the last admin.')
+    throw new UserRuleError('Cannot downgrade the last admin.')
   }
 }

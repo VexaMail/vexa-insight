@@ -1,5 +1,6 @@
 import { invalidateConfigCache } from '@/lib/config'
 import { requireAdminAuth } from '@/services/api'
+import { recordSessionAuditEvent } from '@/services/auth'
 import { getSettingsPublic, updateSettings } from '@/services/settings'
 import { settingsUpdateSchema } from '@/utils/validation'
 import type { NextRequest } from 'next/server'
@@ -47,6 +48,11 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
     )
   }
   updateSettings(parsed.data)
+  await recordSessionAuditEvent({
+    action: 'settings.updated',
+    targetType: 'settings',
+    metadata: { fields: Object.keys(parsed.data) },
+  })
   invalidateConfigCache()
   const data = getSettingsPublic()
   if (!data) {

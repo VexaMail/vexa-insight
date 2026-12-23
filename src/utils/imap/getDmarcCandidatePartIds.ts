@@ -1,6 +1,7 @@
 import { childPartPrefix } from './childPartPrefix'
 import { getPartFilename } from './getPartFilename'
 import { isDmarcCandidateLeaf } from './isDmarcCandidateLeaf'
+import { isDownloadablePart } from './isDownloadablePart'
 import { isWalkableBodyPart } from './isWalkableBodyPart'
 import { leafPartId } from './leafPartId'
 
@@ -24,6 +25,7 @@ export function getDmarcCandidatePartIds(
   }
 
   if (!isDmarcCandidateLeaf(node.type, getPartFilename(node))) return []
+  if (!isDownloadablePart(node)) return []
 
   return [leafPartId(node, prefix)]
 }

@@ -5,6 +5,8 @@
 export type BodyStructurePart = {
   partId: string | null
   type: string
+  /** Encoded size in bytes, as the IMAP server reports it. */
+  size?: number
   parameters?: Partial<Record<string, string>>
   dispositionParameters?: Partial<Record<string, string>>
   childNodes?: BodyStructurePart[]

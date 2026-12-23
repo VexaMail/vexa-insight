@@ -18,3 +18,4 @@ export type AuditAction =
   | 'imap.account.deleted'
   | 'imap.secret.rotated'
   | 'auth.sessions.revoked'
+  | 'user.updated'
