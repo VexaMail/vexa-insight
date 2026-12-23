@@ -54,4 +54,8 @@ describe('hasPermission', () => {
     expect(hasPermission('superadmin', REPORTS_READ)).toBe(false)
     expect(hasPermission('', REPORTS_READ)).toBe(false)
   })
+
+  it('grants nothing to a role named like an object property', () => {
+    expect(hasPermission('constructor', 'reports:read')).toBe(false)
+  })
 })

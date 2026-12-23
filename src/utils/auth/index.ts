@@ -1,4 +1,5 @@
 export { hasPermission } from './hasPermission'
 export { isDerivableSecret } from './isDerivableSecret'
 export { isOidcEnabled } from './isOidcEnabled'
+export { maskUnknownUsername } from './maskUnknownUsername'
 export { requestClientMeta } from './requestClientMeta'

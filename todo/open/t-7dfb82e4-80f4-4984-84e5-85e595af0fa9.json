@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-7dfb82e4-80f4-4984-84e5-85e595af0fa9",
+  "title": "Check the first release that runs with the narrowed workflow permissions",
+  "state": "pending",
+  "category": "infrastructure",
+  "type": "untriaged",
+  "priority": "normal",
+  "kind": "later",
+  "created": "2026-12-23",
+  "notes": [
+    "9c980966 (2026-12-22) gave the release job only the write permission it uses. The last release, v0.6.0, is from 2026-12-17, so release.yml has not run with it yet. Do not provoke a release for this."
+  ],
+  "done_when": [
+    "The first release after v0.6.0 finishes every job of release.yml without a permission error; otherwise the missing permission is added to the job that needs it."
+  ]
+}

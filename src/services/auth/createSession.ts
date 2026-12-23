@@ -2,6 +2,7 @@ import { getDb, sessions } from '@/lib/db'
 import { env } from '@/lib/env'
 import { cookies } from 'next/headers'
 import crypto from 'node:crypto'
+import { hashSessionId } from './hashSessionId'
 
 export async function createSession(userId: string) {
   const db = getDb()
@@ -9,7 +10,7 @@ export async function createSession(userId: string) {
   const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30) // 30 days
 
   await db.insert(sessions).values({
-    id: sessionId,
+    id: hashSessionId(sessionId),
     userId,
     expiresAt,
   })

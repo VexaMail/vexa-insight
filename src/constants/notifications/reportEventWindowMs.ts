@@ -1,0 +1,1 @@
+export const REPORT_EVENT_WINDOW_MS = 60 * 60 * 1000

@@ -1,5 +1,5 @@
 import { withApiAuth } from '@/services/api'
-import { getPollStatus } from '@/services/job'
+import { getVisiblePollStatus } from '@/services/ingest'
 import {
   pageQuerySchema,
   pollStatusPageSizeQuerySchema,
@@ -17,7 +17,7 @@ export const GET = withApiAuth(
       searchParams.get('pageSize') ?? undefined,
     )
 
-    const status = await getPollStatus(page, pageSize)
+    const status = await getVisiblePollStatus(page, pageSize)
 
     return NextResponse.json({ data: status })
   },

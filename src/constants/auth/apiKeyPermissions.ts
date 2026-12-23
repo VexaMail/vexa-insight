@@ -5,17 +5,18 @@ import type { Permission } from '@/types/auth'
  * `SECRET_KEY` (see `services/credentials/hasValidApiKey.ts`).
  *
  * The key is a single secret shared by every automation client, so it is
- * deliberately NOT the `admin` role: it can move report data and read
- * configuration, but it cannot create or modify users, change their roles, or
- * read the audit log. That keeps a leaked key from escalating into account
- * takeover or covering its own tracks.
+ * deliberately NOT the `admin` role on routes checked by permission: it can
+ * move report data and read configuration, but it cannot create or modify
+ * users, change their roles, or read the audit log.
  *
  * Domain scoping is unaffected: a valid key stays unrestricted in
  * `getAllowedDomainIds`, otherwise every domain-scoped query returns nothing
  * to API callers.
  *
- * Routes gated by `requireAdminAuth` (IMAP, GeoIP, admin settings) check the
- * raw key directly and are not affected by this list.
+ * This list does not limit routes gated by `requireAdminAuth`, which accept the
+ * key itself: settings writes (mailbox credentials included), AI, reputation
+ * and GeoIP settings, poll control and applying an update. A leaked key is
+ * therefore an administrator-level leak for configuration.
  */
 export const API_KEY_PERMISSIONS: ReadonlyArray<Permission> = Object.freeze([
   'reports:read',

@@ -1,5 +1,6 @@
 import { safeFetch } from '@/services/security'
 import type { WebhookDeliveryResult } from '@/types/notifications'
+import { log } from '@/utils/log'
 import {
   isRetryableFetchError,
   isRetryableWebhookStatus,
@@ -23,9 +24,15 @@ export async function deliverWebhook(
     timeoutMs: DISPATCH_TIMEOUT_MS,
   })
   if (!res.ok) {
+    // The message can name the private address a host resolved to; the stored
+    // error is returned by the API, so only the code goes there.
+    log.warn('webhook.delivery_failed', {
+      code: res.error.code,
+      message: res.error.message,
+    })
     return {
       status: null,
-      error: `${res.error.code}: ${res.error.message}`,
+      error: res.error.code,
       retryable: isRetryableFetchError(res.error.code),
     }
   }

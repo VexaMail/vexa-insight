@@ -1,4 +1,5 @@
-import { fireAndForgetDispatch } from '@/services/notifications'
+import { MAX_WEBHOOK_LIST_ITEMS } from '@/constants/notifications'
+import { dispatchReportEvent } from '@/services/notifications'
 import { getTrustedSourceIps } from '@/services/source-reviews'
 import type { ParseResult } from '@/types/dmarc'
 
@@ -20,11 +21,11 @@ export async function notifyUnauthorizedSources(
   ).filter((ip) => !trusted.has(ip))
   if (unauthorizedIps.length === 0) return
 
-  fireAndForgetDispatch('unauthorized_source.detected', {
-    domain: report.domain,
+  dispatchReportEvent('unauthorized_source.detected', report.domain, {
     reportId: report.rawReport.reportId,
     reportingOrg: report.rawReport.orgName,
-    unauthorizedIps,
+    unauthorizedIps: unauthorizedIps.slice(0, MAX_WEBHOOK_LIST_ITEMS),
+    unauthorizedIpCount: unauthorizedIps.length,
     reportBeginDate: report.rawReport.beginDate,
     reportEndDate: report.rawReport.endDate,
   })

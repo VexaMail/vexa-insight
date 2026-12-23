@@ -1,4 +1,6 @@
 import type { OidcDiscovery, OidcUserInfo } from '@/types/auth'
+import { OIDC_TIMEOUT_MS } from './oidcTimeoutMs'
+import { readOidcJson } from './readOidcJson'
 
 /**
  * Fetches the userinfo claims from the IdP. Throws if the endpoint is
@@ -17,9 +19,10 @@ export async function fetchUserInfo(
       accept: 'application/json',
       authorization: `Bearer ${accessToken}`,
     },
+    signal: AbortSignal.timeout(OIDC_TIMEOUT_MS),
   })
   if (!res.ok) {
     throw new Error(`userinfo failed: ${String(res.status)} ${res.statusText}`)
   }
-  return (await res.json()) as OidcUserInfo
+  return (await readOidcJson(res)) as OidcUserInfo
 }

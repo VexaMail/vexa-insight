@@ -7,13 +7,16 @@ import {
   recordLoginFailure,
   verifyPassword,
 } from '@/services/auth'
-import { requestClientMeta } from '@/utils/auth'
+import { maskUnknownUsername, requestClientMeta } from '@/utils/auth'
 import { checkRateLimit, getRateLimitKeyFromHeaders } from '@/utils/rateLimit'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import type { ActionState } from './ActionState'
 import { LOGIN_LIMIT } from './loginLimit'
+import { LOGIN_USER_LIMIT } from './loginUserLimit'
+import { loginUserRateLimitKey } from './loginUserRateLimitKey'
 import { LOGIN_WINDOW_MS } from './loginWindowMs'
+import { readCredentials } from './readCredentials'
 
 export async function loginAction(
   state: ActionState,
@@ -25,26 +28,33 @@ export async function loginAction(
     return { error: 'Too many login attempts. Try again in a minute.' }
   }
 
-  const username = formData.get('username') as string
-  const password = formData.get('password') as string
-
-  if (!username || !password) {
+  const credentials = readCredentials(formData)
+  if (!credentials) {
     return { error: 'Username and password are required' }
+  }
+  const { username, password } = credentials
+
+  const userKey = loginUserRateLimitKey(username)
+  if (!checkRateLimit(userKey, LOGIN_USER_LIMIT, LOGIN_WINDOW_MS)) {
+    return { error: 'Too many login attempts. Try again in a minute.' }
   }
 
   const existingUser = findUserByUsername(username)
   const meta = requestClientMeta(reqHeaders)
+  const validPassword = verifyPassword(
+    password,
+    existingUser?.passwordHash ?? '',
+  )
 
   if (!existingUser) {
     await recordLoginFailure({
       ...meta,
-      actorEmail: username,
+      actorEmail: maskUnknownUsername(username),
       reason: 'unknown_user',
     })
     return { error: 'Invalid username or password' }
   }
 
-  const validPassword = verifyPassword(password, existingUser.passwordHash)
   if (!validPassword) {
     await recordLoginFailure({
       ...meta,

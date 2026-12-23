@@ -1,6 +1,6 @@
-import { getPollStatus } from '@/services/job'
 import type { PollStatus } from '@/types/dashboard'
 import type { JobRunRow } from '@/types/jobs'
+import { getVisiblePollStatus } from './getVisiblePollStatus'
 
 /**
  * Poll status as it should be displayed for a finished run: its own progress
@@ -9,7 +9,7 @@ import type { JobRunRow } from '@/types/jobs'
 export async function resolveHistoricalPollStatus(
   run: JobRunRow,
 ): Promise<PollStatus> {
-  const historical = await getPollStatus(1, 50, run.id)
+  const historical = await getVisiblePollStatus(1, 50, run.id)
 
   return {
     ...historical,

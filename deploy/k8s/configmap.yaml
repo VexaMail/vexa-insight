@@ -12,6 +12,8 @@ data:
   VEXA_LOG_FORMAT: 'json'
   # IMAP protocol trace (contains subjects and addresses); "true" to enable
   VEXA_IMAP_DEBUG: 'false'
+  # Mailboxes outside port 993 need STARTTLS; "true" lets them go unencrypted
+  VEXA_IMAP_ALLOW_CLEARTEXT: 'false'
   # Update checks (set to "false" to disable outbound calls)
   VEXA_UPDATE_CHECK_ENABLED: 'true'
   # Comma-separated extra origins allowed for server actions. Edit per cluster.

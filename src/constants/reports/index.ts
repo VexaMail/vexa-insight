@@ -1,6 +1,8 @@
 export { DEFAULT_PAGE } from './defaultPage'
 export { DEFAULT_PAGE_SIZE } from './defaultPageSize'
 export { EMPTY_REPORTS_WINDOW_SUMMARY } from './emptyReportsWindowSummary'
+export { MAX_XML_VIEW_CHARS } from './maxXmlViewChars'
+export { MAX_XML_VIEW_LINES } from './maxXmlViewLines'
 export { OUTCOME_TONE_ICONS } from './outcomeToneIcons'
 export { REPORT_HISTORY_LENGTH } from './reportHistoryLength'
 export { REPORT_KPI_ICONS } from './reportKpiIcons'

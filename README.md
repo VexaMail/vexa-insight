@@ -376,6 +376,7 @@ The chart source is in [`deploy/helm/vexa-insight`](deploy/helm/vexa-insight);
 | `INGESTION_INTERVAL_MINUTES` | No           | Scheduler interval (default `60`). Seeded into settings on first boot only; afterwards the stored value wins, so change it in Settings.                                                                                                              |
 | `INGESTION_DAYS_BACK`        | No           | Days of mailbox history each run fetches (default `30`, minimum `1`). Seeded like `INGESTION_INTERVAL_MINUTES`. A full-mailbox pass is a one-off action from the ingest page.                                                                        |
 | `ENVIRONMENT`                | No           | Environment label, `development` / `staging` / `production`. Seeded like `INGESTION_INTERVAL_MINUTES`.                                                                                                                                               |
+| `VEXA_IMAP_ALLOW_CLEARTEXT`  | No           | Default `false`. Mailboxes on a port other than 993 must offer STARTTLS. Set to `true` only for a server without TLS on a trusted network.                                                                                                           |
 | `VEXA_IMAP_DEBUG`            | No           | Default `false`. Set to `true` to log the IMAP protocol trace (contains subjects and addresses).                                                                                                                                                     |
 | `VEXA_UPDATE_CHECK_ENABLED`  | No           | Default `true`. Set to `false`/`0`/`off` for airgapped deploys.                                                                                                                                                                                      |
 | `VEXA_UPDATE_REPO`           | No           | Override upstream repo (`owner/repo`) when running a fork.                                                                                                                                                                                           |
@@ -607,9 +608,12 @@ migrations for schema changes).
   decrypts the mailbox credentials, and nothing recovers one from the other.
 - Admin API auth uses timing-safe comparison and refuses to authenticate when
   `SECRET_KEY` is unset or under 32 characters.
-- The token is not an all-access role. On permission-checked routes it grants
-  report reads/writes, settings reads and AI invocation only; user management,
-  the audit log and configuration writes require a signed-in admin session.
+- Treat the token as an administrator credential. User management and the audit
+  log require a signed-in admin session, but the admin configuration routes
+  accept the token: settings (mailbox credentials included), AI, reputation and
+  GeoIP settings, starting and aborting a poll, and applying an update. On
+  routes checked by permission it grants report reads/writes, settings reads and
+  AI invocation.
 - Login is rate-limited (5 attempts / minute / IP).
 - HTTP security headers (CSP, X-Frame-Options, HSTS, Referrer-Policy,
   Permissions-Policy) enabled by default.

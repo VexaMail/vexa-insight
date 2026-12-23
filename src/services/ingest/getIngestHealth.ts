@@ -1,3 +1,4 @@
+import { canSeeMailboxActivity } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { checkIngestFreshness } from '@/services/health'
 import type { IngestHealth } from '@/types/ingest'
@@ -15,11 +16,12 @@ export async function getIngestHealth(
   now: Date = new Date(),
 ): Promise<IngestHealth> {
   const intervalMinutes = getConfig().ingestionIntervalMinutes
-  const [scheduler, runs, mailboxes, reports] = await Promise.all([
+  const [scheduler, runs, mailboxes, reports, showErrors] = await Promise.all([
     checkIngestFreshness(now),
     queryRunHealth(now),
     queryMailboxHealth(),
     queryReportFreshness(),
+    canSeeMailboxActivity(),
   ])
 
   return {
@@ -31,8 +33,10 @@ export async function getIngestHealth(
         ? null
         : computeNextScheduledRun(now, intervalMinutes),
     isRunning,
-    runs,
-    mailboxes,
+    runs: showErrors ? runs : { ...runs, lastErrorSummary: null },
+    mailboxes: showErrors
+      ? mailboxes
+      : mailboxes.map((mailbox) => ({ ...mailbox, lastError: null })),
     reports,
   }
 }

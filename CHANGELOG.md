@@ -8,6 +8,37 @@ and this project adheres to
 
 ## [Unreleased]
 
+Upgrading signs every user out once. A mailbox on a port other than 993 now
+needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
+
+### Security
+
+- **Sessions are stored as digests.** A copy of the database no longer holds
+  values that sign anyone in.
+- **IMAP requires encryption.** Outside port 993 the connection fails when the
+  server does not offer STARTTLS. `VEXA_IMAP_ALLOW_CLEARTEXT=true` restores the
+  old behaviour for a server without TLS on a trusted network.
+- **Sign-in is limited per username** as well as per address, takes the same
+  time whether or not the account exists, and no longer writes an unknown
+  username in full to the audit log.
+- New passwords need at least 8 characters, and a user's role must be one of the
+  known roles.
+- SSO accounts are matched on verified claims, and answers from the identity
+  provider are limited in size and time.
+- The install token is spent before the installation starts.
+- **Users restricted to some domains** no longer see mail subjects or mailbox
+  errors in the ingestion status.
+- Values, periods and message counts in DMARC reports are bounded, and so is the
+  size of a fetched MTA-STS policy.
+- **Webhooks caused by reports are bounded.** `unauthorizedIps` and `failures`
+  carry at most 50 entries, with the total in `unauthorizedIpCount` and
+  `failureCount`, and each event is sent at most 20 times per hour and domain. A
+  failed delivery stores only its error code.
+- AI insights are checked before they are shown, and report prompts label IPv4
+  and IPv6 addresses instead of sending them.
+- The raw XML view renders the first 500,000 characters or 5,000 lines; the
+  download is still complete.
+
 ## [0.6.0] - 2026-12-17
 
 Upgrading from 0.5.0 applies one migration (`0046`) on start; no configuration

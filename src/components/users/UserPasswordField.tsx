@@ -1,4 +1,5 @@
 import { Input } from '@/components/ui'
+import { MIN_PASSWORD_LENGTH } from '@/constants/auth'
 import { USER_INPUT_CLASS_NAME } from '@/constants/users'
 
 /** Password field, optional while editing an existing user. */
@@ -33,7 +34,7 @@ export function UserPasswordField({
         }}
         type="password"
         required={!isEdit}
-        minLength={6}
+        minLength={MIN_PASSWORD_LENGTH}
       />
     </div>
   )

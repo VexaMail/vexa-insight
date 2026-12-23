@@ -31,4 +31,14 @@ describe('XmlViewer', () => {
     expect(html).toContain('feedback')
     expect(html).toContain('1.0')
   })
+
+  it('renders only the first part of an oversized report', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(XmlViewer, { rawXml: 'x\n'.repeat(6000) }),
+    )
+
+    expect(html).toContain('Only the first part of this report is shown')
+    expect(html).toContain('>5000<')
+    expect(html).not.toContain('>5001<')
+  })
 })
