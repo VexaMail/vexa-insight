@@ -1,5 +1,7 @@
 import type { ParseResult } from '@/types/dmarc'
 
+import { isPlausibleMessageCount } from './isPlausibleMessageCount'
+import { isPlausibleReportPeriod } from './isPlausibleReportPeriod'
 import { MAX_DOMAIN_LENGTH } from './maxDomainLength'
 import { MAX_REPORT_LABEL_LENGTH } from './maxReportLabelLength'
 
@@ -9,7 +11,7 @@ import { MAX_REPORT_LABEL_LENGTH } from './maxReportLabelLength'
  */
 export function assertDmarcReportLimits(report: ParseResult): void {
   const { reportId, orgName, beginDate, endDate } = report.rawReport
-  if (beginDate < 0 || beginDate > endDate) {
+  if (!isPlausibleReportPeriod(beginDate, endDate)) {
     throw new Error('Invalid DMARC XML: invalid date range')
   }
   if (report.domain.length > MAX_DOMAIN_LENGTH) {
@@ -18,9 +20,7 @@ export function assertDmarcReportLimits(report: ParseResult): void {
   if (Math.max(reportId.length, orgName.length) > MAX_REPORT_LABEL_LENGTH) {
     throw new Error('Invalid DMARC XML: report id or organisation is too long')
   }
-  if (
-    report.events.some((e) => e.count < 0 || !Number.isSafeInteger(e.count))
-  ) {
+  if (!isPlausibleMessageCount(report.events.map((e) => e.count))) {
     throw new Error('Invalid DMARC XML: invalid message count')
   }
 }

@@ -20,6 +20,12 @@ function reportXml({
   )
 }
 
+const NEXT_WEEK = Math.floor(Date.now() / 1000) + 7 * 86_400
+const FUTURE_PERIOD = {
+  begin: String(NEXT_WEEK - 86_400),
+  end: String(NEXT_WEEK),
+}
+
 describe('DMARC parser hardening', () => {
   it('accepts a plausible report', () => {
     expect(parseDmarcXml(reportXml()).events[0]?.count).toBe(1)
@@ -28,6 +34,14 @@ describe('DMARC parser hardening', () => {
   it.each([
     ['a negative count', { count: '-5' }, /message count/],
     ['an unsafe count', { count: '99999999999999999999' }, /message count/],
+    ['a count over the limit', { count: '1000000001' }, /message count/],
+    [
+      'counts that add up over the limit',
+      { count: '600000000', records: 2 },
+      /message count/,
+    ],
+    ['a report from the future', FUTURE_PERIOD, /date range/],
+    ['a period of years', { begin: '1600000000' }, /date range/],
     ['a reversed date range', { begin: '1700086401' }, /date range/],
     ['an overlong domain', { domain: 'a'.repeat(254) }, /domain is too long/],
     ['an overlong report id', { reportId: 'a'.repeat(513) }, /report id/],
