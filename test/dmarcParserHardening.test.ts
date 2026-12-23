@@ -6,7 +6,36 @@ import { MAX_UNCOMPRESSED_SIZE } from '../src/utils/dmarc/constants'
 import { extractXmlFromBuffer } from '../src/utils/dmarc/extractXmlFromBuffer'
 import { parseDmarcXml } from '../src/utils/dmarc/parseDmarcXml'
 
+function reportXml({
+  count = '1',
+  begin = '1700000000',
+  end = '1700086400',
+  domain = 'example.com',
+  reportId = 'r1',
+  records = 1,
+} = {}): Buffer {
+  const record = `<record><row><source_ip>192.0.2.1</source_ip><count>${count}</count></row></record>`
+  return Buffer.from(
+    `<feedback><report_metadata><org_name>o</org_name><report_id>${reportId}</report_id><date_range><begin>${begin}</begin><end>${end}</end></date_range></report_metadata><policy_published><domain>${domain}</domain></policy_published>${record.repeat(records)}</feedback>`,
+  )
+}
+
 describe('DMARC parser hardening', () => {
+  it('accepts a plausible report', () => {
+    expect(parseDmarcXml(reportXml()).events[0]?.count).toBe(1)
+  })
+
+  it.each([
+    ['a negative count', { count: '-5' }, /message count/],
+    ['an unsafe count', { count: '99999999999999999999' }, /message count/],
+    ['a reversed date range', { begin: '1700086401' }, /date range/],
+    ['an overlong domain', { domain: 'a'.repeat(254) }, /domain is too long/],
+    ['an overlong report id', { reportId: 'a'.repeat(513) }, /report id/],
+    ['too many records', { records: 50_001 }, /too many records/],
+  ])('refuses %s', (_name, input, message) => {
+    expect(() => parseDmarcXml(reportXml(input))).toThrow(message)
+  })
+
   it('refuses XML with DOCTYPE', () => {
     const xml = readFileSync(
       path.join(__dirname, 'fixtures', 'dmarc', 'billion-laughs.xml'),

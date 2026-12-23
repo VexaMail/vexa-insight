@@ -11,6 +11,7 @@ describe('OIDC account linking', () => {
   const ISSUER = 'https://idp.example.com'
   const OTHER_ISSUER = 'https://other-idp.example.com'
   const ADMIN_USERNAME = 'admin@example.com'
+  const ATTACKER_SUBJECT = 'attacker-subject'
   const UNBOUND_SUBJECT_ERROR = /not bound to this OIDC subject/
 
   const insertLocalUser = async (
@@ -56,7 +57,7 @@ describe('OIDC account linking', () => {
       provisionUserFromUserInfo({
         issuer: ISSUER,
         info: {
-          sub: 'attacker-subject',
+          sub: ATTACKER_SUBJECT,
           email: ADMIN_USERNAME,
           email_verified: true,
         },
@@ -71,7 +72,7 @@ describe('OIDC account linking', () => {
     const id = provisionUserFromUserInfo({
       issuer: ISSUER,
       info: {
-        sub: 'attacker-subject',
+        sub: ATTACKER_SUBJECT,
         email: ADMIN_USERNAME,
         email_verified: false,
       },
@@ -79,7 +80,7 @@ describe('OIDC account linking', () => {
 
     expect(id).not.toBe('admin-id')
     const created = await readUser(id)
-    expect(created?.username).toBe('attacker-subject')
+    expect(created?.username).toBe(ATTACKER_SUBJECT)
     expect(created?.role).toBe('viewer')
   })
 
@@ -132,5 +133,34 @@ describe('OIDC account linking', () => {
     const linked = await readUser('admin-id')
     expect(linked?.oidcIssuer).toBe(ISSUER)
     expect(linked?.oidcSubject).toBe('admin-subject')
+  })
+
+  it('never matches a local account on preferred_username', async () => {
+    vi.stubEnv('OIDC_ALLOW_EMAIL_LINKING', 'true')
+    vi.resetModules()
+    const { provisionUserFromUserInfo } = await import('@/services/auth')
+    await insertLocalUser('admin-id', ADMIN_USERNAME, 'admin')
+
+    const id = provisionUserFromUserInfo({
+      issuer: ISSUER,
+      info: { sub: ATTACKER_SUBJECT, preferred_username: ADMIN_USERNAME },
+    })
+
+    expect(id).not.toBe('admin-id')
+    expect((await readUser(id))?.username).toBe(ATTACKER_SUBJECT)
+  })
+
+  it('links only on a verified email, not on the subject', async () => {
+    vi.stubEnv('OIDC_ALLOW_EMAIL_LINKING', 'true')
+    vi.resetModules()
+    const { provisionUserFromUserInfo } = await import('@/services/auth')
+    await insertLocalUser('admin-id', ADMIN_USERNAME, 'admin')
+
+    expect(() =>
+      provisionUserFromUserInfo({
+        issuer: ISSUER,
+        info: { sub: ADMIN_USERNAME },
+      }),
+    ).toThrow(UNBOUND_SUBJECT_ERROR)
   })
 })

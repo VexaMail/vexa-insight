@@ -4,8 +4,10 @@ import type {
   RawReportPayload,
 } from '@/types/dmarc'
 
+import { assertDmarcReportLimits } from './assertDmarcReportLimits'
 import { assertSafeDmarcXml } from './assertSafeDmarcXml'
 import { feedbackRecordList } from './feedbackRecordList'
+import { MAX_DMARC_RECORDS } from './maxDmarcRecords'
 import { parser } from './parser'
 import { readReportMetadata } from './readReportMetadata'
 import { recordToEvent } from './recordToEvent'
@@ -13,7 +15,8 @@ import { str } from './str'
 
 /**
  * Parses DMARC aggregate report XML (RFC 7489) into ParseResult.
- * Uses safe XML parser; throws on invalid or missing required structure.
+ * Uses safe XML parser; throws on invalid or missing required structure and on
+ * values outside the limits of a plausible report.
  */
 export function parseDmarcXml(xmlBuffer: Buffer): ParseResult {
   const rawXml = xmlBuffer.toString('utf-8')
@@ -40,9 +43,15 @@ export function parseDmarcXml(xmlBuffer: Buffer): ParseResult {
     sourceEmail: email || null,
   }
 
-  const events: NormalizedEventPayload[] = feedbackRecordList(feedback).map(
-    (rec) => recordToEvent(rec, beginTs, endTs),
+  const records = feedbackRecordList(feedback)
+  if (records.length > MAX_DMARC_RECORDS) {
+    throw new Error('Invalid DMARC XML: too many records')
+  }
+  const events: NormalizedEventPayload[] = records.map((rec) =>
+    recordToEvent(rec, beginTs, endTs),
   )
 
-  return { rawReport, domain, events }
+  const report: ParseResult = { rawReport, domain, events }
+  assertDmarcReportLimits(report)
+  return report
 }

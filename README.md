@@ -607,9 +607,12 @@ migrations for schema changes).
   decrypts the mailbox credentials, and nothing recovers one from the other.
 - Admin API auth uses timing-safe comparison and refuses to authenticate when
   `SECRET_KEY` is unset or under 32 characters.
-- The token is not an all-access role. On permission-checked routes it grants
-  report reads/writes, settings reads and AI invocation only; user management,
-  the audit log and configuration writes require a signed-in admin session.
+- Treat the token as an administrator credential. User management and the audit
+  log require a signed-in admin session, but the admin configuration routes
+  accept the token: settings (mailbox credentials included), AI, reputation and
+  GeoIP settings, starting and aborting a poll, and applying an update. On
+  routes checked by permission it grants report reads/writes, settings reads and
+  AI invocation.
 - Login is rate-limited (5 attempts / minute / IP).
 - HTTP security headers (CSP, X-Frame-Options, HSTS, Referrer-Policy,
   Permissions-Policy) enabled by default.

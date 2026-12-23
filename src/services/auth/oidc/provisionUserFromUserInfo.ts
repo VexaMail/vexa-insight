@@ -9,9 +9,9 @@ import crypto from 'node:crypto'
  * DB id so the caller can establish a session.
  *
  * The identity is the (issuer, subject) pair, which is the only identifier the
- * provider guarantees to be stable and unique. Email is used for the display
- * username only, and only when the provider marks it verified: an unverified
- * claim is attacker-controlled at many IdPs.
+ * provider guarantees to be stable and unique. Email is used for the username
+ * only when the provider marks it verified: an unverified email, like
+ * `preferred_username`, is attacker-controlled at many IdPs.
  *
  * A login never adopts a pre-existing local account unless
  * OIDC_ALLOW_EMAIL_LINKING is on, because that account may be an
@@ -37,7 +37,7 @@ export function provisionUserFromUserInfo({
   if (bound) return bound.id
 
   const verifiedEmail = info.email_verified === true ? info.email : undefined
-  const username = verifiedEmail ?? info.preferred_username ?? info.sub
+  const username = verifiedEmail ?? info.sub
 
   const existing = db
     .select()
@@ -45,7 +45,7 @@ export function provisionUserFromUserInfo({
     .where(eq(users.username, username))
     .get()
   if (existing) {
-    if (!env.OIDC_ALLOW_EMAIL_LINKING) {
+    if (!env.OIDC_ALLOW_EMAIL_LINKING || !verifiedEmail) {
       throw new Error(
         `local account "${username}" exists and is not bound to this OIDC subject`,
       )
