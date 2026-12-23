@@ -11,6 +11,10 @@ vi.mock('@/services/job', () => ({
   getIngestActivity,
 }))
 
+const canSeeMailboxActivity = vi.fn()
+
+vi.mock('@/services/auth', () => ({ canSeeMailboxActivity }))
+
 vi.mock('@/services/processed-messages', () => ({ getProcessedMessages }))
 
 vi.mock('@/services/settings', () => ({
@@ -47,6 +51,7 @@ describe('getIngestPageData', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    canSeeMailboxActivity.mockResolvedValue(true)
     getPollStatus.mockResolvedValue(idleStatus)
     getJobRunHistory.mockResolvedValue([lastRun])
     getIngestActivity.mockResolvedValue([])
@@ -71,6 +76,36 @@ describe('getIngestPageData', () => {
     expect(getProcessedMessages).toHaveBeenCalledWith(50, 42)
     expect(data.isHistoricalJobContext).toBe(true)
     expect(data.selectedRun?.id).toBe(42)
+  })
+
+  it('hides subjects and errors from a caller restricted to some domains', async () => {
+    canSeeMailboxActivity.mockResolvedValue(false)
+    getJobRunHistory.mockResolvedValue([
+      { ...lastRun, errorSummary: 'secret error' },
+    ])
+    getPollStatus.mockResolvedValue({
+      ...idleStatus,
+      statusText: 'Starting account 1/1: secret.example.com',
+      progressItems: {
+        items: [
+          {
+            id: '1',
+            label: 'secret subject',
+            status: 'done',
+            steps: [{ label: 'secret step', status: 'done' }],
+          },
+        ],
+        total: 1,
+        page: 1,
+        pageSize: 50,
+      },
+    })
+    const { getIngestPageData } = await import('@/services/ingest')
+
+    const data = await getIngestPageData(42)
+
+    expect(data.pollStatus.progressItems.total).toBe(1)
+    expect(JSON.stringify(data)).not.toContain('secret')
   })
 
   it('carries the daily activity used by the ingestion chart', async () => {

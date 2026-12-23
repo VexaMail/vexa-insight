@@ -1,5 +1,4 @@
-export { clearInstallToken } from './clearInstallToken'
-export { completeInstall } from './completeInstall'
+export { completeInstallWithToken } from './completeInstallWithToken'
 export { getOrCreateInstallToken } from './getOrCreateInstallToken'
 export { isInstalled } from './isInstalled'
 export { isLoopbackRequest } from './isLoopbackRequest'

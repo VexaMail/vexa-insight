@@ -21,6 +21,7 @@ declare namespace NodeJS {
     NEXT_RUNTIME?: string
     SECRET_KEY?: string
     VEXA_ALLOWED_ORIGINS?: string
+    VEXA_IMAP_ALLOW_CLEARTEXT?: string
     VEXA_IMAP_DEBUG?: string
     VEXA_TRUSTED_PROXY_HOPS?: string
     VEXA_UPDATE_CHECK_ENABLED?: string

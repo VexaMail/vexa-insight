@@ -1,4 +1,5 @@
 import type { BaseInsight } from './BaseInsight'
+import { sanitizeInsights } from './sanitizeInsights'
 
 /**
  * Extracts an insight array from a parsed JSON value.
@@ -8,12 +9,12 @@ export function extractInsightsFromJson(parsed: unknown): BaseInsight[] | null {
   if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
     const obj = parsed as Record<string, unknown>
     if (Array.isArray(obj['insights'])) {
-      return obj['insights'] as BaseInsight[]
+      return sanitizeInsights(obj['insights'])
     }
     return []
   }
   if (Array.isArray(parsed)) {
-    return parsed as BaseInsight[]
+    return sanitizeInsights(parsed)
   }
   return null
 }

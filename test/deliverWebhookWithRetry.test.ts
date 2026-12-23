@@ -52,7 +52,7 @@ describe('deliverWebhookWithRetry', () => {
     safeFetch.mockResolvedValueOnce(answered(429))
     safeFetch.mockResolvedValue(failed('TIMEOUT'))
     const result = await deliverWebhookWithRetry(REQUEST, DELAYS, wait)
-    expect(result).toMatchObject({ error: 'TIMEOUT: timeout', attempts: 4 })
+    expect(result).toMatchObject({ error: 'TIMEOUT', attempts: 4 })
     expect(wait.mock.calls.map(([ms]) => ms)).toEqual(DELAYS)
   })
 

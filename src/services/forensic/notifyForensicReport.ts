@@ -1,10 +1,9 @@
-import { fireAndForgetDispatch } from '@/services/notifications'
+import { dispatchReportEvent } from '@/services/notifications'
 import type { ForensicReport } from '@/types/forensic'
 
 /** Dispatches `failure_report.received` for a newly stored failure report. */
 export function notifyForensicReport(report: ForensicReport): void {
-  fireAndForgetDispatch('failure_report.received', {
-    domain: report.reportedDomain,
+  dispatchReportEvent('failure_report.received', report.reportedDomain, {
     authFailure: report.authFailure,
     sourceIp: report.sourceIp,
     reportingMta: report.reportingMta,

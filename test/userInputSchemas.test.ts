@@ -43,4 +43,21 @@ describe('user input schemas', () => {
     expect(updated.success).toBe(false)
     expect(updated.error?.issues[0]?.message).toContain('at least one')
   })
+
+  it('refuses an unknown role and a short password', () => {
+    const user = { username: 'someone', password: 'hunter2hunter2' }
+    for (const role of ['root', 'toString']) {
+      expect(createUserInputSchema.safeParse({ ...user, role }).success).toBe(
+        false,
+      )
+      expect(updateUserInputSchema.safeParse({ role }).success).toBe(false)
+    }
+    expect(
+      createUserInputSchema.safeParse({ ...user, password: 'short' }).success,
+    ).toBe(false)
+    expect(updateUserInputSchema.safeParse({ password: 'short' }).success).toBe(
+      false,
+    )
+    expect(updateUserInputSchema.safeParse({ password: '' }).success).toBe(true)
+  })
 })

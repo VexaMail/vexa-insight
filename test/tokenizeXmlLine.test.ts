@@ -43,4 +43,10 @@ describe('tokenizeXmlLine', () => {
       { kind: 'text', value: 'plain text' },
     ])
   })
+
+  it('reads an unclosed comment to the end of the line, once', () => {
+    const line = '<!--'.repeat(100_000)
+
+    expect(tokenizeXmlLine(line)).toEqual([{ kind: 'comment', value: line }])
+  })
 })

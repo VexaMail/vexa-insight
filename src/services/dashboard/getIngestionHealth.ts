@@ -1,6 +1,7 @@
 import { RECENT_RUN_LIMIT } from '@/constants/dashboard'
 import { getConfig } from '@/services/config'
-import { getJobRunHistory, getPollStatusSafe } from '@/services/job'
+import { getVisibleJobRunHistory } from '@/services/ingest'
+import { getPollStatusSafe } from '@/services/job'
 import type { IngestionHealth } from '@/types/dashboard'
 import { buildIngestionHealth } from '@/utils/dashboard'
 import { hasConfiguredImapAccount } from '@/utils/imap'
@@ -16,7 +17,7 @@ export async function getIngestionHealth(
   // In sequence: both read the poll_status row and create it when missing,
   // so running them together races on a fresh database.
   const status = await getPollStatusSafe()
-  const runs = await getJobRunHistory(RECENT_RUN_LIMIT)
+  const runs = await getVisibleJobRunHistory(RECENT_RUN_LIMIT)
   const latestRun = runs[0] ?? null
   return buildIngestionHealth({
     intervalMinutes: config.ingestionIntervalMinutes,

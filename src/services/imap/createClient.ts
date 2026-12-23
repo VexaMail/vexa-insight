@@ -1,5 +1,5 @@
 import type { ImapAccountConfig } from '@/types/config'
-import { createImapLogger } from '@/utils/imap'
+import { createImapLogger, isImapCleartextAllowed } from '@/utils/imap'
 import { ImapFlow } from 'imapflow'
 
 /**
@@ -7,10 +7,12 @@ import { ImapFlow } from 'imapflow'
  */
 export function createClient(account: ImapAccountConfig): ImapFlow {
   const { server, port, username, password } = account
+  const secure = port === 993
   const client = new ImapFlow({
     host: server,
     port,
-    secure: port === 993,
+    secure,
+    ...(secure || isImapCleartextAllowed() ? {} : { doSTARTTLS: true }),
     auth: { user: username, pass: password },
     logger: createImapLogger(),
   })

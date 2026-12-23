@@ -1,5 +1,6 @@
 export { createWebhookEndpoint } from './createWebhookEndpoint'
 export { deleteWebhookEndpoint } from './deleteWebhookEndpoint'
+export { dispatchReportEvent } from './dispatchReportEvent'
 export { dispatchWebhookEvent } from './dispatchWebhookEvent'
 export { fireAndForgetDispatch } from './fireAndForgetDispatch'
 export { listWebhookEndpoints } from './listWebhookEndpoints'

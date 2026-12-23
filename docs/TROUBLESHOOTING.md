@@ -101,7 +101,9 @@ Checks, in order:
    password will work — Vexa currently supports app passwords.
 
 3. **TLS configuration.** Confirm port 993 + `secure: true`. Port 143 with
-   STARTTLS is also supported, but the host must publish a valid certificate.
+   STARTTLS is also supported, but the host must publish a valid certificate. A
+   server that does not offer STARTTLS is refused unless
+   `VEXA_IMAP_ALLOW_CLEARTEXT=true` is set.
 
 4. **Allowlist.** Some providers (notably ProtonMail, Fastmail) require
    explicitly enabling IMAP in the web account settings.

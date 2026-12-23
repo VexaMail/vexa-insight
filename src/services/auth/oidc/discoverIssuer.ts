@@ -1,6 +1,8 @@
 import type { OidcDiscovery } from '@/types/auth'
 import { oidcDiscoveryCache } from './oidcDiscoveryCache'
 import { OIDC_DISCOVERY_TTL_MS } from './oidcDiscoveryTtlMs'
+import { OIDC_TIMEOUT_MS } from './oidcTimeoutMs'
+import { readOidcJson } from './readOidcJson'
 
 /**
  * Fetches and caches the `.well-known/openid-configuration` document for
@@ -14,13 +16,16 @@ export async function discoverIssuer(issuer: string): Promise<OidcDiscovery> {
     return cached.doc
   }
   const url = `${normalized}/.well-known/openid-configuration`
-  const res = await fetch(url, { headers: { accept: 'application/json' } })
+  const res = await fetch(url, {
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(OIDC_TIMEOUT_MS),
+  })
   if (!res.ok) {
     throw new Error(
       `OIDC discovery failed: ${String(res.status)} ${res.statusText}`,
     )
   }
-  const doc = (await res.json()) as OidcDiscovery
+  const doc = (await readOidcJson(res)) as OidcDiscovery
   oidcDiscoveryCache.set(normalized, { fetchedAt: Date.now(), doc })
   return doc
 }

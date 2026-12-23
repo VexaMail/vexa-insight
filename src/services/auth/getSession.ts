@@ -1,6 +1,7 @@
 import { getDb, sessions, users } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { cookies } from 'next/headers'
+import { hashSessionId } from './hashSessionId'
 
 export async function getSession() {
   const db = getDb()
@@ -12,7 +13,7 @@ export async function getSession() {
     .select({ user: users, session: sessions })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
-    .where(eq(sessions.id, sessionId))
+    .where(eq(sessions.id, hashSessionId(sessionId)))
     .get()
 
   if (!result) {

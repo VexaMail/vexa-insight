@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
 
 vi.mock('@/services/auth', () => ({
+  canSeeMailboxActivity: vi.fn(async () => Promise.resolve(true)),
   getAllowedDomainIds: vi.fn(async () => Promise.resolve(null)),
   getAllowedDomainNames: vi.fn(async () => Promise.resolve(null)),
   getSession: vi.fn(async () => Promise.resolve(null)),

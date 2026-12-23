@@ -1,10 +1,8 @@
-import {
-  getIngestActivity,
-  getJobRunHistory,
-  getPollStatus,
-} from '@/services/job'
+import { getIngestActivity } from '@/services/job'
 import { getProcessedMessages } from '@/services/processed-messages'
 import { getSettingsForAdmin } from '@/services/settings'
+import { getVisibleJobRunHistory } from './getVisibleJobRunHistory'
+import { getVisiblePollStatus } from './getVisiblePollStatus'
 import { resolveHistoricalPollStatus } from './resolveHistoricalPollStatus'
 import { serializeProcessedEmails } from './serializeProcessedEmails'
 
@@ -16,8 +14,8 @@ import { serializeProcessedEmails } from './serializeProcessedEmails'
  */
 export async function getIngestPageData(jobId?: number) {
   const [pollStatus, jobRuns, activity, settings] = await Promise.all([
-    getPollStatus(),
-    getJobRunHistory(50),
+    getVisiblePollStatus(),
+    getVisibleJobRunHistory(50),
     getIngestActivity(30),
     Promise.resolve(getSettingsForAdmin()),
   ])

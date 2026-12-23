@@ -1,4 +1,5 @@
 import type { ReportAnalysisInput } from '../contracts'
+import { createIpLabeler } from '../formatters/createIpLabeler'
 import { formatPassRate } from '../formatters/formatPassRate'
 import { formatReportEventLines } from '../formatters/formatReportEventLines'
 import { formatUnixDay } from '../formatters/formatUnixDay'
@@ -15,7 +16,9 @@ export function buildReportAnalysisPrompt(input: ReportAnalysisInput): {
   systemPrompt: string
   userPrompt: string
 } {
-  const redactedXml = redactReportXml(truncateReportXml(input.rawXml))
+  const labelIp = createIpLabeler()
+  const eventLines = formatReportEventLines(input.events, labelIp)
+  const redactedXml = redactReportXml(truncateReportXml(input.rawXml), labelIp)
   const domainList =
     input.relatedDomains.length > 0
       ? input.relatedDomains.map((d) => d.domainName).join(', ')
@@ -40,7 +43,7 @@ AUTHENTICATION SUMMARY:
 - Dispositions: ${totals.dispositionSummary || 'none'}
 
 EVENT DETAILS (${String(input.events.length)} records):
-${formatReportEventLines(input.events)}
+${eventLines}
 
 REDACTED XML (for reference):
 ${redactedXml}`

@@ -1,5 +1,7 @@
 import { env } from '@/lib/env'
 import type { ExchangeCodeInput, OidcTokenResponse } from '@/types/auth'
+import { OIDC_TIMEOUT_MS } from './oidcTimeoutMs'
+import { readOidcJson } from './readOidcJson'
 
 /**
  * Exchanges an authorization code (plus the PKCE verifier) for tokens at
@@ -28,10 +30,12 @@ export async function exchangeCodeForTokens(
         Buffer.from(`${clientId}:${clientSecret}`).toString('base64'),
     },
     body,
+    signal: AbortSignal.timeout(OIDC_TIMEOUT_MS),
   })
   if (!res.ok) {
-    const text = await res.text()
-    throw new Error(`token exchange failed: ${String(res.status)} ${text}`)
+    throw new Error(
+      `token exchange failed: ${String(res.status)} ${res.statusText}`,
+    )
   }
-  return (await res.json()) as OidcTokenResponse
+  return (await readOidcJson(res)) as OidcTokenResponse
 }

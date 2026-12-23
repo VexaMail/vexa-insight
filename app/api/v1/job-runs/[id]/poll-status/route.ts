@@ -1,5 +1,5 @@
 import { withApiAuth } from '@/services/api'
-import { getPollStatus } from '@/services/job'
+import { getVisiblePollStatus } from '@/services/ingest'
 import { parseIdParam } from '@/utils/api'
 import {
   pageQuerySchema,
@@ -31,7 +31,7 @@ export const GET = withApiAuth(
       )
     }
 
-    const status = await getPollStatus(page, pageSize, jobRunId)
+    const status = await getVisiblePollStatus(page, pageSize, jobRunId)
 
     return NextResponse.json({ data: status })
   },

@@ -1,4 +1,5 @@
 export { canAccessDomainName } from './canAccessDomainName'
+export { canSeeMailboxActivity } from './canSeeMailboxActivity'
 export { createSession } from './createSession'
 export { getAllowedDomainIds } from './domainAccess'
 export { findUserByUsername } from './findUserByUsername'

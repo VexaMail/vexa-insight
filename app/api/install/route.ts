@@ -1,8 +1,7 @@
 import { SECRET_KEY_REQUIRED_MESSAGE } from '@/constants/install'
 import { runMigrations } from '@/lib/db'
 import {
-  clearInstallToken,
-  completeInstall,
+  completeInstallWithToken,
   getOrCreateInstallToken,
   isInstalled,
   isLoopbackRequest,
@@ -46,15 +45,17 @@ export async function POST(
   if (!ALLOW_REMOTE_INSTALL && !isLoopbackRequest(request)) {
     return installErrorResponse('FORBIDDEN', remoteInstallForbiddenMessage, 403)
   }
-  const expectedToken = getOrCreateInstallToken()
-  if (!expectedToken) {
-    return installErrorResponse('CONFLICT', 'Install already complete', 409)
-  }
   let body: unknown
   try {
     body = await request.json()
   } catch {
     return installErrorResponse('BAD_REQUEST', 'Invalid JSON', 400)
+  }
+  // Read after the body, with nothing awaited until it is cleared below, so two
+  // concurrent requests cannot both spend the token.
+  const expectedToken = getOrCreateInstallToken()
+  if (!expectedToken) {
+    return installErrorResponse('CONFLICT', 'Install already complete', 409)
   }
   const provided = providedInstallToken(request, body)
   if (!provided || !timingSafeStringEqual(provided, expectedToken)) {
@@ -65,7 +66,6 @@ export async function POST(
   if (!result.ok) {
     return installErrorResponse('BAD_REQUEST', result.message, 400)
   }
-  await completeInstall(result.payload, isPartial)
-  clearInstallToken()
+  await completeInstallWithToken(expectedToken, result.payload, isPartial)
   return NextResponse.json({ data: { redirect: '/settings' } })
 }
