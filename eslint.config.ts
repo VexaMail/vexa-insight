@@ -180,7 +180,8 @@ const config = defineConfig([
   },
 
   // Every path these files build comes from constants, `process.cwd()`, env,
-  // or drizzle's own migration journal - none is reachable from request
+  // the operator's command line (`createDatabaseSnapshot`), or drizzle's own
+  // migration journal - none is reachable from request
   // input. Audited one by one on 2026-08-28; listed by name so a new fs call
   // on a caller-supplied path elsewhere still reports.
   {
@@ -188,6 +189,7 @@ const config = defineConfig([
       'src/lib/db/applySqlFile.ts',
       'src/lib/db/runMigrations.ts',
       'src/services/ai/evals/writeEvalArtifact.ts',
+      'src/services/backup/createDatabaseSnapshot.ts',
       'src/services/geoip/ensureGeoipDataDir.ts',
       'src/services/updates/internals/isGitCheckout.ts',
       'src/services/updates/readSelfUpdateLog.ts',

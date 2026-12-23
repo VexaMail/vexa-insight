@@ -1,31 +1,21 @@
-import { childPartPrefix } from './childPartPrefix'
-import { getPartFilename } from './getPartFilename'
-import { isDmarcCandidateLeaf } from './isDmarcCandidateLeaf'
-import { isDownloadablePart } from './isDownloadablePart'
-import { isWalkableBodyPart } from './isWalkableBodyPart'
-import { leafPartId } from './leafPartId'
+import { collectCandidateParts } from './collectCandidateParts'
+import { MAX_ENCODED_PART_SIZE } from './maxEncodedPartSize'
+import { MAX_PARTS_PER_MESSAGE } from './maxPartsPerMessage'
 
 /**
- * Recursively walks the MIME tree and returns part IDs of leaf parts
- * that look like DMARC report candidates (by content-type and filename).
+ * Part IDs of the DMARC report candidates to download from one message. All
+ * its attachments are held at once, so together they share the size limit of
+ * one report; a part without a size counts as a full one.
  */
-export function getDmarcCandidatePartIds(
-  bodyStructure: unknown,
-  prefix = '',
-): string[] {
-  if (!isWalkableBodyPart(bodyStructure)) return []
-
-  const node = bodyStructure
-  const children = node.childNodes
-
-  if (children && children.length > 0) {
-    return children.flatMap((child, i) =>
-      getDmarcCandidatePartIds(child, childPartPrefix(prefix, i + 1)),
-    )
+export function getDmarcCandidatePartIds(bodyStructure: unknown): string[] {
+  const partIds: string[] = []
+  let budget = MAX_ENCODED_PART_SIZE
+  for (const { partId, size } of collectCandidateParts(bodyStructure)) {
+    const cost = size ?? MAX_ENCODED_PART_SIZE
+    if (cost > budget) continue
+    budget -= cost
+    partIds.push(partId)
+    if (partIds.length === MAX_PARTS_PER_MESSAGE) break
   }
-
-  if (!isDmarcCandidateLeaf(node.type, getPartFilename(node))) return []
-  if (!isDownloadablePart(node)) return []
-
-  return [leafPartId(node, prefix)]
+  return partIds
 }

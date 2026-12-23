@@ -1,4 +1,5 @@
 import { requireAdminAuth } from '@/services/api'
+import { recordSessionAuditEvent } from '@/services/auth'
 import {
   getGeoIpAdminSettings,
   setGeoIpMaxmindLicenseKey,
@@ -65,6 +66,12 @@ export async function POST(request: NextRequest) {
       { status: 404 },
     )
   }
+
+  await recordSessionAuditEvent({
+    action: 'settings.updated',
+    targetType: 'settings',
+    metadata: { fields: ['geoip.licenseKey'] },
+  })
 
   return NextResponse.json({ data: { success: true } })
 }

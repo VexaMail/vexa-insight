@@ -27,8 +27,9 @@ describe('recovery commands', () => {
   })
 
   beforeEach(async () => {
-    const { getDb, sessions, users } = await import('@/lib/db')
+    const { auditLog, getDb, sessions, users } = await import('@/lib/db')
     const db = getDb()
+    await db.delete(auditLog)
     await db.delete(sessions)
     await db.delete(users)
   })
@@ -42,6 +43,45 @@ describe('recovery commands', () => {
     await expect(createAdminAccount(USERNAME, PASSWORD)).rejects.toThrow(
       /already exists/,
     )
+  })
+
+  it('refuses a password shorter than the app allows', async () => {
+    const { createAdminAccount, resetAccountPassword } =
+      await import('@/services/recovery')
+
+    await expect(createAdminAccount(USERNAME, 'short')).rejects.toThrow(
+      /at least 8/,
+    )
+    await createAdminAccount(USERNAME, PASSWORD)
+    await expect(resetAccountPassword(USERNAME, 'short')).rejects.toThrow(
+      /at least 8/,
+    )
+  })
+
+  it('leaves an audit row for every account change', async () => {
+    const {
+      createAdminAccount,
+      deleteEveryUser,
+      promoteAccountToAdmin,
+      resetAccountPassword,
+    } = await import('@/services/recovery')
+    const { createUser } = await import('@/services/users')
+    const { auditLog, getDb } = await import('@/lib/db')
+    await createAdminAccount(USERNAME, PASSWORD)
+    await resetAccountPassword(USERNAME, 'An0therPass!45')
+    await createUser({ username: 'second@example.com', password: PASSWORD })
+    await promoteAccountToAdmin('second@example.com')
+    await deleteEveryUser()
+
+    const rows = await getDb().select().from(auditLog)
+    expect(rows.map((row) => row.action)).toEqual([
+      'user.created',
+      'auth.sessions.revoked',
+      'user.role.changed',
+      'user.deleted',
+      'user.deleted',
+    ])
+    for (const row of rows) expect(row.metadata).toContain('recovery-cli')
   })
 
   it('replaces the password and ends the account sessions', async () => {

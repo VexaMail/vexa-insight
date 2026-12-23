@@ -1,4 +1,5 @@
 import { auditLog, getDb, runMigrations, users } from '@/lib/db'
+import { eq } from 'drizzle-orm'
 import type { NextRequest } from 'next/server'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
@@ -8,8 +9,12 @@ const ADMIN = { id: 'admin-1', username: 'admin@example.com' }
 vi.mock('@/services/api', () => ({
   withApiAuth: (handler: unknown) => handler,
 }))
+// Like the real one: no session once the account behind it is gone.
 vi.mock('@/services/auth/getSession', () => ({
-  getSession: async () => Promise.resolve({ user: ADMIN }),
+  getSession: async () => {
+    const row = getDb().select().from(users).where(eq(users.id, ADMIN.id)).get()
+    return Promise.resolve(row ? { user: ADMIN } : null)
+  },
 }))
 vi.mock('@/services/auth/requirePermission', () => ({
   requirePermission: async () => Promise.resolve(null),
@@ -83,7 +88,11 @@ describe('users routes', () => {
         action: 'user.updated',
         metadata: { fields: ['allowedDomains'] },
       },
-      { ...row, action: 'user.deleted', metadata: null },
+      {
+        ...row,
+        action: 'user.deleted',
+        metadata: { username: NEW_USER.username },
+      },
     ])
   })
 
@@ -98,6 +107,27 @@ describe('users routes', () => {
         error: { code: 'BAD_REQUEST', message: 'Username already exists' },
       })
     }
+  })
+
+  it('keeps the actor when an admin deletes their own account', async () => {
+    getDb()
+      .insert(users)
+      .values({
+        id: 'admin-2',
+        username: 'second@example.com',
+        passwordHash: 'x',
+        role: 'admin',
+      })
+      .run()
+    await DELETE(request(), context(ADMIN.id))
+    expect(auditRows()).toEqual([
+      {
+        action: 'user.deleted',
+        actorId: ADMIN.id,
+        targetId: ADMIN.id,
+        metadata: { username: ADMIN.username },
+      },
+    ])
   })
 
   it('refuses to delete the last admin and leaves no audit row', async () => {

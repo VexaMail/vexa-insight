@@ -1,6 +1,6 @@
 import { deleteAlertRule, updateAlertRule } from '@/services/alerts'
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import type { IdRouteParams } from '@/types/api'
 import { parseIdParam } from '@/utils/api'
 import { alertRuleUpdateSchema } from '@/validators/alerts'
@@ -30,12 +30,19 @@ export const PATCH = withApiAuth(
       )
     }
     const updated = await updateAlertRule(id, parsed.data)
-    return updated
-      ? NextResponse.json({ data: { id } })
-      : NextResponse.json(
-          { error: { code: 'NOT_FOUND', message: 'Alert rule not found' } },
-          { status: 404 },
-        )
+    if (!updated) {
+      return NextResponse.json(
+        { error: { code: 'NOT_FOUND', message: 'Alert rule not found' } },
+        { status: 404 },
+      )
+    }
+    await recordSessionAuditEvent({
+      action: 'alert_rule.updated',
+      targetType: 'alert_rule',
+      targetId: String(id),
+      metadata: { fields: Object.keys(parsed.data) },
+    })
+    return NextResponse.json({ data: { id } })
   },
 )
 
@@ -53,6 +60,11 @@ export const DELETE = withApiAuth(
         { status: 404 },
       )
     }
+    await recordSessionAuditEvent({
+      action: 'alert_rule.deleted',
+      targetType: 'alert_rule',
+      targetId: String(id),
+    })
     return NextResponse.json({ data: { id } })
   },
 )

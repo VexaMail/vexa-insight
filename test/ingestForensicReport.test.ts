@@ -1,5 +1,5 @@
 import type * as ForensicConstants from '@/constants/forensic'
-import { forensicReports, getDb, runMigrations } from '@/lib/db'
+import { domains, forensicReports, getDb, runMigrations } from '@/lib/db'
 import {
   getForensicReportsForDomain,
   ingestForensicReport,
@@ -11,21 +11,27 @@ import { setupTestDb } from './setup/setupTestDb'
 vi.mock('@/constants/forensic', async (importOriginal) => ({
   ...(await importOriginal<typeof ForensicConstants>()),
   FORENSIC_DAILY_CAP_PER_DOMAIN: 2,
+  FORENSIC_INTAKE_CAP_PER_DOMAIN: 4,
 }))
 
+const DOMAIN = 'example.com'
 const DAY = Date.parse('2026-09-11T00:00:00Z') / 1000
 
-function report(id: string, arrivalDate = DAY + 3600): ForensicReport {
+function report(
+  id: string,
+  arrivalDate = DAY + 3600,
+  reportedDomain = DOMAIN,
+): ForensicReport {
   return {
-    reportedDomain: 'example.com',
+    reportedDomain,
     feedbackType: 'auth-failure',
     authFailure: 'dmarc',
     sourceIp: '192.0.2.10',
     reportingMta: 'receiver.example',
     arrivalDate,
-    headerFromDomain: 'example.com',
+    headerFromDomain: DOMAIN,
     envelopeFromDomain: 'lists.example.net',
-    dkimDomain: 'example.com',
+    dkimDomain: DOMAIN,
     dkimSelector: 'default',
     spfResult: null,
     dkimResult: null,
@@ -40,6 +46,11 @@ describe('ingestForensicReport', () => {
   beforeAll(() => {
     setupTestDb()
     runMigrations()
+    const now = new Date()
+    getDb()
+      .insert(domains)
+      .values({ name: DOMAIN, createdAt: now, updatedAt: now })
+      .run()
   })
 
   beforeEach(() => {
@@ -67,6 +78,33 @@ describe('ingestForensicReport', () => {
       true,
     )
   })
+
+  it('shares the cap between a domain and its subdomains', () => {
+    ingestForensicReport(report('<1@r>', DAY, 'a.example.com'))
+    ingestForensicReport(report('<2@r>', DAY, 'b.example.com'))
+    expect(
+      ingestForensicReport(report('<3@r>', DAY, 'c.example.com')),
+    ).toMatchObject({ reason: 'daily_cap' })
+  })
+
+  it('bounds what arrives in one day whatever date it claims', () => {
+    const results = [0, 1, 2, 3, 4].map(
+      (n) =>
+        ingestForensicReport(report(`<${String(n)}@r>`, DAY + n * 90_000))
+          .ingested,
+    )
+    expect(results).toEqual([true, true, true, true, false])
+  })
+
+  it.each(['example.net', 'notexample.com', `${'a.'.repeat(200)}example.com`])(
+    'drops a report about %s, which is not monitored',
+    (domain) => {
+      expect(ingestForensicReport(report('<1@r>', DAY, domain))).toEqual({
+        ingested: false,
+        reason: 'unknown_domain',
+      })
+    },
+  )
 
   it('lists a domain newest first without the report mail id', () => {
     ingestForensicReport(report('<1@r>', DAY + 10))

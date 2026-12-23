@@ -1,6 +1,7 @@
 import { getDb, users } from '@/lib/db'
 import { findUserByUsername } from '@/services/auth'
 import { eq } from 'drizzle-orm'
+import { recordRecoveryEvent } from './recordRecoveryEvent'
 
 /**
  * Raises an existing account to the admin role. Already-admin accounts are
@@ -19,6 +20,12 @@ export async function promoteAccountToAdmin(username: string): Promise<string> {
       .update(users)
       .set({ role: 'admin', updatedAt: new Date() })
       .where(eq(users.id, user.id))
+    await recordRecoveryEvent({
+      action: 'user.role.changed',
+      targetType: 'user',
+      targetId: user.id,
+      metadata: { from: user.role, to: 'admin' },
+    })
   }
   return user.id
 }

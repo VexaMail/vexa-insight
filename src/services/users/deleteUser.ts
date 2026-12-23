@@ -2,6 +2,7 @@ import { getDb, users } from '@/lib/db'
 import { and, count, eq, ne } from 'drizzle-orm'
 import { UserRuleError } from './UserRuleError'
 
+/** Deletes an account and returns its username for the audit entry. */
 export function deleteUser(id: string) {
   const db = getDb()
 
@@ -22,5 +23,5 @@ export function deleteUser(id: string) {
   }
 
   db.delete(users).where(eq(users.id, id)).run()
-  return { success: true }
+  return { username: currentUser.username }
 }

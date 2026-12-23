@@ -57,4 +57,14 @@ describe('database snapshot', () => {
     expect(await countUsers(`${dbPath}.snapshot`)).toBe(1)
     expect(await countUsers(`${dbPath}.copy`)).toBe(0)
   })
+
+  it('is readable by its owner only and never overwrites a file', async () => {
+    const { createDatabaseSnapshot } = await import('@/services/backup')
+    const destination = createDatabaseSnapshot(`${dbPath}.snapshot`)
+
+    expect(fs.statSync(destination).mode & 0o777).toBe(0o600)
+    const size = fs.statSync(destination).size
+    expect(() => createDatabaseSnapshot(destination)).toThrow(/EEXIST/)
+    expect(fs.statSync(destination).size).toBe(size)
+  })
 })

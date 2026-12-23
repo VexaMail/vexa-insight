@@ -1,5 +1,5 @@
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import {
   deleteWebhookEndpoint,
   dispatchWebhookEvent,
@@ -45,6 +45,12 @@ export const PATCH = withApiAuth(
       )
     }
     updateWebhookEndpoint(numericId, parsed.data)
+    await recordSessionAuditEvent({
+      action: 'webhook.updated',
+      targetType: 'webhook',
+      targetId: String(numericId),
+      metadata: { fields: Object.keys(parsed.data) },
+    })
     return NextResponse.json({ data: { id: numericId, updated: true } })
   },
 )
@@ -65,6 +71,11 @@ export const DELETE = withApiAuth(
       )
     }
     deleteWebhookEndpoint(numericId)
+    await recordSessionAuditEvent({
+      action: 'webhook.deleted',
+      targetType: 'webhook',
+      targetId: String(numericId),
+    })
     return NextResponse.json({ data: { id: numericId, deleted: true } })
   },
 )

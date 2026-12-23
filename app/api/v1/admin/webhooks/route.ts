@@ -1,5 +1,5 @@
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import {
   createWebhookEndpoint,
   listWebhookEndpoints,
@@ -44,6 +44,12 @@ export const POST = withApiAuth(
       )
     }
     const inserted = createWebhookEndpoint(parsed.data)
+    await recordSessionAuditEvent({
+      action: 'webhook.created',
+      targetType: 'webhook',
+      targetId: String(inserted.id),
+      metadata: { name: inserted.name },
+    })
     return NextResponse.json(
       {
         data: {

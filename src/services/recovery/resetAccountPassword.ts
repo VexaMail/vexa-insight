@@ -5,6 +5,8 @@ import {
   revokeUserSessions,
 } from '@/services/auth'
 import { eq } from 'drizzle-orm'
+import { assertPasswordLength } from './assertPasswordLength'
+import { recordRecoveryEvent } from './recordRecoveryEvent'
 
 /**
  * Replaces an account's password from the CLI and ends its sessions, because a
@@ -18,6 +20,7 @@ export async function resetAccountPassword(
   username: string,
   password: string,
 ): Promise<string> {
+  assertPasswordLength(password)
   const user = findUserByUsername(username)
   if (!user) {
     throw new Error(`User "${username}" not found.`)
@@ -26,6 +29,12 @@ export async function resetAccountPassword(
     .update(users)
     .set({ passwordHash: hashPassword(password), updatedAt: new Date() })
     .where(eq(users.id, user.id))
-  await revokeUserSessions(user.id)
+  const revoked = await revokeUserSessions(user.id)
+  await recordRecoveryEvent({
+    action: 'auth.sessions.revoked',
+    targetType: 'user',
+    targetId: user.id,
+    metadata: { reason: 'password_change', revoked },
+  })
   return user.id
 }

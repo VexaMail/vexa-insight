@@ -30,9 +30,15 @@ needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
   errors in the ingestion status.
 - The same users no longer see the SNDS reputation panel, and can refresh the
   hostname only of addresses that sent mail for their domains.
-- **The audit log records** account creation, edits, role changes and deletion,
-  and settings changes.
-- Mail attachments over the size limit are skipped before they are downloaded.
+- **The audit log records** sign-outs, account creation, edits, role changes and
+  deletion, settings, webhook and alert rule changes, and the recovery commands.
+- Mail attachments over the size limit are skipped before they are downloaded,
+  and the attachments of one message share that limit.
+- **Failure reports are kept only for monitored domains** and their subdomains,
+  at most 5,000 per domain and day whatever date they claim.
+- Database snapshots are readable by their owner only.
+- The recovery commands apply the 8 character minimum for passwords, and live
+  DNS checks are limited to 60 per minute and user.
 - User, GeoIP and hostname endpoints no longer return internal error text.
 - Values, periods and message counts in DMARC reports are bounded, and so is the
   size of a fetched MTA-STS policy.

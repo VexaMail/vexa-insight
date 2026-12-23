@@ -1,4 +1,5 @@
 import { requireAdminAuth } from '@/services/api'
+import { recordSessionAuditEvent } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import {
   completeSndsAuthorization,
@@ -48,6 +49,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       { status: 400 },
     )
   }
+  await recordSessionAuditEvent({
+    action: 'settings.updated',
+    targetType: 'settings',
+    metadata: { fields: ['snds.connection'] },
+  })
   const sync = await syncSnds(secretKey)
   return NextResponse.json({
     data: { connection: getSndsConnectionPublic(), sync },

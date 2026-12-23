@@ -1,6 +1,6 @@
 import { createAlertRule, listAlertRules } from '@/services/alerts'
 import { withApiAuth } from '@/services/api'
-import { requirePermission } from '@/services/auth'
+import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import { alertRuleInputSchema } from '@/validators/alerts'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -31,6 +31,11 @@ export const POST = withApiAuth(
       )
     }
     const id = await createAlertRule(parsed.data)
+    await recordSessionAuditEvent({
+      action: 'alert_rule.created',
+      targetType: 'alert_rule',
+      targetId: String(id),
+    })
     return NextResponse.json({ data: { id } }, { status: 201 })
   },
 )

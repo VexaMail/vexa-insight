@@ -1,5 +1,6 @@
 import { updateAiSettings } from '@/services/ai'
 import { requireAdminAuth } from '@/services/api'
+import { recordSessionAuditEvent } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { getAiSettingsPublic } from '@/services/settings'
 import { aiSettingsUpdateSchema } from '@/validators/ai'
@@ -54,6 +55,11 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
     getConfig().secretKey,
     parsed.data.model,
   )
+  await recordSessionAuditEvent({
+    action: 'settings.updated',
+    targetType: 'settings',
+    metadata: { fields: Object.keys(parsed.data).map((key) => `ai.${key}`) },
+  })
 
   const data = getAiSettingsPublic()
   return NextResponse.json({ data })

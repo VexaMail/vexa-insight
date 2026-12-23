@@ -1,6 +1,7 @@
 import { createAdminAccount } from './createAdminAccount'
 import { deleteEveryUser } from './deleteEveryUser'
 import { promoteAccountToAdmin } from './promoteAccountToAdmin'
+import { recordRecoveryEvent } from './recordRecoveryEvent'
 import { requireRecoveryArgs } from './requireRecoveryArgs'
 import { resetAccountPassword } from './resetAccountPassword'
 import { rotateEncryptionKey } from './rotateEncryptionKey'
@@ -37,10 +38,15 @@ export const recoveryCommands: Record<
   'rotate-key': async (args) => {
     const [newKey] = requireRecoveryArgs(args, 1) as [string]
     const moved = rotateEncryptionKey(newKey)
-    return Promise.resolve(
+    await recordRecoveryEvent({
+      action: 'secret_key.rotated',
+      targetType: 'settings',
+      metadata: { moved },
+    })
+    return (
       `${String(moved)} stored secret(s) re-encrypted. Set SECRET_KEY to the ` +
-        'new value in the environment before starting the instance again; ' +
-        'until then the credentials cannot be read.',
+      'new value in the environment before starting the instance again; ' +
+      'until then the credentials cannot be read.'
     )
   },
   'hard-reset': async (args) => {

@@ -1,5 +1,6 @@
 import { withApiAuth } from '@/services/api'
-import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
+import { recordAuditEvent } from '@/services/audit'
+import { getSessionActor, requirePermission } from '@/services/auth'
 import { deleteUser, updateUser } from '@/services/users'
 import { updateUserInputSchema } from '@/validators/users'
 import type { NextRequest } from 'next/server'
@@ -59,11 +60,16 @@ export const DELETE = withApiAuth(
     const { id } = await context.params
 
     try {
-      deleteUser(id)
-      await recordSessionAuditEvent({
+      // Read the actor first: deleting one's own account ends the session.
+      const actor = await getSessionActor()
+      const { username } = deleteUser(id)
+      await recordAuditEvent({
         action: 'user.deleted',
+        actorId: actor?.id ?? null,
+        actorEmail: actor?.name ?? null,
         targetType: 'user',
         targetId: id,
+        metadata: { username },
       })
       return NextResponse.json({ data: { success: true } })
     } catch (err: unknown) {

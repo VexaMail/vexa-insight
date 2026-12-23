@@ -1,4 +1,5 @@
 import { getDb, sessions, users } from '@/lib/db'
+import { recordRecoveryEvent } from './recordRecoveryEvent'
 
 /**
  * Deletes every user and every session, which unlocks `/install` so a fresh
@@ -10,8 +11,18 @@ import { getDb, sessions, users } from '@/lib/db'
  */
 export async function deleteEveryUser(): Promise<number> {
   const db = getDb()
-  const existing = await db.select({ id: users.id }).from(users)
+  const existing = await db
+    .select({ id: users.id, username: users.username })
+    .from(users)
   await db.delete(sessions)
   await db.delete(users)
+  for (const { id, username } of existing) {
+    await recordRecoveryEvent({
+      action: 'user.deleted',
+      targetType: 'user',
+      targetId: id,
+      metadata: { username },
+    })
+  }
   return existing.length
 }

@@ -1,4 +1,5 @@
-import { withApiAuth } from '@/services/api'
+import { DNS_REFRESH_RATE_LIMIT } from '@/constants/diagnostics'
+import { rejectWhenRateLimited, withApiAuth } from '@/services/api'
 import { requirePermission } from '@/services/auth'
 import { recordDnsSnapshot } from '@/services/dns-history'
 import { getDomainSummary } from '@/services/reports'
@@ -10,12 +11,18 @@ import { NextResponse } from 'next/server'
 /** Looks the records up now and stores what changed since the last check. */
 export const POST = withApiAuth(
   async (
-    _request: NextRequest,
+    request: NextRequest,
     context: DomainIdRouteParams,
   ): Promise<NextResponse> => {
     // A lookup that only records what DNS already says, like a hostname refresh.
     const denied = await requirePermission('reports:read')
     if (denied) return denied
+    const limited = await rejectWhenRateLimited(
+      request,
+      'dns-check',
+      DNS_REFRESH_RATE_LIMIT,
+    )
+    if (limited) return limited
     const { domainId: segment } = await context.params
     const domainId = parseIdParam(segment)
 

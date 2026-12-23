@@ -3,7 +3,11 @@ import type {
   ProcessUnprocessedUidsInput,
 } from '@/types/imap'
 import { findArfPartIds } from '@/utils/forensic'
-import { getDmarcCandidatePartIds, MAX_ENCODED_PART_SIZE } from '@/utils/imap'
+import {
+  getDmarcCandidatePartIds,
+  MAX_ENCODED_PART_SIZE,
+  MAX_PARTS_PER_MESSAGE,
+} from '@/utils/imap'
 import { describe, expect, it, vi } from 'vitest'
 
 const processOneMessageUid =
@@ -20,18 +24,41 @@ const zipPart = (partId: string, size?: number) => ({
   ...(size === undefined ? {} : { size }),
 })
 
+const candidates = (...childNodes: ReturnType<typeof zipPart>[]) =>
+  getDmarcCandidatePartIds({
+    type: 'multipart/mixed',
+    partId: null,
+    childNodes,
+  })
+
 describe('mail parts over the size cap are never downloaded', () => {
   it('skips an oversized report attachment and keeps its siblings', () => {
-    const structure = {
-      type: 'multipart/mixed',
-      partId: null,
-      childNodes: [
+    expect(
+      candidates(
         zipPart('1', MAX_ENCODED_PART_SIZE + 1),
         zipPart('2', MAX_ENCODED_PART_SIZE),
-        zipPart('3'),
-      ],
-    }
-    expect(getDmarcCandidatePartIds(structure)).toEqual(['2', '3'])
+      ),
+    ).toEqual(['2'])
+    expect(candidates(zipPart('1'))).toEqual(['1'])
+  })
+
+  it('shares one size budget between the attachments of a message', () => {
+    const half = Math.ceil(MAX_ENCODED_PART_SIZE / 2)
+    expect(
+      candidates(
+        zipPart('1', half),
+        zipPart('2', half + 1),
+        zipPart('3', 100),
+        zipPart('4'),
+      ),
+    ).toEqual(['1', '3'])
+  })
+
+  it('stops at the part limit of a message', () => {
+    const parts = Array.from({ length: MAX_PARTS_PER_MESSAGE + 5 }, (_, i) =>
+      zipPart(String(i + 1), 10),
+    )
+    expect(candidates(...parts)).toHaveLength(MAX_PARTS_PER_MESSAGE)
   })
 
   it('skips oversized failure report parts', () => {
