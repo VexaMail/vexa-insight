@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_UNCOMPRESSED_SIZE } from '../src/utils/dmarc/constants'
 import { extractXmlFromBuffer } from '../src/utils/dmarc/extractXmlFromBuffer'
 import { parseDmarcXml } from '../src/utils/dmarc/parseDmarcXml'
+import { parseDmarcAttachmentsFromParts } from '../src/utils/imap/parseDmarcAttachmentsFromParts'
 
 function reportXml({
   count = '1',
@@ -25,6 +26,10 @@ const FUTURE_PERIOD = {
   begin: String(NEXT_WEEK - 86_400),
   end: String(NEXT_WEEK),
 }
+
+const OVERSIZED_GZIP = gzipSync(
+  Buffer.alloc(MAX_UNCOMPRESSED_SIZE + 1024, 0x41),
+)
 
 describe('DMARC parser hardening', () => {
   it('accepts a plausible report', () => {
@@ -58,9 +63,27 @@ describe('DMARC parser hardening', () => {
   })
 
   it('caps gunzip output size', async () => {
-    const oversized = Buffer.alloc(MAX_UNCOMPRESSED_SIZE + 1024, 0x41)
-    const gzipped = gzipSync(oversized)
-    const out = await extractXmlFromBuffer(gzipped, 'big.xml.gz')
+    const out = await extractXmlFromBuffer(OVERSIZED_GZIP, 'big.xml.gz')
     expect(out).toBeNull()
+  })
+
+  it('takes each extracted file off the budget', async () => {
+    const xml = reportXml()
+    const budget = { remaining: xml.length * 2 - 1 }
+    const gzipped = gzipSync(xml)
+    expect(await extractXmlFromBuffer(gzipped, 'a.xml.gz', budget)).toEqual(xml)
+    expect(await extractXmlFromBuffer(gzipped, 'b.xml.gz', budget)).toBeNull()
+    expect(budget.remaining).toBe(0)
+  })
+
+  it('shares one budget between the parts of a message', async () => {
+    const meta = { filename: 'r.xml.gz' }
+    const report = { content: gzipSync(reportXml()), meta }
+    const parsed = await parseDmarcAttachmentsFromParts(
+      { 1: report, 2: { content: OVERSIZED_GZIP, meta }, 3: report },
+      ['1', '2', '3'],
+      null,
+    )
+    expect(parsed).toHaveLength(1)
   })
 })

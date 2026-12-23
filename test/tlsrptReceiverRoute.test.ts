@@ -21,6 +21,8 @@ const REPORT = readFileSync(
   path.join(__dirname, 'fixtures', 'tlsrpt', 'sts-with-failures.json'),
 )
 
+const TLSRPT_JSON = 'application/tlsrpt+json'
+
 async function post(
   body: Buffer,
   contentType: string,
@@ -59,7 +61,7 @@ describe('POST /api/v1/tlsrpt', () => {
   })
 
   it('refuses a report about a domain nobody monitors here', async () => {
-    const res = await post(REPORT, 'application/tlsrpt+json')
+    const res = await post(REPORT, TLSRPT_JSON)
     expect(res.status).toBe(403)
     expect(getDb().select().from(tlsReports).all()).toHaveLength(0)
   })
@@ -79,6 +81,31 @@ describe('POST /api/v1/tlsrpt', () => {
     expect((await post(gz, 'application/tlsrpt+gzip')).status).toBe(400)
   })
 
+  it('stops reading a chunked body at the size limit', async () => {
+    let sent = 0
+    let cancelled = false
+    const chunk = new Uint8Array(64 * 1024)
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        sent += chunk.length
+        controller.enqueue(chunk)
+        if (sent > MAX_TLS_REPORT_SIZE * 4) controller.close()
+      },
+      cancel() {
+        cancelled = true
+      },
+    })
+    const request = new Request('https://vexa.example.com/api/v1/tlsrpt', {
+      method: 'POST',
+      headers: { 'content-type': TLSRPT_JSON },
+      body,
+      duplex: 'half',
+    } as RequestInit) as unknown as NextRequest
+    expect((await POST(request)).status).toBe(413)
+    expect(cancelled).toBe(true)
+    expect(sent).toBeLessThan(MAX_TLS_REPORT_SIZE * 2)
+  })
+
   it('refuses a report with too many failure details', async () => {
     const report = JSON.parse(REPORT.toString()) as {
       policies: Record<string, unknown>[]
@@ -91,7 +118,7 @@ describe('POST /api/v1/tlsrpt', () => {
       ),
     }))
     const body = Buffer.from(JSON.stringify(report))
-    expect((await post(body, 'application/tlsrpt+json')).status).toBe(400)
+    expect((await post(body, TLSRPT_JSON)).status).toBe(400)
   })
 
   it('counts one client once however many API keys it claims', async () => {
@@ -106,7 +133,7 @@ describe('POST /api/v1/tlsrpt', () => {
   })
 
   it('answers 400 to a body that does not parse', async () => {
-    const res = await post(Buffer.from('{"nope":1}'), 'application/tlsrpt+json')
+    const res = await post(Buffer.from('{"nope":1}'), TLSRPT_JSON)
     expect(res.status).toBe(400)
   })
 })

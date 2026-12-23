@@ -29,5 +29,14 @@ export async function lockFolderWithReconnect(
   const reconnected = createClient(account)
   await reconnected.connect()
 
-  return { client: reconnected, lock: await reconnected.getMailboxLock(folder) }
+  try {
+    return {
+      client: reconnected,
+      lock: await reconnected.getMailboxLock(folder),
+    }
+  } catch (err) {
+    // The caller never sees this client, so nobody else would close it.
+    reconnected.close()
+    throw err
+  }
 }

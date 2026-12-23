@@ -1,4 +1,4 @@
-import type { ParseResult } from '@/types/dmarc'
+import type { InflateBudget, ParseResult } from '@/types/dmarc'
 import { validateDmarcSignature } from '../../validators/dmarc/validateDmarcSignature'
 import { MAX_UNCOMPRESSED_SIZE } from './constants'
 import { extractXmlFromBuffer } from './extractXmlFromBuffer'
@@ -12,12 +12,13 @@ import { parseDmarcXml } from './parseDmarcXml'
 export async function parseDmarcFileToResult(
   buffer: Buffer,
   filename: string,
+  budget?: InflateBudget,
 ): Promise<ParseResult | null> {
   try {
     if (buffer.length > MAX_FILE_SIZE) {
       return null
     }
-    const xmlBuffer = await extractXmlFromBuffer(buffer, filename)
+    const xmlBuffer = await extractXmlFromBuffer(buffer, filename, budget)
     if (!xmlBuffer) {
       return null
     }

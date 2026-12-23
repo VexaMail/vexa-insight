@@ -3,6 +3,7 @@ import { processZipEntry } from './processZipEntry'
 
 export async function extractXmlFromZipImpl(
   fileContent: Buffer,
+  maxUncompressedSize: number,
 ): Promise<Buffer | null> {
   let xmlBuffer: Buffer | null = null
   const entries: { uncompressedSize: number }[] = []
@@ -27,6 +28,7 @@ export async function extractXmlFromZipImpl(
         zipFile,
         entry,
         entries,
+        maxUncompressedSize,
         currentXmlBuffer: xmlBuffer,
         setXmlBuffer: (buf) => {
           xmlBuffer = buf

@@ -33,7 +33,9 @@ needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
 - **The audit log records** sign-outs, account creation, edits, role changes and
   deletion, settings, webhook and alert rule changes, and the recovery commands.
 - Mail attachments over the size limit are skipped before they are downloaded,
-  and the attachments of one message share that limit.
+  and the attachments of one message share that limit, before and after they are
+  decompressed.
+- `POST /api/v1/tlsrpt` stops reading at 1 MB when a request declares no length.
 - **Failure reports are kept only for monitored domains** and their subdomains,
   at most 5,000 per domain and day whatever date they claim.
 - Database snapshots are readable by their owner only.

@@ -18,6 +18,7 @@ describe('processZipEntry', () => {
         uncompressedSize: MAX_UNCOMPRESSED_SIZE + over,
       } as yauzl.Entry,
       entries: earlier.map((uncompressedSize) => ({ uncompressedSize })),
+      maxUncompressedSize: MAX_UNCOMPRESSED_SIZE,
       currentXmlBuffer: null,
       setXmlBuffer: vi.fn(),
       readNext: vi.fn(),

@@ -5,6 +5,7 @@ export type ProcessZipEntryInput = {
   zipFile: yauzl.ZipFile
   entry: yauzl.Entry
   entries: { uncompressedSize: number }[]
+  maxUncompressedSize: number
   currentXmlBuffer: Buffer | null
   setXmlBuffer: (buffer: Buffer) => void
   readNext: () => void

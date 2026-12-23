@@ -8,6 +8,7 @@ export function processZipEntry({
   zipFile,
   entry,
   entries,
+  maxUncompressedSize,
   currentXmlBuffer,
   setXmlBuffer,
   readNext,
@@ -18,7 +19,7 @@ export function processZipEntry({
   // Checked before inflating, over every entry so far: a stream that fails
   // moves on to the next entry, so a per-entry limit would not bound the work.
   // yauzl fails a stream that yields more bytes than its entry declares.
-  const limitError = findZipLimitError(entries)
+  const limitError = findZipLimitError(entries, maxUncompressedSize)
   if (limitError) {
     reject(limitError)
     return
