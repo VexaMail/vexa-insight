@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-3dbaf9fb-96d6-4469-a978-b6f14f82f7cf",
   "title": "A repeated include is labelled a cycle and its nested lookups are not counted",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/buildSpfTreeNode.ts:21`.",
     "",

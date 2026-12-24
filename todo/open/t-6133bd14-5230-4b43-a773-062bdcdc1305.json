@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-6133bd14-5230-4b43-a773-062bdcdc1305",
   "title": "SPF evaluation can return pass for a record with a macro or domain-spec syntax error that receivers reject",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/spfEvaluation/parseSpfRecord.ts:15`.",
     "",

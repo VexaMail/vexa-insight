@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-1b9cce03-4718-450f-adc3-ce7048b70d6b",
   "title": "SPF lookup planner keeps the previous record's result after the form changes",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/diagnostics/generator/SpfGenerator.tsx:38`.",
     "",

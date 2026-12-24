@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-92d43d04-c855-463d-9d58-a5d2525c4a1e",
   "title": "Edits made while settings are saving are discarded",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/hooks/settings/useSettingsConfig.ts:38`.",
     "",

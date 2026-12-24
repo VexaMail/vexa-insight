@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a2cc69ed-7c26-4bdb-8bd8-48b8966d72f8",
   "title": "A new mailbox row remounts on every keystroke in Server or Username",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/ImapAccountsSection.tsx:43`.",
     "",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-41c9a1f2-b724-4fa7-9347-e70d20baaaf5",
   "title": "Number fields replace 0 or an emptied value with a default while typing",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/IpHostnameNumberField.tsx:34`.",
     "",

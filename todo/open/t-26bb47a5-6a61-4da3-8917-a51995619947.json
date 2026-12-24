@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-26bb47a5-6a61-4da3-8917-a51995619947",
   "title": "SPF is shown as valid for records that receivers reject",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/deriveSpfSummary.ts:12`.",
     "",

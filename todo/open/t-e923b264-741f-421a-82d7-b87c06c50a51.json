@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-e923b264-741f-421a-82d7-b87c06c50a51",
   "title": "Folder picker shows no folder although one is saved",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/FolderPickerSelect.tsx:14`.",
     "",

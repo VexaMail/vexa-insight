@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-0dfec1c7-1bab-41ae-b758-6266bfa696f5",
   "title": "+all and a bare all are never flagged in domain diagnostics",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/analyzeSyntax.ts:27`.",
     "",

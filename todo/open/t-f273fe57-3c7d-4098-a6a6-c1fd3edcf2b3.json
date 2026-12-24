@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-f273fe57-3c7d-4098-a6a6-c1fd3edcf2b3",
   "title": "SPF lookup tree and planner do not count ptr",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/isSpfLookupMechanism.ts:6`.",
     "",

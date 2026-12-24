@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-54b9bf26-1a36-4500-a161-08c7fe5f85b8",
   "title": "Failed loads are shown as 'nothing configured'",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/ListEmptyState.tsx:17`.",
     "",

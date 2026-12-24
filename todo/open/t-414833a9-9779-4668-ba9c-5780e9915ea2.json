@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-414833a9-9779-4668-ba9c-5780e9915ea2",
   "title": "Enter in a section's own field saves the whole settings form instead",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/FolderPickerCreateForm.tsx:15`.",
     "",

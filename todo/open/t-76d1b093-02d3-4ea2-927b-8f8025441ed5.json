@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-76d1b093-02d3-4ea2-927b-8f8025441ed5",
   "title": "Redirect-only and a/mx-only SPF records get failing checks with harmful advice",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/diagnostics/analyzeSyntax.ts:33`.",
     "",

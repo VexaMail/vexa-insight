@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-805e9ab1-ce93-4b29-bb83-e50a078ed28b",
   "title": "Settings validation errors are shown as raw Zod JSON",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `app/api/v1/admin/settings/route.ts:44`.",
     "",
