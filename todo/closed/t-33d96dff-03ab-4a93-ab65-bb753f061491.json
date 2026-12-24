@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-33d96dff-03ab-4a93-ab65-bb753f061491",
+  "title": "Search and sort the whole reports list, not one page",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "The browser searched and sorted only the rows of the loaded page."
+  ],
+  "closed": "2026-12-24",
+  "result": "Search and sort the whole reports list, not one page",
+  "evidence": [
+    "Commit 1f82975, test/reportsListSearch.test.ts and test/reportsTableSearch.test.tsx"
+  ]
+}

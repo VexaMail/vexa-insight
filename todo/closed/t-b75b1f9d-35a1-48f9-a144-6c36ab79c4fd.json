@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-b75b1f9d-35a1-48f9-a144-6c36ab79c4fd",
+  "title": "Use the report end date in the source event timeline",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "The timeline filtered on the begin date and the totals on the end date."
+  ],
+  "closed": "2026-12-24",
+  "result": "Use the report end date in the source event timeline",
+  "evidence": [
+    "Commit 7c9e169, test/ipLogsDateRange.test.ts"
+  ]
+}

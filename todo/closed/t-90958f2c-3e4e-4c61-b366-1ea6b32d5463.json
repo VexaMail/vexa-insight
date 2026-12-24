@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-90958f2c-3e4e-4c61-b366-1ea6b32d5463",
+  "title": "Include the whole last day of a custom date range in reports and stats",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "The reports page and the API read a picked end date as 00:00 UTC and dropped the reports ending later that day."
+  ],
+  "closed": "2026-12-24",
+  "result": "Include the whole last day of a custom date range in reports and stats",
+  "evidence": [
+    "Commit 1de869b, test/reportsWindowReconciliation.test.ts"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-288d23f8-bcbc-4759-9e1c-df20d0386e2f",
+  "title": "Count whole UTC days on the diagnostics page",
+  "state": "done",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "Found next to the reports range: the last picked day was dropped, and the last N days began at the current time of day."
+  ],
+  "closed": "2026-12-24",
+  "result": "Count whole UTC days on the diagnostics page",
+  "evidence": [
+    "Commit afef3bf, test/diagnosticsQueryWindow.test.ts"
+  ]
+}

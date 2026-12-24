@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-a0de5675-572d-4529-ab58-52268acdc2ea",
+  "title": "Decide the report rate verdict from message counts",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "A rate rounded to 100.0% showed a Pass badge although some messages failed DMARC."
+  ],
+  "closed": "2026-12-24",
+  "result": "Decide the report rate verdict from message counts",
+  "evidence": [
+    "Commit 8c38eb2, test/reportKpiTiles.test.ts"
+  ]
+}

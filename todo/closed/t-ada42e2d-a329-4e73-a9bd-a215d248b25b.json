@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-ada42e2d-a329-4e73-a9bd-a215d248b25b",
+  "title": "Compare the reports window with an equal previous period in whole days",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "The previous window was measured to the current time and missed its first day's reports."
+  ],
+  "closed": "2026-12-24",
+  "result": "Compare the reports window with an equal previous period in whole days",
+  "evidence": [
+    "Commit 75e93e1, test/previousReportsWindow.test.ts"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-0e1feb30-0cfc-4d90-9803-0e0324f57a9b",
+  "title": "Keep a custom date range on the picked days west of UTC",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "UTC midnights were formatted in local time, so the list and the picker moved one day back."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep a custom date range on the picked days west of UTC",
+  "evidence": [
+    "Commit 8e2639d, test/pickedDateRange.test.ts"
+  ]
+}

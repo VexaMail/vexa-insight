@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-6c3245da-bdd4-4b29-8fd4-f8358bcabf19",
+  "title": "Keep the week of 1 January in one weekly trend point",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:r1-amounts",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:r1-amounts"
+  ],
+  "notes": [
+    "Weeks were numbered from the new year, which split the week that crosses it."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep the week of 1 January in one weekly trend point",
+  "evidence": [
+    "Commit 9a83cf9, test/weeklyTrend.test.ts"
+  ]
+}
