@@ -154,6 +154,32 @@ const config = defineConfig([
     },
   },
 
+  // Links between console pages keep the date range and the domain filter,
+  // which a bare `next/link` drops. The public site and the docs have neither.
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    ignores: [
+      'src/components/docs/**',
+      'src/components/public-site/**',
+      'src/components/ui/ConsoleLink.tsx',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              importNames: ['default'],
+              message:
+                'Use ConsoleLink from @/components/ui: it keeps the date range and the domain filter.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Allow overrides: db schema files, script files and the Next.js
   // `not-found` convention file can use kebab-case
   {

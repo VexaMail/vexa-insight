@@ -1,8 +1,11 @@
 import { IpFlag } from '@/components/ips'
-import { CopyIconButton, SortableHeaderButton } from '@/components/ui'
+import {
+  ConsoleLink,
+  CopyIconButton,
+  SortableHeaderButton,
+} from '@/components/ui'
 import type { dataTableFeatures } from '@/lib/dataTableFeatures'
 import type { ColumnDef } from '@tanstack/react-table'
-import Link from 'next/link'
 import type { SourceRow } from '../SourceRow'
 
 /** The sortable source IP column: flag, link to the source, copy control. */
@@ -23,12 +26,12 @@ export function createSourceIpColumn(): ColumnDef<
             countryCode={countryCode ?? null}
             countryName={countryName ?? null}
           />
-          <Link
+          <ConsoleLink
             href={`/ips/${encodeURIComponent(sourceIp)}`}
             className="text-info hover:text-primary font-mono text-sm whitespace-nowrap"
           >
             {sourceIp}
-          </Link>
+          </ConsoleLink>
           <CopyIconButton
             value={sourceIp}
             label="IP address"

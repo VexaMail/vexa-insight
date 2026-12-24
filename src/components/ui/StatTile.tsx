@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import type { StatTileProps } from '@/types/ui'
-import Link from 'next/link'
+import { ConsoleLink } from './ConsoleLink'
 import { StatTileBody } from './StatTileBody'
 import { StatTileFeatureBody } from './StatTileFeatureBody'
 
@@ -23,7 +23,7 @@ export function StatTile({
     )
   if (href) {
     return (
-      <Link
+      <ConsoleLink
         href={href}
         className={cn(
           'glass-card-hover focus-visible:ring-ring block min-h-[112px] min-w-0 p-4 focus-visible:ring-2 focus-visible:outline-none',
@@ -31,7 +31,7 @@ export function StatTile({
         )}
       >
         {content}
-      </Link>
+      </ConsoleLink>
     )
   }
   return (

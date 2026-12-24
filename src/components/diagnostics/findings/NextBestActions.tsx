@@ -1,11 +1,10 @@
-import { Panel } from '@/components/ui'
+import { ConsoleLink, Panel } from '@/components/ui'
 import {
   diagnosticsTabHref,
   guideAnchorId,
   pickNextBestActions,
 } from '@/utils/diagnostics'
 import { ArrowRight, Target } from 'lucide-react'
-import Link from 'next/link'
 import { NextBestActionItem } from './NextBestActionItem'
 import type { NextBestActionsProps } from './NextBestActionsProps'
 
@@ -22,13 +21,13 @@ export function NextBestActions({
       title="Next best actions"
       description="From the runbook: DNS state plus the report data in this window"
       actions={
-        <Link
+        <ConsoleLink
           href={diagnosticsTabHref({ ...base, tab: 'runbook' })}
           className="text-primary inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap hover:underline print:hidden"
         >
           View full runbook
           <ArrowRight aria-hidden className="h-3.5 w-3.5" />
-        </Link>
+        </ConsoleLink>
       }
     >
       {actions.length === 0 ? (

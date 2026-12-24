@@ -1,6 +1,6 @@
+import { ConsoleLink } from '@/components/ui'
 import { isLastReportStale } from '@/utils/domains'
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import { ComplianceBar } from './ComplianceBar'
 import { DomainHealthPill } from './DomainHealthPill'
 import { DomainNameCell } from './DomainNameCell'
@@ -17,7 +17,7 @@ export function DomainsPhoneList({
     <ul className="glass-card divide-border divide-y md:hidden">
       {rows.map((row) => (
         <li key={row.domainId}>
-          <Link
+          <ConsoleLink
             href={`/domains/${encodeURIComponent(row.domainName)}`}
             onClick={onNavigate}
             className="hover:bg-accent flex min-h-11 items-center gap-3 px-4 py-3 transition-colors duration-150"
@@ -48,7 +48,7 @@ export function DomainsPhoneList({
               className="text-muted-foreground h-4 w-4 shrink-0"
               aria-hidden
             />
-          </Link>
+          </ConsoleLink>
         </li>
       ))}
       {rows.length === 0 ? (

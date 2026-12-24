@@ -1,6 +1,6 @@
 import { IpFlag } from '@/components/ips'
+import { ConsoleLink } from '@/components/ui'
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import { SourceAuthPills } from './SourceAuthPills'
 import type { SourcePhoneRowProps } from './SourcePhoneRowProps'
 
@@ -18,12 +18,12 @@ export function SourcePhoneRow({ row }: Readonly<SourcePhoneRowProps>) {
             countryCode={row.countryCode ?? null}
             countryName={row.countryName ?? null}
           />
-          <Link
+          <ConsoleLink
             href={`/ips/${encodeURIComponent(row.sourceIp)}`}
             className="text-info focus-visible:ring-ring min-w-0 truncate font-mono text-sm after:absolute after:inset-0 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
           >
             {row.sourceIp}
-          </Link>
+          </ConsoleLink>
           <span className="text-foreground ml-auto font-mono text-sm tabular-nums">
             {row.count.toLocaleString('en-US')}
           </span>

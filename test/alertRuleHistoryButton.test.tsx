@@ -3,6 +3,10 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AlertRuleHistoryButton } from '../src/components/settings/AlertRuleHistoryButton'
 
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(),
+}))
+
 const RULE = {
   id: 7,
   name: 'New senders',

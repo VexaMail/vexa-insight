@@ -1,7 +1,7 @@
 import { DROPDOWN_MENU_ITEM_CLASS } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import type { DropdownMenuLinkItemProps } from '@/types/ui'
-import Link from 'next/link'
+import { ConsoleLink } from './ConsoleLink'
 
 /** A `DropdownMenu` item that navigates, downloads or opens another site. */
 export function DropdownMenuLinkItem({
@@ -30,7 +30,7 @@ export function DropdownMenuLinkItem({
     )
   }
   return (
-    <Link
+    <ConsoleLink
       href={href}
       scroll={scroll}
       role="menuitem"
@@ -39,6 +39,6 @@ export function DropdownMenuLinkItem({
     >
       {icon}
       {children}
-    </Link>
+    </ConsoleLink>
   )
 }

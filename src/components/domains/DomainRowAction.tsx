@@ -1,7 +1,6 @@
 'use client'
 
-import { Button } from '@/components/ui'
-import Link from 'next/link'
+import { Button, ConsoleLink } from '@/components/ui'
 import type { DomainRowActionProps } from './DomainRowActionProps'
 
 /** Icon link in the domains table row, kept out of the row click handler. */
@@ -12,7 +11,7 @@ export function DomainRowAction({
   onNavigate,
 }: DomainRowActionProps) {
   return (
-    <Link
+    <ConsoleLink
       href={href}
       title={title}
       onClick={(e) => {
@@ -27,6 +26,6 @@ export function DomainRowAction({
       >
         {icon}
       </Button>
-    </Link>
+    </ConsoleLink>
   )
 }

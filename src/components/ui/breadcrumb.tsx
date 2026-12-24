@@ -2,9 +2,9 @@
 
 import { breadcrumbLabel } from '@/utils/shell'
 import { ChevronRight, Home } from 'lucide-react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Fragment } from 'react'
+import { ConsoleLink } from './ConsoleLink'
 
 export function Breadcrumbs() {
   const pathname = usePathname()
@@ -17,12 +17,12 @@ export function Breadcrumbs() {
       aria-label="Breadcrumb"
       className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm"
     >
-      <Link
+      <ConsoleLink
         href="/"
         className="hover:text-foreground flex items-center transition-colors"
       >
         <Home className="h-3.5 w-3.5" />
-      </Link>
+      </ConsoleLink>
       {paths.map((p, i) => {
         const href = `/${paths.slice(0, i + 1).join('/')}`
         const isLast = i === paths.length - 1
@@ -39,13 +39,13 @@ export function Breadcrumbs() {
                 {title}
               </span>
             ) : (
-              <Link
+              <ConsoleLink
                 href={href}
                 className="hover:text-foreground transition-colors"
                 suppressHydrationWarning
               >
                 {title}
-              </Link>
+              </ConsoleLink>
             )}
           </Fragment>
         )

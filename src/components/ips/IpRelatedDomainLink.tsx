@@ -1,6 +1,6 @@
+import { ConsoleLink } from '@/components/ui'
 import { formatRelativeDate } from '@/utils/format'
 import { ChevronRight, Globe } from 'lucide-react'
-import Link from 'next/link'
 import type { IpRelatedDomainLinkProps } from './IpRelatedDomainLinkProps'
 
 /** One related domain of an IP, linking to that domain's page. */
@@ -10,7 +10,7 @@ export function IpRelatedDomainLink({ row }: IpRelatedDomainLinkProps) {
     ? `Last active ${formatRelativeDate(row.lastSeenAt).relative}`
     : 'Unknown activity'
   return (
-    <Link
+    <ConsoleLink
       href={`/domains/${encodeURIComponent(row.domain)}`}
       className="group border-border hover:border-primary/40 hover:bg-accent/50 flex min-h-12 items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors duration-150"
     >
@@ -30,6 +30,6 @@ export function IpRelatedDomainLink({ row }: IpRelatedDomainLinkProps) {
         className="text-muted-foreground group-hover:text-primary h-4 w-4 shrink-0 transition-colors"
         aria-hidden="true"
       />
-    </Link>
+    </ConsoleLink>
   )
 }

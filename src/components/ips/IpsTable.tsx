@@ -2,7 +2,7 @@
 
 import { DataTable } from '@/components/ui'
 import { useListState } from '@/hooks/core'
-import { useRouter } from 'next/navigation'
+import { useOpenPage } from '@/hooks/ui'
 import { useIpsRefresh } from '../../hooks/ips/useIpsRefresh'
 import { getIpsColumns } from './ipsColumns'
 import { IpsTableEmpty } from './IpsTableEmpty'
@@ -14,7 +14,7 @@ import { renderIpsTableToolbar } from './renderIpsTableToolbar'
  * from `md` up it is hidden and the dense columns show instead.
  */
 export default function IpsTable({ ips }: IpsTableProps) {
-  const router = useRouter()
+  const openPage = useOpenPage()
   const setScope = useListState((s) => s.setScope)
   const refresh = useIpsRefresh()
   const columns = getIpsColumns({ ...refresh, ips, setScope })
@@ -30,7 +30,7 @@ export default function IpsTable({ ips }: IpsTableProps) {
         pageSizeOptions={[10, 25, 50, 100, 1000, 'all']}
         onRowClick={(row) => {
           setScope(ips.map((i) => i.ip))
-          router.push(`/ips/${encodeURIComponent(row.original.ip)}`)
+          openPage(`/ips/${encodeURIComponent(row.original.ip)}`)
         }}
         toolbarActions={renderIpsTableToolbar}
       />

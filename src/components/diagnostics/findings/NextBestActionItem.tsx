@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { findingSeverityTones } from '@/constants/diagnostics'
 import { STATUS_TONE_DOT_CLASSES } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import { ArrowRight } from 'lucide-react'
-import Link from 'next/link'
 import { FindingSeverityPill } from './FindingSeverityPill'
 import type { NextBestActionItemProps } from './NextBestActionItemProps'
 
@@ -28,13 +28,13 @@ export function NextBestActionItem({
         </p>
       </div>
       <FindingSeverityPill severity={guide.severity} />
-      <Link
+      <ConsoleLink
         href={href}
         aria-label={`View guide: ${guide.title}`}
         className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none print:hidden"
       >
         <ArrowRight aria-hidden className="h-4 w-4" />
-      </Link>
+      </ConsoleLink>
     </li>
   )
 }

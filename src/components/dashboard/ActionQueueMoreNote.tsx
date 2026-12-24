@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { ConsoleLink } from '@/components/ui'
 import type { ActionQueueMoreNoteProps } from './ActionQueueMoreNoteProps'
 
 /**
@@ -12,9 +12,9 @@ export function ActionQueueMoreNote({
   return (
     <p className="text-muted-foreground px-4 pt-2 pb-2 text-xs max-sm:hidden">
       and {hidden} more;{' '}
-      <Link href="/issues" className="text-primary hover:underline">
+      <ConsoleLink href="/issues" className="text-primary hover:underline">
         see them all on the Issues page
-      </Link>
+      </ConsoleLink>
       .
     </p>
   )

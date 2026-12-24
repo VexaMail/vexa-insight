@@ -1,3 +1,4 @@
+import { ConsoleLink } from '@/components/ui'
 import { DOMAIN_RANK_GRID } from '@/constants/dashboard'
 import { cn } from '@/lib/utils'
 import {
@@ -7,7 +8,6 @@ import {
   formatRate,
   passRateTextClassName,
 } from '@/utils/dashboard'
-import Link from 'next/link'
 import type { DomainRankRowProps } from './DomainRankRowProps'
 import { RankTrend } from './RankTrend'
 
@@ -16,7 +16,7 @@ export function DomainRankRow({ domain, trend }: Readonly<DomainRankRowProps>) {
   const rate = dmarcPassRate(domain.current) ?? 0
   return (
     <li>
-      <Link
+      <ConsoleLink
         href={domainHref(domain.domainName)}
         className={cn(
           'hover:bg-accent/60 focus-visible:ring-ring grid min-h-10 items-center gap-3 px-4 py-2 font-mono text-[13px] tabular-nums transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
@@ -37,7 +37,7 @@ export function DomainRankRow({ domain, trend }: Readonly<DomainRankRowProps>) {
           values={trend}
           label={`Daily fail rate of ${domain.domainName}`}
         />
-      </Link>
+      </ConsoleLink>
     </li>
   )
 }

@@ -1,8 +1,7 @@
-import { StatusPill } from '@/components/ui'
+import { ConsoleLink, StatusPill } from '@/components/ui'
 import { MAILBOX_SETTINGS_HREF } from '@/constants/ingest'
 import type { IngestHealthFactsProps } from '@/types/ingest'
 import { countReachableMailboxes, mailboxesVerdict } from '@/utils/ingest'
-import Link from 'next/link'
 import { IngestFactRow } from './IngestFactRow'
 
 /** The mailboxes configured right now, and where to add one when none is. */
@@ -13,12 +12,12 @@ export function IngestMailboxesRow({
   const { mailboxes } = health
   const verdict = mailboxesVerdict(mailboxes)
   const settingsLink = canConfigure ? (
-    <Link
+    <ConsoleLink
       href={MAILBOX_SETTINGS_HREF}
       className="text-primary font-medium hover:underline"
     >
       Add one in Settings
-    </Link>
+    </ConsoleLink>
   ) : (
     'An admin adds one in Settings'
   )

@@ -1,5 +1,5 @@
+import { ConsoleLink } from '@/components/ui'
 import type { IpRelatedDomainsFactProps } from '@/types/ips'
-import Link from 'next/link'
 
 /** The busiest related domain, linked, and how many more there are. */
 export function IpRelatedDomainsFact({
@@ -11,20 +11,20 @@ export function IpRelatedDomainsFact({
   const more = domains.length - 1
   return (
     <span className="flex min-w-0 items-center gap-1.5">
-      <Link
+      <ConsoleLink
         href={`/domains/${encodeURIComponent(first.domain)}`}
         className="hover:text-primary truncate transition-colors duration-150"
       >
         {first.domain}
-      </Link>
+      </ConsoleLink>
       {more > 0 ? (
-        <Link
+        <ConsoleLink
           href={href}
           scroll={false}
           className="text-muted-foreground hover:text-foreground shrink-0 text-xs"
         >
           +{more}
-        </Link>
+        </ConsoleLink>
       ) : null}
     </span>
   )

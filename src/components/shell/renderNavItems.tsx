@@ -1,7 +1,6 @@
 'use client'
 
-import Link from 'next/link'
-
+import { ConsoleLink } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import type { NavItem } from '@/types/shell'
 
@@ -18,7 +17,7 @@ export function renderNavItems(
 
     return (
       <li key={item.title}>
-        <Link
+        <ConsoleLink
           href={item.url}
           {...(onNavigate ? { onClick: onNavigate } : {})}
           aria-current={isActive ? 'page' : undefined}
@@ -39,7 +38,7 @@ export function renderNavItems(
           ) : null}
           <item.icon className="h-[18px] w-[18px] shrink-0" />
           <span suppressHydrationWarning>{item.title}</span>
-        </Link>
+        </ConsoleLink>
       </li>
     )
   })

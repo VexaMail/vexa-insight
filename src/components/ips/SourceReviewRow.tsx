@@ -1,9 +1,9 @@
 'use client'
 
+import { ConsoleLink } from '@/components/ui'
 import { SOURCE_VERDICT_OPTIONS } from '@/constants/ips'
 import { useSourceReview } from '@/hooks/ips'
 import type { SourceReviewRowProps } from '@/types/ips'
-import Link from 'next/link'
 import { SourceVerdictButton } from './SourceVerdictButton'
 
 /** The verdict buttons for one domain this source sends for. */
@@ -21,12 +21,12 @@ export function SourceReviewRow({
   return (
     <li className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
       <div className="min-w-0">
-        <Link
+        <ConsoleLink
           href={`/domains/${encodeURIComponent(domain)}`}
           className="text-foreground text-sm font-medium hover:underline"
         >
           {domain}
-        </Link>
+        </ConsoleLink>
         <p className="text-muted-foreground text-xs">
           {messageCount.toLocaleString('en-US')}{' '}
           {messageCount === 1 ? 'message' : 'messages'}

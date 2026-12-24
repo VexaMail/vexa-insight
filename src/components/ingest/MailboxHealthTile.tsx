@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { MAILBOX_SETTINGS_HREF } from '@/constants/ingest'
 import type { IngestHealthProps } from '@/types/ingest'
 import { mailboxesVerdict } from '@/utils/ingest'
 import { Inbox } from 'lucide-react'
-import Link from 'next/link'
 import { HealthTile } from './HealthTile'
 import { MailboxHealthRow } from './MailboxHealthRow'
 
@@ -17,12 +17,12 @@ export function MailboxHealthTile({ health }: Readonly<IngestHealthProps>) {
       {health.mailboxes.length === 0 ? (
         <p className="text-muted-foreground text-xs">
           Nothing is polled until an IMAP mailbox is added.{' '}
-          <Link
+          <ConsoleLink
             href={MAILBOX_SETTINGS_HREF}
             className="text-primary font-medium hover:underline"
           >
             Add one in Settings
-          </Link>
+          </ConsoleLink>
         </p>
       ) : (
         health.mailboxes.map((mailbox) => (

@@ -1,6 +1,6 @@
+import { ConsoleLink } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { ArrowRight } from 'lucide-react'
-import Link from 'next/link'
 import { ENFORCEMENT_VERDICT_COPY } from './enforcementVerdictCopy'
 import { ReadinessTileHeader } from './ReadinessTileHeader'
 import type { ReadinessTileProps } from './ReadinessTileProps'
@@ -39,13 +39,13 @@ export function ReadinessTile({
         fail DMARC and would be lost under p=quarantine or p=reject, last{' '}
         {readiness.days} days.
       </p>
-      <Link
+      <ConsoleLink
         href={reviewHref}
         className="border-info/50 text-info hover:bg-info/10 focus-visible:ring-ring mt-auto inline-flex min-h-9 w-fit items-center gap-2 rounded-md border px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
       >
         Review {atRisk > 0 ? 'senders' : 'failing sources'}
         <ArrowRight className="h-4 w-4" aria-hidden />
-      </Link>
+      </ConsoleLink>
     </section>
   )
 }

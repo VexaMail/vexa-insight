@@ -1,7 +1,6 @@
-import { Button } from '@/components/ui'
+import { Button, ConsoleLink } from '@/components/ui'
 import type { ReportHeaderActionsProps } from '@/types/reports'
 import { ArrowRight, Globe, Stethoscope } from 'lucide-react'
-import Link from 'next/link'
 
 /** Where to go next from a report: the domain, then its live DNS checks. */
 export function ReportHeaderActions({
@@ -11,17 +10,17 @@ export function ReportHeaderActions({
   return (
     <>
       <Button asChild variant="outline" className="h-10">
-        <Link href={`/diagnostics/${encoded}`}>
+        <ConsoleLink href={`/diagnostics/${encoded}`}>
           <Stethoscope aria-hidden="true" />
           DNS diagnostics
           <ArrowRight aria-hidden="true" />
-        </Link>
+        </ConsoleLink>
       </Button>
       <Button asChild variant="outline" className="h-10">
-        <Link href={`/domains/${encoded}`}>
+        <ConsoleLink href={`/domains/${encoded}`}>
           <Globe aria-hidden="true" />
           Open domain
-        </Link>
+        </ConsoleLink>
       </Button>
     </>
   )

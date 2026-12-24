@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { STATUS_TONE_TEXT_CLASSES } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import type { IpAuthCheckRowProps } from '@/types/ips'
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import { IpAuthCheckIcon } from './IpAuthCheckIcon'
 import { IpVerdictPill } from './IpVerdictPill'
 
@@ -14,7 +14,7 @@ export function IpAuthCheckRow({
 }: Readonly<IpAuthCheckRowProps>) {
   return (
     <li>
-      <Link
+      <ConsoleLink
         href={href}
         scroll={false}
         className="group hover:bg-accent/50 flex items-start gap-3 px-4 py-3 transition-colors duration-150"
@@ -46,7 +46,7 @@ export function IpAuthCheckRow({
           className="text-muted-foreground group-hover:text-primary mt-0.5 h-4 w-4 shrink-0 transition-colors"
           aria-hidden="true"
         />
-      </Link>
+      </ConsoleLink>
     </li>
   )
 }

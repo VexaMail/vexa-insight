@@ -1,12 +1,12 @@
 'use client'
 
 import {
+  ConsoleLink,
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui'
-import Link from 'next/link'
 import type { RelatedDomainLinkProps } from './RelatedDomainLinkProps'
 
 /** One domain of the related-domains cell, truncated with a tooltip. */
@@ -19,7 +19,7 @@ export function RelatedDomainLink({
       <TooltipProvider delayDuration={200}>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Link
+            <ConsoleLink
               href={`/domains/${encodeURIComponent(domainName)}`}
               onClick={(e) => {
                 e.stopPropagation()
@@ -27,7 +27,7 @@ export function RelatedDomainLink({
               className="text-foreground hover:text-primary max-w-[200px] truncate font-medium transition-colors hover:underline"
             >
               {domainName}
-            </Link>
+            </ConsoleLink>
           </TooltipTrigger>
           <TooltipContent>
             <p>{domainName}</p>

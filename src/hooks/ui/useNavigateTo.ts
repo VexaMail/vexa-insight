@@ -1,12 +1,12 @@
 import type { NavigatorProps } from '@/types/ui'
-import { useRouter } from 'next/navigation'
+import { useOpenPage } from './useOpenPage'
 
 /** Opens an item through the caller's handler, else by pushing its route. */
 export function useNavigateTo(props: NavigatorProps): (id: string) => void {
-  const router = useRouter()
+  const openPage = useOpenPage()
 
   return (id: string) => {
     if (props.onNavigate) props.onNavigate(id)
-    else if (props.basePath) router.push(`${props.basePath}/${id}`)
+    else if (props.basePath) openPage(`${props.basePath}/${id}`)
   }
 }

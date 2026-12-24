@@ -1,8 +1,7 @@
-import { IconTile, Panel } from '@/components/ui'
+import { ConsoleLink, IconTile, Panel } from '@/components/ui'
 import type { IpEvidenceCardProps } from '@/types/ips'
 import { formatRelativeDate } from '@/utils/format'
 import { FileText } from 'lucide-react'
-import Link from 'next/link'
 import { IpCountLink } from './IpCountLink'
 
 /** The latest aggregate report listing this source, and how many there are. */
@@ -17,7 +16,7 @@ export function IpReportEvidenceCard({ ctx }: Readonly<IpEvidenceCardProps>) {
     >
       {latest ? (
         <div className="flex flex-col items-start gap-3">
-          <Link
+          <ConsoleLink
             href={`/reports/${String(latest.id)}`}
             className="group flex max-w-full items-center gap-3"
           >
@@ -32,7 +31,7 @@ export function IpReportEvidenceCard({ ctx }: Readonly<IpEvidenceCardProps>) {
                 {formatRelativeDate(latest.reportEndDate).absolute}
               </span>
             </span>
-          </Link>
+          </ConsoleLink>
           <IpCountLink href={ctx.tabs.reports.href}>
             {reports.length}
             {reports.length >= 25 ? '+' : ''}{' '}

@@ -1,6 +1,5 @@
-import { Panel, StatusPill } from '@/components/ui'
+import { ConsoleLink, Panel, StatusPill } from '@/components/ui'
 import { ArrowRight, Globe } from 'lucide-react'
-import Link from 'next/link'
 import { DmarcRecordLine } from './DmarcRecordLine'
 import { DnsCheckRow } from './DnsCheckRow'
 import type { DomainDnsTabProps } from './DomainDnsTabProps'
@@ -30,12 +29,12 @@ export function DomainDnsTab({
           <StatusPill tone={gradeTone[score.grade]} variant="solid">
             Grade {score.grade}
           </StatusPill>
-          <Link
+          <ConsoleLink
             href={`/diagnostics/${encodeURIComponent(domainName)}`}
             className="text-primary inline-flex min-h-10 items-center gap-1 text-sm font-medium underline-offset-2 hover:underline"
           >
             Full diagnostics <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
+          </ConsoleLink>
         </>
       }
     >

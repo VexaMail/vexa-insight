@@ -1,5 +1,5 @@
+import { ConsoleLink } from '@/components/ui'
 import { formatRelativeDate } from '@/utils/format'
-import Link from 'next/link'
 import type { ForensicReportRowProps } from './ForensicReportRowProps'
 
 /** One failure report: one identified message. */
@@ -17,12 +17,12 @@ export function ForensicReportTableRow({
       </td>
       <td className={`${cell} font-mono`}>
         {row.sourceIp ? (
-          <Link
+          <ConsoleLink
             href={`/ips/${encodeURIComponent(row.sourceIp)}`}
             className="text-info hover:text-primary"
           >
             {row.sourceIp}
-          </Link>
+          </ConsoleLink>
         ) : (
           '-'
         )}

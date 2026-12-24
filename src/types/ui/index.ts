@@ -1,3 +1,4 @@
+export type { ConsoleLinkProps } from './ConsoleLinkProps'
 export type { CopyButtonProps } from './CopyButtonProps'
 export type { DataTablePaginationProps } from './DataTablePaginationProps'
 export type { DataTableProps } from './DataTableProps'

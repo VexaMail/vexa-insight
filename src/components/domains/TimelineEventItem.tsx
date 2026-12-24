@@ -1,4 +1,4 @@
-import { StatusPill } from '@/components/ui'
+import { ConsoleLink, StatusPill } from '@/components/ui'
 import {
   TIMELINE_EVENT_ICONS,
   TIMELINE_EVENT_LABELS,
@@ -6,7 +6,6 @@ import {
 } from '@/constants/domains'
 import type { TimelineEventItemProps } from '@/types/domains'
 import { formatUnixDateTime } from '@/utils/domains'
-import Link from 'next/link'
 
 /** One entry of the domain's "What changed" list. */
 export function TimelineEventItem({ event }: Readonly<TimelineEventItemProps>) {
@@ -26,9 +25,9 @@ export function TimelineEventItem({ event }: Readonly<TimelineEventItemProps>) {
       <div className="min-w-0 flex-1">
         <p className="text-foreground text-sm font-medium">
           {event.href ? (
-            <Link href={event.href} className="hover:underline">
+            <ConsoleLink href={event.href} className="hover:underline">
               {event.title}
-            </Link>
+            </ConsoleLink>
           ) : (
             event.title
           )}

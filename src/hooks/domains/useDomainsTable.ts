@@ -1,6 +1,7 @@
 'use client'
 
 import { useListState } from '@/hooks/core'
+import { useOpenPage } from '@/hooks/ui'
 import type { dataTableFeatures } from '@/lib/dataTableFeatures'
 import type {
   DomainsTableProps,
@@ -16,6 +17,7 @@ export function useDomainsTable({
   domains,
 }: DomainsTableProps): UseDomainsTableReturn {
   const router = useRouter()
+  const openPage = useOpenPage()
   const searchParams = useSearchParams()
   const setScope = useListState((s) => s.setScope)
 
@@ -44,7 +46,7 @@ export function useDomainsTable({
 
   function handleRowClick(row: Row<typeof dataTableFeatures, DomainsTableRow>) {
     handleNavigate()
-    router.push(`/domains/${row.original.domainName}`)
+    openPage(`/domains/${row.original.domainName}`)
   }
 
   return {

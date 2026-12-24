@@ -1,9 +1,9 @@
 import { IpFlag } from '@/components/ips'
+import { ConsoleLink } from '@/components/ui'
 import { FAILING_SOURCE_GRID } from '@/constants/dashboard'
 import { cn } from '@/lib/utils'
 import { formatCount, formatRate, sourceHref } from '@/utils/dashboard'
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import type { FailingSourceRowProps } from './FailingSourceRowProps'
 import { RankTrend } from './RankTrend'
 
@@ -17,7 +17,7 @@ export function FailingSourceRow({
   const others = source.domainCount - 1
   return (
     <li>
-      <Link
+      <ConsoleLink
         href={sourceHref(source.ip)}
         title={`${formatCount(source.failed)} of ${formatCount(source.total)} messages fail DMARC`}
         className={cn(
@@ -39,7 +39,7 @@ export function FailingSourceRow({
         <span className="text-danger text-right">{formatRate(failRate)}</span>
         <RankTrend values={trend} label={`Daily failures from ${source.ip}`} />
         <ChevronRight aria-hidden className="text-muted-foreground h-4 w-4" />
-      </Link>
+      </ConsoleLink>
     </li>
   )
 }

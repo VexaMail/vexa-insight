@@ -1,6 +1,8 @@
 'use client'
 
+import { ALL_TIME_DAYS } from '@/constants/dashboard'
 import { parseSourceClassFilter } from '@/utils/domains'
+import { buildQuickRangeParams } from '@/utils/filters'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 /**
@@ -30,7 +32,10 @@ export function useSourceFilterParams() {
       window.history.replaceState(null, '', buildUrl('country', value, 'all'))
     },
     setDays: (value: string) => {
-      router.push(buildUrl('days', value, '0'), { scroll: false })
+      const days = value === '0' ? String(ALL_TIME_DAYS) : value
+      const params = buildQuickRangeParams(searchParams, days)
+      params.set('tab', 'sources')
+      router.push(`${pathname}?${params.toString()}`, { scroll: false })
     },
   }
 }

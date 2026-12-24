@@ -1,7 +1,6 @@
-import { StatusPill } from '@/components/ui'
+import { ConsoleLink, StatusPill } from '@/components/ui'
 import type { UploadResultRowProps } from '@/types/upload'
 import { Check, X } from 'lucide-react'
-import Link from 'next/link'
 
 /** One finished upload: outcome, file, what the server said, and a link. */
 export function UploadResultRow({ upload }: Readonly<UploadResultRowProps>) {
@@ -29,12 +28,12 @@ export function UploadResultRow({ upload }: Readonly<UploadResultRowProps>) {
             {upload.time}
           </span>
           {upload.reportId !== null ? (
-            <Link
+            <ConsoleLink
               href={`/reports/${String(upload.reportId)}`}
               className="text-primary font-medium hover:underline"
             >
               Open report
-            </Link>
+            </ConsoleLink>
           ) : null}
         </span>
       </div>

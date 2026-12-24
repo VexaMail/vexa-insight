@@ -1,15 +1,15 @@
-import Link from 'next/link'
+import { ConsoleLink } from '@/components/ui'
 import type { IpAddressLinkProps } from './IpAddressLinkProps'
 
 export function IpAddressLink({ ip, ipAsLink }: IpAddressLinkProps) {
   if (ipAsLink) {
     return (
-      <Link
+      <ConsoleLink
         href={`/ips/${encodeURIComponent(ip)}`}
         className="text-foreground hover:text-primary transition-colors"
       >
         <span className="truncate font-mono text-sm text-inherit">{ip}</span>
-      </Link>
+      </ConsoleLink>
     )
   }
 

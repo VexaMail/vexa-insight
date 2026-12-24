@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { findingSeverityTones, protocolIcons } from '@/constants/diagnostics'
 import { STATUS_TONE_TEXT_CLASSES } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import { diagnosticsSectionHref } from '@/utils/diagnostics'
-import Link from 'next/link'
 import type { FindingLinkProps } from '../findings/FindingLinkProps'
 import { FindingSeverityIcon } from '../findings/FindingSeverityIcon'
 
@@ -24,7 +24,7 @@ export function ProtocolTile({ finding, base }: Readonly<FindingLinkProps>) {
       <span className="text-muted-foreground truncate font-mono text-[11px] font-medium uppercase">
         {finding.protocol}
       </span>
-      <Link
+      <ConsoleLink
         href={diagnosticsSectionHref(base, finding.section)}
         className={cn(
           'focus-visible:ring-ring block truncate rounded text-lg font-semibold after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:outline-none',
@@ -33,7 +33,7 @@ export function ProtocolTile({ finding, base }: Readonly<FindingLinkProps>) {
       >
         {finding.tileValue}
         <span className="sr-only">: {finding.protocol} details</span>
-      </Link>
+      </ConsoleLink>
       <p className="text-muted-foreground line-clamp-2 text-xs">
         {finding.tileHint}
       </p>

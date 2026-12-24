@@ -1,5 +1,5 @@
+import { ConsoleLink } from '@/components/ui'
 import { describeAlertMatch } from '@/utils/settings'
-import Link from 'next/link'
 import type { AlertMatchLineProps } from './AlertMatchLineProps'
 
 /** One domain or address a rule fired for, with its numbers. */
@@ -11,12 +11,12 @@ export function AlertMatchLine({ match }: Readonly<AlertMatchLineProps>) {
         {'ip' in match ? (
           <>
             {' · '}
-            <Link
+            <ConsoleLink
               href={`/ips/${encodeURIComponent(match.ip)}`}
               className="text-primary hover:underline"
             >
               {match.ip}
-            </Link>
+            </ConsoleLink>
           </>
         ) : null}
       </p>

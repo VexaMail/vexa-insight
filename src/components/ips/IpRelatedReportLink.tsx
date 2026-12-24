@@ -1,6 +1,6 @@
+import { ConsoleLink } from '@/components/ui'
 import { formatRelativeDate } from '@/utils/format'
 import { ChevronRight, FileText } from 'lucide-react'
-import Link from 'next/link'
 import type { IpRelatedReportLinkProps } from './IpRelatedReportLinkProps'
 
 /** One related report of an IP, linking to that report's page. */
@@ -9,7 +9,7 @@ export function IpRelatedReportLink({ row }: IpRelatedReportLinkProps) {
   const endDate = formatRelativeDate(row.reportEndDate).absolute
   const messages = `${row.messageCount.toLocaleString('en-US')} ${row.messageCount === 1 ? 'message' : 'messages'}`
   return (
-    <Link
+    <ConsoleLink
       href={`/reports/${String(row.id)}`}
       className="group border-border hover:border-primary/40 hover:bg-accent/50 flex min-h-12 items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors duration-150"
     >
@@ -32,6 +32,6 @@ export function IpRelatedReportLink({ row }: IpRelatedReportLinkProps) {
         className="text-muted-foreground group-hover:text-primary h-4 w-4 shrink-0 transition-colors"
         aria-hidden="true"
       />
-    </Link>
+    </ConsoleLink>
   )
 }

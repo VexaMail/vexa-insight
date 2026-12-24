@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { gradeLabels } from '@/constants/diagnostics'
 import { STATUS_TONE_TEXT_CLASSES } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import { diagnosticsTabHref, scoreGradeTone } from '@/utils/diagnostics'
-import Link from 'next/link'
 import type { DiagnosticsSummaryProps } from './DiagnosticsSummaryProps'
 import { ScoreFigure } from './ScoreFigure'
 import { ScoreSummaryText } from './ScoreSummaryText'
@@ -31,7 +31,7 @@ export function DiagnosticsScorePanel(
             {gradeLabels[score.grade]}
           </p>
           <ScoreSummaryText {...props} />
-          <Link
+          <ConsoleLink
             href={diagnosticsTabHref({
               ...base,
               tab: 'runbook',
@@ -40,7 +40,7 @@ export function DiagnosticsScorePanel(
             className="text-primary inline-block text-xs font-medium hover:underline print:hidden"
           >
             How the score is built
-          </Link>
+          </ConsoleLink>
         </div>
       </div>
     </section>

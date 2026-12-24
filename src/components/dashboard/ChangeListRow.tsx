@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { ConsoleLink } from '@/components/ui'
 import { ChangeListRowBody } from './ChangeListRowBody'
 import type { ChangeListRowProps } from './ChangeListRowProps'
 
@@ -13,12 +13,12 @@ export function ChangeListRow({ item, nowMs }: Readonly<ChangeListRowProps>) {
   }
   return (
     <li>
-      <Link
+      <ConsoleLink
         href={item.href}
         className="hover:bg-accent/60 focus-visible:ring-ring block transition-colors focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
       >
         <ChangeListRowBody item={item} nowMs={nowMs} />
-      </Link>
+      </ConsoleLink>
     </li>
   )
 }

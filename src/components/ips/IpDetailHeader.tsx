@@ -1,8 +1,7 @@
-import { CopyIconButton, EntityHeader } from '@/components/ui'
+import { ConsoleLink, CopyIconButton, EntityHeader } from '@/components/ui'
 import type { IpDetailHeaderProps } from '@/types/ips'
 import { formatCountryName } from '@/utils/ips'
 import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
 import { IpFlag } from './IpFlag'
 import { IpHeaderActions } from './IpHeaderActions'
 import { IpHeaderChips } from './IpHeaderChips'
@@ -28,7 +27,7 @@ export function IpDetailHeader({
             />
           </span>
           {data.hostname ? (
-            <Link
+            <ConsoleLink
               href={ctx.tabs.dns.href}
               scroll={false}
               title="Reverse DNS and network"
@@ -39,7 +38,7 @@ export function IpDetailHeader({
                 className="text-muted-foreground h-4 w-4 shrink-0"
                 aria-hidden="true"
               />
-            </Link>
+            </ConsoleLink>
           ) : null}
         </>
       }

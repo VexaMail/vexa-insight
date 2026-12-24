@@ -1,8 +1,7 @@
-import { StatusPill } from '@/components/ui'
+import { ConsoleLink, StatusPill } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import { sndsFilterTone } from '@/utils/ips'
 import { formatSndsRate, isSndsAlertRow } from '@/utils/snds'
-import Link from 'next/link'
 import type { SndsReputationRowProps } from './SndsReputationRowProps'
 
 /** One IP's latest SNDS day, highlighted when it needs attention. */
@@ -10,12 +9,12 @@ export function SndsReputationRow({ row }: SndsReputationRowProps) {
   return (
     <tr className={cn('h-11', isSndsAlertRow(row) && 'bg-danger/5')}>
       <td className="px-4 py-2 font-mono">
-        <Link
+        <ConsoleLink
           href={`/ips/${encodeURIComponent(row.ip)}`}
           className="text-foreground hover:text-primary transition-colors duration-150"
         >
           {row.ip}
-        </Link>
+        </ConsoleLink>
       </td>
       <td className="text-muted-foreground px-4 py-2 font-mono">
         {row.reportDate}

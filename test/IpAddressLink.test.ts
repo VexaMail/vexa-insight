@@ -4,6 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { IpAddressLink } from '@/components/ips'
 
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(),
+}))
+
 vi.mock('next/link', () => ({
   default: ({
     children,

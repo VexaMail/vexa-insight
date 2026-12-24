@@ -1,7 +1,7 @@
+import { ConsoleLink } from '@/components/ui'
 import { STATUS_TONE_DOT_CLASSES } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import type { SourceCauseChipProps } from '@/types/ips'
-import Link from 'next/link'
 
 /** One cause filter with its source count. */
 export function SourceCauseChip({
@@ -13,7 +13,7 @@ export function SourceCauseChip({
   title,
 }: Readonly<SourceCauseChipProps>) {
   return (
-    <Link
+    <ConsoleLink
       href={href}
       scroll={false}
       title={title}
@@ -33,6 +33,6 @@ export function SourceCauseChip({
       <span className="bg-secondary text-muted-foreground rounded px-1.5 font-mono text-[11px] tabular-nums">
         {count.toLocaleString('en-US')}
       </span>
-    </Link>
+    </ConsoleLink>
   )
 }

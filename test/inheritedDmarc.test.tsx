@@ -10,6 +10,9 @@ import { buildDmarcFinding } from '../src/utils/diagnostics/buildDmarcFinding'
 import { mockResolveTxt } from './mockResolveTxt'
 import { makeDnsDiagnostics } from './setup/makeDnsDiagnostics'
 
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(),
+}))
 vi.mock('node:dns/promises', () => ({
   default: { resolveTxt: mockResolveTxt },
 }))

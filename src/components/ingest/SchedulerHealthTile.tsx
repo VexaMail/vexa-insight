@@ -1,8 +1,8 @@
+import { ConsoleLink } from '@/components/ui'
 import { MAILBOX_SETTINGS_HREF } from '@/constants/ingest'
 import type { IngestHealthProps } from '@/types/ingest'
 import { describeAge, formatHealthTime, schedulerVerdict } from '@/utils/ingest'
 import { CalendarClock } from 'lucide-react'
-import Link from 'next/link'
 import { HealthFact } from './HealthFact'
 import { HealthTile } from './HealthTile'
 
@@ -19,12 +19,12 @@ export function SchedulerHealthTile({ health }: Readonly<IngestHealthProps>) {
         {scheduled ? (
           `Every ${String(health.intervalMinutes)} min`
         ) : (
-          <Link
+          <ConsoleLink
             href={MAILBOX_SETTINGS_HREF}
             className="text-primary hover:underline"
           >
             Off: add a mailbox
-          </Link>
+          </ConsoleLink>
         )}
       </HealthFact>
       <HealthFact label="Next run" title={formatHealthTime(health.nextRunAt)}>

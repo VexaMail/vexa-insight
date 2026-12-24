@@ -1,10 +1,10 @@
 'use client'
 
 import { navGroups } from '@/constants/shell'
+import { useOpenPage } from '@/hooks/ui'
 import type { UseCommandPaletteReturn } from '@/types/shell'
 import { fetchDomainNames } from '@/utils/fetch'
 import { resolveCommandTargets } from '@/utils/shell'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useCommandPaletteHotkey } from './useCommandPaletteHotkey'
 
@@ -17,7 +17,7 @@ export function useCommandPalette(): UseCommandPaletteReturn {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [domains, setDomains] = useState<readonly string[] | null>(null)
-  const router = useRouter()
+  const openPage = useOpenPage()
   useCommandPaletteHotkey(setOpen)
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function useCommandPalette(): UseCommandPaletteReturn {
     go: (href: string) => {
       setOpen(false)
       setQuery('')
-      router.push(href)
+      openPage(href)
     },
   }
 }

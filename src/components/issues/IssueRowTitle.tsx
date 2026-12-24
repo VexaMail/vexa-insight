@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { ConsoleLink } from '@/components/ui'
 import type { IssueRowTitleProps } from './IssueRowTitleProps'
 import { IssueStatePill } from './IssueStatePill'
 
@@ -9,12 +9,12 @@ import { IssueStatePill } from './IssueStatePill'
 export function IssueRowTitle({ issue }: Readonly<IssueRowTitleProps>) {
   return (
     <span className="order-4 col-span-3 min-w-0 @xl:order-none @xl:col-span-1">
-      <Link
+      <ConsoleLink
         href={issue.href}
         className="text-foreground focus-visible:ring-ring block text-sm font-medium after:absolute after:inset-0 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
       >
         {issue.issue}
-      </Link>
+      </ConsoleLink>
       <span
         className="text-muted-foreground block text-xs @xl:line-clamp-2"
         title={issue.detail}

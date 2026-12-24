@@ -1,8 +1,7 @@
-import { Button } from '@/components/ui'
+import { Button, ConsoleLink } from '@/components/ui'
 import { MAILBOX_SETTINGS_HREF } from '@/constants/ingest'
 import type { ConfigureMailboxActionProps } from '@/types/ingest'
 import { Inbox } from 'lucide-react'
-import Link from 'next/link'
 
 /**
  * Stands in for Trigger now while no mailbox exists: a run would fetch
@@ -22,10 +21,10 @@ export function ConfigureMailboxAction({
   return (
     <div className="flex flex-col gap-2">
       <Button asChild className="h-10 w-full">
-        <Link href={MAILBOX_SETTINGS_HREF}>
+        <ConsoleLink href={MAILBOX_SETTINGS_HREF}>
           <Inbox aria-hidden="true" />
           Configure mailbox
-        </Link>
+        </ConsoleLink>
       </Button>
       <p className="text-muted-foreground text-xs">
         A run needs at least one IMAP mailbox; until then reports arrive only by

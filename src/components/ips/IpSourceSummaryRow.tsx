@@ -1,6 +1,6 @@
+import { ConsoleLink } from '@/components/ui'
 import type { IpSourceSummaryRowProps } from '@/types/ips'
 import { formatPercent } from '@/utils/format'
-import Link from 'next/link'
 import { IpFlag } from './IpFlag'
 import { IpLastSeen } from './IpLastSeen'
 import { SourceCausePill } from './SourceCausePill'
@@ -14,12 +14,12 @@ export function IpSourceSummaryRow({ row }: Readonly<IpSourceSummaryRowProps>) {
     <div className="flex min-w-0 flex-col gap-1.5 py-0.5">
       <div className="flex min-w-0 items-center gap-2">
         <IpFlag countryCode={row.countryCode} />
-        <Link
+        <ConsoleLink
           href={`/ips/${encodeURIComponent(row.ip)}`}
           className="text-foreground min-w-0 flex-1 truncate font-mono text-[13px]"
         >
           {row.ip}
-        </Link>
+        </ConsoleLink>
         <span className="text-foreground shrink-0 font-mono text-[13px] tabular-nums">
           {row.totalMessages.toLocaleString('en-US')}
         </span>

@@ -1,7 +1,7 @@
+import { ConsoleLink } from '@/components/ui'
 import type { IngestHealthProps } from '@/types/ingest'
 import { describeAge, formatHealthTime, freshnessVerdict } from '@/utils/ingest'
 import { Hourglass } from 'lucide-react'
-import Link from 'next/link'
 import { HealthFact } from './HealthFact'
 import { HealthTile } from './HealthTile'
 
@@ -27,12 +27,12 @@ export function FreshnessHealthTile({ health }: Readonly<IngestHealthProps>) {
         {describeAge(reports.lastPeriodEnd, now)}
       </HealthFact>
       <div className="pt-1">
-        <Link
+        <ConsoleLink
           href="/reports"
           className="text-primary text-xs font-medium hover:underline"
         >
           Latest reports
-        </Link>
+        </ConsoleLink>
       </div>
     </HealthTile>
   )

@@ -1,7 +1,7 @@
+import { ConsoleLink } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import type { TileLinkButtonProps } from '@/types/domains'
 import { ArrowRight } from 'lucide-react'
-import Link from 'next/link'
 
 /** The action at the foot of a card: an outlined or a filled link button. */
 export function TileLinkButton({
@@ -11,7 +11,7 @@ export function TileLinkButton({
   className,
 }: Readonly<TileLinkButtonProps>) {
   return (
-    <Link
+    <ConsoleLink
       href={href}
       className={cn(
         'focus-visible:ring-ring inline-flex min-h-9 w-fit items-center gap-2 rounded-md px-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none',
@@ -23,6 +23,6 @@ export function TileLinkButton({
     >
       {children}
       <ArrowRight className="h-4 w-4" aria-hidden />
-    </Link>
+    </ConsoleLink>
   )
 }

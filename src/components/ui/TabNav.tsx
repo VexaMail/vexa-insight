@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import type { TabNavProps } from '@/types/ui'
-import Link from 'next/link'
+import { ConsoleLink } from './ConsoleLink'
 import { TabNavScroller } from './TabNavScroller'
 
 /**
@@ -17,7 +17,7 @@ export function TabNav({ items, active, label }: Readonly<TabNavProps>) {
             const isActive = item.key === active
             return (
               <li key={item.key} className="shrink-0">
-                <Link
+                <ConsoleLink
                   href={item.href}
                   scroll={false}
                   aria-current={isActive ? 'page' : undefined}
@@ -43,7 +43,7 @@ export function TabNav({ items, active, label }: Readonly<TabNavProps>) {
                       {item.badge}
                     </span>
                   ) : null}
-                </Link>
+                </ConsoleLink>
               </li>
             )
           })}

@@ -119,6 +119,10 @@ signing secret is entered again.
 
 ### Changed
 
+- **The date range follows you between pages.** Links, tabs, the sidebar and the
+  jump box open the next page with the range of the current one, and a report
+  leads back to the list with its domain filter. The date filter offers 90 days,
+  and the sources of a domain 48 hours and a year.
 - **The diagnostics page reuses a domain's DNS run for 5 minutes**, with the
   time it ran, instead of repeating it on every visit and date change. **Run
   diagnostics** and **Check now** look every record up again, and the DKIM
