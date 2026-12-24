@@ -26,7 +26,7 @@ export function DiagnosticsTabPanels({
         <DnsTab dns={dns} />
       </DiagnosticsTabPanel>
       <DiagnosticsTabPanel tab="auth" label="Authentication flow">
-        <AuthTab dns={dns} />
+        <AuthTab dns={dns} domainId={domainId} />
       </DiagnosticsTabPanel>
       <DiagnosticsTabPanel tab="transport" label="TLS and reporting">
         <TransportTab dns={dns} />

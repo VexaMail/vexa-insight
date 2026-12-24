@@ -6,8 +6,8 @@ import type {
 import { evaluateSpfRedirect } from './evaluateSpfRedirect'
 import { fetchSpfRecord } from './fetchSpfRecord'
 import { isValidSpfDomain } from './isValidSpfDomain'
+import { matchSpfTerm } from './matchSpfTerm'
 import { parseSpfRecord } from './parseSpfRecord'
-import { SPF_MECHANISM_MATCHERS } from './spfMechanismMatchers'
 import { SPF_QUALIFIER_RESULTS } from './spfQualifierResults'
 
 /**
@@ -24,13 +24,7 @@ export async function checkSpfHost(
   if (record === null) return 'none'
   const { mechanisms, redirect } = parseSpfRecord(record)
   for (const term of mechanisms) {
-    const matched = await SPF_MECHANISM_MATCHERS[term.name](term, scope, state)
-    state.steps.push({
-      domain: scope.domain,
-      depth: scope.depth,
-      term: term.raw,
-      matched,
-    })
+    const matched = await matchSpfTerm(term, scope, state)
     if (matched) return SPF_QUALIFIER_RESULTS[term.qualifier]
   }
   return redirect === null

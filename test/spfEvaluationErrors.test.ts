@@ -110,6 +110,14 @@ describe('evaluateSpf: errors and limits', () => {
     })
     expect(nested.result).toBe('temperror')
     expect(nested.reason).toContain('a.example.net')
+    expect(nested.steps).toEqual([
+      {
+        domain: 'example.com',
+        depth: 0,
+        term: 'include:a.example.net',
+        matched: null,
+      },
+    ])
   })
 
   it('refuses to resolve a name only a private resolver could answer', async () => {

@@ -44,11 +44,15 @@ describe('evaluateSpf: results', () => {
 
     expect(v6.result).toBe('pass')
     expect(v6.lookupCount).toBe(2)
-    expect(v6.steps.at(-1)).toMatchObject({
-      term: 'include:b.example.net',
-      depth: 0,
-      matched: true,
-    })
+    expect(
+      v6.steps.map(({ term, depth, matched }) => [term, depth, matched]),
+    ).toEqual([
+      ['include:a.example.net', 0, false],
+      ['ip4:203.0.113.0/24', 1, false],
+      ['-all', 1, true],
+      ['include:b.example.net', 0, true],
+      ['ip6:2001:db8::/32', 1, true],
+    ])
     expect(other.result).toBe('softfail')
   })
 

@@ -70,6 +70,9 @@ signing secret is entered again.
 
 ### Added
 
+- **Check a sender against SPF.** The "Authentication flow" tab of Diagnostics
+  shows the SPF result a receiver would reach for one address, why, and each
+  term it read.
 - **Name your own servers.** Settings take a name for the IP addresses and
   ranges you send from. The source lists, the source page and the exports show
   it, and enforcement readiness counts their failing mail as legitimate
