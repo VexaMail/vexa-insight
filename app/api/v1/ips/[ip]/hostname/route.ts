@@ -1,17 +1,26 @@
 import { withApiAuth } from '@/services/api'
+import { requirePermission } from '@/services/auth'
 import { getIpHostnameEnrichment } from '@/services/ip-hostname'
+import { getIpDetail } from '@/services/reports'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+/**
+ * The stored hostname lookup of a source in the caller's reports. Any other
+ * address gets the same answer as one without a lookup.
+ */
 export const GET = withApiAuth(
   async (
     _request: NextRequest,
     { params }: { params: Promise<{ ip: string }> },
   ): Promise<NextResponse> => {
+    const denied = await requirePermission('reports:read')
+    if (denied) return denied
     const { ip } = await params
 
     try {
-      const record = await getIpHostnameEnrichment(ip)
+      const source = await getIpDetail(ip)
+      const record = source && (await getIpHostnameEnrichment(ip))
 
       if (!record) {
         return NextResponse.json(
