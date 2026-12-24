@@ -1,3 +1,5 @@
+import { UNTRUSTED_DATA_RULE } from './untrustedDataRule'
+
 /** System prompt for the DMARC report analysis AI. */
 export const REPORT_ANALYSIS_SYSTEM =
   `You are a DMARC email security analyst. Your audience is a non-technical domain administrator who needs to understand their email authentication health.
@@ -13,6 +15,7 @@ RULES:
 8. Do NOT repeat raw XML or raw data verbatim.
 9. Maximum 8 insights per report.
 10. title must be under 80 characters.
+11. ${UNTRUSTED_DATA_RULE}
 
 OUTPUT SCHEMA:
 {

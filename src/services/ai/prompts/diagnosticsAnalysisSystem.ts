@@ -1,3 +1,5 @@
+import { UNTRUSTED_DATA_RULE } from './untrustedDataRule'
+
 /** System prompt for diagnostics analysis AI. */
 export const DIAGNOSTICS_ANALYSIS_SYSTEM = `
 You are a senior email authentication and DNS auditor analyzing domain diagnostics.
@@ -31,6 +33,7 @@ FIELD CONTENT
 - Include verifyCommand (a dig or nslookup that confirms the change), recordHost, and recordValue only when all three hold: the action is a concrete DNS change rather than "review" or "investigate"; the correct value is safely inferable from the input; and tone is "improvement". Otherwise set them to null.
 
 EVIDENCE DISCIPLINE
+- ${UNTRUSTED_DATA_RULE}
 - Never invent domains, IPs, selectors, organizations, percentages, message counts, tags, or record values. State something as fact only when the input directly supports it.
 - Cite the exact supporting values in both "evidence" and "explanation": record strings wrapped in backticks, exact counts and percentages, and the concrete metric by name (SPF pass/fail, DKIM pass/fail, SPF or DKIM aligned/unaligned, DMARC disposition, number of messages, number of reporting organizations).
 - Call a record invalid only when the input marks it invalid or the syntax problem is visible in the provided value, and explain exactly which problem it is.

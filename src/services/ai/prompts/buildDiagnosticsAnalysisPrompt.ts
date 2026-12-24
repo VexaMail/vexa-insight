@@ -3,6 +3,7 @@ import { buildDnsPromptSection } from './buildDnsPromptSection'
 import { buildReportAggregatePromptSection } from './buildReportAggregatePromptSection'
 import { buildStatsPromptSection } from './buildStatsPromptSection'
 import { DIAGNOSTICS_ANALYSIS_SYSTEM } from './diagnosticsAnalysisSystem'
+import { wrapUntrustedData } from './wrapUntrustedData'
 
 /**
  * Builds system and user prompts for a diagnostics analysis.
@@ -56,6 +57,6 @@ export function buildDiagnosticsAnalysisPrompt(
 
   return {
     systemPrompt: DIAGNOSTICS_ANALYSIS_SYSTEM,
-    userPrompt: sections.join('\n\n'),
+    userPrompt: `Analyze the domain diagnostics below.\n\n${wrapUntrustedData(sections.join('\n\n'))}`,
   }
 }

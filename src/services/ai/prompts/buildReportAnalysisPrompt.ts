@@ -7,6 +7,7 @@ import { redactReportXml } from '../formatters/redactReportXml'
 import { REPORT_ANALYSIS_SYSTEM } from './reportAnalysisSystem'
 import { summarizeReportEvents } from './summarizeReportEvents'
 import { truncateReportXml } from './truncateReportXml'
+import { wrapUntrustedData } from './wrapUntrustedData'
 
 /**
  * Builds system and user prompts for a DMARC report analysis.
@@ -26,9 +27,7 @@ export function buildReportAnalysisPrompt(input: ReportAnalysisInput): {
   const totals = summarizeReportEvents(input.events)
   const { totalMessages } = totals
 
-  const userPrompt = `Analyze the following DMARC report and provide actionable insights.
-
-REPORT METADATA:
+  const reportData = `REPORT METADATA:
 - Organization: ${input.orgName}
 - Report ID: ${String(input.reportId)}
 - Period: ${formatUnixDay(input.beginDate)} to ${formatUnixDay(input.endDate)}
@@ -50,6 +49,6 @@ ${redactedXml}`
 
   return {
     systemPrompt: REPORT_ANALYSIS_SYSTEM,
-    userPrompt,
+    userPrompt: `Analyze the following DMARC report and provide actionable insights.\n\n${wrapUntrustedData(reportData)}`,
   }
 }
