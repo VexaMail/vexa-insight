@@ -1,4 +1,4 @@
-import { formatCount } from '@/utils/dashboard'
+import { formatCount, pluralize } from '@/utils/dashboard'
 import { Loader2 } from 'lucide-react'
 import type { DiagnosticsOverviewProgressProps } from './DiagnosticsOverviewProgressProps'
 
@@ -9,12 +9,20 @@ import type { DiagnosticsOverviewProgressProps } from './DiagnosticsOverviewProg
 export function DiagnosticsOverviewProgressLine({
   progress,
 }: Readonly<DiagnosticsOverviewProgressProps>) {
-  const { queued, done, error } = progress
+  const { queued, done, incomplete, error } = progress
   if (error) {
     return (
       <p role="status" className="text-warning text-xs">
         Checks stopped after {formatCount(done)} of {formatCount(queued)}{' '}
         domains: {error}. Reload the page to try the rest again.
+      </p>
+    )
+  }
+  if (done >= queued && incomplete > 0) {
+    return (
+      <p role="status" className="text-warning text-xs">
+        {pluralize(incomplete, 'domain')} got no complete answer from DNS and
+        kept the earlier result, if any. Reload the page to try again.
       </p>
     )
   }

@@ -12,6 +12,7 @@ export function SourceReviewRow({
   domain,
   messageCount,
   initialVerdict,
+  canReview,
 }: Readonly<SourceReviewRowProps>) {
   const { verdict, saving, error, setVerdict } = useSourceReview(
     ip,
@@ -43,7 +44,7 @@ export function SourceReviewRow({
             key={option.verdict}
             option={option}
             active={verdict === option.verdict}
-            disabled={saving}
+            disabled={saving || !canReview}
             onToggle={() => {
               setVerdict(verdict === option.verdict ? null : option.verdict)
             }}

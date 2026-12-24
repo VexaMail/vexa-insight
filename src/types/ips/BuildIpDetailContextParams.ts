@@ -28,4 +28,5 @@ export type BuildIpDetailContextParams = {
   readonly rawRecords: readonly IpRawRecord[] | null
   readonly rdns: IpHostnameEnrichmentDetail | null
   readonly rdnsChanges: readonly IpRdnsChange[]
+  readonly canReview: boolean
 }

@@ -5,6 +5,7 @@ import {
 } from '@/components/ips'
 import { PageContainer } from '@/components/shell'
 import { parseDateRangeParams } from '@/lib/utils'
+import { getIssueActionAccess } from '@/services/dashboard'
 import { getIpDetailExtras } from '@/services/ip-detail'
 import { getIpDetailPageData } from '@/services/reports'
 import { getSndsRowsForIp } from '@/services/snds'
@@ -44,6 +45,8 @@ export default async function IpDetailPage(props: PageProps) {
       tab === 'raw' ? (loaded.reports ?? []).map((r) => r.id) : null,
   })
 
+  const { canWrite } = await getIssueActionAccess()
+
   const basePath = `/ips/${rawIp}`
   const ctx = buildIpDetailContext({
     ip,
@@ -51,6 +54,7 @@ export default async function IpDetailPage(props: PageProps) {
     searchParams,
     dateRange,
     data,
+    canReview: canWrite,
     ...loaded,
     ...extras,
   })

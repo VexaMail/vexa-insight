@@ -5,7 +5,7 @@ import type { IssueEvent } from '@/types/issues'
 import { fetchIssueHistory } from '@/utils/dashboard'
 import { useState } from 'react'
 
-/** Opens and closes an issue's history, fetching it the first time. */
+/** Opens and closes an issue's history, fetching it each time it opens. */
 export function useIssueHistory(issueKey: string): UseIssueHistoryReturn {
   const [isOpen, setOpen] = useState(false)
   const [status, setStatus] = useState<UseIssueHistoryReturn['status']>('idle')
@@ -13,7 +13,7 @@ export function useIssueHistory(issueKey: string): UseIssueHistoryReturn {
 
   function toggle(): void {
     setOpen(!isOpen)
-    if (isOpen || status === 'loading' || status === 'ready') return
+    if (isOpen || status === 'loading') return
     setStatus('loading')
     void (async () => {
       const loaded = await fetchIssueHistory(issueKey)

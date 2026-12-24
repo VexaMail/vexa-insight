@@ -4,6 +4,8 @@ export type DiagnosticsOverviewProgress = {
   readonly queued: number
   /** Of those, how many have been checked so far. */
   readonly done: number
+  /** Of the checked ones, how many got no complete answer from DNS. */
+  readonly incomplete: number
   /** Set when a batch failed; the remaining domains are left as they were. */
   readonly error: string | null
 }

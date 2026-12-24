@@ -62,6 +62,7 @@ describe('diagnostics PDF export', () => {
         days: 30,
         dns: makeDns(),
         failedHosts: [],
+        isIncomplete: false,
         score,
         findings: buildDiagnosticsFindings({
           dns: makeDns(),

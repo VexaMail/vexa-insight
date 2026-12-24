@@ -36,6 +36,7 @@ export function IpDetailView({
           ip={ctx.ip}
           domains={ctx.domains ?? []}
           reviews={ctx.reviews}
+          canReview={ctx.canReview}
         />
       </div>
     </div>

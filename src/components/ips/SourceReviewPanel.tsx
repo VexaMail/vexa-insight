@@ -1,4 +1,5 @@
 import { Panel } from '@/components/ui'
+import { SOURCE_REVIEW_DESCRIPTION } from '@/constants/ips'
 import type { SourceReviewPanelProps } from '@/types/ips'
 import { UserCheck } from 'lucide-react'
 import { SourceReviewRow } from './SourceReviewRow'
@@ -12,6 +13,7 @@ export function SourceReviewPanel({
   ip,
   domains,
   reviews,
+  canReview,
 }: Readonly<SourceReviewPanelProps>) {
   if (domains.length === 0) return null
   return (
@@ -19,10 +21,14 @@ export function SourceReviewPanel({
       flush
       icon={<UserCheck />}
       title="Operator review"
-      description="One verdict per domain, saved for that domain only; the header's Mark legitimate button sets the same verdict. A legitimate sender or forwarder is left out of unauthorized-source alerts, and every verdict counts in the enforcement check and the issue queue; nothing changes in DNS or at the receivers."
+      description={
+        canReview
+          ? SOURCE_REVIEW_DESCRIPTION
+          : 'What operators recorded for this source, per domain. Your role can read these verdicts but not change them.'
+      }
     >
       <ul className="divide-border divide-y">
-        {domains.slice(0, 10).map((row) => {
+        {domains.map((row) => {
           const verdict =
             reviews.find((review) => review.domainName === row.domain)
               ?.verdict ?? null
@@ -34,6 +40,7 @@ export function SourceReviewPanel({
               domain={row.domain}
               messageCount={row.messageCount}
               initialVerdict={verdict}
+              canReview={canReview}
             />
           )
         })}

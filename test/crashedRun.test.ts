@@ -78,5 +78,5 @@ it('does not count a run in progress as a success', async () => {
   expect(runWithId(running)?.completedAt).toBeNull()
   expect((await queryRunHealth(new Date())).lastSuccessAt).toBeNull()
   const activity = await getIngestActivity()
-  expect(activity.map((day) => day.successfulRuns)).toEqual([0])
+  expect(activity.every((day) => day.successfulRuns === 0)).toBe(true)
 })

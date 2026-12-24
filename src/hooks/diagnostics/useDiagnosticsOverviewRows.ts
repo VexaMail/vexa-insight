@@ -10,6 +10,8 @@ import type {
   UseDiagnosticsOverviewRowsReturn,
 } from '@/types/diagnostics'
 import {
+  advanceDiagnosticsProgress,
+  markCheckingDiagnosticsRows,
   mergeDiagnosticsOverviewRows,
   postDiagnosticsOverviewRefresh,
   staleDiagnosticsDomainIds,
@@ -35,6 +37,7 @@ export function useDiagnosticsOverviewRows(
   const [progress, setProgress] = useState<DiagnosticsOverviewProgress>({
     queued: queue.length,
     done: 0,
+    incomplete: 0,
     error: null,
   })
 
@@ -50,10 +53,9 @@ export function useDiagnosticsOverviewRows(
             controller.signal,
           )
           setRows((current) => mergeDiagnosticsOverviewRows(current, updates))
-          setProgress((current) => ({
-            ...current,
-            done: current.done + batch.length,
-          }))
+          setProgress((current) =>
+            advanceDiagnosticsProgress(current, batch.length, updates),
+          )
         } catch (err) {
           if (controller.signal.aborted) return
           setProgress((current) => ({
@@ -69,5 +71,5 @@ export function useDiagnosticsOverviewRows(
     }
   }, [queue])
 
-  return { rows, progress }
+  return { rows: markCheckingDiagnosticsRows(rows, queue, progress), progress }
 }

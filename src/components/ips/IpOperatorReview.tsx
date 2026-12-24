@@ -7,6 +7,7 @@ export function IpOperatorReview({
   ip,
   domains,
   reviews,
+  canReview,
 }: Readonly<OperatorPanelsProps>) {
   return (
     <div
@@ -14,7 +15,12 @@ export function IpOperatorReview({
       tabIndex={-1}
       className="target:ring-success/60 focus-visible:ring-ring scroll-mt-24 rounded-xl transition-shadow duration-150 outline-none target:ring-2 focus-visible:ring-2"
     >
-      <SourceReviewPanel ip={ip} domains={domains} reviews={reviews} />
+      <SourceReviewPanel
+        ip={ip}
+        domains={domains}
+        reviews={reviews}
+        canReview={canReview}
+      />
     </div>
   )
 }

@@ -1,12 +1,12 @@
 'use client'
 
+import { useLatestRequest } from '@/hooks/core'
 import type {
   UseIpSectionListParams,
   UseIpSectionListReturn,
 } from '@/types/ips'
 import { appendUniqueRows } from '@/utils/ips'
 import { useState } from 'react'
-import { useLatestRequest } from './useLatestRequest'
 
 /**
  * Paging, searching and sorting of one IP detail list. Every query change

@@ -11,6 +11,8 @@ export type DomainDiagnosticsData = {
   readonly dns: DnsDiagnostics
   /** Hostnames whose lookup failed, so their records are unknown. */
   readonly failedHosts: readonly string[]
+  /** A failed lookup could have changed the result, so it was not kept. */
+  readonly isIncomplete: boolean
   readonly score: DomainScore
   readonly guides: DiagnosticsAdminGuide[]
   readonly findings: readonly DiagnosticsFinding[]

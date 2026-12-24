@@ -5,4 +5,6 @@ export type SourceReviewRowProps = {
   readonly domain: string
   readonly messageCount: number
   readonly initialVerdict: SourceVerdict | null
+  /** Whether this user may record a verdict (`reports:write`). */
+  readonly canReview: boolean
 }

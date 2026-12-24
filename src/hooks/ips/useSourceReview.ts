@@ -2,15 +2,19 @@
 
 import type { UseSourceReviewReturn } from '@/types/ips'
 import type { SourceVerdict } from '@/types/source-reviews'
+import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
 
-/** Saves or clears the operator's verdict on a source for one domain. */
+/**
+ * Saves or clears the operator's verdict on a source for one domain, then
+ * refreshes the page: the header and the review panel both show it.
+ */
 export function useSourceReview(
   ip: string,
   domain: string,
   initialVerdict: SourceVerdict | null,
-  onSaved?: () => void,
 ): UseSourceReviewReturn {
+  const router = useRouter()
   const [verdict, setCurrent] = useState(initialVerdict)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -33,7 +37,7 @@ export function useSourceReview(
                 })
           if (response.ok) {
             setCurrent(next)
-            onSaved?.()
+            router.refresh()
           } else setError('Not saved')
         } catch {
           setError('Not saved')
@@ -42,7 +46,7 @@ export function useSourceReview(
         }
       })()
     },
-    [ip, domain, onSaved],
+    [ip, domain, router],
   )
   return { verdict, saving, error, setVerdict }
 }

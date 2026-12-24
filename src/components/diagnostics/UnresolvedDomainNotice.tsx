@@ -6,6 +6,7 @@ import type { UnresolvedDomainNoticeProps } from './UnresolvedDomainNoticeProps'
 export function UnresolvedDomainNotice({
   domain,
   failedHosts,
+  isIncomplete,
 }: Readonly<UnresolvedDomainNoticeProps>) {
   return (
     <div
@@ -20,8 +21,9 @@ export function UnresolvedDomainNotice({
         <p>
           {pluralize(failedHosts.length, 'DNS lookup')} for{' '}
           <span className="font-mono">{domain}</span> got no answer, so a record
-          shown as missing below may exist and this run was not saved. Re-run
-          the checks to confirm.
+          shown as missing below may exist
+          {isIncomplete ? ' and this run was not saved' : ''}. Re-run the checks
+          to confirm.
         </p>
       ) : (
         <p>

@@ -32,6 +32,8 @@ export type IpDetailContext = {
   readonly latestEvents: IpLogRow[] | null
   /** The operator's verdicts on this source, one per reviewed domain. */
   readonly reviews: readonly SourceReview[]
+  /** Whether this user may record a verdict (`reports:write`). */
+  readonly canReview: boolean
   readonly trend: IpTrendSeries
   /** Loaded only for the raw data tab; null elsewhere. */
   readonly rawRecords: readonly IpRawRecord[] | null

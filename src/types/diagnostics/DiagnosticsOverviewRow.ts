@@ -6,4 +6,6 @@ export type DiagnosticsOverviewRow = {
   readonly domainName: string
   /** Null until the domain's DNS has been checked once. */
   readonly check: DiagnosticsOverviewCheck | null
+  /** Set in the browser while the domain still waits for its check. */
+  readonly isChecking?: boolean
 }

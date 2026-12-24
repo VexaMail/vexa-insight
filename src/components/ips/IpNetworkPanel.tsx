@@ -5,6 +5,7 @@ import { useIpNetworkContext } from '@/hooks/ips'
 import type { IpNetworkPanelProps } from '@/types/ips'
 import { Network } from 'lucide-react'
 import { IpLookUpButton } from './IpLookUpButton'
+import { IpLookUpError } from './IpLookUpError'
 import { IpNetworkFacts } from './IpNetworkFacts'
 
 /** Live PTR check and ASN, looked up over public DNS only on request. */
@@ -27,10 +28,11 @@ export function IpNetworkPanel({ ip }: Readonly<IpNetworkPanelProps>) {
         <IpNetworkFacts context={context} />
       ) : (
         <p className="text-muted-foreground text-sm">
-          {error ??
-            'Not looked up yet. The lookup sends this address to public DNS resolvers.'}
+          Not looked up yet. The lookup sends this address to public DNS
+          resolvers.
         </p>
       )}
+      <IpLookUpError error={error} />
     </Panel>
   )
 }

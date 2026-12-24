@@ -16,6 +16,12 @@ export function RecordGeneratorTab({
   checkedAt,
   domainId,
 }: Readonly<RecordGeneratorTabProps>) {
+  const dmarc = dmarcFieldsFromTags(dns.dmarcTags)
+  const spf = spfPrefillFromRecord(dns.spf)
+  const mtaSts = mtaStsFieldsFromDns({ dns, checkedAt })
+  const tlsRpt = tlsRptFieldsFromDns(dns)
+  // Each form is keyed by what it starts from, so a run that finds another
+  // record starts it again. The policy id only follows the clock.
   return (
     <>
       <p className="text-muted-foreground max-w-3xl text-sm">
@@ -25,21 +31,25 @@ export function RecordGeneratorTab({
       </p>
       <div className="grid items-start gap-4 xl:grid-cols-2">
         <DmarcGenerator
+          key={JSON.stringify(dmarc)}
           domain={dns.domain}
-          initial={dmarcFieldsFromTags(dns.dmarcTags)}
+          initial={dmarc}
         />
         <SpfGenerator
+          key={JSON.stringify(spf)}
           domain={dns.domain}
           domainId={domainId}
-          prefill={spfPrefillFromRecord(dns.spf)}
+          prefill={spf}
         />
         <MtaStsGenerator
+          key={JSON.stringify({ ...mtaSts, id: null })}
           domain={dns.domain}
-          initial={mtaStsFieldsFromDns({ dns, checkedAt })}
+          initial={mtaSts}
         />
         <TlsRptGenerator
+          key={JSON.stringify(tlsRpt)}
           domain={dns.domain}
-          initial={tlsRptFieldsFromDns(dns)}
+          initial={tlsRpt}
         />
       </div>
     </>

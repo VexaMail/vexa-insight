@@ -1,5 +1,6 @@
 import { getDb, jobRuns } from '@/lib/db'
 import type { IngestWindowTotals } from '@/types/ingest'
+import { ingestWindowStart } from '@/utils/ingest'
 import { and, gte, lt, lte, sql } from 'drizzle-orm'
 
 /**
@@ -11,9 +12,8 @@ export async function getPreviousIngestTotals(
   now: Date,
 ): Promise<IngestWindowTotals | null> {
   const db = getDb()
-  const windowMs = days * 24 * 60 * 60 * 1000
-  const to = new Date(now.getTime() - windowMs)
-  const from = new Date(to.getTime() - windowMs)
+  const to = ingestWindowStart(days, now)
+  const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000)
 
   const [covered] = await db
     .select({ id: jobRuns.id })

@@ -30,13 +30,15 @@ export function IpHeaderActions({
         ) : null}
       </div>
       <div className="flex gap-2 sm:contents">
-        <div className="min-w-0 flex-1 *:w-full sm:flex-none sm:*:w-auto">
-          <IpLegitimateSenderButton
-            ip={ctx.ip}
-            domains={domains}
-            initialVerdict={initialVerdict}
-          />
-        </div>
+        {ctx.canReview ? (
+          <div className="min-w-0 flex-1 *:w-full sm:flex-none sm:*:w-auto">
+            <IpLegitimateSenderButton
+              ip={ctx.ip}
+              domains={domains}
+              initialVerdict={initialVerdict}
+            />
+          </div>
+        ) : null}
         <IpMoreMenu ip={ctx.ip} hostname={ctx.data.hostname} />
       </div>
     </div>

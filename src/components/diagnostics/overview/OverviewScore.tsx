@@ -7,6 +7,13 @@ import type { DiagnosticsOverviewRowProps } from './DiagnosticsOverviewRowProps'
 /** Score ring and grade pill of one domain. */
 export function OverviewScore({ row }: Readonly<DiagnosticsOverviewRowProps>) {
   const { check } = row
+  if (!check && !row.isChecking) {
+    return (
+      <StatusPill tone="unknown" icon={<CircleHelp />}>
+        Not checked
+      </StatusPill>
+    )
+  }
   if (!check) {
     return (
       <StatusPill

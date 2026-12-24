@@ -13,6 +13,9 @@ vi.mock('@/services/auth', async (importOriginal) => ({
 vi.mock('@/services/reports', () => ({
   getIpDetailPageData: async () => Promise.resolve({ data: {}, reports: [] }),
 }))
+vi.mock('@/services/dashboard', () => ({
+  getIssueActionAccess: async () => Promise.resolve({ canWrite: false }),
+}))
 vi.mock('@/services/ip-detail', () => ({
   getIpDetailExtras: async () => Promise.resolve({}),
 }))

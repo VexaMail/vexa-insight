@@ -24,6 +24,7 @@ export function DiagnosticsView(props: Readonly<DiagnosticsViewProps>) {
         <UnresolvedDomainNotice
           domain={props.currentDomainName}
           failedHosts={props.failedHosts}
+          isIncomplete={props.isIncomplete}
         />
       ) : null}
       <DiagnosticsSummary

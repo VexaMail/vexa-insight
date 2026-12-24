@@ -40,6 +40,7 @@ export type { IpLegitimateSenderButtonProps } from './IpLegitimateSenderButtonPr
 export type { IpLogsQuery } from './IpLogsQuery'
 export type { IpLogsSort } from './IpLogsSort'
 export type { IpLookUpButtonProps } from './IpLookUpButtonProps'
+export type { IpLookUpErrorProps } from './IpLookUpErrorProps'
 export type { IpMenuItem } from './IpMenuItem'
 export type { IpMenuItemKind } from './IpMenuItemKind'
 export type { IpMenuProps } from './IpMenuProps'

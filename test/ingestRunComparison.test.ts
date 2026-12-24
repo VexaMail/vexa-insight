@@ -107,10 +107,17 @@ describe('ingest run duration and previous window', () => {
   it('splits the two windows without gap or overlap', async () => {
     const { getIngestActivity, getPreviousIngestTotals } =
       await import('@/services/job')
-    await addRun({ runAt: daysAgo(61), processed: 1000, ingested: 1000 })
-    await addRun({ runAt: daysAgo(60), processed: 4, ingested: 2 })
-    await addRun({ runAt: seconds(daysAgo(30), -1), processed: 6, ingested: 3 })
-    await addRun({ runAt: daysAgo(30), processed: 20, ingested: 10 })
+    // Whole UTC days: the window starts at midnight 29 days before today.
+    const start = new Date(daysAgo(29).setUTCHours(0, 0, 0, 0))
+    const before = seconds(start, -30 * 86_400)
+    await addRun({
+      runAt: seconds(before, -1),
+      processed: 1000,
+      ingested: 1000,
+    })
+    await addRun({ runAt: before, processed: 4, ingested: 2 })
+    await addRun({ runAt: seconds(start, -1), processed: 6, ingested: 3 })
+    await addRun({ runAt: start, processed: 20, ingested: 10 })
 
     const previous = await getPreviousIngestTotals(30, NOW)
     expect(previous).toEqual({ processed: 10, ingested: 5 })

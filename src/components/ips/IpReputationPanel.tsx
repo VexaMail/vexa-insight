@@ -11,6 +11,7 @@ import {
 } from '@/utils/ips'
 import { Database, Info } from 'lucide-react'
 import { IpLookUpButton } from './IpLookUpButton'
+import { IpLookUpError } from './IpLookUpError'
 import { IpReputationRow } from './IpReputationRow'
 
 /**
@@ -22,7 +23,7 @@ export function IpReputationPanel({
   hostname,
   cause,
 }: Readonly<IpReputationPanelProps>) {
-  const { context, loading, lookUp } = useIpNetworkContext(ip)
+  const { context, loading, error, lookUp } = useIpNetworkContext(ip)
   return (
     <Panel
       title="Reputation & context"
@@ -54,6 +55,7 @@ export function IpReputationPanel({
           title={SOURCE_CAUSE_HINTS[cause]}
         />
       </dl>
+      <IpLookUpError error={error} />
       <p className="border-border bg-secondary/40 text-muted-foreground mt-4 flex gap-2 rounded-md border p-3 text-xs">
         <Info
           className="text-info mt-0.5 h-4 w-4 shrink-0"

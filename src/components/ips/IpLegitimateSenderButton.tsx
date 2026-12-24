@@ -16,6 +16,8 @@ export function IpLegitimateSenderButton({
   if (domains.length === 1 && only) {
     return (
       <IpLegitimateSenderAction
+        // Starts again when the review panel saves another verdict.
+        key={initialVerdict ?? 'none'}
         ip={ip}
         domain={only}
         initialVerdict={initialVerdict}

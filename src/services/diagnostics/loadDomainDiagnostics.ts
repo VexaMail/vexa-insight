@@ -34,7 +34,8 @@ export async function loadDomainDiagnostics(
       getDomainDnsRun(domainId, domainName),
     ])
   const score = computeDomainScore(dns)
-  if (!isDiagnosticsRunIncomplete(dns, failedHosts)) {
+  const isIncomplete = isDiagnosticsRunIncomplete(dns, failedHosts)
+  if (!isIncomplete) {
     await storeDiagnosticsOverviewCheck(
       domainId,
       buildDiagnosticsOverviewCheck({ dns, checkedAt }),
@@ -48,6 +49,7 @@ export async function loadDomainDiagnostics(
     stats,
     dns,
     failedHosts,
+    isIncomplete,
     score,
     guides: buildDiagnosticsAdminGuides(dns, stats, score),
     findings: buildDiagnosticsFindings({ dns, checkedAt }),
