@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3c347e73-2497-4239-8483-e2c1190a33c1",
   "title": "Burn down the 210 `code-policy/no-inline-types-in-runtime-files`",
-  "state": "in_progress",
+  "state": "done",
   "category": "baseline-gate-debt",
   "type": "refactor",
   "priority": "low",
@@ -16,5 +16,10 @@
     "    added to `eslint-suppressions.json` on 2026-10-07: name each inline object",
     "    type in `src/types/<area>/`, then `pnpm lint:prune`.",
     "2026-12-08 triage: 181 `code-policy/no-inline-types-in-runtime-files` suppressions left across 149 files in `eslint-suppressions.json` (210 at start)."
+  ],
+  "closed": "2026-12-24",
+  "result": "Burn down the 210 `code-policy/no-inline-types-in-runtime-files`",
+  "evidence": [
+    "Fixed on main in 986055f5: eslint-suppressions.json went from 167 findings to an empty object. Only types changed; the JavaScript emitted for the 141 runtime files it touches is the same as before, and type-check, ESLint, knip and the dependency graph pass."
   ]
 }
