@@ -77,7 +77,7 @@ describe('public DNS scoring and false-positive regressions', () => {
     )
     expect(
       buildPublicDmarcCheck([['v=DMARC1; p=reject; pct=101']]).points,
-    ).toBe(0)
+    ).toBe(50)
   })
   it('does not invent a score for DNS failures or unchecked inheritance', () => {
     const spf = buildPublicSpfCheck([['v=spf1 -all']])

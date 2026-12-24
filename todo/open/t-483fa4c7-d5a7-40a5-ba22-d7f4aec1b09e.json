@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-483fa4c7-d5a7-40a5-ba22-d7f4aec1b09e",
   "title": "Judge damaged DMARC records the way receivers do",
-  "state": "pending",
+  "state": "in_progress",
   "category": "public-website-follow-up-2026-10-21",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "discovered_from": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
   "notes": [
     "RFC 9989 sections 4.8 and 4.10.1: errors in optional tags (adkim, aspf, fo) are ignored, and an invalid or missing p, sp or np with a valid rua counts as p=none. The app calls all of them invalid and says receivers treat the record as no record. See docs/dmarc-compatibility.md."

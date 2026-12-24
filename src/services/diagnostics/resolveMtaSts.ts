@@ -1,6 +1,7 @@
 import type { MtaStsResult } from '@/types/diagnostics'
 import { emptyMtaStsResult } from './emptyMtaStsResult'
 import { fetchMtaStsPolicy } from './fetchMtaStsPolicy'
+import { joinTxtRecordsAbout } from './joinTxtRecordsAbout'
 import { MTA_STS_HOSTNAME_REGEX } from './mtaStsHostnameRegex'
 import { resolveTxtSafe } from './resolveTxtSafe'
 import { withDiagnosticsCache } from './withDiagnosticsCache'
@@ -12,7 +13,7 @@ export async function resolveMtaSts(domain: string): Promise<MtaStsResult> {
     }
     const hostname = `_mta-sts.${domain}`
     const txtRecords = await resolveTxtSafe(hostname)
-    const raw = txtRecords.flat().join('')
+    const raw = joinTxtRecordsAbout(txtRecords, /sts/i)
 
     if (raw.length === 0) {
       return emptyMtaStsResult()

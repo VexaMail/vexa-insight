@@ -72,6 +72,22 @@ describe('resolveDmarc', () => {
     })
   })
 
+  it.each(['v=spf1 -all', 'some-verification=abc'])(
+    'inherits past the wildcard TXT answer %s',
+    async (text) => {
+      publish({
+        '_dmarc.news.example.com': text,
+        '_dmarc.example.com': REJECT,
+      })
+      expect((await resolveDmarc(DOMAIN)).dmarcInherited?.policy).toBe('reject')
+    },
+  )
+
+  it('inherits p=none from a parent with a damaged sp', async () => {
+    publish({ '_dmarc.example.com': `v=DMARC1; p=reject; sp=rejct; ${RUA}` })
+    expect((await resolveDmarc(DOMAIN)).dmarcInherited?.policy).toBe('none')
+  })
+
   it('prefers the record of the domain itself and asks nobody else', async () => {
     publish({
       '_dmarc.news.example.com': 'v=DMARC1; p=none',

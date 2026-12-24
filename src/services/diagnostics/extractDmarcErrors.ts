@@ -1,47 +1,26 @@
-import { validateDmarcTag } from '@/validators/diagnostics'
-import { VALID_DMARC_POLICIES } from './validDmarcPolicies'
+import {
+  findDmarcPolicyDamage,
+  hasDmarcRua,
+  isDmarcRecord,
+} from '@/utils/dmarc-record'
 
 /**
- * What makes a DMARC record invalid; empty when it is valid. Tags receivers
- * have to ignore are not errors, see `extractDmarcNotes`.
+ * What makes receivers ignore a DMARC record; empty when they apply it. What
+ * they read differently than written is a note, see `extractDmarcNotes`.
  */
 export function extractDmarcErrors(dmarcRecord: string): string[] {
-  const errors: string[] = []
+  if (!isDmarcRecord(dmarcRecord)) return ['Record must start with v=DMARC1.']
 
-  if (!dmarcRecord.startsWith('v=DMARC1')) {
-    errors.push('Record must start with v=DMARC1.')
-    return errors
-  }
-
-  const tags = dmarcRecord
+  const names = dmarcRecord
     .split(';')
-    .map((t) => t.trim())
-    .filter((t) => t.length > 0)
+    .filter((part) => part.includes('='))
+    .map((part) => part.slice(0, part.indexOf('=')).trim().toLowerCase())
+  const repeated = names.filter((name, index) => names.indexOf(name) !== index)
+  const errors = [...new Set(repeated)].map(
+    (name) => `Duplicate tag "${name}".`,
+  )
 
-  const tagNames = new Set<string>()
-  for (const tag of tags) {
-    const eqIdx = tag.indexOf('=')
-    if (eqIdx === -1) {
-      errors.push(`Tag "${tag}" has no value (missing "=").`)
-      continue
-    }
-    const name = tag.substring(0, eqIdx).trim().toLowerCase()
-    if (name === 'v') {
-      tagNames.add(name)
-      continue
-    }
-    if (tagNames.has(name)) {
-      errors.push(`Duplicate tag "${name}".`)
-    }
-    tagNames.add(name)
-    const value = tag.substring(eqIdx + 1).trim()
-    const tagError = validateDmarcTag(name, value, VALID_DMARC_POLICIES)
-    if (tagError) errors.push(tagError)
-  }
-
-  if (!tagNames.has('p')) {
-    errors.push('Required tag "p" (policy) is missing.')
-  }
-
+  const damage = findDmarcPolicyDamage(dmarcRecord)
+  if (damage !== null && !hasDmarcRua(dmarcRecord)) errors.push(damage)
   return errors
 }

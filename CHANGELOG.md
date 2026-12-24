@@ -93,6 +93,12 @@ signing secret is entered again.
 - **A subdomain covered by its parent's DMARC record** shows that policy and
   where it comes from, instead of "No DMARC record". The finding, the score, the
   setup guides and the AI analysis use it too.
+- **Damaged DMARC records are judged the way receivers do.** A misspelt policy
+  counts as `p=none` when the record has a report address, a bad `adkim`, `aspf`
+  or `pct` is a note instead of an error, and several DMARC records at one name
+  are reported as such.
+- **A wildcard TXT record** no longer makes DMARC, BIMI, MTA-STS and TLS-RPT
+  look published but invalid.
 - The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
   record.
 

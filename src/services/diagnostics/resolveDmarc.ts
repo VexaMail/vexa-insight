@@ -10,12 +10,15 @@ import { resolveTxtOrNull } from './resolveTxtOrNull'
 export async function resolveDmarc(domain: string): Promise<DmarcSummary> {
   const host = `_dmarc.${domain}`
   const records = await resolveTxtOrNull(host)
+  const own = deriveDmarcSummary(records ?? [])
   const walk =
-    records?.length === 0 ? await walkDmarcTree(domain, resolveTxtOrNull) : null
+    records !== null && own.dmarc === null
+      ? await walkDmarcTree(domain, resolveTxtOrNull)
+      : null
   if (records === null || walk?.failed) markDnsLookupFailure(host)
   const parent = walk?.candidate
   return {
-    ...deriveDmarcSummary(records ?? []),
+    ...own,
     dmarcInherited: parent
       ? {
           ...parent,

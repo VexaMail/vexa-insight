@@ -1,22 +1,35 @@
-import { readDmarcTags } from '@/utils/dmarc-record'
+import { optionalDmarcTagRules } from '@/constants/diagnostics'
+import {
+  findDmarcPolicyDamage,
+  hasDmarcRua,
+  readDmarcTags,
+} from '@/utils/dmarc-record'
 import { VALID_DMARC_TAGS } from './validDmarcTags'
 
 /**
- * Tags receivers skip without rejecting the record: unknown names, and `t` or
- * `psd` values outside their set, which count as the default (RFC 9989,
- * section 4.8). Often a typo, so worth showing.
+ * What receivers skip or read differently without rejecting the record
+ * (RFC 9989, sections 4.8 and 4.10.1). Often a typo, so worth showing.
  */
 export function extractDmarcNotes(dmarcRecord: string): string[] {
-  const notes: string[] = []
+  const damage = findDmarcPolicyDamage(dmarcRecord)
+  const notes =
+    damage !== null && hasDmarcRua(dmarcRecord)
+      ? [`${damage} Receivers apply p=none instead.`]
+      : []
+  for (const part of dmarcRecord.split(';').map((text) => text.trim())) {
+    if (part !== '' && !part.includes('=')) {
+      notes.push(`"${part}" is not a tag=value pair; receivers ignore it.`)
+    }
+  }
   for (const [name, value] of readDmarcTags(dmarcRecord)) {
     if (!VALID_DMARC_TAGS.has(name)) {
       notes.push(`Unknown tag "${name}"; receivers ignore it.`)
     }
-    if (name === 't' && !/^[yn]$/i.test(value)) {
-      notes.push(`Invalid t value "${value}"; receivers read it as t=n.`)
-    }
-    if (name === 'psd' && !/^[ynu]$/i.test(value)) {
-      notes.push(`Invalid psd value "${value}"; receivers read it as psd=u.`)
+    const rule = optionalDmarcTagRules.get(name)
+    if (rule && !rule.pattern.test(value)) {
+      notes.push(
+        `Invalid ${name} value "${value}"; receivers read it as ${name}=${rule.fallback}.`,
+      )
     }
   }
   return notes

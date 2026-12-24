@@ -1,4 +1,5 @@
 import type { DnsAdminGuideRule } from '@/types/diagnostics'
+import { findDmarcPolicyDamage } from '@/utils/dmarc-record'
 
 import { createDkimNotValidGuide } from './createDkimNotValidGuide'
 import { createInvalidDmarcGuide } from './createInvalidDmarcGuide'
@@ -32,7 +33,9 @@ export const dnsAdminGuideRules: readonly DnsAdminGuideRule[] = [
     build: createMissingDmarcGuide,
   },
   {
-    applies: (dns) => dns.dmarc !== null && !dns.dmarcValid,
+    applies: (dns) =>
+      dns.dmarc !== null &&
+      (!dns.dmarcValid || findDmarcPolicyDamage(dns.dmarc) !== null),
     build: createInvalidDmarcGuide,
   },
   {

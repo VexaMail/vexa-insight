@@ -1,5 +1,5 @@
 import { dmarcPolicyPoints } from '@/constants/diagnostics'
-import { hasDmarcRua } from './hasDmarcRua'
+import { hasDmarcRua } from '@/utils/dmarc-record'
 import { parseDmarcPct } from './parseDmarcPct'
 
 /**

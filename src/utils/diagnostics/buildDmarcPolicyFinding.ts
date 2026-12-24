@@ -1,4 +1,5 @@
 import type { DiagnosticsFinding, DnsDiagnostics } from '@/types/diagnostics'
+import { buildDmarcDamagedPolicyFinding } from './buildDmarcDamagedPolicyFinding'
 import { buildDmarcTestModeFinding } from './buildDmarcTestModeFinding'
 import { dmarcFindingBase } from './dmarcFindingBase'
 import { withDmarcPolicy } from './withDmarcPolicy'
@@ -8,8 +9,10 @@ export function buildDmarcPolicyFinding(
   dns: DnsDiagnostics,
   record: string,
 ): DiagnosticsFinding {
-  const testing = buildDmarcTestModeFinding(dns, record)
-  if (testing) return testing
+  const special =
+    buildDmarcDamagedPolicyFinding(dns, record) ??
+    buildDmarcTestModeFinding(dns, record)
+  if (special) return special
   const base = dmarcFindingBase(dns)
   const host = `_dmarc.${dns.domain}`
   const warning = dns.dmarcWarnings[0]

@@ -1,5 +1,8 @@
-import { readDmarcTags } from '@/utils/dmarc-record'
-import { hasDmarcRua } from './hasDmarcRua'
+import {
+  findDmarcPolicyDamage,
+  hasDmarcRua,
+  readDmarcTags,
+} from '@/utils/dmarc-record'
 import { parseDmarcPct } from './parseDmarcPct'
 
 /** What is costing the domain DMARC points, in the order shown to the user. */
@@ -12,7 +15,9 @@ export function describeDmarcDeductions(
 
   const published = readDmarcTags(dmarcRecord).get('p')?.toLowerCase()
 
-  if (published !== undefined && published !== policy) {
+  if (findDmarcPolicyDamage(dmarcRecord) !== null) {
+    notes.push('the policy tags are damaged, so receivers apply p=none')
+  } else if (published !== undefined && published !== policy) {
     notes.push(`t=y lowers the published p=${published} by one level`)
   } else if (policy === 'none') {
     notes.push('p=none only monitors; move to quarantine, then reject')
