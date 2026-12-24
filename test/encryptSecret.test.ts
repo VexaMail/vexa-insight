@@ -19,7 +19,9 @@ describe('encryptSecret / decryptSecret', () => {
   })
 
   it('detects encrypted vs plain', () => {
-    expect(isEncrypted('v1:aaa|bbb|ccc')).toBe(true)
+    expect(isEncrypted(encryptSecret('hunter2', SECRET))).toBe(true)
+    // A plaintext can start like a blob without being one.
+    expect(isEncrypted('v1:aaa|bbb|ccc')).toBe(false)
     expect(isEncrypted('hunter2')).toBe(false)
     expect(isEncrypted('')).toBe(false)
   })

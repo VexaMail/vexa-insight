@@ -1,6 +1,14 @@
 import { auditLog, getDb, runMigrations } from '@/lib/db'
 import type { NextRequest } from 'next/server'
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
 
 const ADMIN = { id: 'admin-1', username: 'admin@example.com' }
@@ -47,8 +55,13 @@ const auditRows = () =>
 
 describe('administration audit trail', () => {
   beforeAll(() => {
+    vi.stubEnv('SECRET_KEY', 'test-secret-key-value-0123456789-abcd')
     setupTestDb()
     runMigrations()
+  })
+
+  afterAll(() => {
+    vi.unstubAllEnvs()
   })
 
   beforeEach(() => {

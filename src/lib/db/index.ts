@@ -2,6 +2,7 @@ export { applySqlFile } from './applySqlFile'
 export { getDb } from './client'
 export { MIGRATIONS_TABLE } from './migrationsTable'
 export { resolveDbFilePath } from './resolveDbFilePath'
+export { rewriteDatabaseFile } from './rewriteDatabaseFile'
 export { runMigrations } from './runMigrations'
 export {
   alertRules,

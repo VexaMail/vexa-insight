@@ -7,6 +7,7 @@ import {
 import { webhookEndpointInputSchema } from '@/validators/webhooks'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { rejectUnstorableSecret } from './rejectUnstorableSecret'
 
 export const GET = withApiAuth(async (): Promise<NextResponse> => {
   const denied = await requirePermission('settings:read')
@@ -43,6 +44,8 @@ export const POST = withApiAuth(
         { status: 400 },
       )
     }
+    const rejected = rejectUnstorableSecret(parsed.data.secret)
+    if (rejected) return rejected
     const inserted = createWebhookEndpoint(parsed.data)
     await recordSessionAuditEvent({
       action: 'webhook.created',

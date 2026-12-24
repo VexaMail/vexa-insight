@@ -1,9 +1,8 @@
 import { getDb, webhookEndpoints } from '@/lib/db'
 import type { WebhookEvent, WebhookPayload } from '@/types/notifications'
 import { eq } from 'drizzle-orm'
-import { deliverWebhookWithRetry } from './deliverWebhookWithRetry'
+import { deliverToEndpoint } from './deliverToEndpoint'
 import { listWebhookEndpoints } from './listWebhookEndpoints'
-import { signWebhookPayload } from './signWebhookPayload'
 
 /**
  * Sends an event to every enabled endpoint subscribed to it and records each
@@ -40,13 +39,7 @@ export async function dispatchWebhookEvent(
 
   await Promise.all(
     endpoints.map(async (endpoint) => {
-      const signature = endpoint.secret
-        ? signWebhookPayload(body, endpoint.secret)
-        : null
-      const result = await deliverWebhookWithRetry(
-        { url: endpoint.url, body, signature },
-        retryDelaysMs,
-      )
+      const result = await deliverToEndpoint(endpoint, body, retryDelaysMs)
       const now = new Date()
       db.update(webhookEndpoints)
         .set({

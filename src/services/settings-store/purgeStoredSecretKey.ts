@@ -1,6 +1,6 @@
 import { PLACEHOLDER_SECRET } from '@/constants/auth'
-import { appSettings, getDb } from '@/lib/db'
-import { eq, sql } from 'drizzle-orm'
+import { appSettings, getDb, rewriteDatabaseFile } from '@/lib/db'
+import { eq } from 'drizzle-orm'
 import { getEnvSecretKey } from './getEnvSecretKey'
 import { getSettingsRow } from './getSettingsRow'
 import { SETTINGS_ID } from './settingsId'
@@ -41,8 +41,8 @@ export function purgeStoredSecretKey(): void {
     .where(eq(appSettings.id, SETTINGS_ID))
     .run()
   // Not cosmetic: without this the old key stays readable in the file's free
-  // space. VACUUM cannot run inside a transaction, hence the separate call.
-  db.run(sql`VACUUM`)
+  // space.
+  rewriteDatabaseFile()
   console.warn(
     '[secret] removed the stored copy of SECRET_KEY from the database and ' +
       'rewrote the file. Any backup taken before now still contains it: treat ' +

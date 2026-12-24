@@ -1,19 +1,23 @@
-import { appSettings, getDb, imapAccounts } from '@/lib/db'
-import { decryptApiKey, encryptApiKey } from '@/services/ai'
-import { decryptSecret, encryptSecret, isEncrypted } from '@/services/crypto'
-import { SETTINGS_ID } from '@/services/settings-store'
+import { getDb, rewriteDatabaseFile } from '@/lib/db'
+import { reencryptWebhookSecrets } from '@/services/notifications'
 import { reencryptSndsSecrets } from '@/services/snds'
-import { eq } from 'drizzle-orm'
+import { reencryptAiApiKey } from './reencryptAiApiKey'
+import { reencryptImapPasswords } from './reencryptImapPasswords'
 
 /**
  * Re-encrypts every secret that hangs off the instance key so a rotation does
  * not orphan them.
  *
- * The stored IMAP passwords, the AI provider key and the SNDS tokens are all
- * encrypted with a key derived from `SECRET_KEY`. Writing a new key without touching them
- * leaves ciphertext nobody can read: the next configuration load throws, the
- * mailbox stops being polled, and the only visible symptom is a decryption
- * error far from the settings page where it was caused.
+ * The stored IMAP passwords, the AI provider key, the SNDS tokens and the
+ * webhook signing secrets are all encrypted with a key derived from
+ * `SECRET_KEY`. Writing a new key without touching them leaves ciphertext nobody
+ * can read: the next configuration load throws, the mailbox stops being polled,
+ * and the only visible symptom is a decryption error far from the settings page
+ * where it was caused.
+ *
+ * All of them move or none does: one unreadable secret must not leave the
+ * instance split between two keys. The database file is then rewritten, so the
+ * values the old key opens do not stay in its free space.
  *
  * Returns how many secrets moved to the new key, and is a no-op when the two
  * keys are the same.
@@ -23,50 +27,14 @@ export function reencryptStoredSecrets(
   newSecretKey: string,
 ): number {
   if (!oldSecretKey || !newSecretKey || oldSecretKey === newSecretKey) return 0
-  const db = getDb()
-  let moved = 0
-
-  for (const row of db
-    .select({ id: imapAccounts.id, password: imapAccounts.password })
-    .from(imapAccounts)
-    .all()) {
-    if (!isEncrypted(row.password)) continue
-    const plaintext = decryptSecret(row.password, oldSecretKey)
-    db.update(imapAccounts)
-      .set({ password: encryptSecret(plaintext, newSecretKey) })
-      .where(eq(imapAccounts.id, row.id))
-      .run()
-    moved += 1
-  }
-
-  const settings = db
-    .select({
-      aiApiKeyEncrypted: appSettings.aiApiKeyEncrypted,
-      aiApiKeyIv: appSettings.aiApiKeyIv,
-    })
-    .from(appSettings)
-    .where(eq(appSettings.id, SETTINGS_ID))
-    .get()
-
-  if (settings?.aiApiKeyEncrypted && settings.aiApiKeyIv) {
-    // A key that already fails to decrypt is past saving; re-encrypting the
-    // failure would only replace one unreadable value with another.
-    const plaintext = decryptApiKey(
-      settings.aiApiKeyEncrypted,
-      settings.aiApiKeyIv,
-      oldSecretKey,
-    )
-    if (plaintext !== null) {
-      const { encrypted, iv } = encryptApiKey(plaintext, newSecretKey)
-      db.update(appSettings)
-        .set({ aiApiKeyEncrypted: encrypted, aiApiKeyIv: iv })
-        .where(eq(appSettings.id, SETTINGS_ID))
-        .run()
-      moved += 1
-    }
-  }
-
-  moved += reencryptSndsSecrets(oldSecretKey, newSecretKey)
-
+  // The helpers use the same connection, so they run inside this transaction.
+  const moved = getDb().transaction(
+    () =>
+      reencryptImapPasswords(oldSecretKey, newSecretKey) +
+      reencryptAiApiKey(oldSecretKey, newSecretKey) +
+      reencryptSndsSecrets(oldSecretKey, newSecretKey) +
+      reencryptWebhookSecrets(oldSecretKey, newSecretKey),
+  )
+  if (moved > 0) rewriteDatabaseFile()
   return moved
 }

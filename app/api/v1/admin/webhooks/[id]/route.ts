@@ -9,6 +9,7 @@ import type { IdRouteParams } from '@/types/api'
 import { webhookEndpointUpdateSchema } from '@/validators/webhooks'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { rejectUnstorableSecret } from '../rejectUnstorableSecret'
 
 export const PATCH = withApiAuth(
   async (
@@ -44,6 +45,8 @@ export const PATCH = withApiAuth(
         { status: 400 },
       )
     }
+    const rejected = rejectUnstorableSecret(parsed.data.secret)
+    if (rejected) return rejected
     updateWebhookEndpoint(numericId, parsed.data)
     await recordSessionAuditEvent({
       action: 'webhook.updated',

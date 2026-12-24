@@ -115,6 +115,42 @@ describe('secret key rotation', () => {
     }
   })
 
+  it('moves the webhook secrets, or nothing when one is unreadable', async () => {
+    const { reencryptStoredSecrets } = await import('@/services/settings')
+    const { getDb, imapAccounts, webhookEndpoints } = await import('@/lib/db')
+    const { decryptSecret, encryptSecret } = await import('@/services/crypto')
+    const db = getDb()
+    const insert = (secret: string) =>
+      db
+        .insert(webhookEndpoints)
+        .values({
+          name: 'Alerts',
+          url: 'https://hooks.example.com/1',
+          events: 'test.ping',
+          secret,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        })
+        .run()
+    try {
+      insert(encryptSecret('signing-secret', OLD_KEY))
+      insert(encryptSecret('from-another-key', NEW_KEY))
+      expect(() => reencryptStoredSecrets(OLD_KEY, NEW_KEY)).toThrow()
+      const account = db.select().from(imapAccounts).get()
+      expect(decryptSecret(account?.password ?? '', OLD_KEY)).toBe(
+        IMAP_PASSWORD,
+      )
+
+      db.delete(webhookEndpoints).run()
+      insert(encryptSecret('signing-secret', OLD_KEY))
+      expect(reencryptStoredSecrets(OLD_KEY, NEW_KEY)).toBe(3)
+      const row = db.select().from(webhookEndpoints).get()
+      expect(decryptSecret(row?.secret ?? '', NEW_KEY)).toBe('signing-secret')
+    } finally {
+      db.delete(webhookEndpoints).run()
+    }
+  })
+
   it('leaves everything alone when the key does not change', async () => {
     const { reencryptStoredSecrets } = await import('@/services/settings')
     const { getDb, imapAccounts } = await import('@/lib/db')

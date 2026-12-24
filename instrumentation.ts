@@ -33,17 +33,8 @@ export async function register(): Promise<void> {
 
   if (installed) {
     reportMissingSecretKey()
-    const { encryptLegacyImapPasswords } = await import('@/services/settings')
-    try {
-      const { migrated } = encryptLegacyImapPasswords()
-      if (migrated > 0) {
-        console.info(
-          `[crypto] migrated ${String(migrated)} legacy IMAP passwords to v1 encryption`,
-        )
-      }
-    } catch (err) {
-      console.warn('[crypto] failed to migrate legacy IMAP passwords', err)
-    }
+    const { encryptLegacySecrets } = await import('@/services/settings')
+    encryptLegacySecrets()
   }
 
   const { startScheduler, reportSchedulerStartFailure } =

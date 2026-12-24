@@ -1,5 +1,5 @@
 export * from './derivePasswordForWrite'
-export * from './encryptLegacyImapPasswords'
+export * from './encryptLegacySecrets'
 export * from './getAiSettingsPublic'
 export * from './getExistingImapPasswords'
 export * from './getSettingsForAdmin'

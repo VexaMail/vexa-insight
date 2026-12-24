@@ -1,5 +1,5 @@
 import { WEBHOOK_RETRY_DELAYS_MS } from '@/constants/notifications'
-import type { WebhookDeliveryResult } from '@/types/notifications'
+import type { WebhookDeliveryOutcome } from '@/types/notifications'
 import { sleep } from '@/utils/async'
 import { deliverWebhook } from './deliverWebhook'
 
@@ -12,7 +12,7 @@ export async function deliverWebhookWithRetry(
   request: { url: string; body: string; signature: string | null },
   delaysMs: readonly number[] = WEBHOOK_RETRY_DELAYS_MS,
   wait: (ms: number) => Promise<void> = sleep,
-): Promise<WebhookDeliveryResult & { attempts: number }> {
+): Promise<WebhookDeliveryOutcome> {
   let attempts = 1
   let result = await deliverWebhook(
     request.url,

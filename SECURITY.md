@@ -72,7 +72,8 @@ When evaluating reports, these are the components most likely to be impactful:
   `data/self-update.audit.log`. Build failures trigger automatic git/`.next`
   rollback before any supervisor signal.
 - **Outbound webhooks** — payloads are signed with HMAC-SHA256 when an endpoint
-  has a `secret`; verify on the receiver via the `X-Vexa-Signature` header.
+  has a `secret`; verify on the receiver via the `X-Vexa-Signature` header. The
+  secret is stored encrypted, like the mailbox passwords.
 - **Authentication and session handling** — review `src/services/auth/` (scrypt,
   30-day cookies, `HttpOnly`, `Secure` in production, `SameSite=lax`) and the
   `sessions` table.

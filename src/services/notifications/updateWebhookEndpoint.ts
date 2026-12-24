@@ -1,6 +1,7 @@
 import { getDb, webhookEndpoints } from '@/lib/db'
 import type { WebhookEndpointUpdateInput } from '@/validators/webhooks'
 import { eq } from 'drizzle-orm'
+import { encryptWebhookSecret } from './encryptWebhookSecret'
 
 /**
  * Applies a partial update to a webhook endpoint. Only fields present in
@@ -16,7 +17,9 @@ export function updateWebhookEndpoint(
   if (input.url !== undefined) updates['url'] = input.url
   if (input.enabled !== undefined) updates['enabled'] = input.enabled
   if (input.events !== undefined) updates['events'] = input.events.join(',')
-  if (input.secret !== undefined) updates['secret'] = input.secret
+  if (input.secret !== undefined) {
+    updates['secret'] = encryptWebhookSecret(input.secret)
+  }
   db.update(webhookEndpoints)
     .set(updates)
     .where(eq(webhookEndpoints.id, id))

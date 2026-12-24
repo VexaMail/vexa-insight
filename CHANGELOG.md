@@ -10,11 +10,20 @@ and this project adheres to
 
 Upgrading signs every user out once. A mailbox on a port other than 993 now
 needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
+After the upgrade, going back to 0.6.0 breaks webhook signatures until each
+signing secret is entered again.
 
 ### Security
 
 - **Sessions are stored as digests.** A copy of the database no longer holds
   values that sign anyone in.
+- **Webhook signing secrets are encrypted at rest** with the key derived from
+  `SECRET_KEY`, like mailbox passwords. Existing ones are encrypted on the first
+  start. When a secret cannot be decrypted nothing is sent to that endpoint, and
+  its last error says so.
+- **Rotating the encryption key is all or nothing.** It now covers webhook
+  secrets, stops without changes when one stored secret cannot be read, and
+  removes the values encrypted with the old key from the database file.
 - **IMAP requires encryption.** Outside port 993 the connection fails when the
   server does not offer STARTTLS. `VEXA_IMAP_ALLOW_CLEARTEXT=true` restores the
   old behaviour for a server without TLS on a trusted network.

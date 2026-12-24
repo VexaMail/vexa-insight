@@ -13,6 +13,10 @@ Accepted, amended by [ADR 0009](0009-secret-key-out-of-the-database.md) and
 file did expose the credentials. ADR 0009 records the fix and the resolution
 order that replaces it.
 
+**Extension (2026-12-24):** webhook signing secrets use the same blob format,
+key and rotation. A value counts as encrypted only when the IV and tag have
+their exact lengths, so a plaintext that begins with `v1:` is still upgraded.
+
 ## Context
 
 The dashboard polls IMAP mailboxes for DMARC reports, so it must store mailbox
