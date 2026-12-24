@@ -6,7 +6,7 @@ export async function createUser(data: {
   username: string
   password?: string | undefined
   role?: string | undefined
-  allowedDomains?: string[] | undefined
+  allowedDomains?: string[] | null | undefined
 }) {
   const db = getDb()
   const userId = crypto.randomUUID()

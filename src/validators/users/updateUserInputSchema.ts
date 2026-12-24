@@ -3,6 +3,7 @@ import {
   PASSWORD_TOO_SHORT_MESSAGE,
 } from '@/constants/auth'
 import { z } from 'zod'
+import { allowedDomainsInputSchema } from './allowedDomainsInputSchema'
 import { roleInputSchema } from './roleInputSchema'
 
 export const updateUserInputSchema = z.object({
@@ -14,14 +15,6 @@ export const updateUserInputSchema = z.object({
     .or(z.literal(''))
     .optional(),
   role: roleInputSchema.optional(),
-  // Omit the field (or send null) to lift the restriction. An empty array is
-  // rejected rather than stored: `getAllowedDomainIds` reads it as deny-all,
-  // which is almost never what an admin meant, and the modal already blocks it.
-  allowedDomains: z
-    .array(z.string())
-    .min(1, {
-      error:
-        'Specify at least one allowed domain, or omit the field for all domains',
-    })
-    .optional(),
+  // Send null to lift the restriction; omit the field to keep the stored one.
+  allowedDomains: allowedDomainsInputSchema.optional(),
 })

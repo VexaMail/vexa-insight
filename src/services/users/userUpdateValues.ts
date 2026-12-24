@@ -13,7 +13,8 @@ export function userUpdateValues(
   if (data.username) updateData['username'] = data.username
   if (data.role) updateData['role'] = data.role
   if (data.allowedDomains !== undefined) {
-    updateData['allowedDomains'] = JSON.stringify(data.allowedDomains)
+    updateData['allowedDomains'] =
+      data.allowedDomains && JSON.stringify(data.allowedDomains)
   }
   if (data.password) updateData['passwordHash'] = hashPassword(data.password)
   return updateData

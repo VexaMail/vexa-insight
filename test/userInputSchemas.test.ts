@@ -25,11 +25,18 @@ describe('user input schemas', () => {
     ).toBe(true)
   })
 
-  it('treats an omitted allow-list as unrestricted', () => {
+  it('accepts an omitted allow-list and null for all domains', () => {
     expect(createUserInputSchema.safeParse(base).success).toBe(true)
     expect(updateUserInputSchema.safeParse({ role: 'viewer' }).success).toBe(
       true,
     )
+    expect(
+      createUserInputSchema.parse({ ...base, allowedDomains: null })
+        .allowedDomains,
+    ).toBeNull()
+    expect(
+      updateUserInputSchema.parse({ allowedDomains: null }).allowedDomains,
+    ).toBeNull()
   })
 
   it('rejects an empty allow-list on create and update', () => {

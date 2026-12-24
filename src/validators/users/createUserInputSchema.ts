@@ -4,6 +4,7 @@ import {
 } from '@/constants/auth'
 import { CREDENTIALS_REQUIRED_MESSAGE } from '@/constants/users'
 import { z } from 'zod'
+import { allowedDomainsInputSchema } from './allowedDomainsInputSchema'
 import { roleInputSchema } from './roleInputSchema'
 
 export const createUserInputSchema = z.object({
@@ -15,13 +16,6 @@ export const createUserInputSchema = z.object({
     .min(1, { error: CREDENTIALS_REQUIRED_MESSAGE })
     .min(MIN_PASSWORD_LENGTH, { error: PASSWORD_TOO_SHORT_MESSAGE }),
   role: roleInputSchema.optional(),
-  // See updateUserInputSchema: an empty allow-list means deny-all, never
-  // "unrestricted", so it is a validation error rather than a stored value.
-  allowedDomains: z
-    .array(z.string())
-    .min(1, {
-      error:
-        'Specify at least one allowed domain, or omit the field for all domains',
-    })
-    .optional(),
+  // Omitted reads as null: a new account sees all domains.
+  allowedDomains: allowedDomainsInputSchema.optional(),
 })
