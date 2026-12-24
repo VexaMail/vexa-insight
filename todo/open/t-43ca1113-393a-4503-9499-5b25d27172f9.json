@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-43ca1113-393a-4503-9499-5b25d27172f9",
   "title": "Source approval workflow",
-  "state": "pending",
+  "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Mark a sender approved / unknown / threat",
     "",

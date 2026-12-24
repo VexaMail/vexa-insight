@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-492e4dc9-9ad1-4b0f-844d-7044d19761ab",
   "title": "Guided path to enforcement and policy simulation",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "high",
@@ -19,5 +19,10 @@
     "reports so the advice names the next step from where the domain is, and a",
     "`pct` simulation.",
     "2026-12-08: design spec docs/specs/2026-12-08-enforcement-path-policy-simulation.md; policy and pct are already read at render time, missing are next-step advice and a pct simulation."
+  ],
+  "closed": "2026-12-24",
+  "result": "Guided path to enforcement and policy simulation",
+  "evidence": [
+    "nextEnforcementStep, simulatePct and the advice block under the enforcement guide; test mode read from RFC 9990 reports. test/nextEnforcementStep.test.tsx, test/simulatePct.test.ts, test/currentStageIndex.test.ts; all check:ci parts pass on f4f67075 (lint fixed and rerun on the one file it flagged)."
   ]
 }
