@@ -24,9 +24,8 @@ export function useWebhooksSection(): UseWebhooksSectionReturn {
   const actions = useRowActions(WEBHOOKS_API_PATH, collection.reload)
 
   const sendTest = async (id: number) => {
-    const result = await callAdminApi(
-      `${WEBHOOKS_API_PATH}/${String(id)}`,
-      'POST',
+    const result = await actions.whileBusy(id, async () =>
+      callAdminApi(`${WEBHOOKS_API_PATH}/${String(id)}`, 'POST'),
     )
     await collection.reload()
     actions.setNotice(

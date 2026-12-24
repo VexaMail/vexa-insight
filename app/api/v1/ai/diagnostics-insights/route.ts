@@ -2,6 +2,7 @@ import { generateDiagnosticsInsights } from '@/services/ai'
 import { withApiAuth } from '@/services/api'
 import { requirePermission } from '@/services/auth'
 import { getDomainSummary } from '@/services/reports'
+import { readJsonOrNull } from '@/utils/api'
 import { parseRangeEndDate } from '@/utils/dates'
 import { diagnosticsInsightsRequestSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
@@ -22,7 +23,7 @@ export const POST = withApiAuth(
     const limited = await checkAiRateLimit(request, 'ai-diag')
     if (limited) return limited
     try {
-      const body: unknown = await request.json()
+      const body = await readJsonOrNull(request)
       const parsed = diagnosticsInsightsRequestSchema.safeParse(body)
 
       if (!parsed.success) {
@@ -30,7 +31,8 @@ export const POST = withApiAuth(
           {
             error: {
               code: 'INVALID_INPUT',
-              message: 'Valid domainName and domainId are required.',
+              message:
+                'Valid domainName and domainId are required; dates, when sent, must be valid.',
             },
           },
           { status: 400 },

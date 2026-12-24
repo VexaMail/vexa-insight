@@ -6,6 +6,8 @@ export type RowActionsState = {
   readonly askDelete: (target: PendingDelete) => void
   readonly cancelDelete: () => void
   readonly confirmDelete: () => Promise<void>
+  /** Runs `work` with the row's controls off. */
+  readonly whileBusy: <T>(id: number, work: () => Promise<T>) => Promise<T>
   readonly busyId: number | null
   readonly notice: string | null
   readonly setNotice: (notice: string | null) => void

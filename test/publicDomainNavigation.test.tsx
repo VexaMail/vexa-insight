@@ -110,4 +110,23 @@ describe('public report navigation', () => {
       await screen.findByLabelText<HTMLInputElement>('Report link')
     expect(fallback.value).toBe('https://insight.vexamail.com/teleporte.es')
   })
+
+  it('keeps the preview path of a private instance and reads it back', async () => {
+    window.history.replaceState(null, '', '/website')
+    vi.mocked(fetchPublicReport).mockResolvedValue(report)
+    render(<PublicDomainChecker />)
+    fireEvent.change(screen.getByLabelText('Your domain'), {
+      target: { value: 'teleporte.es' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Check my domain' }))
+    await waitFor(() => {
+      expect(window.location.pathname).toBe('/website/teleporte.es')
+    })
+    cleanup()
+    render(<PublicDomainChecker initialDomain="teleporte.es" />)
+    await waitFor(() => {
+      expect(screen.getByText(scoreHeading)).toBeTruthy()
+    })
+    expect(fetchPublicReport).toHaveBeenCalledTimes(2)
+  })
 })

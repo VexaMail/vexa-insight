@@ -7,11 +7,11 @@ import {
   runSelfUpdate,
   writeSelfUpdateAuditEntry,
 } from '@/services/updates'
+import { readJsonOrNull } from '@/utils/api'
 import { selfUpdateApplySchema } from '@/validators/updates'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { invalidRefResponse } from './invalidRefResponse'
-import { readJsonOrNull } from './readJsonOrNull'
 import { requestClientIp } from './requestClientIp'
 import { selfUpdateRunningResponse } from './selfUpdateRunningResponse'
 import { selfUpdateUnavailableResponse } from './selfUpdateUnavailableResponse'

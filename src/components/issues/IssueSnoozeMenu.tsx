@@ -39,6 +39,7 @@ export function IssueSnoozeMenu({
         <DropdownMenuItem
           key={option.hours}
           keepOpen
+          disabled={action.pending !== null}
           onSelect={() => {
             action.act('snooze', option.hours)
           }}

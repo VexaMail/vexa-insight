@@ -1,6 +1,7 @@
 import { generateReportInsights } from '@/services/ai'
 import { withApiAuth } from '@/services/api'
 import { requirePermission } from '@/services/auth'
+import { readJsonOrNull } from '@/utils/api'
 import { reportInsightsRequestSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -19,7 +20,7 @@ export const POST = withApiAuth(
     const limited = await checkAiRateLimit(request, 'ai-report')
     if (limited) return limited
     try {
-      const body: unknown = await request.json()
+      const body = await readJsonOrNull(request)
       const parsed = reportInsightsRequestSchema.safeParse(body)
 
       if (!parsed.success) {

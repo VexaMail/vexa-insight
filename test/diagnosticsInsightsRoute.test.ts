@@ -13,11 +13,13 @@ vi.mock('@/services/reports', () => ({ getDomainSummary }))
 
 const { POST } = await import('../app/api/v1/ai/diagnostics-insights/route')
 
-const ask = async (): Promise<Response> =>
+const ask = async (
+  body = JSON.stringify({ domainId: 7, domainName: 'other.example' }),
+): Promise<Response> =>
   POST(
     new Request('https://vexa.example.com/api/v1/ai/diagnostics-insights', {
       method: 'POST',
-      body: JSON.stringify({ domainId: 7, domainName: 'other.example' }),
+      body,
     }) as unknown as NextRequest,
   )
 
@@ -39,5 +41,13 @@ describe('POST /api/v1/ai/diagnostics-insights', () => {
     expect(generate).toHaveBeenCalledWith(
       expect.objectContaining({ domainId: 7, domainName: 'example.com' }),
     )
+  })
+
+  it.each([
+    '{',
+    JSON.stringify({ domainId: 7, domainName: 'a', startDate: 'soon' }),
+  ])('answers 400 to %s', async (body) => {
+    expect((await ask(body)).status).toBe(400)
+    expect(generate).not.toHaveBeenCalled()
   })
 })

@@ -6,10 +6,13 @@ import {
   updateWebhookEndpoint,
 } from '@/services/notifications'
 import type { IdRouteParams } from '@/types/api'
+import { parseIdParam } from '@/utils/api'
 import { webhookEndpointUpdateSchema } from '@/validators/webhooks'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { rejectUnstorableSecret } from '../rejectUnstorableSecret'
+import { invalidWebhookId } from './invalidWebhookId'
+import { webhookNotFound } from './webhookNotFound'
 
 export const PATCH = withApiAuth(
   async (
@@ -18,14 +21,8 @@ export const PATCH = withApiAuth(
   ): Promise<NextResponse> => {
     const denied = await requirePermission('settings:write')
     if (denied) return denied
-    const { id } = await params
-    const numericId = Number.parseInt(id, 10)
-    if (!Number.isFinite(numericId)) {
-      return NextResponse.json(
-        { error: { code: 'INVALID_ID', message: 'id must be numeric' } },
-        { status: 400 },
-      )
-    }
+    const numericId = parseIdParam((await params).id)
+    if (numericId === null) return invalidWebhookId()
     let body: unknown
     try {
       body = await request.json()
@@ -47,7 +44,7 @@ export const PATCH = withApiAuth(
     }
     const rejected = rejectUnstorableSecret(parsed.data.secret)
     if (rejected) return rejected
-    updateWebhookEndpoint(numericId, parsed.data)
+    if (!updateWebhookEndpoint(numericId, parsed.data)) return webhookNotFound()
     await recordSessionAuditEvent({
       action: 'webhook.updated',
       targetType: 'webhook',
@@ -65,15 +62,9 @@ export const DELETE = withApiAuth(
   ): Promise<NextResponse> => {
     const denied = await requirePermission('settings:write')
     if (denied) return denied
-    const { id } = await params
-    const numericId = Number.parseInt(id, 10)
-    if (!Number.isFinite(numericId)) {
-      return NextResponse.json(
-        { error: { code: 'INVALID_ID', message: 'id must be numeric' } },
-        { status: 400 },
-      )
-    }
-    deleteWebhookEndpoint(numericId)
+    const numericId = parseIdParam((await params).id)
+    if (numericId === null) return invalidWebhookId()
+    if (!deleteWebhookEndpoint(numericId)) return webhookNotFound()
     await recordSessionAuditEvent({
       action: 'webhook.deleted',
       targetType: 'webhook',
@@ -90,14 +81,8 @@ export const POST = withApiAuth(
   ): Promise<NextResponse> => {
     const denied = await requirePermission('settings:write')
     if (denied) return denied
-    const { id } = await params
-    const numericId = Number.parseInt(id, 10)
-    if (!Number.isFinite(numericId)) {
-      return NextResponse.json(
-        { error: { code: 'INVALID_ID', message: 'id must be numeric' } },
-        { status: 400 },
-      )
-    }
+    const numericId = parseIdParam((await params).id)
+    if (numericId === null) return invalidWebhookId()
     // One attempt: the caller is waiting on the response.
     const attempted = await dispatchWebhookEvent(
       'test.ping',

@@ -13,14 +13,24 @@ export function useRowActions(
   const [busyId, setBusyId] = useState<number | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
+  const whileBusy = async <T>(
+    id: number,
+    work: () => Promise<T>,
+  ): Promise<T> => {
+    setBusyId(id)
+    const result = await work()
+    setBusyId(null)
+    return result
+  }
+
   const run = async (
     id: number,
     method: 'PATCH' | 'DELETE',
     body?: unknown,
   ) => {
-    setBusyId(id)
-    const result = await callAdminApi(`${basePath}/${String(id)}`, method, body)
-    setBusyId(null)
+    const result = await whileBusy(id, async () =>
+      callAdminApi(`${basePath}/${String(id)}`, method, body),
+    )
     setNotice(result.ok ? null : result.message)
     await reload()
     return result.ok
@@ -40,6 +50,7 @@ export function useRowActions(
       setPendingDelete(null)
     },
     confirmDelete,
+    whileBusy,
     busyId,
     notice,
     setNotice,
