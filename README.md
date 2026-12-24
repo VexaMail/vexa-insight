@@ -555,7 +555,8 @@ The following endpoints are stable and meant for automation:
   would reach for one sender (`{"ip": "…", "sender": "…", "helo": "…"}`, the
   last two optional), with each term tried and the lookups it spent; nothing is
   stored.
-- `GET /api/v1/metrics` — Prometheus-format metrics.
+- `GET /api/v1/metrics` — Prometheus-format metrics over every domain; an
+  account limited to some domains gets `403`.
 - `GET /api/v1/health` — `200` if DB reachable, `503` otherwise (used by Docker
   `HEALTHCHECK`). The body's `ingest` field is `stale` when scheduled ingestion
   runs have stopped arriving, so an uptime monitor can alert on it.

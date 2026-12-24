@@ -36,7 +36,7 @@ export const observabilityPaths = {
     get: {
       summary: 'Prometheus metrics',
       description:
-        'Returns Prometheus text-format metrics for ingestion volume, auth results, and job state.',
+        'Returns Prometheus text-format metrics for ingestion volume, auth results, and job state. The totals cover every domain, so an account limited to some domains gets 403.',
       responses: {
         '200': {
           description: 'Prometheus exposition format',
@@ -49,6 +49,7 @@ export const observabilityPaths = {
           },
         },
         '401': errorResponse,
+        '403': errorResponse,
       },
     },
   },
