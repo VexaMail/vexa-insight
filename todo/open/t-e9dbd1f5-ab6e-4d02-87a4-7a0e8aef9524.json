@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-e9dbd1f5-ab6e-4d02-87a4-7a0e8aef9524",
   "title": "Mail the parser does not recognise is re-downloaded on every poll",
-  "state": "pending",
+  "state": "in_progress",
   "category": "future-ideas",
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    Checked 2026-09-30 (`processOneMessageUid` ->",
     "    `collectMessageAttachments`): a message whose candidate parts fail to",

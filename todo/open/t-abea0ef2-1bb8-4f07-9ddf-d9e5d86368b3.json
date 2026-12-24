@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-abea0ef2-1bb8-4f07-9ddf-d9e5d86368b3",
   "title": "Keep the IP address on one line in the source header when the hostname is long",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ui-redesign-2026-10-19",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-17",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "2026-12-17: seen at 1440 px on /ips/192.0.2.10 with demo data: with the PTR name mail-out-07.sending-infrastructure.eu-west.example.net the title breaks as '192.0. / 2.10'. src/components/ui/EntityHeader.tsx gives the h1 min-w-0 and break-all, so it shrinks before the truncating hostname does. Smallest step: let the hostname shrink first for IPv4 titles and check an IPv6 address on a phone."
   ]

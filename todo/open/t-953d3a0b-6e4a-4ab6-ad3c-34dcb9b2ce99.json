@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-953d3a0b-6e4a-4ab6-ad3c-34dcb9b2ce99",
   "title": "`test/getTriageOverview.test.ts` (\"counts the same messages in the KPIs,",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics-load-time-2026-10-19",
   "type": "test",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    the domains and the trend\") hits the 5 s vitest timeout in the full suite",
     "    under machine load (load average 25-56 on 2026-10-19) and passes alone.",

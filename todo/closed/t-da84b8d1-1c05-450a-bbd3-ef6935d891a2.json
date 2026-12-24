@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-da84b8d1-1c05-450a-bbd3-ef6935d891a2",
   "title": "`/diagnostics/[domain]` still runs a live DNS check with no cache on every",
-  "state": "in_progress",
+  "state": "done",
   "category": "diagnostics-load-time-2026-10-19",
   "type": "perf",
   "priority": "normal",
@@ -18,5 +18,10 @@
     "    find the slow lookups, then decide between lower resolver timeouts or",
     "    serving the stored run first.",
     "2026-12-08 triage: bot/626e3ea8 recorded per-protocol DNS timings in its TODO diff; read them before profiling again."
+  ],
+  "closed": "2026-12-24",
+  "result": "`/diagnostics/[domain]` still runs a live DNS check with no cache on every",
+  "evidence": [
+    "Timed each lookup on public domains: the DKIM probe took 0.5-1.4 s and was never cached, everything else under 0.2 s except a cold SPF tree. The page now shows a domain's last complete DNS run for 5 minutes with its real time, the wildcard DKIM lookup runs in parallel with the selectors, and Run diagnostics, Check now and the index refresh drop the remembered answers first. test/domainDnsRun.test.ts covers reuse, expiry, incomplete runs, rerun and hidden domains. Full gate and production build pass."
   ]
 }
