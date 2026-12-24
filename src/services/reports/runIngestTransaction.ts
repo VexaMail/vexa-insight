@@ -21,7 +21,7 @@ export function runIngestTransaction(
   const now = new Date()
 
   return db.transaction((tx): IngestResult => {
-    const rawReportId = insertRawReport(tx, report.rawReport)
+    const rawReportId = insertRawReport(tx, report)
     if (rawReportId === null) {
       return { ingested: false, reason: 'duplicate_report_id' }
     }

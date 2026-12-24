@@ -5,13 +5,15 @@ import { withUsableSourceIps } from '@/utils/dmarc'
 import { getOrCreateDomainId } from './getOrCreateDomainId'
 import { hasRawReport } from './hasRawReport'
 import { notifyUnauthorizedSources } from './notifyUnauthorizedSources'
+import { reportIdentity } from './reportIdentity'
 import { resolveEventIpIds } from './resolveEventIpIds'
 import { runIngestTransaction } from './runIngestTransaction'
 
 /**
  * Idempotent ingest: stores the raw report and its normalized events when the
- * report_id is new. The raw row is written in the same transaction as the
- * events, so a failed ingest leaves nothing behind and a retry can succeed.
+ * same report (see ReportIdentity) is not stored yet. The raw row is written in
+ * the same transaction as the events, so a failed ingest leaves nothing behind
+ * and a retry can succeed.
  *
  * Records without a usable source IP are dropped before anything is resolved,
  * so one malformed record cannot fail the whole report; events, rollups and
@@ -21,7 +23,7 @@ export async function ingestParsedReport(
   parsed: ParseResult,
 ): Promise<IngestResult> {
   const db = getDb()
-  if (hasRawReport(db, parsed.rawReport.reportId)) {
+  if (hasRawReport(db, reportIdentity(parsed))) {
     return { ingested: false, reason: 'duplicate_report_id' }
   }
 

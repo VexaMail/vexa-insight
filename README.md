@@ -209,8 +209,8 @@ parses aggregate, failure (RUF) and TLS-RPT reports.
   are kept (source IP, header and envelope From domains, DKIM domain and
   selector, List-Id, Message-ID); no subject, body or full address is stored,
   and each domain is capped at 500 reports a day.
-- Idempotent: each report is stored once, keyed on its `report_id`, however
-  often the mail is fetched.
+- Idempotent: each report is stored once, keyed on its receiver, `report_id`,
+  domain and period, however often the mail is fetched.
 - Keeps the original XML for audit next to the normalized rows the dashboard
   queries, with a built-in viewer.
 - Moves processed mail to Trash or marks it read, if you want the mailbox kept

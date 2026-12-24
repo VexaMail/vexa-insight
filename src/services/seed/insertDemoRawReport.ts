@@ -19,6 +19,7 @@ export function insertDemoRawReport({
     .values({
       reportId,
       orgName: pickRandom(REPORTING_ORGS),
+      policyDomain: domainName,
       beginDate: Math.floor(dayStart.getTime() / 1000),
       endDate: Math.floor(dayEnd.getTime() / 1000),
       rawXml: `<demo>${reportId}</demo>`,
