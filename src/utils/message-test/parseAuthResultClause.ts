@@ -15,7 +15,7 @@ export function parseAuthResultClause(clause: string): AuthResultClause | null {
     const at = token.indexOf('=')
     const name = token.slice(0, at).toLowerCase()
     if (at <= 0 || !name.includes('.')) continue
-    properties[name] = token.slice(at + 1).replace(/^"|"$/g, '')
+    properties[name] = token.slice(at + 1)
   }
   return {
     method: head

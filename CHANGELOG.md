@@ -203,6 +203,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- Failure reports: the sender's domain and the authentication results are no
+  longer read from display names, comments or quoted text in the message
+  headers.
 - The `reports.stopped` and `reports.reporter_stopped` webhooks are no longer
   lost when the instance was off on the day a silence started: the next daily
   check announces it, up to a week late and once per silence. The first check

@@ -1,12 +1,12 @@
 import type { AuthResultClause } from '@/types/message-test'
+import { cleanAuthResults } from '@/utils/forensic'
 import { parseAuthResultClause } from './parseAuthResultClause'
-import { stripAuthResultNoise } from './stripAuthResultNoise'
 
 /** The result clauses of one Authentication-Results value, in order. */
 export function parseAuthResultClauses(
   authResults: string,
 ): AuthResultClause[] {
-  return stripAuthResultNoise(authResults)
+  return cleanAuthResults(authResults)
     .split(';')
     .slice(1)
     .map(parseAuthResultClause)

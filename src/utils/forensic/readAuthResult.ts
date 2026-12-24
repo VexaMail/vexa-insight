@@ -1,3 +1,5 @@
+import { cleanAuthResults } from './cleanAuthResults'
+
 /**
  * The result of one method (`spf`, `dkim`, `dmarc`) in an
  * Authentication-Results value (RFC 8601), e.g. `fail` from
@@ -9,7 +11,7 @@ export function readAuthResult(
 ): string | null {
   if (authResults === null) return null
   const prefix = `${method.toLowerCase()}=`
-  const token = authResults
+  const token = cleanAuthResults(authResults)
     .toLowerCase()
     .split(/[;\s]+/)
     .find((t) => t.startsWith(prefix))

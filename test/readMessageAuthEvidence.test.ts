@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 const RECEIVER = 'mx.test.example.org'
 const FROM_DOMAIN = 'example.com'
+const ESP_DOMAIN = 'esp.example.net'
 const TRUSTED_HOP = `Received: from out.example.com ([192.0.2.30]) by ${RECEIVER} with ESMTPS`
 const SIGNED = readFileSync(
   path.join(
@@ -28,14 +29,14 @@ describe('readMessageAuthEvidence', () => {
         signatures: [
           { domain: FROM_DOMAIN, selector: 's1', algorithm: 'rsa-sha256' },
           {
-            domain: 'esp.example.net',
+            domain: ESP_DOMAIN,
             selector: 'esp1',
             algorithm: 'ed25519-sha256',
           },
         ],
         results: [
           { domain: FROM_DOMAIN, selector: 's1', result: 'pass' },
-          { domain: 'esp.example.net', selector: 'esp1', result: 'fail' },
+          { domain: ESP_DOMAIN, selector: 'esp1', result: 'fail' },
         ],
         aligned: true,
       },
@@ -111,5 +112,44 @@ describe('readMessageAuthEvidence', () => {
     expect(readMessageAuthEvidence(headers, RECEIVER).sourceIp).toBe(
       '2001:db8::25',
     )
+  })
+
+  it.each([
+    'spf=pass (sent (by) you; dkim=pass header.d=example.com) smtp.mailfrom=esp.example.net',
+    'spf=pass smtp.mailfrom="x; dkim=pass header.d=example.com "@esp.example.net',
+    'spf=pass reason = "header.from=example.com; dkim=pass" smtp.mailfrom=esp.example.net',
+    'spf=pass (a \\) dkim=pass header.d=example.com; dkim=pass) smtp.mailfrom=esp.example.net',
+  ])('reads no verdict from free text: %s', (results) => {
+    const headers = `Authentication-Results: ${RECEIVER}; ${results}\n${TRUSTED_HOP}\nFrom: a@example.com`
+    const evidence = readMessageAuthEvidence(headers, RECEIVER)
+    expect(evidence.dkim.results).toEqual([])
+    expect(evidence.spf).toEqual({
+      result: 'pass',
+      domain: ESP_DOMAIN,
+      aligned: false,
+    })
+  })
+
+  it.each([
+    '"billing@example.com" <x@esp.example.net>',
+    '"Billing <billing@example.com>" <x@esp.example.net>',
+    'billing@example.com <x@esp.example.net>',
+    '(billing@example.com) x@esp.example.net',
+    '"billing@example.com"@esp.example.net',
+  ])('takes the sender from the address, not from the name: %s', (from) => {
+    const headers = `Authentication-Results: ${RECEIVER}; spf=pass smtp.mailfrom=example.com\n${TRUSTED_HOP}\nFrom: ${from}`
+    const evidence = readMessageAuthEvidence(headers, RECEIVER)
+    expect(evidence.headerFromDomain).toBe(ESP_DOMAIN)
+    expect(evidence.spf.aligned).toBe(false)
+  })
+
+  it.each([
+    ['[198.51.100.9] (unknown [192.0.2.30])', '192.0.2.30'],
+    ['[192.0.2.30] (port=25 helo=[198.51.100.9])', '192.0.2.30'],
+    ['out.example.com (192.0.2.30)', '192.0.2.30'],
+    ['out.example.com (out [192.0.2.300])', null],
+  ])('reads the address the server saw: %s', (from, ip) => {
+    const headers = `Received: from ${from} by ${RECEIVER} with ESMTPS`
+    expect(readMessageAuthEvidence(headers, RECEIVER).sourceIp).toBe(ip)
   })
 })

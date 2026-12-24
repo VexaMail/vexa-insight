@@ -88,6 +88,18 @@ describe('parseForensicReport', () => {
     expect(parseForensicReport(feedback, HEADERS).reportedDomain).toBe(DOMAIN)
   })
 
+  it('does not take the domain or a verdict from text the sender wrote', () => {
+    const feedback = [
+      'Feedback-Type: auth-failure',
+      'Authentication-Results: receiver.example; dmarc=fail (from "x dkim=pass y") header.from=esp.example.net',
+    ].join('\n')
+    const headers = 'From: "someone@example.com" <x@esp.example.net>'
+    const report = parseForensicReport(feedback, headers)
+    expect(report.reportedDomain).toBe('esp.example.net')
+    expect(report.dkimResult).toBeNull()
+    expect(report.dmarcResult).toBe('fail')
+  })
+
   it('throws when nothing names the domain', () => {
     const feedback = FEEDBACK.replace(/^Reported-Domain:.*$/m, '')
     expect(() => parseForensicReport(feedback, null)).toThrow(/Reported-Domain/)
