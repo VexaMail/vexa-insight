@@ -3,12 +3,13 @@ import { ALERT_RULE_KIND_DESCRIPTIONS } from '@/constants/settings'
 import { describeAlertRule } from '@/utils/settings'
 import { BellRing } from 'lucide-react'
 import { AlertRuleLastFired } from './AlertRuleLastFired'
+import { AlertRuleRetentionWarning } from './AlertRuleRetentionWarning'
 import { AlertRuleRowControls } from './AlertRuleRowControls'
 import type { AlertRuleRowProps } from './AlertRuleRowProps'
 
 /** One alert rule: kind, scope, condition, last firing and controls. */
 export function AlertRuleRow(props: Readonly<AlertRuleRowProps>) {
-  const { rule } = props
+  const { rule, reportDays } = props
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 px-4 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
       <IconTile size="sm" tone={rule.enabled ? 'info' : 'unknown'}>
@@ -29,6 +30,7 @@ export function AlertRuleRow(props: Readonly<AlertRuleRowProps>) {
         <p className="text-muted-foreground text-xs">
           {describeAlertRule(rule)}
         </p>
+        <AlertRuleRetentionWarning rule={rule} reportDays={reportDays} />
         <AlertRuleLastFired lastFiredAt={rule.lastFiredAt} />
       </div>
       <AlertRuleRowControls {...props} />

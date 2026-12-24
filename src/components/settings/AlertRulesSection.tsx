@@ -15,6 +15,7 @@ import { SettingsSection } from './SettingsSection'
 export function AlertRulesSection({
   rules,
   webhooks,
+  reportDays,
 }: Readonly<AlertRulesSectionProps>) {
   const { collection, editor, actions } = rules
   return (
@@ -42,7 +43,7 @@ export function AlertRulesSection({
           hint="A common start: a compliance drop of 10 pp over 7 days, for every domain."
         />
       ) : (
-        <AlertRuleList rules={rules} />
+        <AlertRuleList rules={rules} reportDays={reportDays} />
       )}
       <AlertRuleEditorDialog editor={editor} />
       <ConfirmDeleteDialog

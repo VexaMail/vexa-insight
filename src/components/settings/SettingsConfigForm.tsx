@@ -41,7 +41,9 @@ export default function SettingsConfigForm({
             isDirty={isDirty}
           />
         </form>
-        <SettingsNotificationSections />
+        <SettingsNotificationSections
+          reportDays={settings.form.retentionReportsDays}
+        />
         <OwnSendersSection />
       </div>
     </div>
