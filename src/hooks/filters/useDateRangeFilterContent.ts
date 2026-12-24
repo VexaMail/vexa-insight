@@ -7,6 +7,7 @@ import {
   buildCustomRangeParams,
   buildQuickRangeParams,
   parseQuickRangeDays,
+  pickedDayRange,
 } from '@/utils/filters'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
@@ -20,14 +21,14 @@ export function useDateRangeFilterContent(
   const replaceQuery = useReplaceQuery(props.basePath)
   const setFilter = useDashboardFilters((s) => s.setFilter)
 
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: props.from,
-    to: props.to,
-  })
+  const [date, setDate] = useState<DateRange | undefined>(() =>
+    pickedDayRange(props.from, props.to),
+  )
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
-    setFilter(props.currentDays, props.from, props.to)
+    const { from, to } = pickedDayRange(props.from, props.to)
+    setFilter(props.currentDays, from, to)
   }, [props.currentDays, props.from, props.to, setFilter])
 
   const isCustom =

@@ -1,4 +1,5 @@
 export { buildCustomRangeParams } from './buildCustomRangeParams'
 export { buildQuickRangeParams } from './buildQuickRangeParams'
 export { parseQuickRangeDays } from './parseQuickRangeDays'
+export { pickedDayRange } from './pickedDayRange'
 export { withGlobalFilters } from './withGlobalFilters'
