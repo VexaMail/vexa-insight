@@ -1,14 +1,14 @@
 import { dispatchReportEvent } from '@/services/notifications'
 import type { ReporterSilence } from '@/types/gaps'
 import { toIsoDayFromUnixSeconds } from '@/utils/dates'
-import { isReportCoverageStale } from '@/utils/gaps'
+import { isReportCoverageStale, isSilenceDue } from '@/utils/gaps'
+import { claimSilenceNotice } from './claimSilenceNotice'
 import { getLastReportDays } from './getLastReportDays'
 import { getReporterSilences } from './getReporterSilences'
 
 /**
- * Dispatches `reports.reporter_stopped` for each regular receiver that is
- * exactly one day past its own threshold, so a daily run announces a silence
- * once. A domain that lost every receiver is left to `reports.stopped`.
+ * Dispatches `reports.reporter_stopped` for each regular receiver that passed
+ * its own threshold in the last days, once per silence. A domain that lost every receiver is left to `reports.stopped`.
  * Returns the silences notified.
  */
 export async function checkReporterSilences(
@@ -24,9 +24,17 @@ export async function checkReporterSilences(
       .map((row) => row.domainId),
   )
   const starting = silences.filter(
-    ({ domainId, coverage }) =>
+    ({ domainId, domainName, coverage }) =>
       !staleDomainIds.has(domainId) &&
-      coverage.daysSilent === (coverage.silentAfterDays ?? 0) + 1,
+      isSilenceDue(coverage.daysSilent, coverage.silentAfterDays ?? 0) &&
+      claimSilenceNotice(
+        {
+          domainName,
+          orgName: coverage.orgName,
+          lastReport: coverage.lastReportEnd,
+        },
+        nowMs,
+      ),
   )
   for (const { domainName, coverage } of starting) {
     dispatchReportEvent('reports.reporter_stopped', domainName, {

@@ -8,6 +8,7 @@ import {
   normalizedEventPolicyOverrides,
   normalizedEvents,
   rawReports,
+  silenceNotices,
 } from '@/lib/db'
 
 /**
@@ -22,6 +23,7 @@ export function resetDmarcDb(): void {
   db.delete(normalizedEvents).run()
   db.delete(eventRollupDaily).run()
   db.delete(rawReports).run()
+  db.delete(silenceNotices).run()
   db.delete(domains).run()
   db.delete(ipHostnameEnrichments).run()
   db.delete(ipAddresses).run()

@@ -108,6 +108,14 @@ describe('checkReporterSilences', () => {
     )
   })
 
+  it('announces it later when the daily check did not run', async () => {
+    await seed(DOMAIN, STOPPED, 6)
+    await seed(DOMAIN, ACTIVE, 0)
+
+    expect(await checkReporterSilences(NOW)).toHaveLength(1)
+    expect(await checkReporterSilences(NOW)).toEqual([])
+  })
+
   it('judges each domain on its own', async () => {
     await seed('a.example.com', STOPPED, 4)
     await seed('a.example.com', ACTIVE, 0)

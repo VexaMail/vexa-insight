@@ -30,6 +30,7 @@ export {
   processedMessages,
   rawReports,
   sessions,
+  silenceNotices,
   sndsConnection,
   sndsIpData,
   sndsIpStatus,

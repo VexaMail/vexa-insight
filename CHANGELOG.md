@@ -196,6 +196,10 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- The `reports.stopped` and `reports.reporter_stopped` webhooks are no longer
+  lost when the instance was off on the day a silence started: the next daily
+  check announces it, up to a week late and once per silence. The first check
+  after the upgrade can repeat one from the last week.
 - **Switching an alert rule on or off keeps the rest of the rule.** It reset the
   window to 7 days, the minimum to 100 messages and the domain to all domains.
   Check the rules you have paused or resumed before this version. Changing a
