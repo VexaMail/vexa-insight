@@ -76,9 +76,10 @@ Two rules follow, and both are enforced in
 
 Set `OIDC_ALLOW_EMAIL_LINKING=true` to allow that adoption for the one login
 that first matches a verified email to an existing username. The binding is
-written at that moment, so later logins match on the subject. Turn it on only
-when you control the IdP and trust its email verification, and turn it off again
-once the accounts you wanted are linked.
+written at that moment, so later logins match on the subject. An account that is
+already bound to an identity keeps that binding and is never linked to another
+one. Turn it on only when you control the IdP and trust its email verification,
+and turn it off again once the accounts you wanted are linked.
 
 ## Known gaps (do not ship without addressing)
 

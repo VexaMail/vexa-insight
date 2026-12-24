@@ -135,6 +135,31 @@ describe('OIDC account linking', () => {
     expect(linked?.oidcSubject).toBe('admin-subject')
   })
 
+  it.each([
+    ['another subject', ISSUER, 'second-subject'],
+    ['another issuer', OTHER_ISSUER, 'first-subject'],
+  ])(
+    'keeps an existing binding when %s asserts the same verified email',
+    async (_label, issuer, sub) => {
+      vi.stubEnv('OIDC_ALLOW_EMAIL_LINKING', 'true')
+      vi.resetModules()
+      const { provisionUserFromUserInfo } = await import('@/services/auth')
+      await insertLocalUser('admin-id', ADMIN_USERNAME, 'admin')
+      const claims = { email: ADMIN_USERNAME, email_verified: true }
+      provisionUserFromUserInfo({
+        issuer: ISSUER,
+        info: { sub: 'first-subject', ...claims },
+      })
+
+      expect(() =>
+        provisionUserFromUserInfo({ issuer, info: { sub, ...claims } }),
+      ).toThrow(UNBOUND_SUBJECT_ERROR)
+      const kept = await readUser('admin-id')
+      expect(kept?.oidcIssuer).toBe(ISSUER)
+      expect(kept?.oidcSubject).toBe('first-subject')
+    },
+  )
+
   it('never matches a local account on preferred_username', async () => {
     vi.stubEnv('OIDC_ALLOW_EMAIL_LINKING', 'true')
     vi.resetModules()

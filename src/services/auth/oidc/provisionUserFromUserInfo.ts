@@ -17,7 +17,8 @@ import crypto from 'node:crypto'
  * OIDC_ALLOW_EMAIL_LINKING is on, because that account may be an
  * administrator's and the IdP can assert any address it likes. With the flag
  * on, the adoption happens once and writes the subject binding, so later
- * logins match on the subject rather than on the email.
+ * logins match on the subject rather than on the email. An account that already
+ * has a binding keeps it, whatever the flag says.
  *
  * Just-in-time provisioning of *new* users stays liberal, as the experimental
  * SSO scaffold documents: anyone the IdP authenticates gets a `viewer` row.
@@ -45,7 +46,9 @@ export function provisionUserFromUserInfo({
     .where(eq(users.username, username))
     .get()
   if (existing) {
-    if (!env.OIDC_ALLOW_EMAIL_LINKING || !verifiedEmail) {
+    const isBound =
+      existing.oidcIssuer !== null || existing.oidcSubject !== null
+    if (isBound || !env.OIDC_ALLOW_EMAIL_LINKING || !verifiedEmail) {
       throw new Error(
         `local account "${username}" exists and is not bound to this OIDC subject`,
       )
