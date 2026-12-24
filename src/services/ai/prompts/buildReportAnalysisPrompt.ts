@@ -10,7 +10,7 @@ import { truncateReportXml } from './truncateReportXml'
 
 /**
  * Builds system and user prompts for a DMARC report analysis.
- * Redacts PII and truncates large XML before inclusion.
+ * Redacts PII, then truncates large XML, so a cut address is never sent.
  */
 export function buildReportAnalysisPrompt(input: ReportAnalysisInput): {
   systemPrompt: string
@@ -18,7 +18,7 @@ export function buildReportAnalysisPrompt(input: ReportAnalysisInput): {
 } {
   const labelIp = createIpLabeler()
   const eventLines = formatReportEventLines(input.events, labelIp)
-  const redactedXml = redactReportXml(truncateReportXml(input.rawXml), labelIp)
+  const redactedXml = truncateReportXml(redactReportXml(input.rawXml, labelIp))
   const domainList =
     input.relatedDomains.length > 0
       ? input.relatedDomains.map((d) => d.domainName).join(', ')

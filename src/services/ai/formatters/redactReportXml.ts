@@ -1,4 +1,3 @@
-import { trimEdgePunctuation } from '@/utils/strings'
 import { isIP } from 'node:net'
 
 /**
@@ -11,27 +10,18 @@ export function redactReportXml(
   xml: string,
   labelIp: (ip: string) => string,
 ): string {
-  const ipRedacted = xml
+  // Runs of text between markup, separators and whitespace. An apostrophe or
+  // an escaped ampersand inside a run can belong to an address, so it stays.
+  // One step per character: no backtracking on hostile input.
+  const textRun = /(?:[^\s<>"'`(),:;&[\]]|&(?:amp|apos);|\b'\b)+/g
+
+  return xml
     .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, labelIp)
     .replace(/(?<![\w:])[\da-f:]{2,39}(?![\w:])/gi, (match) =>
       isIP(match) === 6 ? labelIp(match) : match,
     )
-
-  // Avoid a potentially catastrophic-backtracking regex by doing a lightweight
-  // token scan instead of a complex pattern.
-  const emailRedacted = ipRedacted
-    .split(/\s+/)
-    .map((token) => {
-      if (!token.includes('@')) return token
-
-      const trimmed = trimEdgePunctuation(token)
-      const atIndex = trimmed.indexOf('@')
-      if (atIndex <= 0 || atIndex === trimmed.length - 1) return token
-      if (trimmed.indexOf('@', atIndex + 1) !== -1) return token
-
-      return token.replace(trimmed, '[redacted-email]')
-    })
-    .join(' ')
-
-  return emailRedacted
+    .replace(textRun, (run) =>
+      run.indexOf('@') > 0 ? '[redacted-email]' : run,
+    )
+    .replace(/\s+/g, ' ')
 }
