@@ -217,8 +217,11 @@ const config = defineConfig([
       'src/services/ai/evals/writeEvalArtifact.ts',
       'src/services/backup/createDatabaseSnapshot.ts',
       'src/services/geoip/ensureGeoipDataDir.ts',
+      'src/services/geoip/hasGeoipData.ts',
       'src/services/updates/internals/isGitCheckout.ts',
+      'src/services/updates/isSelfUpdateRunning.ts',
       'src/services/updates/readSelfUpdateLog.ts',
+      'src/services/updates/runSelfUpdate.ts',
       'src/services/updates/writeSelfUpdateAuditEntry.ts',
     ],
     rules: {

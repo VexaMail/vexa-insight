@@ -295,7 +295,8 @@ confirmation.
 ### Recovering from a half-applied update
 
 If the self-update script crashed midway (host OOM, kill -9, disk full) and the
-rollback path didn't run:
+rollback path didn't run (a leftover `data/self-update.lock` needs no action:
+the next update sees that its process is gone and takes over):
 
 1. Stop the supervisor: `sudo systemctl stop vexa` (or `pm2 stop vexa-insight`).
 2. Inspect the log: `tail -200 data/self-update.log` — the last line tells you

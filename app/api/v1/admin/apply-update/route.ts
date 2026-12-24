@@ -3,6 +3,7 @@ import { getSession, requirePermission } from '@/services/auth'
 import {
   getSelfUpdateCapability,
   getSelfUpdateStatus,
+  isSelfUpdateRunning,
   runSelfUpdate,
   writeSelfUpdateAuditEntry,
 } from '@/services/updates'
@@ -12,6 +13,7 @@ import { NextResponse } from 'next/server'
 import { invalidRefResponse } from './invalidRefResponse'
 import { readJsonOrNull } from './readJsonOrNull'
 import { requestClientIp } from './requestClientIp'
+import { selfUpdateRunningResponse } from './selfUpdateRunningResponse'
 import { selfUpdateUnavailableResponse } from './selfUpdateUnavailableResponse'
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
@@ -36,6 +38,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const parsed = selfUpdateApplySchema.safeParse(await readJsonOrNull(request))
   if (!parsed.success) return invalidRefResponse(parsed.error)
+
+  if (isSelfUpdateRunning()) return selfUpdateRunningResponse()
 
   const refToApply = parsed.data.ref ?? null
   const session = await getSession()

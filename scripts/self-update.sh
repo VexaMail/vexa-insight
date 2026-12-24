@@ -10,6 +10,8 @@
 #   ./scripts/self-update.sh                   # fast-forward current branch
 #   ./scripts/self-update.sh v0.2.0            # check out a specific tag
 #
+# Only one update runs at a time; see data/self-update.lock.
+#
 # Environment:
 #   VEXA_APP_DIR        — repository root (default: $PWD)
 #   VEXA_UPDATE_LOG     — log file (default: ./data/self-update.log)
@@ -30,6 +32,41 @@ ref_is_valid() {
 
 # Set up the log dir before redirecting.
 mkdir -p "$(dirname "$LOG_FILE")"
+
+# One update at a time: a second one would snapshot the first one's half-built
+# .next as its rollback copy. The lock holds the owner's process id, which the
+# dashboard may already have written for this very process.
+LOCK_FILE="$(dirname "$LOG_FILE")/self-update.lock"
+
+acquire_lock() {
+  local owner attempt
+  for attempt in 1 2 3; do
+    if (set -o noclobber && echo "$$" >"$LOCK_FILE") 2>/dev/null; then
+      return 0
+    fi
+    owner="$(cat "$LOCK_FILE" 2>/dev/null || true)"
+    if [ "$owner" = "$$" ]; then return 0; fi
+    if [ -n "$owner" ] && kill -0 "$owner" 2>/dev/null; then return 1; fi
+    # Its owner was killed before it could clean up.
+    rm -f "$LOCK_FILE"
+  done
+  return 1
+}
+
+if ! acquire_lock; then
+  echo "ERROR: another self-update is in progress (lock: $LOCK_FILE)" | tee -a "$LOG_FILE" >&2
+  exit 10
+fi
+
+# Runs last whatever happens, so the log always ends by saying how it went.
+finish() {
+  local code=$?
+  if [ "$code" -ne 0 ]; then
+    echo "=== self-update failed (exit $code): $(date -u +%Y-%m-%dT%H:%M:%SZ) ===" >>"$LOG_FILE"
+  fi
+  rm -f "$LOCK_FILE"
+}
+trap finish EXIT
 
 {
   echo

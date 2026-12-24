@@ -1,5 +1,10 @@
-import { SELF_UPDATE_SCRIPT_PATH } from '@/constants/updates'
+import {
+  SELF_UPDATE_LOCK_PATH,
+  SELF_UPDATE_SCRIPT_PATH,
+} from '@/constants/updates'
 import { spawn } from 'node:child_process'
+import fs from 'node:fs'
+import path from 'node:path'
 import { getBashPath } from './internals'
 
 /**
@@ -14,6 +19,9 @@ import { getBashPath } from './internals'
  *
  * The script's stdio is redirected to its own log file; we ignore stdio
  * here so the child cannot be tied to the parent's streams.
+ *
+ * The lock is written here, in the child's name, so the update counts as
+ * running from the moment this returns. Check `isSelfUpdateRunning` first.
  */
 export function runSelfUpdate(ref: string | null): void {
   const args = ref ? [SELF_UPDATE_SCRIPT_PATH, ref] : [SELF_UPDATE_SCRIPT_PATH]
@@ -26,4 +34,7 @@ export function runSelfUpdate(ref: string | null): void {
     },
   })
   child.unref()
+  if (child.pid === undefined) return
+  fs.mkdirSync(path.dirname(SELF_UPDATE_LOCK_PATH), { recursive: true })
+  fs.writeFileSync(SELF_UPDATE_LOCK_PATH, String(child.pid))
 }
