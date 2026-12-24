@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c1641edc-c232-49e5-ab24-a6e15b0b29c5",
   "title": "On the private-instance preview, the URL written after a check does not reload the report",
-  "state": "pending",
+  "state": "done",
   "category": "public-domain-checker",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: updatePublicDomainUrl always pushes /<domain>. On a non-public host without PUBLIC_SITE_ONLY, routePublicSite returns undefined for that path and no app route serves it, so a reload ends at the login redirect (no session cookie) or a 404 (with one). For /website/<domain>, the app/website/[domain] route exists and renders for a signed-in user (signed out it redirects to login). readPublicDomainPath returns '' because the path contains a slash, and usePublicDomainHistory then resets and sets an empty domain, so no check runs and the initialDomain from the server is overwritten. Only the /website preview is affected; PUBLIC_SITE_ONLY deployments rewrite /<domain> correctly.",
     "",
     "Smallest fix: Keep the /website prefix when the current path starts with it (push /website/<domain>), and strip that prefix in readPublicDomainPath."
+  ],
+  "closed": "2026-12-24",
+  "result": "On the private-instance preview, the URL written after a check does not reload the report",
+  "evidence": [
+    "Fixed on main in 06a67a73 (fix(api): answer 404 or 400 instead of reporting work that was not done), together with the tests of that commit."
   ]
 }

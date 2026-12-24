@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8ef97169-e301-4f8f-a58e-ab96bc63bb8f",
   "title": "AI insight routes accept invalid dates and answer 500 on malformed JSON",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -24,5 +24,10 @@
     "Evidence: The schema accepts any string and the route passes new Date('abc'). toUnixSeconds yields NaN, which better-sqlite3/SQLite binds as NULL, so both date comparisons match no rows. getDiagnosticStats then returns zeroed stats rather than failing, the report aggregate is null, INSUFFICIENT_DATA is not thrown, and the provider is still called with DNS data and empty statistics, returning 200. No test covers invalid date strings. The UI only sends ISO strings, so this needs a direct API call with ai:invoke.",
     "",
     "Smallest fix: Validate both fields as ISO dates in diagnosticsInsightsRequestSchema and answer 400 otherwise."
+  ],
+  "closed": "2026-12-24",
+  "result": "AI insight routes accept invalid dates and answer 500 on malformed JSON",
+  "evidence": [
+    "Fixed on main in 06a67a73 (fix(api): answer 404 or 400 instead of reporting work that was not done), together with the tests of that commit."
   ]
 }
