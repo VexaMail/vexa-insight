@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-fdc31d14-9f06-4418-b9a3-fb0ef8741ce0",
   "title": "Report search and column sorting only cover the loaded page",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/reports/filterAndSortReports.ts:11`.",
     "",

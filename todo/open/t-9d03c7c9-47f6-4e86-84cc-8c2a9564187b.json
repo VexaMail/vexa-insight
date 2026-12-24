@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-9d03c7c9-47f6-4e86-84cc-8c2a9564187b",
   "title": "Per-message download and read failures are not counted as run errors",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/imap/processOneMessageUid.ts:40`.",
     "",

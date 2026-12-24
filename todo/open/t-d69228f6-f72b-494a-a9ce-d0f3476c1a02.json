@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-d69228f6-f72b-494a-a9ce-d0f3476c1a02",
   "title": "Records with more than one auth_results/spf element are stored with SPF 'none'",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/dmarc/readAuthResults.ts:11`.",
     "",

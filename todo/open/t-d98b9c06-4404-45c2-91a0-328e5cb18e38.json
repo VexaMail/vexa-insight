@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-d98b9c06-4404-45c2-91a0-328e5cb18e38",
   "title": "An emailed gzip or zip DMARC part with no filename is downloaded and then discarded",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/imap/parseDmarcAttachmentsFromParts.ts:25`.",
     "",

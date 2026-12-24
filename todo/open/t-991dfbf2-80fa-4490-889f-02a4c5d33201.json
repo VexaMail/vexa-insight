@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-991dfbf2-80fa-4490-889f-02a4c5d33201",
   "title": "An unreachable identity provider makes /api/auth/oidc/start throw an unhandled error",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `app/api/auth/oidc/start/route.ts:33`.",
     "",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-50afe10a-f693-405f-a42c-182cc61db3cf",
   "title": "Clearing AI settings deletes the stored key without confirmation",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/components/settings/AiSettingsActions.tsx:27`.",
     "",

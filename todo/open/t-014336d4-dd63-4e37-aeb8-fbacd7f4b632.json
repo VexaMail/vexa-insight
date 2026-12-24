@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-014336d4-dd63-4e37-aeb8-fbacd7f4b632",
   "title": "One message without a terminal event unlocks every processed message of that run",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/job/repairStuckEvents.ts:40`.",
     "",

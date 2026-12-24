@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-a7b803ab-c03d-4d02-b011-77c25867341d",
   "title": "A message with one readable and one unreadable report part is finalised, losing the unreadable one",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/imap/parseDmarcAttachmentsFromParts.ts:31`.",
     "",

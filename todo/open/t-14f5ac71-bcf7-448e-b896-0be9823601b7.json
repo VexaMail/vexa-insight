@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-14f5ac71-bcf7-448e-b896-0be9823601b7",
   "title": "A failed envelope fetch is swallowed and the run is recorded as successful",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/imap/processChunk.ts:35`.",
     "",

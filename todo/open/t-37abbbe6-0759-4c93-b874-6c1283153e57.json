@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-37abbbe6-0759-4c93-b874-6c1283153e57",
   "title": "A partial PUT of the AI settings erases the stored provider and API key",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `app/api/v1/admin/ai-settings/route.ts:52`.",
     "",

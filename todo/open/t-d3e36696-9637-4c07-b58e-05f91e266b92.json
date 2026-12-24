@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-d3e36696-9637-4c07-b58e-05f91e266b92",
   "title": "OIDC client_secret_basic sends the id and secret without form-encoding",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/auth/oidc/exchangeCodeForTokens.ts:30`.",
     "",

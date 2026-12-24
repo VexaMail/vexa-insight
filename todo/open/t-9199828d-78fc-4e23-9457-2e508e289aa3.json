@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-9199828d-78fc-4e23-9457-2e508e289aa3",
   "title": "Custom range dates shift by one day in time zones west of UTC",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/filters/buildCustomRangeParams.ts:12`.",
     "",

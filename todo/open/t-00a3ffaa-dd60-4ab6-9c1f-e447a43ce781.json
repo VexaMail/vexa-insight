@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-00a3ffaa-dd60-4ab6-9c1f-e447a43ce781",
   "title": "Creating or editing a user with 'All domains' is rejected, and a domain restriction can never be lifted",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/validators/users/updateUserInputSchema.ts:20`.",
     "",

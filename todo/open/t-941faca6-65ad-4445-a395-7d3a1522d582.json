@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-941faca6-65ad-4445-a395-7d3a1522d582",
   "title": "A crashed ingest run counts as successful in the ingest health views",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/ingest/queryRunHealth.ts:14`.",
     "",

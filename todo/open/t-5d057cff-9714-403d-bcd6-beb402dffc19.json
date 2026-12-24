@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-5d057cff-9714-403d-bcd6-beb402dffc19",
   "title": "A ZIP with several XML reports ingests only the first and reports success",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/utils/dmarc/processZipEntry.ts:34`.",
     "",

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-5cb2a00d-c397-4f1f-b6e7-0382faf7b39b",
   "title": "A custom date range drops the reports of its end date",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/reports/formatters/dateRangeConditions.ts:15`.",
     "",

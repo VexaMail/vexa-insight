@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-65c380c3-57b8-4803-adc2-40e61a143953",
   "title": "Scheduled ingestion is registered only at boot and its interval expression cannot express more than 59 minutes",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ingestion",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `src/services/job/startScheduler.ts:34`.",
     "",

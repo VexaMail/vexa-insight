@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-9483a4c6-e9dc-4335-9f4e-8d0e21be35b9",
   "title": "Aborting a poll or triggering twice can run two ingests at once",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "Verified by code review at commit aca584a: `app/api/v1/admin/abort-poll/route.ts:15`.",
     "",
