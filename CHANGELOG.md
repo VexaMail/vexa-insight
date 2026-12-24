@@ -102,6 +102,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Added
 
+- **Mail servers**, under `TLS and reporting` in a domain's diagnostics: tests
+  whether each MX server answers, encrypts and holds a certificate that is valid
+  for its name, and until when. It runs when asked and sends no message.
 - **Message headers**, under `Diagnostics`: paste the headers of a message to
   see what your mail server verified, which results anyone could have written,
   and the servers and delays on the way. The text stays in the browser.

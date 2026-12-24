@@ -57,6 +57,7 @@ describe('diagnostics PDF export', () => {
     return renderToStaticMarkup(
       React.createElement(DiagnosticsView, {
         domains: [{ id: 1, name: 'example.com' }],
+        mailServers: null,
         domainId: 1,
         currentDomainName: 'example.com',
         days: 30,

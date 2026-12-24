@@ -15,6 +15,7 @@ export function DiagnosticsTabPanels({
   runbook,
   domainId,
   checkedAt,
+  mailServers,
   base,
 }: Readonly<DiagnosticsTabPanelsProps>) {
   return (
@@ -29,7 +30,7 @@ export function DiagnosticsTabPanels({
         <AuthTab dns={dns} domainId={domainId} />
       </DiagnosticsTabPanel>
       <DiagnosticsTabPanel tab="transport" label="TLS and reporting">
-        <TransportTab dns={dns} />
+        <TransportTab dns={dns} domainId={domainId} mailServers={mailServers} />
       </DiagnosticsTabPanel>
       <DiagnosticsTabPanel tab="runbook" label="Runbook">
         <RunbookTab score={score}>{runbook}</RunbookTab>

@@ -12,6 +12,7 @@ export default createKnipConfig({
   // Hand-run from the shell and from vitest, so nothing imports them: each is
   // its own entry point.
   entry: ['scripts/**/*.{ts,mjs}', 'test/**/*.test.ts'],
-  // A system binary `check:security` shells out to, not a package.
-  ignoreBinaries: ['gitleaks'],
+  // System binaries, not packages: `check:security` runs gitleaks and the tests
+  // make their certificates with openssl.
+  ignoreBinaries: ['gitleaks', 'openssl'],
 })

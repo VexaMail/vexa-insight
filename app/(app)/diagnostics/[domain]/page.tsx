@@ -4,6 +4,7 @@ import { PageContainer } from '@/components/shell'
 import { parseDateRangeParams } from '@/lib/utils'
 import { isAiConfigured } from '@/services/ai'
 import { loadDomainDiagnostics } from '@/services/diagnostics'
+import { getMailServersReport } from '@/services/mail-servers'
 import { getDomainByName } from '@/services/reports'
 import {
   buildDiagnosticsQuery,
@@ -49,6 +50,7 @@ export default async function DomainDiagnosticsPage({
         {...data}
         domainId={domainRow.id}
         currentDomainName={domainName}
+        mailServers={getMailServersReport(domainRow.id)}
         days={days}
         fromDate={fromDate}
         toDate={toDate}

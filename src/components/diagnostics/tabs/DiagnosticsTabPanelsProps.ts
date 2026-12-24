@@ -3,7 +3,14 @@ import type { DiagnosticsViewProps } from '../DiagnosticsViewProps'
 
 export type DiagnosticsTabPanelsProps = Pick<
   DiagnosticsViewProps,
-  'dns' | 'score' | 'findings' | 'guides' | 'runbook' | 'domainId' | 'checkedAt'
+  | 'dns'
+  | 'score'
+  | 'findings'
+  | 'guides'
+  | 'runbook'
+  | 'domainId'
+  | 'checkedAt'
+  | 'mailServers'
 > & {
   readonly base: DiagnosticsLinkBase
 }

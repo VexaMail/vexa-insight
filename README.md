@@ -150,16 +150,17 @@ Self-hosted does not mean airgapped. Reports, the database and the dashboard
 never leave the host, but these features reach the network, and every one of
 them is either opt-in or can be turned off:
 
-| Feature                   | Destination                                                      | Default            | What is sent                                                                                                                                                                          |
-| ------------------------- | ---------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IMAP ingestion            | Your mailbox provider                                            | On once configured | IMAP credentials and fetch commands                                                                                                                                                   |
-| DNS diagnostics           | Your host's resolver                                             | On                 | Domain names you monitor                                                                                                                                                              |
-| Reverse DNS on source IPs | Your host's resolver                                             | On                 | IPs that appear in your reports                                                                                                                                                       |
-| MTA-STS policy fetch      | `https://mta-sts.<your-domain>/`                                 | On                 | Nothing beyond the request itself                                                                                                                                                     |
-| Update check              | `api.github.com`                                                 | On                 | Nothing beyond the request itself; `VEXA_UPDATE_CHECK_ENABLED=false` disables it                                                                                                      |
-| AI analysis               | Anthropic, OpenAI, Google or OpenRouter, whichever you configure | Off                | Aggregated DMARC findings and DNS records. For a report: the reporting organization, the related domains and up to 50,000 characters of its XML, with IP and email addresses redacted |
-| GeoIP database update     | MaxMind                                                          | Off                | Your MaxMind license key                                                                                                                                                              |
-| Outbound webhooks         | The endpoints you add in Settings                                | Off                | The event envelope                                                                                                                                                                    |
+| Feature                   | Destination                                                      | Default              | What is sent                                                                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IMAP ingestion            | Your mailbox provider                                            | On once configured   | IMAP credentials and fetch commands                                                                                                                                                   |
+| DNS diagnostics           | Your host's resolver                                             | On                   | Domain names you monitor                                                                                                                                                              |
+| Reverse DNS on source IPs | Your host's resolver                                             | On                   | IPs that appear in your reports                                                                                                                                                       |
+| Mail server test          | Port 25 of the MX servers of your domains                        | Off until you run it | An SMTP greeting and a TLS handshake; no sender, recipient or message                                                                                                                 |
+| MTA-STS policy fetch      | `https://mta-sts.<your-domain>/`                                 | On                   | Nothing beyond the request itself                                                                                                                                                     |
+| Update check              | `api.github.com`                                                 | On                   | Nothing beyond the request itself; `VEXA_UPDATE_CHECK_ENABLED=false` disables it                                                                                                      |
+| AI analysis               | Anthropic, OpenAI, Google or OpenRouter, whichever you configure | Off                  | Aggregated DMARC findings and DNS records. For a report: the reporting organization, the related domains and up to 50,000 characters of its XML, with IP and email addresses redacted |
+| GeoIP database update     | MaxMind                                                          | Off                  | Your MaxMind license key                                                                                                                                                              |
+| Outbound webhooks         | The endpoints you add in Settings                                | Off                  | The event envelope                                                                                                                                                                    |
 
 For a fully offline deployment, leave AI and GeoIP unconfigured, set
 `VEXA_UPDATE_CHECK_ENABLED=false`, and point ingestion at a local mailbox.
@@ -563,6 +564,9 @@ The following endpoints are stable and meant for automation:
   would reach for one sender (`{"ip": "…", "sender": "…", "helo": "…"}`, the
   last two optional), with each term tried and the lookups it spent; nothing is
   stored.
+- `POST /api/v1/domains/{id}/mail-servers/check` — connects to the domain's MX
+  servers on port 25 and stores whether they answer, offer STARTTLS and hold a
+  valid certificate. No message is sent.
 - `GET /api/v1/metrics` — Prometheus-format metrics over every domain; an
   account limited to some domains gets `403`.
 - `GET /api/v1/health` — `200` if DB reachable, `503` otherwise (used by Docker

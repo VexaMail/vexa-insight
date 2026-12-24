@@ -23,6 +23,7 @@ export {
   issueEvents,
   jobPollEvents,
   jobRuns,
+  mailServerChecks,
   normalizedEventDkimResults,
   normalizedEventPolicyOverrides,
   normalizedEvents,

@@ -4,6 +4,7 @@ import type {
   DnsDiagnostics,
   DomainScore,
 } from '@/types/diagnostics'
+import type { MailServersReport } from '@/types/mail-servers'
 import type { ReactNode } from 'react'
 
 export type DiagnosticsViewProps = {
@@ -24,6 +25,8 @@ export type DiagnosticsViewProps = {
   guides: readonly DiagnosticsAdminGuide[]
   /** ISO timestamp of the live DNS run. */
   checkedAt: string
+  /** The stored connection test of the domain's mail servers. */
+  mailServers: MailServersReport | null
   /** Date-range query string kept across tab links, without `tab`. */
   query: string
   /** The runbook and optional AI analysis, rendered in the Runbook tab. */
