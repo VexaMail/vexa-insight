@@ -1,6 +1,6 @@
 import type { DomainSource } from '@/types/reports'
 import type { SenderIdentity } from '@/types/senders'
-import { regionNames } from './regionNames'
+import { regionName } from './regionName'
 
 /** Maps one aggregated source row to a DomainSource, with the sender it was given. */
 export function toDomainSource(
@@ -12,19 +12,11 @@ export function toDomainSource(
   },
   sender: SenderIdentity | null,
 ): DomainSource {
-  let countryName: string | undefined
-  if (row.countryCode) {
-    try {
-      countryName = regionNames.of(row.countryCode)
-    } catch {
-      countryName = row.countryCode
-    }
-  }
   return {
     sourceIp: row.ip,
     count: row.count,
     countryCode: row.countryCode ?? undefined,
-    countryName,
+    countryName: regionName(row.countryCode),
     hostname: row.hostname ?? undefined,
     sender: sender ?? undefined,
   }

@@ -1,5 +1,7 @@
 export * from './ReportDetailView'
+export * from './ReportsGroupPanel'
 export * from './ReportsKpiStrip'
+export * from './ReportsListPanel'
 export { default as ReportsTable } from './ReportsTable'
 export * from './ReportTransportSecurityPrimer'
 export * from './ReportTransportSecurityPrimerProps'

@@ -72,6 +72,9 @@ signing secret is entered again.
 
 ### Added
 
+- **Reports by source, result, receiver, host and country.** The reports page
+  adds up the messages of the same window and filters by each of them, with the
+  share that passed DMARC.
 - **Alert on a new source.** A new kind of alert rule fires once for each
   address that starts sending mail as a domain and reaches a minimum volume
   (`new_source.detected` webhook). Your own servers, sources marked legitimate

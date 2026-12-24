@@ -1,21 +1,27 @@
 import type { Metadata } from 'next'
 
 import { DateRangeFilter } from '@/components/filters'
-import { ReportsKpiStrip, ReportsTable } from '@/components/reports'
+import {
+  ReportsGroupPanel,
+  ReportsKpiStrip,
+  ReportsListPanel,
+} from '@/components/reports'
 import { PageContainer, PageHeader } from '@/components/shell'
-import { PageSkeleton, Panel } from '@/components/ui'
+import { TabNav } from '@/components/ui'
 import { parseDateRangeParams } from '@/lib/utils'
 import {
   getPreviousReportsWindowSummary,
+  getReportsGroups,
   getReportsWindowSummary,
   getReportsWindowTrends,
 } from '@/services/reports'
 import {
+  buildReportsViewTabs,
+  describeReportsFilter,
   describeReportsWindow,
+  parseReportsView,
   parseReportsWindowFilter,
 } from '@/utils/reports'
-import { FileText } from 'lucide-react'
-import { Suspense } from 'react'
 import type { PageProps } from './PageProps'
 
 export const metadata: Metadata = {
@@ -29,10 +35,12 @@ export default async function ReportsPage(props: PageProps) {
   const unresolvedParams = await props.searchParams
   const { days, fromDate, toDate } = parseDateRangeParams(unresolvedParams)
   const filter = parseReportsWindowFilter(unresolvedParams)
-  const [summary, previous, trends] = await Promise.all([
+  const view = parseReportsView(unresolvedParams['view'])
+  const [summary, previous, trends, groups] = await Promise.all([
     getReportsWindowSummary(filter),
     getPreviousReportsWindowSummary(filter),
     getReportsWindowTrends(filter),
+    view === 'list' ? [] : getReportsGroups(filter, view),
   ])
   const windowLabel = describeReportsWindow(days, fromDate, toDate)
 
@@ -58,15 +66,21 @@ export default async function ReportsPage(props: PageProps) {
         windowLabel={windowLabel}
       />
 
-      <Panel
-        icon={<FileText />}
-        title="Aggregate reports"
-        description={`Newest first, ${windowLabel}. The status pill leads with the DMARC result, then says whether every message aligned on both SPF and DKIM; open a report for its sources and raw XML.`}
-      >
-        <Suspense fallback={<PageSkeleton />}>
-          <ReportsTable />
-        </Suspense>
-      </Panel>
+      <TabNav
+        label="Report views"
+        active={view}
+        items={buildReportsViewTabs(unresolvedParams)}
+      />
+      {view === 'list' ? (
+        <ReportsListPanel windowLabel={windowLabel} />
+      ) : (
+        <ReportsGroupPanel
+          group={view}
+          rows={groups}
+          windowLabel={describeReportsFilter(windowLabel, filter)}
+          searchParams={unresolvedParams}
+        />
+      )}
     </PageContainer>
   )
 }
