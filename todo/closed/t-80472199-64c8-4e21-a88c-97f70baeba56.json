@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-80472199-64c8-4e21-a88c-97f70baeba56",
   "title": "Re-check `extract-zip`: the advisory names `>=2.0.2` and no such release",
-  "state": "in_progress",
+  "state": "done",
   "category": "baseline-gate-debt",
   "type": "chore",
   "priority": "low",
@@ -18,5 +18,10 @@
     "    unchanged — `@lhci/cli` latest is still 0.15.1, pinning",
     "    `lighthouse@12.6.1`; the override stays.",
     "2026-12-08 triage: the override now looks removable: `@lhci/cli` is ^0.16.1 -> lighthouse 13.6.0 -> puppeteer-core ^25.16.0 -> `@puppeteer/browsers` 3.2.6 (npm view). Next: drop the `@puppeteer/browsers` override in pnpm-workspace.yaml, reinstall and run `lhci healthcheck`."
+  ],
+  "closed": "2026-12-24",
+  "result": "Re-check `extract-zip`: the advisory names `>=2.0.2` and no such release",
+  "evidence": [
+    "5260107: override dropped, @puppeteer/browsers resolves to 3.3.3 and extract-zip is not in pnpm-lock.yaml; audit:check reports 0 advisories, lhci --version prints 0.18.0 and lhci healthcheck passes"
   ]
 }
