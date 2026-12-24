@@ -1,3 +1,4 @@
+import type { ProcessZipEntryInput } from '@/types/dmarc'
 import yauzl from 'yauzl'
 import { processZipEntry } from './processZipEntry'
 
@@ -6,7 +7,7 @@ export async function extractXmlFromZipImpl(
   maxUncompressedSize: number,
 ): Promise<Buffer | null> {
   let xmlBuffer: Buffer | null = null
-  const entries: { uncompressedSize: number }[] = []
+  const entries: ProcessZipEntryInput['entries'] = []
 
   let zipFile: yauzl.ZipFile
   try {
@@ -29,7 +30,6 @@ export async function extractXmlFromZipImpl(
         entry,
         entries,
         maxUncompressedSize,
-        currentXmlBuffer: xmlBuffer,
         setXmlBuffer: (buf) => {
           xmlBuffer = buf
         },
@@ -41,6 +41,13 @@ export async function extractXmlFromZipImpl(
     })
 
     zipFile.on('end', () => {
+      if (entries.filter((entry) => entry.isReport).length > 1) {
+        // Storing the first one would silently lose the others.
+        reject(
+          new Error('ZIP contains several reports; add one file per report'),
+        )
+        return
+      }
       resolve(xmlBuffer)
     })
 

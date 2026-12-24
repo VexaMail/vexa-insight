@@ -101,7 +101,7 @@ the one being reported on, that domain must also publish an
 [external destination record](https://www.rfc-editor.org/rfc/rfc7489#section-7.1)
 (`example.com._report._dmarc.reports.example.net TXT "v=DMARC1"`). Already have
 a pile of report files? Drop them on the **Upload** page (`.xml`, `.gz`,
-`.zip`).
+`.zip`), one report per file.
 
 **Exposing beyond localhost?** Finish the installation first: the one-time token
 is what guards the installer. Then put a reverse proxy with TLS in front of the

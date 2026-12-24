@@ -4,9 +4,8 @@ import type yauzl from 'yauzl'
 export type ProcessZipEntryInput = {
   zipFile: yauzl.ZipFile
   entry: yauzl.Entry
-  entries: { uncompressedSize: number }[]
+  entries: { uncompressedSize: number; isReport: boolean }[]
   maxUncompressedSize: number
-  currentXmlBuffer: Buffer | null
   setXmlBuffer: (buffer: Buffer) => void
   readNext: () => void
   reject: (reason: Error) => void

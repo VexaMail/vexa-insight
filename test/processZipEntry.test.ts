@@ -17,9 +17,11 @@ describe('processZipEntry', () => {
         fileName: 'report.xml',
         uncompressedSize: MAX_UNCOMPRESSED_SIZE + over,
       } as unknown as yauzl.Entry,
-      entries: earlier.map((uncompressedSize) => ({ uncompressedSize })),
+      entries: earlier.map((uncompressedSize) => ({
+        uncompressedSize,
+        isReport: false,
+      })),
       maxUncompressedSize: MAX_UNCOMPRESSED_SIZE,
-      currentXmlBuffer: null,
       setXmlBuffer: vi.fn(),
       readNext: vi.fn(),
       reject,

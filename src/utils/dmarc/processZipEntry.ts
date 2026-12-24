@@ -1,20 +1,21 @@
 import type { ProcessZipEntryInput } from '@/types/dmarc'
 import { findZipLimitError } from './findZipLimitError'
 import { handleReadStream } from './handleReadStream'
-import { isUnsafeZipEntryName } from './isUnsafeZipEntryName'
+import { isZipReportEntryName } from './isZipReportEntryName'
 
-/** Record one zip entry's size and read it when it is the XML we want. */
+/** Record one zip entry's size and read it when it is the first report. */
 export function processZipEntry({
   zipFile,
   entry,
   entries,
   maxUncompressedSize,
-  currentXmlBuffer,
   setXmlBuffer,
   readNext,
   reject,
 }: ProcessZipEntryInput): void {
-  entries.push({ uncompressedSize: entry.uncompressedSize })
+  const isReport = isZipReportEntryName(entry.fileName)
+  const isFirstReport = isReport && !entries.some((other) => other.isReport)
+  entries.push({ uncompressedSize: entry.uncompressedSize, isReport })
 
   // Checked before inflating, over every entry so far: a stream that fails
   // moves on to the next entry, so a per-entry limit would not bound the work.
@@ -25,13 +26,7 @@ export function processZipEntry({
     return
   }
 
-  if (isUnsafeZipEntryName(entry.fileName)) {
-    readNext()
-    return
-  }
-
-  const isXml = entry.fileName.toLowerCase().endsWith('.xml')
-  if (!isXml || currentXmlBuffer !== null) {
+  if (!isFirstReport) {
     readNext()
     return
   }

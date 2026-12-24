@@ -27,10 +27,21 @@ describe('extractXmlFromZip edge cases', () => {
     await expect(extractXmlFromZip(zip)).rejects.toThrow(/too many files/i)
   })
 
-  it('returns the first .xml entry when multiple safe-named XML entries are present', async () => {
+  it('refuses an archive with several reports instead of dropping all but one', async () => {
     const zip = buildZip([
       { name: 'a.xml', content: Buffer.from('<feedback>AAA</feedback>') },
       { name: 'b.xml', content: Buffer.from('<feedback>BBB</feedback>') },
+    ])
+    await expect(extractXmlFromZip(zip)).rejects.toThrow(/several reports/)
+  })
+
+  it('ignores the metadata files macOS adds to an archive', async () => {
+    const metadata = Buffer.from('Mac OS X')
+    const zip = buildZip([
+      { name: '__MACOSX/._a.xml', content: metadata },
+      { name: '._a.xml', content: metadata },
+      { name: 'a.xml', content: Buffer.from('<feedback>AAA</feedback>') },
+      { name: '__MACOSX/a.xml', content: metadata },
     ])
     const result = await extractXmlFromZip(zip)
     expect(result?.toString()).toContain('AAA')
