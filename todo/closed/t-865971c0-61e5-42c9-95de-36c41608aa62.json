@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-865971c0-61e5-42c9-95de-36c41608aa62",
   "title": "Webhook delivery history per endpoint (only the last delivery is stored)",
-  "state": "in_progress",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "low",
@@ -13,5 +13,10 @@
   ],
   "notes": [
     "An unfinished change for this exists (unattended run, 2026-11-16): branch bot/6c54956b-webhook-delivery-history-per-end, commit b037f6e0cb, kept in the owner's 2026-12-16 git archive as mini/vexa-insight.bundle; made before the history rewrite: take only its own commits, with git cherry-pick or git apply -3. Review verdict revise: Incomplete: TODO.md:342 honestly marks [~], but the settings UI still exposes only the last delivery. Add the history view using existing components and verify its rendered behavior before unattended merge. - Deletion race: dispatchWebhookEvent.ts:41 awaits delivery before recordWebhookDelivery.ts:9 unconditionally inserts history. Deleting the endpoint during that await permits orphaned rows because foreign keys are disabled. An in-memory SQLite reproduction using migration 0046 confirmed this. Guard persistence against deleted endpoints and add an in-flight deletion regression test. - The new tests cover direct storage and deletion only; they do not verify dispatch integration or the GET route's response and authorization behavior. - git diff --check and bash scripts/check-migrations.sh passed. Targeted tests were blocked by sandbox write restrictions, including Vitest's temporary config file. The supplied main failures establish baseline instability, not a green verification result. No existing migration edits, weakened checks, credential changes, deployment, or unrelated changes were found."
+  ],
+  "closed": "2026-12-24",
+  "result": "Webhook delivery history per endpoint (only the last delivery is stored)",
+  "evidence": [
+    "webhook_deliveries (migration 0049) keeps the last 50 deliveries per endpoint and goes with the endpoint. Recording is one transaction that writes nothing for an endpoint deleted in flight. GET /api/v1/admin/webhooks/{id}/deliveries needs settings:read; Settings shows the list under History. Tests cover dispatch, the limit, in-flight deletion, cascade, the route's body, 400, 401, 403 and 404, and the dialog. Full check suite and production build passed."
   ]
 }
