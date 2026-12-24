@@ -38,6 +38,11 @@ describe('DMARC parser hardening', () => {
     expect(parseDmarcXml(reportXml()).events[0]?.count).toBe(1)
   })
 
+  it('reads epoch dates with a fraction', () => {
+    const { rawReport } = parseDmarcXml(reportXml({ begin: '1700000000.5' }))
+    expect(rawReport.beginDate).toBe(1_700_000_000)
+  })
+
   it.each([
     ['a negative count', { count: '-5' }, /message count/],
     ['an unsafe count', { count: '99999999999999999999' }, /message count/],
@@ -50,6 +55,15 @@ describe('DMARC parser hardening', () => {
     ['a report from the future', FUTURE_PERIOD, /date range/],
     ['a period of years', { begin: '1600000000' }, /date range/],
     ['a reversed date range', { begin: '1700086401' }, /date range/],
+    ['a report without a domain', { domain: '' }, /missing policy domain/],
+    ['a blank domain', { domain: ' ' }, /missing policy domain/],
+    ['a report without dates', { begin: '', end: '' }, /date range/],
+    ['a period at zero', { begin: '0', end: '0' }, /date range/],
+    [
+      'ISO dates',
+      { begin: '2024-01-01T00:00:00Z', end: '2024-01-02T00:00:00Z' },
+      /date range/,
+    ],
     ['an overlong domain', { domain: 'a'.repeat(254) }, /domain is too long/],
     ['an overlong report id', { reportId: 'a'.repeat(513) }, /report id/],
     ['too many records', { records: 50_001 }, /too many records/],
