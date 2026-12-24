@@ -8,6 +8,8 @@ import type { TlsReport } from '@/types/tlsrpt'
  * `forensicReport`.
  */
 export type AttachmentResult = {
+  /** The MIME part it was read from; unset for a failure report. */
+  partId?: string
   buffer: Buffer
   filename: string
   parsed?: ParseResult

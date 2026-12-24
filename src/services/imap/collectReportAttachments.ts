@@ -3,8 +3,10 @@ import { isFeedbackReportStructure } from '@/utils/forensic'
 import {
   assertPartsDownloaded,
   buildCollectedMessage,
+  chooseDmarcParts,
   tagAttachmentSourceMessageId,
 } from '@/utils/imap'
+import { findUnreadParts } from './findUnreadParts'
 import { getReportPartIds } from './getReportPartIds'
 import { notifyProgress } from './notifyProgress'
 import { parseReportParts } from './parseReportParts'
@@ -19,8 +21,12 @@ export async function collectReportAttachments(
 ): Promise<CollectedMessage | null> {
   const { account, bodyStructure, client, options, summary, uidStr } = input
   const partIds = getReportPartIds(bodyStructure)
-  const isFailureReport = isFeedbackReportStructure(bodyStructure)
-  if (!isFailureReport && partIds.length === 0) return null
+  // Attachments too large to download still make it a report mail to list.
+  const isReport =
+    partIds.length > 0 ||
+    isFeedbackReportStructure(bodyStructure) ||
+    chooseDmarcParts(bodyStructure).skippedPartIds.length > 0
+  if (!isReport) return null
 
   await notifyProgress(options, {
     accountId: account.id,
@@ -42,5 +48,9 @@ export async function collectReportAttachments(
   }
 
   tagAttachmentSourceMessageId(attachments, summary.messageId)
-  return buildCollectedMessage(input, attachments)
+  return buildCollectedMessage(
+    input,
+    attachments,
+    findUnreadParts(bodyStructure, parts, attachments),
+  )
 }

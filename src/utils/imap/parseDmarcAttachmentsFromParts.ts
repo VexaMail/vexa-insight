@@ -30,6 +30,7 @@ export async function parseDmarcAttachmentsFromParts(
     )
     if (result !== null) {
       valid.push({
+        partId,
         buffer: partData.content,
         filename,
         parsed: result,
@@ -38,7 +39,7 @@ export async function parseDmarcAttachmentsFromParts(
     }
     const tlsReport = parseTlsReportFileToResult(partData.content)
     if (tlsReport !== null) {
-      valid.push({ buffer: partData.content, filename, tlsReport })
+      valid.push({ partId, buffer: partData.content, filename, tlsReport })
     }
   }
   return valid

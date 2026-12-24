@@ -1,5 +1,7 @@
 import type { AttachmentResult } from './AttachmentResult'
+import type { CollectReportInput } from './CollectReportInput'
 import type { FinalizeProcessedMessageInput } from './FinalizeProcessedMessageInput'
+import type { UnreadParts } from './UnreadParts'
 
 /**
  * One downloaded report message whose reports are not yet ingested. It is
@@ -10,4 +12,6 @@ import type { FinalizeProcessedMessageInput } from './FinalizeProcessedMessageIn
 export type CollectedMessage = {
   readonly attachments: AttachmentResult[]
   readonly finalize: FinalizeProcessedMessageInput
+  readonly source: CollectReportInput
+  readonly unread: UnreadParts
 }

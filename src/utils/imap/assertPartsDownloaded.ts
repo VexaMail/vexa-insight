@@ -1,4 +1,6 @@
 import type { DownloadedPartsResult } from '@/types/imap'
+import { describeMissingParts } from './describeMissingParts'
+import { findMissingPartIds } from './findMissingPartIds'
 
 /**
  * Throws when the server returned no content for a requested part, so an
@@ -8,9 +10,6 @@ export function assertPartsDownloaded(
   parts: DownloadedPartsResult,
   partIds: readonly string[],
 ): void {
-  const missing = partIds.filter((id) => !parts[id]?.content)
-  if (missing.length === 0) return
-  throw new Error(
-    `the mail server returned no content for part ${missing.join(', ')}`,
-  )
+  const missing = findMissingPartIds(parts, partIds)
+  if (missing.length > 0) throw new Error(describeMissingParts(missing))
 }

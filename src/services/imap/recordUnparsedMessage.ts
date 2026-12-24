@@ -3,8 +3,8 @@ import type { CollectReportInput, DownloadedPartsResult } from '@/types/imap'
 import { reportMessageError } from './reportMessageError'
 
 /**
- * Ends a message that was downloaded but held no readable report: it stays in
- * its mailbox, later polls skip it, and its parts are kept for a later version.
+ * Ends a message with report attachments that cannot be read: it stays in its
+ * mailbox, later polls skip it, and those parts are kept for a later version.
  */
 export async function recordUnparsedMessage(
   { account, bodyStructure, options, summary, uidStr }: CollectReportInput,
@@ -19,7 +19,8 @@ export async function recordUnparsedMessage(
   await reportMessageError({
     accountId: account.id,
     emailDate: summary.emailDate,
-    error: 'no readable DMARC, TLS or failure report in this message',
+    error:
+      'not every attachment of this message holds a readable DMARC, TLS or failure report',
     options,
     uidStr,
   })

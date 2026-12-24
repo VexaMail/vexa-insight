@@ -5,15 +5,16 @@ import {
   markUnparsedMessageTried,
 } from '@/services/processed-messages'
 import type { MessageIngestOutcome } from '@/types/imap'
-import { tagAttachmentSourceMessageId } from '@/utils/imap'
+import { hasUnreadableParts, tagAttachmentSourceMessageId } from '@/utils/imap'
+import { findUnreadParts } from './findUnreadParts'
 import { ingestMessageAttachments } from './ingestMessageAttachments'
 import { parseReportParts } from './parseReportParts'
 
 /**
  * Tries to read one kept message with this app version. Once its reports are
  * stored it counts as processed, so the next poll files the mail as usual; a
- * failed ingest leaves it kept for another try. Null when it still holds no
- * readable report.
+ * failed ingest leaves it kept for another try, and so do attachments that are
+ * still unreadable. Null when nothing more could be read.
  */
 export async function readOneKeptMail(
   id: number,
@@ -29,6 +30,11 @@ export async function readOneKeptMail(
   tagAttachmentSourceMessageId(attachments, mail.messageId)
   const outcome = await ingestMessageAttachments(attachments)
   if (outcome.errors.length > 0) return outcome
+  const unread = findUnreadParts(mail.bodyStructure, mail.parts, attachments)
+  if (hasUnreadableParts(unread)) {
+    markUnparsedMessageTried(id)
+    return outcome.ingested > 0 ? outcome : null
+  }
   await insertProcessedMessage(mail.imapAccountId, mail.messageId, jobRunId)
   deleteUnparsedMessage(id)
   return outcome

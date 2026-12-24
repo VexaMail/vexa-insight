@@ -57,7 +57,11 @@ vi.mock('../src/services/imap/createClient', () => ({
 vi.mock('../src/services/imap/parseReportParts', () => ({
   parseReportParts: vi.fn(async () =>
     Promise.resolve([
-      { buffer: Buffer.from('zip'), filename: 'example.com.zip' },
+      {
+        partId: '2',
+        buffer: Buffer.from('zip'),
+        filename: 'example.com.zip',
+      },
     ]),
   ),
 }))
