@@ -99,6 +99,8 @@ signing secret is entered again.
 
 ### Fixed
 
+- A source's address stays on one line in its page header; a long hostname is
+  shortened instead.
 - **A DNS failure is no longer read as a missing record.** SERVFAIL and refused
   queries now count as "no answer", like timeouts. DNS history keeps the last
   known value instead of announcing a removal, the domain page says that lookups

@@ -19,9 +19,9 @@ export function IpDetailHeader({
       title={ctx.ip}
       mono
       titleAddon={
-        <span className="flex min-w-0 items-center gap-3">
+        <>
           <CopyIconButton value={ctx.ip} label="IP address" />
-          <span className="hidden text-2xl sm:inline-flex">
+          <span className="hidden shrink-0 text-2xl sm:inline-flex">
             <IpFlag
               countryCode={data.countryCode}
               countryName={formatCountryName(data.countryCode)}
@@ -32,7 +32,7 @@ export function IpDetailHeader({
               href={ctx.tabs.dns.href}
               scroll={false}
               title="Reverse DNS and network"
-              className="text-foreground hover:text-primary hidden min-w-0 items-center gap-1 font-mono text-base sm:inline-flex"
+              className="text-foreground hover:text-primary hidden min-w-20 shrink-[999] items-center gap-1 font-mono text-base sm:inline-flex"
             >
               <span className="truncate">{data.hostname}</span>
               <ArrowUpRight
@@ -41,7 +41,7 @@ export function IpDetailHeader({
               />
             </Link>
           ) : null}
-        </span>
+        </>
       }
       actions={<IpHeaderActions ctx={ctx} actions={actions} />}
       chips={<IpHeaderChips ctx={ctx} />}

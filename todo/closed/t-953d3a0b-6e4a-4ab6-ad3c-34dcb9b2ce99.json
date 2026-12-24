@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-953d3a0b-6e4a-4ab6-ad3c-34dcb9b2ce99",
   "title": "`test/getTriageOverview.test.ts` (\"counts the same messages in the KPIs,",
-  "state": "in_progress",
+  "state": "done",
   "category": "diagnostics-load-time-2026-10-19",
   "type": "test",
   "priority": "normal",
@@ -20,5 +20,10 @@
     "    and set a justified per-test budget rather than changing application",
     "    logic.",
     "2026-12-08 triage: candidate bot/54b31bde raised timeouts to 30 s without profiling and was rejected."
+  ],
+  "closed": "2026-12-24",
+  "result": "`test/getTriageOverview.test.ts` (\"counts the same messages in the KPIs,",
+  "evidence": [
+    "Profiled on 2026-12-24: the two tests take 19 ms and 13 ms; the time that used to exceed the budget was the cold import of the service graph, which beforeAll now loads under the 60 s hook budget (commit 722de679). The per-test budget is 30 s. It passed in every full gate of this day."
   ]
 }
