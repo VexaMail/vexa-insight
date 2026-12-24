@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fe82205b-139b-4636-ad22-109d52a470b7",
   "title": "Remediation verification history (new table)",
-  "state": "in_progress",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "low",
@@ -14,5 +14,10 @@
   "notes": [
     "2026-12-08 triage: `issue_events` (874740f) already records acknowledge/resolve history; what is missing is re-checking that a remediation worked.",
     "An unfinished change for this exists (unattended run, 2026-11-15): branch bot/5a60125a-remediation-verification-history, commit d9f22f419c, kept in the owner's 2026-12-16 git archive as mini/vexa-insight.bundle; made before the history rewrite: take only its own commits, with git cherry-pick or git apply -3. Review verdict revise: P2: storeDiagnosticsOverviewCheck.ts:44-47 overwrites the comparison baseline with unresolved runs, while diffDiagnosticsProtocols.ts:16 skips comparisons against them. Reproduced against in-memory SQLite: high → unresolved → pass produces no verification entry. Preserve the last valid comparison baseline and test recovery with a genuine severity change. - P2: storeDiagnosticsOverviewCheck.ts:23-47 accepts older runs after newer ones without checking checkedAt. Reproduced by storing high@00, pass@02, high@01, pass@03: history contains a false regression and duplicate verified fix. Transactions do not prevent this ordering error; add stale-run protection and regression coverage. - Reviewed both commits and all changed files. Migration 0046 is additive, its snapshot preserves existing tables, and the TODO closure discloses the Check now limitation. No check weakening, credential changes, deployment, or external-system writes found. - Verification: bash scripts/check-migrations.sh, bash scripts/check-chart-version.sh, and git diff main...bot/5a60125a-remediation-verification-history --check passed. A node -e harness executed the changed persistence and comparison functions against in-memory SQLite and reproduced both defects. Targeted Vitest execution was blocked by read-only sandbox writes; supplied main-suite failures were not treated as introduced regressions."
+  ],
+  "closed": "2026-12-24",
+  "result": "Remediation verification history (new table)",
+  "evidence": [
+    "Fixed on main in 4d69b116 (feat(domains): show when a protocol check got better or worse), together with the tests of that commit."
   ]
 }
