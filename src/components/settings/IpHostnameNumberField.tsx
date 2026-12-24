@@ -5,6 +5,7 @@ import {
   SETTINGS_INPUT_CLASS_NAME,
   SETTINGS_LABEL_CLASS_NAME,
 } from '@/constants/settings'
+import { useNumberDraft } from '@/hooks/settings'
 import type { IpHostnameNumberFieldProps } from './IpHostnameNumberFieldProps'
 
 /** Labelled numeric setting of the IP-to-hostname lookup section. */
@@ -18,6 +19,7 @@ export function IpHostnameNumberField({
   fallback,
   onCommit,
 }: IpHostnameNumberFieldProps) {
+  const draft = useNumberDraft({ value, fallback, onCommit })
   return (
     <div>
       <label htmlFor={id} className={SETTINGS_LABEL_CLASS_NAME}>
@@ -29,10 +31,7 @@ export function IpHostnameNumberField({
         min={min}
         max={max}
         step={step}
-        value={value}
-        onChange={(e) => {
-          onCommit(parseInt(e.target.value) || fallback)
-        }}
+        {...draft}
         className={SETTINGS_INPUT_CLASS_NAME}
       />
     </div>

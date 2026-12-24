@@ -9,7 +9,7 @@ import { useSndsRunner } from './useSndsRunner'
 
 /** State and actions of the Microsoft SNDS settings card. */
 export function useSnds(apiKey: string): UseSndsReturn {
-  const { connection, setConnection } = useSndsConnection(apiKey)
+  const { connection, loadFailed, setConnection } = useSndsConnection(apiKey)
   const runner = useSndsRunner()
   const connectFlow = useSndsConnectFlow(apiKey, runner, setConnection)
   const { run, setMessage } = runner
@@ -17,6 +17,7 @@ export function useSnds(apiKey: string): UseSndsReturn {
   return {
     ...connectFlow,
     connection,
+    loadFailed: loadFailed && connection === null,
     isBusy: runner.isBusy,
     message: runner.message,
     handleSync: () => {

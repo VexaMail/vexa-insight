@@ -14,7 +14,7 @@ export async function fetchAiSettings(
     const json = (await res.json()) as { data: AIProviderSettingsPublic }
     return json.data
   } catch {
-    // Aborted or offline: the caller keeps whatever it already had.
+    // Aborted or offline: the caller tells them apart by its own signal.
     return null
   }
 }

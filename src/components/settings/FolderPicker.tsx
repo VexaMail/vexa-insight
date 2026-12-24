@@ -1,4 +1,5 @@
 import { useFolderPicker } from '@/hooks/settings'
+import { FieldError } from './FieldError'
 import { FolderPickerCreateForm } from './FolderPickerCreateForm'
 import type { FolderPickerProps } from './FolderPickerProps'
 import { FolderPickerSelect } from './FolderPickerSelect'
@@ -29,9 +30,7 @@ export function FolderPicker({
           onToggleCreate={picker.handleToggleShowCreate}
         />
       </div>
-      {state.error != null && state.error !== '' && (
-        <p className="text-danger text-xs">{state.error}</p>
-      )}
+      <FieldError message={state.error} />
       {picker.showCreate ? (
         <FolderPickerCreateForm
           newFolderPath={picker.newFolderPath}

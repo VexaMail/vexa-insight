@@ -27,6 +27,7 @@ export function WebhooksSection({ webhooks }: Readonly<WebhooksSectionProps>) {
       {collection.items.length === 0 ? (
         <ListEmptyState
           loading={collection.loading}
+          failed={collection.error !== null}
           loadingLabel="Loading endpoints…"
           title="No endpoint configured"
           hint="Add a URL that accepts POST requests, pick its events, and include test.ping to check it from here."

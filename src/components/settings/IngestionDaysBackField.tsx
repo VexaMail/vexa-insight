@@ -5,6 +5,7 @@ import {
   SETTINGS_INPUT_CLASS_NAME,
   SETTINGS_LABEL_CLASS_NAME,
 } from '@/constants/settings'
+import { useNumberDraft } from '@/hooks/settings'
 import { DEFAULT_DAYS_BACK } from '@/utils/install'
 import type { IngestionDaysBackFieldProps } from './IngestionDaysBackFieldProps'
 
@@ -12,6 +13,11 @@ export function IngestionDaysBackField({
   value,
   onChange,
 }: IngestionDaysBackFieldProps) {
+  const draft = useNumberDraft({
+    value,
+    fallback: DEFAULT_DAYS_BACK,
+    onCommit: onChange,
+  })
   return (
     <div>
       <label
@@ -25,11 +31,7 @@ export function IngestionDaysBackField({
         type="number"
         min={1}
         max={365}
-        value={value}
-        onChange={(e) => {
-          const n = parseInt(e.target.value, 10)
-          onChange(Number.isFinite(n) && n >= 1 ? n : DEFAULT_DAYS_BACK)
-        }}
+        {...draft}
         className={SETTINGS_INPUT_CLASS_NAME}
       />
     </div>

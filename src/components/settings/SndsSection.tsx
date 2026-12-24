@@ -1,6 +1,5 @@
 'use client'
 
-import { StatusPill } from '@/components/ui'
 import { MailCheck } from 'lucide-react'
 import { useSnds } from '../../hooks/settings/useSnds'
 import { SettingsSection } from './SettingsSection'
@@ -8,6 +7,7 @@ import { SndsActions } from './SndsActions'
 import { SndsConnectForm } from './SndsConnectForm'
 import { SndsConnectionStatus } from './SndsConnectionStatus'
 import { SndsSectionIntro } from './SndsSectionIntro'
+import { StoredStatePill } from './StoredStatePill'
 
 /** Settings section that connects Microsoft SNDS and triggers a sync. */
 export function SndsSection({ apiKey }: Readonly<{ apiKey: string }>) {
@@ -22,9 +22,12 @@ export function SndsSection({ apiKey }: Readonly<{ apiKey: string }>) {
       title="Microsoft SNDS"
       description="Outlook.com's daily view of your sending IPs: filter result, complaint rate, spam trap hits."
       actions={
-        <StatusPill tone={connected ? 'success' : 'unknown'} dot>
-          {connected ? 'Connected' : 'Not connected'}
-        </StatusPill>
+        <StoredStatePill
+          isSet={connected}
+          setLabel="Connected"
+          unsetLabel="Not connected"
+          loadFailed={snds.loadFailed}
+        />
       }
     >
       <div className="flex flex-col gap-4">

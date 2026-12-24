@@ -1,6 +1,5 @@
 'use client'
 
-import { StatusPill } from '@/components/ui'
 import { useAiSettings, useProviderModels } from '@/hooks/settings'
 import { Sparkles } from 'lucide-react'
 import { AiProviderSelect } from './AiProviderSelect'
@@ -8,6 +7,7 @@ import { AiSettingsMessage } from './AiSettingsMessage'
 import { AiSettingsProviderFields } from './AiSettingsProviderFields'
 import type { AiSettingsSectionProps } from './AiSettingsSectionProps'
 import { SettingsSection } from './SettingsSection'
+import { StoredStatePill } from './StoredStatePill'
 
 export function AiSettingsSection({
   apiKey,
@@ -24,9 +24,12 @@ export function AiSettingsSection({
       title="AI provider"
       description="Optional. Report explanations and recommendations; the key is encrypted at rest."
       actions={
-        <StatusPill tone={isConfigured ? 'success' : 'neutral'} dot>
-          {isConfigured ? 'Configured' : 'Not configured'}
-        </StatusPill>
+        <StoredStatePill
+          isSet={isConfigured}
+          setLabel="Configured"
+          unsetLabel="Not configured"
+          loadFailed={settings.loadFailed}
+        />
       }
     >
       <div className="flex flex-col gap-4">

@@ -19,7 +19,7 @@ export function SettingsNotificationSections({
       <WebhooksSection webhooks={webhooks} />
       <AlertRulesSection
         rules={rules}
-        webhooks={webhooks.collection.items}
+        webhooks={webhooks.collection}
         reportDays={reportDays}
       />
     </div>

@@ -19,13 +19,12 @@ export function SettingsFormSections({ settings }: SettingsFormSectionsProps) {
       />
       <ImapAccountsSection
         accounts={form.imapAccounts}
+        savedAccounts={settings.saved.imapAccounts}
         apiKey={apiKey}
         onUpdate={settings.handleImapUpdate}
         onAdd={settings.handleImapAdd}
         onRemove={settings.handleImapRemove}
-        onTestConnection={(id) => {
-          void settings.handleTestConnection(id)
-        }}
+        onTestConnection={settings.handleTestConnection}
       />
       <SettingsIngestionSections
         apiKey={apiKey}

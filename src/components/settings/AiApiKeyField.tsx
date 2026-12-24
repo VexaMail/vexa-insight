@@ -1,6 +1,7 @@
 'use client'
 
 import { SETTINGS_CONTROL_CLASS_NAME } from '@/constants/settings'
+import { runOnEnter } from '@/utils/settings'
 import type { AiApiKeyFieldProps } from './AiApiKeyFieldProps'
 
 /** The stored key is never sent back, so a masked hint stands in for it. */
@@ -9,6 +10,7 @@ export function AiApiKeyField({
   apiKeyMasked,
   providerPlaceholder,
   onChange,
+  onSubmit,
 }: AiApiKeyFieldProps) {
   const hasStoredKey = apiKeyMasked != null && apiKeyMasked !== ''
 
@@ -33,6 +35,7 @@ export function AiApiKeyField({
         onChange={(e) => {
           onChange(e.target.value)
         }}
+        onKeyDown={runOnEnter(onSubmit)}
       />
       {hasStoredKey && value === '' ? (
         <p className="text-muted-foreground text-xs">

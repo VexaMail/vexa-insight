@@ -16,7 +16,9 @@ export default function AiErrorState({
           aria-hidden="true"
         />
         <div>
-          <p className="text-danger text-sm font-medium">{message}</p>
+          <p role="alert" className="text-danger text-sm font-medium">
+            {message}
+          </p>
           <Button
             type="button"
             variant="outline"

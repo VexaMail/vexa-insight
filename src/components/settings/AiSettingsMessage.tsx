@@ -12,6 +12,7 @@ export function AiSettingsMessage({
 
   return (
     <div
+      role={isError ? 'alert' : 'status'}
       className={`flex items-center gap-2 text-sm font-medium ${
         isError ? 'text-danger' : 'text-success'
       }`}

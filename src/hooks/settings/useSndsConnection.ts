@@ -11,6 +11,8 @@ export function useSndsConnection(apiKey: string): UseSndsConnectionReturn {
     null,
   )
 
+  const [loadFailed, setLoadFailed] = useState(false)
+
   useEffect(() => {
     if (!apiKey) return
     void (async () => {
@@ -19,9 +21,10 @@ export function useSndsConnection(apiKey: string): UseSndsConnectionReturn {
         '',
         'GET',
       )
+      setLoadFailed(!result.ok)
       if (result.ok) setConnection(result.data)
     })()
   }, [apiKey])
 
-  return { connection, setConnection }
+  return { connection, loadFailed, setConnection }
 }

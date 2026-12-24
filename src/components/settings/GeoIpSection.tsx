@@ -1,12 +1,12 @@
 'use client'
 
-import { StatusPill } from '@/components/ui'
 import { Database } from 'lucide-react'
 import { useGeoIp } from '../../hooks/settings/useGeoIp'
 import { GeoIpDatabaseCard } from './GeoIpDatabaseCard'
 import { GeoIpLicenseKeyField } from './GeoIpLicenseKeyField'
 import { GeoIpSectionIntro } from './GeoIpSectionIntro'
 import { SettingsSection } from './SettingsSection'
+import { StoredStatePill } from './StoredStatePill'
 
 export function GeoIpSection({ apiKey }: Readonly<{ apiKey: string }>) {
   const geoIp = useGeoIp(apiKey)
@@ -20,9 +20,12 @@ export function GeoIpSection({ apiKey }: Readonly<{ apiKey: string }>) {
       title="GeoIP"
       description="Country and network names for source IPs, from a local MaxMind database."
       actions={
-        <StatusPill tone={hasLicenseKey ? 'success' : 'unknown'} dot>
-          {hasLicenseKey ? 'Key saved' : 'No key'}
-        </StatusPill>
+        <StoredStatePill
+          isSet={hasLicenseKey}
+          setLabel="Key saved"
+          unsetLabel="No key"
+          loadFailed={geoIp.loadFailed}
+        />
       }
     >
       <div className="flex flex-col gap-4">
@@ -38,7 +41,7 @@ export function GeoIpSection({ apiKey }: Readonly<{ apiKey: string }>) {
           errorStatus={geoIp.errorStatus}
           lastUpdate={geoIp.lastUpdate}
           isUpdatingDb={isUpdatingDb}
-          canUpdate={hasLicenseKey || licenseKey !== ''}
+          canUpdate={hasLicenseKey}
           progressData={geoIp.progressData}
           etaText={geoIp.etaText}
           onUpdate={geoIp.handleUpdateDb}

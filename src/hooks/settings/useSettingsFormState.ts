@@ -15,5 +15,5 @@ export function useSettingsFormState(
   )
   const [saved, setSaved] = useState<SettingsFormState>(form)
   const isDirty = useMemo(() => isSettingsFormDirty(form, saved), [form, saved])
-  return { form, setForm, isDirty, markSaved: setSaved }
+  return { form, setForm, saved, isDirty, markSaved: setSaved }
 }

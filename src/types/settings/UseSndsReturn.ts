@@ -2,6 +2,7 @@ import type { SndsConnectionPublic } from '@/types/snds'
 
 export type UseSndsReturn = {
   readonly connection: SndsConnectionPublic | null
+  readonly loadFailed: boolean
   readonly authorizeUrl: string | null
   readonly redirectUrl: string
   readonly setRedirectUrl: (value: string) => void

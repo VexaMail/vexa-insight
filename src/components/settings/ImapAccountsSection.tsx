@@ -1,6 +1,7 @@
 'use client'
 
 import { useImapAccountsSection } from '@/hooks/settings'
+import { isSavedImapAccount } from '@/utils/settings'
 import { Mail } from 'lucide-react'
 import { ImapAccountAddButton } from './ImapAccountAddButton'
 import { ImapAccountRow } from './ImapAccountRow'
@@ -10,6 +11,7 @@ import { SettingsSection } from './SettingsSection'
 
 export default function ImapAccountsSection({
   accounts,
+  savedAccounts,
   apiKey,
   onUpdate,
   onAdd,
@@ -45,6 +47,7 @@ export default function ImapAccountsSection({
             apiKey={apiKey}
             index={index}
             isExpanded={expandedIndices.has(index)}
+            isSaved={isSavedImapAccount(acc, savedAccounts)}
             onRemove={onRemove}
             onTestConnection={onTestConnection}
             onToggleExpand={toggleExpand}

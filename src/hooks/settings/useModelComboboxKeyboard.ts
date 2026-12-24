@@ -19,7 +19,8 @@ export function useModelComboboxKeyboard({
       } else if (e.key === 'ArrowUp') {
         e.preventDefault()
         setHighlightIndex((prev) => (prev > 0 ? prev - 1 : filtered.length - 1))
-      } else if (e.key === 'Enter' && highlightIndex >= 0) {
+      } else if (e.key === 'Enter') {
+        // Never submits the settings form around it, with or without a match.
         e.preventDefault()
         const item = filtered[highlightIndex]
         if (item) onSelect(item.id)

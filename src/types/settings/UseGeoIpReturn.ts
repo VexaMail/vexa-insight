@@ -3,6 +3,7 @@ import type { GeoIpProgressEvent } from '@/types/geoipProgress'
 export type UseGeoIpReturn = {
   licenseKey: string
   setLicenseKey: (key: string) => void
+  loadFailed: boolean
   hasLicenseKey: boolean
   lastUpdate: string | null
   errorStatus: string | null

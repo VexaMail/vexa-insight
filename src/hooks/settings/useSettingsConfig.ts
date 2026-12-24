@@ -16,7 +16,7 @@ export function useSettingsConfig(
   // Read-only since ADR 0010: the key is the environment's, and the page has
   // no way to change it.
   const apiKey = initialData?.apiToken ?? ''
-  const { form, setForm, isDirty, markSaved } =
+  const { form, setForm, saved, isDirty, markSaved } =
     useSettingsFormState(initialData)
   const [saveStatus, setSaveStatus] = useState<SettingsSaveStatus>('idle')
   const [message, setMessage] = useState('')
@@ -34,9 +34,9 @@ export function useSettingsConfig(
     setSaveStatus('loading')
     setMessage('')
     try {
-      const saved = toSavedFormState(await saveSettings(form, apiKey))
-      setForm(saved)
-      markSaved(saved)
+      const stored = toSavedFormState(await saveSettings(form, apiKey))
+      setForm(stored)
+      markSaved(stored)
       router.refresh()
       setSaveStatus('success')
       setMessage('Settings saved.')
@@ -50,6 +50,7 @@ export function useSettingsConfig(
     apiKey,
     form,
     setForm,
+    saved,
     isDirty,
     saveStatus,
     message,

@@ -6,12 +6,12 @@ import { useEffect, useRef } from 'react'
 
 /**
  * Load the stored AI settings once an admin key is available and hand them to
- * `onLoaded`. The callback is held in a ref so a caller that rebuilds it does
+ * `onLoaded`, or null when they could not be read. The callback is held in a ref so a caller that rebuilds it does
  * not trigger another request.
  */
 export function useAiSettingsLoader(
   apiKey: string,
-  onLoaded: (data: AIProviderSettingsPublic) => void,
+  onLoaded: (data: AIProviderSettingsPublic | null) => void,
 ): void {
   const onLoadedRef = useRef(onLoaded)
 
@@ -25,7 +25,7 @@ export function useAiSettingsLoader(
     const controller = new AbortController()
     void (async () => {
       const data = await fetchAiSettings(apiKey, controller.signal)
-      if (data) onLoadedRef.current(data)
+      if (!controller.signal.aborted) onLoadedRef.current(data)
     })()
 
     return () => {

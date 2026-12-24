@@ -32,7 +32,10 @@ export default function SettingsConfigForm({
           className="grid gap-4 2xl:grid-flow-row-dense 2xl:grid-cols-2"
           aria-label="Instance settings"
         >
-          <SettingsFormSections settings={settings} />
+          {/* The answer replaces the form, so nothing may be typed meanwhile. */}
+          <fieldset disabled={saveStatus === 'loading'} className="contents">
+            <SettingsFormSections settings={settings} />
+          </fieldset>
 
           <SettingsSaveBar
             saveStatus={saveStatus}

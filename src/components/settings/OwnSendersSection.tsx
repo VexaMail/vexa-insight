@@ -28,6 +28,7 @@ export function OwnSendersSection() {
       {collection.items.length === 0 ? (
         <ListEmptyState
           loading={collection.loading}
+          failed={collection.error !== null}
           loadingLabel="Loading servers…"
           title="No server named yet"
           hint="Known services such as mailbox providers are recognised without this."

@@ -12,6 +12,7 @@ export function ImapAccountRow({
   apiKey,
   index,
   isExpanded,
+  isSaved,
   onRemove,
   onTestConnection,
   onToggleExpand,
@@ -35,6 +36,7 @@ export function ImapAccountRow({
           <ImapAccountRowToolbar
             accountId={account.id}
             index={index}
+            isSaved={isSaved}
             onRemove={onRemove}
             onTestConnection={onTestConnection}
             removable={removable}

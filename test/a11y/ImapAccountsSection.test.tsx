@@ -29,6 +29,7 @@ describe('ImapAccountsSection accessibility', () => {
         <h1>Settings</h1>
         <ImapAccountsSection
           accounts={accounts}
+          savedAccounts={accounts}
           apiKey="secret-key"
           onUpdate={vi.fn()}
           onAdd={vi.fn()}

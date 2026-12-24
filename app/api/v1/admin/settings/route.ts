@@ -6,7 +6,7 @@ import {
   ImapPasswordRequiredError,
   updateSettings,
 } from '@/services/settings'
-import { settingsUpdateSchema } from '@/utils/validation'
+import { describeFirstIssue, settingsUpdateSchema } from '@/utils/validation'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
@@ -45,7 +45,7 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       {
         error: {
           code: 'VALIDATION_ERROR',
-          message: parsed.error.message,
+          message: describeFirstIssue(parsed.error),
         },
       },
       { status: 400 },

@@ -20,6 +20,7 @@ describe('AiSettingsSection accessibility', () => {
     form: { providerId: null, apiKey: '', model: '' },
     apiKeyMasked: null,
     isConfigured: false,
+    loadFailed: false,
     saveStatus: 'idle' as AiSettingsSaveStatus,
     message: '',
     handleProviderChange: vi.fn(),

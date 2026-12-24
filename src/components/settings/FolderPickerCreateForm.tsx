@@ -1,5 +1,7 @@
 import { Button, Input } from '@/components/ui'
 import { SETTINGS_INPUT_CLASS_NAME } from '@/constants/settings'
+import { runOnEnter } from '@/utils/settings'
+import { FieldError } from './FieldError'
 import type { FolderPickerCreateFormProps } from './FolderPickerCreateFormProps'
 
 export function FolderPickerCreateForm({
@@ -10,6 +12,7 @@ export function FolderPickerCreateForm({
   onCreate,
   onCancel,
 }: FolderPickerCreateFormProps) {
+  const canCreate = !creating && newFolderPath.trim() !== ''
   return (
     <div className="min-w-0">
       <Input
@@ -19,19 +22,20 @@ export function FolderPickerCreateForm({
         onChange={(e) => {
           onPathChange(e.target.value)
         }}
+        onKeyDown={runOnEnter(() => {
+          if (canCreate) void onCreate()
+        })}
         placeholder="e.g. Processed or INBOX/Processed"
         className={SETTINGS_INPUT_CLASS_NAME}
       />
-      {createError != null && createError !== '' && (
-        <p className="text-danger text-xs">{createError}</p>
-      )}
+      <FieldError message={createError} />
       <div className="flex gap-2">
         <Button
           type="button"
           size="sm"
           className="h-7 text-xs"
           onClick={() => void onCreate()}
-          disabled={creating || !newFolderPath.trim()}
+          disabled={!canCreate}
         >
           {creating ? 'Creating…' : 'Create'}
         </Button>

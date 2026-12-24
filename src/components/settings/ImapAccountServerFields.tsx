@@ -5,6 +5,7 @@ import {
 } from '@/constants/settings'
 import { imapAccountFieldId } from '@/utils/settings'
 import type { ImapAccountCredentialFieldsProps } from './ImapAccountCredentialFieldsProps'
+import { ImapAccountPortField } from './ImapAccountPortField'
 
 export function ImapAccountServerFields({
   account,
@@ -31,26 +32,11 @@ export function ImapAccountServerFields({
           className={SETTINGS_INPUT_CLASS_NAME}
         />
       </div>
-      <div className="min-w-0">
-        <label
-          htmlFor={imapAccountFieldId(index, 'port')}
-          className={SETTINGS_LABEL_CLASS_NAME}
-        >
-          Port
-        </label>
-        <Input
-          id={imapAccountFieldId(index, 'port')}
-          type="number"
-          min={1}
-          max={65535}
-          value={account.port}
-          onChange={(e) => {
-            onUpdate(index, { port: parseInt(e.target.value, 10) || 993 })
-          }}
-          placeholder="993"
-          className={SETTINGS_INPUT_CLASS_NAME}
-        />
-      </div>
+      <ImapAccountPortField
+        account={account}
+        index={index}
+        onUpdate={onUpdate}
+      />
     </div>
   )
 }

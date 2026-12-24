@@ -22,6 +22,7 @@ export function AiSettingsProviderFields({
   onClear,
 }: AiSettingsProviderFieldsProps) {
   const isSaving = saveStatus === 'loading' || saveStatus === 'validating'
+  const canSave = form.apiKey.trim() !== '' || isConfigured
   const provider = AI_PROVIDERS.find((p) => p.id === form.providerId)
 
   return (
@@ -31,6 +32,9 @@ export function AiSettingsProviderFields({
         apiKeyMasked={apiKeyMasked}
         providerPlaceholder={provider?.placeholder}
         onChange={onApiKeyChange}
+        onSubmit={() => {
+          if (canSave && !isSaving) void onSave()
+        }}
       />
       <ModelCombobox
         models={models}
@@ -45,13 +49,9 @@ export function AiSettingsProviderFields({
         saveStatus={saveStatus}
         isSaving={isSaving}
         isConfigured={isConfigured}
-        canSave={form.apiKey.trim() !== '' || isConfigured}
-        onSave={() => {
-          void onSave()
-        }}
-        onClear={() => {
-          void onClear()
-        }}
+        canSave={canSave}
+        onSave={() => void onSave()}
+        onClear={() => void onClear()}
       />
     </>
   )

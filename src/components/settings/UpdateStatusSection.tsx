@@ -49,7 +49,11 @@ export default function UpdateStatusSection({
         />
       ) : null}
 
-      {error ? <p className="text-danger mt-3 text-xs">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-danger mt-3 text-xs">
+          {error}
+        </p>
+      ) : null}
     </SettingsSection>
   )
 }

@@ -19,6 +19,7 @@ vi.mock('@/services/ip-detail', () => ({
 vi.mock('@/utils/ips', () => ({
   buildIpDetailContext: () => ({}),
   parseIpDetailTab: () => 'overview',
+  parseIpEventFilter: () => 'all',
 }))
 vi.mock('@/components/shell', () => ({
   PageContainer: ({ children }: { children: React.ReactElement[] }) => children,

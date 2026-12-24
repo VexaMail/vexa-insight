@@ -2,6 +2,7 @@
 
 import type { UseUpdateStatusReturn } from '@/types/settings'
 import type { UpdateStatusPublic } from '@/types/updates'
+import { copyText } from '@/utils/clipboard'
 import { fetchUpdateStatus } from '@/utils/settings'
 import { useCallback, useEffect, useState } from 'react'
 import { useUpdateCheckRefresh } from './useUpdateCheckRefresh'
@@ -33,7 +34,12 @@ export function useUpdateStatus(apiKey: string): UseUpdateStatusReturn {
   }, [])
 
   const handleCopyText = useCallback((text: string) => {
-    void navigator.clipboard.writeText(text)
+    void (async () => {
+      const isCopied = await copyText(text)
+      setError(
+        isCopied ? null : 'Could not copy the command. Select it instead.',
+      )
+    })()
   }, [])
 
   return { status, isLoading, error, handleCopyText, ...refresh }

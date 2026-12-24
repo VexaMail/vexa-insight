@@ -1,3 +1,5 @@
+import type { ConnectionTestResult } from '@/types/settings'
+
 /**
  * Probes one IMAP account. Returns the server's own message either way, so the
  * caller only decides which status to show.
@@ -5,7 +7,7 @@
 export async function testImapConnection(
   accountId: number,
   apiKey: string,
-): Promise<{ ok: boolean; message: string }> {
+): Promise<ConnectionTestResult> {
   const res = await fetch('/api/v1/imap/test', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },

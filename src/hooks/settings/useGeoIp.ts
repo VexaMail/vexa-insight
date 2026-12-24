@@ -17,7 +17,7 @@ export function useGeoIp(apiKey: string): UseGeoIpReturn {
 
   const update = useGeoIpDbUpdate({
     apiKey,
-    canUpdate: hasLicenseKey || licenseKey !== '',
+    canUpdate: hasLicenseKey,
     setMessage,
     onUpdated: () => {
       setLastUpdate(new Date().toISOString())
@@ -50,6 +50,7 @@ export function useGeoIp(apiKey: string): UseGeoIpReturn {
   return {
     licenseKey,
     setLicenseKey,
+    loadFailed: stored.loadFailed && !hasLicenseKey,
     hasLicenseKey,
     lastUpdate: stored.lastUpdate,
     errorStatus: stored.errorStatus,

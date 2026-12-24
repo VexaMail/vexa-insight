@@ -8,6 +8,8 @@ export function FolderPickerSelect({
   onChange,
   onLoad,
 }: FolderPickerSelectProps) {
+  // The folders load on focus, and may fail to: show the saved one until then.
+  const isListed = state.folders.some((folder) => folder.path === value)
   return (
     <select
       aria-label="Destination folder"
@@ -23,6 +25,9 @@ export function FolderPickerSelect({
       }}
     >
       <option value="">-- Select folder --</option>
+      {value === null || value === '' || isListed ? null : (
+        <option value={value}>{value}</option>
+      )}
       {state.folders.map((f) => (
         <option key={f.path} value={f.path}>
           {f.path}

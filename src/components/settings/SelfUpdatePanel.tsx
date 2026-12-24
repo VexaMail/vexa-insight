@@ -7,6 +7,7 @@ import {
   isSourceInstallMethod,
   selfUpdateButtonLabel,
 } from '@/utils/settings'
+import { FieldError } from './FieldError'
 import { SelfUpdateIntro } from './SelfUpdateIntro'
 import SelfUpdateLogViewer from './SelfUpdateLogViewer'
 import type { SelfUpdatePanelProps } from './SelfUpdatePanelProps'
@@ -59,7 +60,7 @@ export default function SelfUpdatePanel({
 
       <SelfUpdateLogViewer lines={log.lines} running={log.running} />
 
-      {error ? <p className="text-danger text-xs">{error}</p> : null}
+      <FieldError message={error} />
     </div>
   )
 }

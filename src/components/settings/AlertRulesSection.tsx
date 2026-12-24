@@ -1,7 +1,6 @@
-import { alertRuleEvents } from '@/utils/alerts'
 import { BellRing } from 'lucide-react'
 import { AdminListNotice } from './AdminListNotice'
-import { AlertDeliveryWarning } from './AlertDeliveryWarning'
+import { AlertDeliveryWarnings } from './AlertDeliveryWarnings'
 import { AlertRuleEditorDialog } from './AlertRuleEditorDialog'
 import { AlertRuleKindLegend } from './AlertRuleKindLegend'
 import { AlertRuleList } from './AlertRuleList'
@@ -31,13 +30,12 @@ export function AlertRulesSection({
       }
     >
       <AlertRuleKindLegend />
-      {alertRuleEvents(collection.items).map((event) => (
-        <AlertDeliveryWarning key={event} event={event} webhooks={webhooks} />
-      ))}
+      <AlertDeliveryWarnings rules={collection.items} webhooks={webhooks} />
       <AdminListNotice notice={actions.notice} error={collection.error} />
       {collection.items.length === 0 ? (
         <ListEmptyState
           loading={collection.loading}
+          failed={collection.error !== null}
           loadingLabel="Loading rules…"
           title="No alert rule yet"
           hint="A common start: a compliance drop of 10 pp over 7 days, for every domain."

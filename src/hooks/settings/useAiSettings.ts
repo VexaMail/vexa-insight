@@ -26,6 +26,7 @@ export function useAiSettings(apiKey: string) {
     form,
     apiKeyMasked: isStoredProvider ? stored.settings.apiKeyMasked : null,
     isConfigured: isStoredProvider && stored.settings.isConfigured,
+    loadFailed: stored.loadFailed,
     saveStatus: status.saveStatus,
     message: status.message,
     ...fields,

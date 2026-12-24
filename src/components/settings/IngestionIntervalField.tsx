@@ -5,12 +5,14 @@ import {
   SETTINGS_INPUT_CLASS_NAME,
   SETTINGS_LABEL_CLASS_NAME,
 } from '@/constants/settings'
+import { useNumberDraft } from '@/hooks/settings'
 import type { IngestionIntervalFieldProps } from './IngestionIntervalFieldProps'
 
 export function IngestionIntervalField({
   value,
   onChange,
 }: IngestionIntervalFieldProps) {
+  const draft = useNumberDraft({ value, fallback: 60, onCommit: onChange })
   return (
     <div>
       <label
@@ -24,10 +26,7 @@ export function IngestionIntervalField({
         type="number"
         min={1}
         max={1440}
-        value={value}
-        onChange={(e) => {
-          onChange(parseInt(e.target.value, 10) || 60)
-        }}
+        {...draft}
         className={SETTINGS_INPUT_CLASS_NAME}
       />
     </div>

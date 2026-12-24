@@ -1,6 +1,7 @@
 'use client'
 
 import { NO_AI_SETTINGS } from '@/constants/settings'
+import type { AIProviderSettingsPublic } from '@/types/ai'
 import type {
   AiSettingsFormState,
   AiSettingsStoredState,
@@ -14,12 +15,22 @@ export function useAiSettingsStored(
   apiKey: string,
   setForm: Dispatch<SetStateAction<AiSettingsFormState>>,
 ): AiSettingsStoredState {
-  const [settings, setSettings] = useState(NO_AI_SETTINGS)
+  const [settings, setKnownSettings] = useState(NO_AI_SETTINGS)
+  const [loadFailed, setLoadFailed] = useState(false)
+
+  const setSettings = useCallback((next: AIProviderSettingsPublic) => {
+    setKnownSettings(next)
+    setLoadFailed(false)
+  }, [])
 
   useAiSettingsLoader(
     apiKey,
     useCallback(
       (data) => {
+        if (data === null) {
+          setLoadFailed(true)
+          return
+        }
         setForm((prev) => ({
           ...prev,
           providerId: data.providerId,
@@ -27,9 +38,9 @@ export function useAiSettingsStored(
         }))
         setSettings(data)
       },
-      [setForm],
+      [setForm, setSettings],
     ),
   )
 
-  return { settings, setSettings }
+  return { settings, loadFailed, setSettings }
 }

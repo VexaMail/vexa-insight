@@ -1,26 +1,30 @@
 import { Button } from '@/components/ui'
+import { useConnectionTest } from '@/hooks/settings'
 import { Trash2 } from 'lucide-react'
 import type { ImapAccountRowToolbarProps } from './ImapAccountRowToolbarProps'
+import { ImapConnectionTestNote } from './ImapConnectionTestNote'
 
 export function ImapAccountRowToolbar({
   accountId,
   index,
+  isSaved,
   onRemove,
   onTestConnection,
   removable,
 }: Readonly<ImapAccountRowToolbarProps>) {
+  const test = useConnectionTest(async () => onTestConnection(accountId))
   return (
     <div className="flex items-center justify-end gap-2">
+      <ImapConnectionTestNote isSaved={isSaved} result={test.result} />
       <Button
         type="button"
         variant="ghost"
         size="sm"
         className="text-primary h-7 text-xs"
-        onClick={() => {
-          onTestConnection(accountId)
-        }}
+        disabled={!isSaved || test.isTesting}
+        onClick={() => void test.run()}
       >
-        Test Connection
+        {test.isTesting ? 'Testing…' : 'Test Connection'}
       </Button>
       {removable ? (
         <Button

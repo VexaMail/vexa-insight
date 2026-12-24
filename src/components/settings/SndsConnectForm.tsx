@@ -1,7 +1,9 @@
 import { Button } from '@/components/ui'
 import { SETTINGS_CONTROL_CLASS_NAME } from '@/constants/settings'
+import { runOnEnter } from '@/utils/settings'
 import { Check } from 'lucide-react'
 import type { SndsConnectFormProps } from './SndsConnectFormProps'
+import { SndsSignInHint } from './SndsSignInHint'
 
 /** Second step of connecting: paste the address the sign-in ended on. */
 export function SndsConnectForm({
@@ -11,20 +13,10 @@ export function SndsConnectForm({
   onChange,
   onSubmit,
 }: SndsConnectFormProps) {
+  const canSubmit = !isBusy && redirectUrl.trim() !== ''
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-muted-foreground text-sm">
-        A Microsoft sign-in opened in a new tab. If it did not,{' '}
-        <a
-          href={authorizeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline"
-        >
-          open it here
-        </a>
-        .
-      </p>
+      <SndsSignInHint authorizeUrl={authorizeUrl} />
       <label htmlFor="snds-redirect-url" className="text-sm font-medium">
         Address the sign-in ended on
       </label>
@@ -39,12 +31,15 @@ export function SndsConnectForm({
           onChange={(e) => {
             onChange(e.target.value)
           }}
+          onKeyDown={runOnEnter(() => {
+            if (canSubmit) onSubmit()
+          })}
         />
         <Button
           type="button"
           variant="secondary"
           className="h-10 shrink-0"
-          disabled={isBusy || !redirectUrl.trim()}
+          disabled={!canSubmit}
           onClick={onSubmit}
         >
           <Check className="mr-2 h-4 w-4" />

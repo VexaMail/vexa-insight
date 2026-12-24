@@ -1,12 +1,13 @@
 'use client'
 
+import { copyText } from '@/utils/clipboard'
 import { useCallback, useState } from 'react'
 
 export function useCopyButton(text: string) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(text)
+    if (!(await copyText(text))) return
     setCopied(true)
     setTimeout(() => {
       setCopied(false)
