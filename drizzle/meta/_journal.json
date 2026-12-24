@@ -379,6 +379,13 @@
       "when": 1798116005608,
       "tag": "0053_report_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "6",
+      "when": 1798124650687,
+      "tag": "0054_message_events_index",
+      "breakpoints": true
     }
   ]
 }

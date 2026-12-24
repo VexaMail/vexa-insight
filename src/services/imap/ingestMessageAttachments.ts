@@ -12,6 +12,7 @@ export async function ingestMessageAttachments(
   for (const att of attachments) {
     try {
       const r = await ingestOneAttachment(att)
+      if (r.hasUnknownDomain) outcome.hasUnknownDomain = true
       if (r.error) outcome.errors.push(r.error)
       else if (r.ingested) outcome.ingested += 1
       else outcome.skipped += 1

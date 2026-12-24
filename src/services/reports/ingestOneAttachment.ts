@@ -15,7 +15,12 @@ export async function ingestOneAttachment(
 ): Promise<IngestOneAttachmentResult> {
   try {
     if (att.forensicReport) {
-      return { ingested: ingestForensicReport(att.forensicReport).ingested }
+      const result = ingestForensicReport(att.forensicReport)
+      return {
+        ingested: result.ingested,
+        hasUnknownDomain:
+          !result.ingested && result.reason === 'unknown_domain',
+      }
     }
     if (att.tlsReport) {
       return { ingested: ingestTlsReport(att.tlsReport).ingested }

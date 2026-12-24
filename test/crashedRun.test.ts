@@ -80,3 +80,11 @@ it('does not count a run in progress as a success', async () => {
   const activity = await getIngestActivity()
   expect(activity.every((day) => day.successfulRuns === 0)).toBe(true)
 })
+
+it('counts as failed in the health before anything else reads the state', async () => {
+  leaveRunning(minutesAgo(10), minutesAgo(3))
+  expect(await queryRunHealth(new Date())).toMatchObject({
+    lastRunSuccess: false,
+    failedRuns24h: 1,
+  })
+})

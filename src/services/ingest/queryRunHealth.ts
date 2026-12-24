@@ -1,5 +1,6 @@
 import { HEALTH_WINDOW_MS } from '@/constants/ingest'
 import { getDb, jobRuns } from '@/lib/db'
+import { getPollStatusFromDb } from '@/services/job'
 import type { IngestRunHealth } from '@/types/ingest'
 import { and, desc, eq, gte, isNotNull, sql } from 'drizzle-orm'
 import { queryLastRunHealth } from './queryLastRunHealth'
@@ -10,6 +11,8 @@ import { queryLastRunHealth } from './queryLastRunHealth'
  */
 export async function queryRunHealth(now: Date): Promise<IngestRunHealth> {
   const db = getDb()
+  // Closes the run of a process that died: it reads as a success until then.
+  await getPollStatusFromDb()
   const last = await queryLastRunHealth()
   const [lastSuccess] = await db
     .select({ runAt: jobRuns.runAt })
