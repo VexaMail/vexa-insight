@@ -1,5 +1,6 @@
 'use client'
 
+import { NO_AI_SETTINGS } from '@/constants/settings'
 import type {
   AiSettingsFormState,
   AiSettingsStoredState,
@@ -13,8 +14,7 @@ export function useAiSettingsStored(
   apiKey: string,
   setForm: Dispatch<SetStateAction<AiSettingsFormState>>,
 ): AiSettingsStoredState {
-  const [apiKeyMasked, setApiKeyMasked] = useState<string | null>(null)
-  const [isConfigured, setIsConfigured] = useState(false)
+  const [settings, setSettings] = useState(NO_AI_SETTINGS)
 
   useAiSettingsLoader(
     apiKey,
@@ -25,12 +25,11 @@ export function useAiSettingsStored(
           providerId: data.providerId,
           model: data.model ?? '',
         }))
-        setApiKeyMasked(data.apiKeyMasked)
-        setIsConfigured(data.isConfigured)
+        setSettings(data)
       },
       [setForm],
     ),
   )
 
-  return { apiKeyMasked, setApiKeyMasked, isConfigured, setIsConfigured }
+  return { settings, setSettings }
 }

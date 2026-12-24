@@ -15,15 +15,17 @@ export function useAiSettings(apiKey: string) {
   )
   const stored = useAiSettingsStored(apiKey, setForm)
   const status = useAiSettingsStatus()
-  const fields = useAiSettingsFields(setForm)
+  const fields = useAiSettingsFields(setForm, stored.settings)
   const context = { apiKey, form, setForm, stored, status }
   const handleSave = useAiSettingsSave(context)
   const handleClear = useAiSettingsClear(context)
 
+  const isStoredProvider = form.providerId === stored.settings.providerId
+
   return {
     form,
-    apiKeyMasked: stored.apiKeyMasked,
-    isConfigured: stored.isConfigured,
+    apiKeyMasked: isStoredProvider ? stored.settings.apiKeyMasked : null,
+    isConfigured: isStoredProvider && stored.settings.isConfigured,
     saveStatus: status.saveStatus,
     message: status.message,
     ...fields,

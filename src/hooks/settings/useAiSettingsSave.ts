@@ -13,7 +13,7 @@ export function useAiSettingsSave({
   status,
 }: AiSettingsActionContext): () => Promise<void> {
   const { setSaveStatus, setMessage, reportSuccess } = status
-  const { setApiKeyMasked, setIsConfigured } = stored
+  const { setSettings } = stored
 
   return useCallback(async () => {
     if (!apiKey.trim()) return
@@ -37,8 +37,7 @@ export function useAiSettingsSave({
         model: result.data?.model ?? '',
         providerId: result.data?.providerId ?? null,
       }))
-      setApiKeyMasked(result.data.apiKeyMasked)
-      setIsConfigured(result.data.isConfigured)
+      setSettings(result.data)
     }
     reportSuccess('AI settings saved successfully.')
   }, [
@@ -48,7 +47,6 @@ export function useAiSettingsSave({
     setSaveStatus,
     setMessage,
     reportSuccess,
-    setApiKeyMasked,
-    setIsConfigured,
+    setSettings,
   ])
 }
