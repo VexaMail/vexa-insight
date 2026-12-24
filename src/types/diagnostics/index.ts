@@ -1,6 +1,7 @@
 export type { BimiResult } from './BimiResult'
 export type { DiagnosticsAdminGuide } from './DiagnosticsAdminGuide'
 export type { DiagnosticsCacheHolder } from './DiagnosticsCacheHolder'
+export type { DiagnosticsChange } from './DiagnosticsChange'
 export type { DiagnosticsFinding } from './DiagnosticsFinding'
 export type { DiagnosticsFindingBase } from './DiagnosticsFindingBase'
 export type { DiagnosticsFindingSeverity } from './DiagnosticsFindingSeverity'

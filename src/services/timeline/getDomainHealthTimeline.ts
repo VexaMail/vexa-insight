@@ -8,13 +8,14 @@ import {
   issueEventToTimelineEvent,
 } from '@/utils/timeline'
 import { getComplianceDays } from './getComplianceDays'
+import { getDiagnosticsChangeEvents } from './getDiagnosticsChangeEvents'
 import { getNewSourceEvents } from './getNewSourceEvents'
 
 /**
  * A domain's daily DMARC results with what changed around them: DNS record
- * changes, sources seen for the first time, operator verdicts and issue
- * actions, so a drop
- * can be read next to its likely cause.
+ * changes, checks that came out better or worse, sources seen for the first
+ * time, operator verdicts and issue actions, so a drop can be read next to its
+ * likely cause.
  */
 export async function getDomainHealthTimeline(
   domainName: string,
@@ -22,15 +23,18 @@ export async function getDomainHealthTimeline(
   nowMs = Date.now(),
 ): Promise<DomainHealthTimeline> {
   const since = getCutoffUnixSecondsFromDays(new Date(nowMs), days) ?? 0
-  const [compliance, dns, newSources, reviews, actions] = await Promise.all([
-    getComplianceDays(domainName, since),
-    listDnsHistory(domainName),
-    getNewSourceEvents(domainName, since),
-    listSourceReviews({ domainName }),
-    listDomainIssueEvents(domainName),
-  ])
+  const [compliance, dns, checks, newSources, reviews, actions] =
+    await Promise.all([
+      getComplianceDays(domainName, since),
+      listDnsHistory(domainName),
+      getDiagnosticsChangeEvents(domainName, since),
+      getNewSourceEvents(domainName, since),
+      listSourceReviews({ domainName }),
+      listDomainIssueEvents(domainName),
+    ])
   const events: TimelineEvent[] = [
     ...dns.map((entry) => dnsChangeToTimelineEvent(entry, domainName)),
+    ...checks,
     ...newSources,
     ...reviews.map((review) => ({
       at: review.reviewedAt,

@@ -18,4 +18,12 @@ export const domainDiagnostics = sqliteTable('domain_diagnostics', {
   protocols: text('protocols', { mode: 'json' })
     .$type<DiagnosticsProtocolState[]>()
     .notNull(),
+  /**
+   * The protocols of the last run that found the domain and had an answer to
+   * every lookup. The next such run is compared with these, not with a run in
+   * between that says little.
+   */
+  comparedProtocols: text('compared_protocols', { mode: 'json' }).$type<
+    DiagnosticsProtocolState[]
+  >(),
 })

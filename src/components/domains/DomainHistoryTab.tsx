@@ -25,7 +25,7 @@ export function DomainHistoryTab({
         flush
         icon={<ListChecks />}
         title="What changed"
-        description="DNS record changes, sources seen for the first time, operator verdicts and issue actions, newest first."
+        description="DNS record changes, checks that got better or worse, sources seen for the first time, operator verdicts and issue actions, newest first."
       >
         {timeline.events.length === 0 ? (
           <div className="p-4">

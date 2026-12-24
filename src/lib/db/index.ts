@@ -10,6 +10,7 @@ export {
   alertRules,
   appSettings,
   auditLog,
+  diagnosticsChanges,
   dnsSnapshots,
   domainDiagnostics,
   domains,

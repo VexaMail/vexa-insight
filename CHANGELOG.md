@@ -102,6 +102,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Added
 
+- The history of a domain says when a protocol check got better or worse, with
+  what it found before and after, so a fix can be seen to have worked. Runs with
+  a failed DNS lookup are not compared.
 - **Two-factor authentication for accounts that sign in with a password.** Turn
   it on under `Account`, in the menu at the top right, with any authenticator
   app. Ten recovery codes cover a lost phone, and `disable-2fa` in the recovery

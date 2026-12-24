@@ -29,8 +29,9 @@ export async function runDiagnosticsOverviewCheck({
     previous === null ||
     Date.parse(checkedAt) - Date.parse(previous.checkedAt) <
       maxKeptDiagnosticsAgeMs
-  if (keepsPrevious && isDiagnosticsRunIncomplete(dns, failedHosts)) return null
+  const isIncomplete = isDiagnosticsRunIncomplete(dns, failedHosts)
+  if (keepsPrevious && isIncomplete) return null
   const check = buildDiagnosticsOverviewCheck({ dns, checkedAt })
-  await storeDiagnosticsOverviewCheck(domainId, check)
+  storeDiagnosticsOverviewCheck(domainId, check, isIncomplete)
   return check
 }
