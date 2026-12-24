@@ -175,6 +175,8 @@ upgrade: reports are now unique by more than their id.
 
 ### Changed
 
+- With more than 2,000 sending sources in the window, their page sends the 2,000
+  busiest and searches the others on the server. The export still has them all.
 - **The date range follows you between pages.** Links, tabs, the sidebar and the
   jump box open the next page with the range of the current one, and a report
   leads back to the list with its domain filter. The date filter offers 90 days,

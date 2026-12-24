@@ -1,13 +1,12 @@
 import { DateRangeFilter } from '@/components/filters'
 import {
   IpsExportMenu,
+  IpsSourcesSection,
   IpsSummaryKpis,
-  IpsTable,
   SndsReputationPanel,
   SourceCauseChips,
 } from '@/components/ips'
 import { PageContainer, PageHeader } from '@/components/shell'
-import { PageSkeleton } from '@/components/ui'
 import { parseDateRangeParams } from '@/lib/utils'
 import { getIpSources } from '@/services/reports'
 import { getSndsReputationPanel } from '@/services/snds'
@@ -71,9 +70,10 @@ export default async function IpsPage(props: PageProps) {
         active={cause}
         hrefs={hrefs}
       />
-      <Suspense fallback={<PageSkeleton />}>
-        <IpsTable ips={filterSourcesByCause(sources, cause)} />
-      </Suspense>
+      <IpsSourcesSection
+        sources={filterSourcesByCause(sources, cause)}
+        searchParams={searchParams}
+      />
       <SndsReputationPanel panel={await getSndsReputationPanel()} />
     </PageContainer>
   )
