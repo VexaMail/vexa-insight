@@ -7,7 +7,7 @@ import { PageContainer } from '@/components/shell'
 import { parseDateRangeParams } from '@/lib/utils'
 import { getIpDetailExtras } from '@/services/ip-detail'
 import { getIpDetailPageData } from '@/services/reports'
-import { listSndsLatestByIp } from '@/services/snds'
+import { getSndsRowsForIp } from '@/services/snds'
 import { buildIpDateRange } from '@/utils/dates'
 import { buildIpDetailContext, parseIpDetailTab } from '@/utils/ips'
 import type { Metadata } from 'next'
@@ -50,7 +50,7 @@ export default async function IpDetailPage(props: PageProps) {
     ...loaded,
     ...extras,
   })
-  const sndsRows = listSndsLatestByIp().filter((row) => row.ip === ip)
+  const sndsRows = await getSndsRowsForIp(ip)
 
   return (
     <PageContainer>

@@ -2,19 +2,12 @@ import { getDb, sndsIpData } from '@/lib/db'
 import type { SndsLatestIpRow } from '@/types/snds'
 import { isSndsRateUpperBound } from '@/utils/snds'
 import { desc } from 'drizzle-orm'
+import { sndsLatestIpColumns } from './sndsLatestIpColumns'
 
 /** The newest stored SNDS day for every IP, busiest first. */
 export function listSndsLatestByIp(): SndsLatestIpRow[] {
   const rows = getDb()
-    .select({
-      ip: sndsIpData.ip,
-      reportDate: sndsIpData.reportDate,
-      filterResult: sndsIpData.filterResult,
-      complaintRate: sndsIpData.complaintRate,
-      trapHits: sndsIpData.trapHits,
-      messageRecipients: sndsIpData.messageRecipients,
-      raw: sndsIpData.raw,
-    })
+    .select(sndsLatestIpColumns)
     .from(sndsIpData)
     .orderBy(desc(sndsIpData.reportDate))
     .all()
