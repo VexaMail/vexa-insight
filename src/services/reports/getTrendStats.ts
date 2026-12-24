@@ -5,7 +5,8 @@ import { and, inArray, sql } from 'drizzle-orm'
 import { getDateRangeConditions } from './formatters/dateRangeConditions'
 
 /**
- * Returns pass/fail trend time series. Buckets by day or week.
+ * Returns pass/fail trend time series. Buckets by hour, day or ISO week
+ * (`2026-01`, Monday to Sunday), which a new year does not split.
  * period: 'hour' | 'day' | 'week', days: last N days to include.
  */
 export async function getTrendStats(
@@ -19,7 +20,7 @@ export async function getTrendStats(
   if (period === 'hour') {
     dateExpr = sql<string>`strftime('%Y-%m-%d %H:00:00', ${normalizedEvents.reportEndDate}, 'unixepoch')`
   } else if (period === 'week') {
-    dateExpr = sql<string>`strftime('%Y-%W', ${normalizedEvents.reportEndDate}, 'unixepoch')`
+    dateExpr = sql<string>`strftime('%G-%V', ${normalizedEvents.reportEndDate}, 'unixepoch')`
   }
 
   const allowedIds = await getAllowedDomainIds()
