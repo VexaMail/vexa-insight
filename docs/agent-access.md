@@ -11,8 +11,8 @@ Today that token is the shared one derived from `SECRET_KEY` (see
 [ADR 0001](adr/0001-default-deny-api-surface.md)): it carries the fixed
 `API_KEY_PERMISSIONS`, which include `reports:write`, so it is not a read-only
 key, and revoking it means rotating it for every client. A scoped, revocable
-read-only key for agents is an open decision tracked in `TODO.md` ("Agent
-Access" and the per-user API-key item).
+read-only key for agents is an open decision in the backlog (`todo/`, "Build a
+machine-first access surface so agents can query the instance").
 
 ## Which route answers which question
 

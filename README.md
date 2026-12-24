@@ -124,8 +124,8 @@ infrastructure; broader deployment feedback is welcome.
 
 Blocklist monitoring, a real-message test inbox, controlled end-to-end delivery
 tests and inbox-placement testing are planned. They are not part of the public
-checker or the shipped app. The scoped backlog is in
-[TODO.md](TODO.md#email-observability-expansion).
+checker or the shipped app. The scoped backlog is in [`todo/`](todo/), one file
+per task.
 
 The full write-up, including what it cost to build and one release that shipped
 a signature nobody could verify, is at
@@ -523,7 +523,7 @@ real-message diagnostics. Planned work includes:
   testing treated as a separate future service.
 
 Each item, its reference and first implementation step is tracked in
-[TODO.md](TODO.md#email-observability-expansion). The
+[`todo/`](todo/), one file per task. The
 [competitive review](docs/checker-competitive-review.md) explains the observed
 tool flows and search strategy. OIDC sign-in, domain-scoped permissions,
 RUF/TLS-RPT ingestion, webhooks and metrics already exist; the roadmap
@@ -567,6 +567,9 @@ The following endpoints are stable and meant for automation:
 - `POST /api/v1/domains/{id}/mail-servers/check` — connects to the domain's MX
   servers on port 25 and stores whether they answer, offer STARTTLS and hold a
   valid certificate. No message is sent.
+- `POST /api/v1/reports/upload` — stores one DMARC aggregate or TLS report file,
+  sent as the `file` part of a multipart form: a way in for scripts without a
+  mailbox.
 - `GET /api/v1/metrics` — Prometheus-format metrics over every domain; an
   account limited to some domains gets `403`.
 - `GET /api/v1/health` — `200` if DB reachable, `503` otherwise (used by Docker

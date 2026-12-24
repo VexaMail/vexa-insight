@@ -102,6 +102,8 @@ upgrade: reports are now unique by more than their id.
 
 ### Added
 
+- The API reference at `/docs` covers the sources of a domain and the upload of
+  a report file.
 - **Mail servers**, under `TLS and reporting` in a domain's diagnostics: tests
   whether each MX server answers, encrypts and holds a certificate that is valid
   for its name, and until when. It runs when asked and sends no message.

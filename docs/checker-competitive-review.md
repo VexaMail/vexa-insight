@@ -62,13 +62,12 @@ external-write authorization.
 
 ## Future implementation boundaries
 
-The actionable backlog is in
-[TODO.md](../TODO.md#email-observability-expansion). Each feature should
-identify evidence type, freshness, partial failures, provider limitations and
-the smallest implementation step. New modules should reuse source inventory,
-domain ownership, alert rules, jobs and history where appropriate. A website IP,
-MX IP and observed sending IP can be different assets; reputation findings must
-preserve that distinction.
+The actionable backlog is in [`todo/`](../todo/), one file per task. Each
+feature should identify evidence type, freshness, partial failures, provider
+limitations and the smallest implementation step. New modules should reuse
+source inventory, domain ownership, alert rules, jobs and history where
+appropriate. A website IP, MX IP and observed sending IP can be different
+assets; reputation findings must preserve that distinction.
 
 Public exposure of any active test follows the authenticated app implementation
 and its abuse controls. A future feature is not advertised as available until
