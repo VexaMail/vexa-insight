@@ -36,7 +36,7 @@ const request = (body: unknown) =>
 
 const fetchMock = vi.fn()
 
-describe('the saved AI key belongs to the provider it was saved for', () => {
+describe('AI settings and the provider they belong to', () => {
   beforeAll(() => {
     vi.stubEnv('SECRET_KEY', SECRET)
     vi.stubEnv('AI_GATEWAY_URL', '')
@@ -101,5 +101,42 @@ describe('the saved AI key belongs to the provider it was saved for', () => {
       apiKeyEncrypted: before?.apiKeyEncrypted,
       model: 'model-b',
     })
+  })
+
+  it.each([
+    { body: {}, model: 'model-a' },
+    { body: { model: 'model-b' }, model: 'model-b' },
+    { body: { apiKey: 'second-key' }, model: 'model-a' },
+    { body: { providerId: 'openai' }, model: 'model-a' },
+    { body: { model: null }, model: null },
+  ])('changes only the fields sent in $body', async ({ body, model }) => {
+    const before = getAiSettings()
+    const res = await settings.PUT(request(body))
+    expect(res.status).toBe(200)
+    const after = getAiSettings()
+    expect(after).toMatchObject({ providerId: 'openai', model })
+    expect(after?.apiKeyEncrypted === before?.apiKeyEncrypted).toBe(
+      !('apiKey' in body),
+    )
+  })
+
+  it('drops the model of the previous provider when none is sent', async () => {
+    const res = await settings.PUT(
+      request({ providerId: 'openrouter', apiKey: 'new-key' }),
+    )
+    expect(res.status).toBe(200)
+    expect(getAiSettings()).toMatchObject({
+      providerId: 'openrouter',
+      model: null,
+    })
+  })
+
+  it('clears everything only for an explicit null provider', async () => {
+    const cleared = await settings.PUT(request({ providerId: null }))
+    expect(cleared.status).toBe(200)
+    expect(getAiSettings()).toBeNull()
+
+    const nothingStored = await settings.PUT(request({ model: 'model-b' }))
+    expect(nothingStored.status).toBe(400)
   })
 })

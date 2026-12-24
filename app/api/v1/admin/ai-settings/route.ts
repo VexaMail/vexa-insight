@@ -1,13 +1,11 @@
-import { updateAiSettings } from '@/services/ai'
 import { requireAdminAuth } from '@/services/api'
 import { recordSessionAuditEvent } from '@/services/auth'
-import { getConfig } from '@/services/config'
 import { getAiSettingsPublic } from '@/services/settings'
 import { aiSettingsUpdateSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { validationErrorResponse } from '../ai-models/validationErrorResponse'
-import { rejectInvalidApiKey } from './rejectInvalidApiKey'
+import { applyAiSettingsUpdate } from './applyAiSettingsUpdate'
 
 export function GET(request: NextRequest): NextResponse {
   const auth = requireAdminAuth(request)
@@ -41,18 +39,9 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
     )
   }
 
-  const rejected = await rejectInvalidApiKey(parsed.data)
+  const rejected = await applyAiSettingsUpdate(parsed.data)
   if (rejected) return rejected
 
-  const saved = updateAiSettings(
-    parsed.data.providerId ?? null,
-    parsed.data.apiKey ?? null,
-    getConfig().secretKey,
-    parsed.data.model,
-  )
-  if (!saved) {
-    return validationErrorResponse('Enter an API key for this provider.')
-  }
   await recordSessionAuditEvent({
     action: 'settings.updated',
     targetType: 'settings',

@@ -35,13 +35,15 @@ export function updateAiSettings(
   }
 
   const hasNewKey = apiKey !== null && apiKey.trim() !== ''
-  if (!hasNewKey && getAiSettings()?.providerId !== providerId) return false
+  const isSameProvider = getAiSettings()?.providerId === providerId
+  if (!hasNewKey && !isSameProvider) return false
 
   const updates: Record<string, unknown> = {
     aiProviderId: providerId,
-    aiModel: model ?? null,
     updatedAt: new Date(),
   }
+  // An omitted model stays as it is, unless it belongs to another provider.
+  if (model !== undefined || !isSameProvider) updates['aiModel'] = model ?? null
 
   if (hasNewKey) {
     const { encrypted, iv } = encryptApiKey(apiKey, secretKey)
