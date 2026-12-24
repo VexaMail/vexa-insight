@@ -51,6 +51,21 @@ describe('parseForensicReport', () => {
     expect(report.dkimSelector).toBe('s2')
   })
 
+  it.each(['Fri, 01 Jan 2999 00:00:00 +0000', '01 Jan 1900 00:00:00 +0000'])(
+    'skips the implausible arrival date %s',
+    (date) => {
+      const feedback = `${FEEDBACK}Arrival-Date: ${date}\n`
+      expect(parseForensicReport(feedback, HEADERS).arrivalDate).toBe(
+        Date.parse('2026-09-11T17:00:40Z') / 1000,
+      )
+      const now = Date.parse('2026-09-12T00:00:00Z')
+      const headers = `Date: ${date}\n`
+      expect(parseForensicReport(feedback, headers, now).arrivalDate).toBe(
+        now / 1000,
+      )
+    },
+  )
+
   it("reads SPF and DKIM from the reporter's own Authentication-Results", () => {
     const headers = [
       'Authentication-Results: receiver.example;',

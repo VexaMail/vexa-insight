@@ -1,8 +1,8 @@
 import type { TlsReport } from '@/types/tlsrpt'
 import { isJsonRecord } from './isJsonRecord'
 import { MAX_TLS_REPORT_ROWS } from './maxTlsReportRows'
-import { parseRfc3339ToUnix } from './parseRfc3339ToUnix'
 import { readJsonString } from './readJsonString'
+import { readTlsReportPeriod } from './readTlsReportPeriod'
 import { readTlsReportPolicy } from './readTlsReportPolicy'
 
 /**
@@ -21,7 +21,6 @@ export function parseTlsReportJson(jsonBuffer: Buffer): TlsReport {
       'Invalid TLS-RPT: missing report-id or organization-name',
     )
   }
-  const range = isJsonRecord(root['date-range']) ? root['date-range'] : {}
   if (!Array.isArray(root['policies'])) {
     throw new TypeError('Invalid TLS-RPT: missing policies')
   }
@@ -35,14 +34,7 @@ export function parseTlsReportJson(jsonBuffer: Buffer): TlsReport {
     reportId,
     orgName,
     contactInfo: readJsonString(root, 'contact-info'),
-    beginDate: parseRfc3339ToUnix(
-      readJsonString(range, 'start-datetime'),
-      'start-datetime',
-    ),
-    endDate: parseRfc3339ToUnix(
-      readJsonString(range, 'end-datetime'),
-      'end-datetime',
-    ),
+    ...readTlsReportPeriod(root['date-range']),
     policies,
     rawJson,
   }

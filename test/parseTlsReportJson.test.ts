@@ -80,6 +80,35 @@ describe('parseTlsReportJson', () => {
   })
 })
 
+describe('the date range of a TLS report', () => {
+  const withRange = (start: string, end: string): Buffer => {
+    const json = JSON.parse(FIXTURE.toString('utf-8')) as Record<
+      string,
+      unknown
+    >
+    json['date-range'] = { 'start-datetime': start, 'end-datetime': end }
+    return Buffer.from(JSON.stringify(json))
+  }
+
+  it.each([
+    ['in the far future', '2999-01-01T00:00:00Z', '2999-01-01T23:59:59Z'],
+    ['ending in the future', '2026-09-28T00:00:00Z', '2999-01-01T00:00:00Z'],
+    ['ending before it starts', '2026-09-28T00:00:00Z', '2026-09-27T00:00:00Z'],
+    ['longer than any report', '2020-01-01T00:00:00Z', '2026-09-28T00:00:00Z'],
+  ])('is refused when it is %s', (_case, start, end) => {
+    expect(() => parseTlsReportJson(withRange(start, end))).toThrow(
+      /date range/,
+    )
+  })
+
+  it('may end a little ahead of this clock', () => {
+    const now = Date.now()
+    const iso = (ms: number): string => new Date(ms).toISOString()
+    const json = withRange(iso(now - 86_400_000), iso(now + 3_600_000))
+    expect(parseTlsReportJson(json).policies).toHaveLength(2)
+  })
+})
+
 describe('parseTlsReportFileToResult', () => {
   it('parses a gzipped report whatever its filename says', () => {
     const report = parseTlsReportFileToResult(gzipSync(FIXTURE))
