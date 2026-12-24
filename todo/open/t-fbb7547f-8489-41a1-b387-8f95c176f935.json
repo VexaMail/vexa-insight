@@ -7,6 +7,10 @@
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "two existing kinds (pass-rate drop, fail-rate spike) and warns when no webhook",
     "listens (e5458d2). Left: new source over a volume, DNS change, ingestion",

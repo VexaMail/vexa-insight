@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9a0b21dd-c844-4ba6-a8bc-3d2a70ee6175",
   "title": "P2 — DKIM key diagnostics (app/public)",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "normal",
@@ -21,5 +21,10 @@
     "discovery with an optional selector. Next: show key details in the public",
     "checker, including revocation, duplicate records and strength warnings without",
     "claiming verified message signing. Keep customer data out of tests."
+  ],
+  "closed": "2026-12-24",
+  "result": "P2 — DKIM key diagnostics (app/public)",
+  "evidence": [
+    "Public checker and DKIM lookup page list each key with size and verdict (usable, short, revoked, invalid or duplicated); usable keys stay not verified. Tests publicDkimSelector, publicDkimLookup, publicHistoryStorage. Full gate and build passed."
   ]
 }
