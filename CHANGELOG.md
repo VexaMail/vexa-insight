@@ -11,7 +11,8 @@ and this project adheres to
 Upgrading signs every user out once. A mailbox on a port other than 993 now
 needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
 After the upgrade, going back to 0.6.0 breaks webhook signatures until each
-signing secret is entered again.
+signing secret is entered again, and needs the database backup taken before the
+upgrade: reports are now unique by more than their id.
 
 ### Security
 
@@ -69,6 +70,35 @@ signing secret is entered again.
   and IPv6 addresses instead of sending them.
 - The raw XML view renders the first 500,000 characters or 5,000 lines; the
   download is still complete.
+- The source detail page no longer shows SNDS data to users limited to some
+  domains.
+- `GET /api/v1/ips/{ip}/hostname` needs the permission to read reports and
+  answers only for sources in the caller's reports.
+- `GET /api/v1/metrics` answers 403 to accounts limited to some domains; the API
+  key and unrestricted accounts are not affected.
+- API changes made with a session are accepted only from the app's own origin,
+  no longer from sibling subdomains or other ports.
+- **Reports are told apart by receiver, domain and period**, not only by the id
+  the receiver chose, and their domain, id, organisation and dates are checked
+  before anything is stored.
+- **A saved AI key stays with its provider.** Choosing another provider asks for
+  its key, and changing one AI setting no longer rewrites the others.
+- Report prompts remove whole mail addresses whatever the spacing, and mark
+  report and DNS text as data.
+- The model list cache no longer logs part of the AI key.
+- The counts and dates of TLS reports are bounded, and a report sent over HTTPS
+  is kept only for monitored domains, like one received by mail.
+- Failure reports with an implausible date are refused.
+- Changing the server or user name of a mailbox asks for its password again.
+- Mailbox passwords and the MaxMind license key stored by older versions are
+  encrypted, and the database file is rewritten so that no plain copy stays in
+  it. An interrupted rewrite is finished at the next start.
+- Linking an SSO identity by email never replaces the identity an account
+  already has.
+- Requests refused by the per-visitor limit of the public checker no longer use
+  up the shared one.
+- `PUBLIC_SITE_HOST` is compared with the host name the visitor used, so the
+  boundary between the public site and the app applies.
 
 ### Added
 
@@ -121,6 +151,12 @@ signing secret is entered again.
   match, not only the page on screen; `GET /api/v1/reports/export`,
   `GET /api/v1/domains/{id}/tls-reports` and
   `GET /api/v1/domains/{id}/failure-reports` serve it to scripts.
+- **Ingest run duration and comparison.** The run history and the last run show
+  how long a run took, and the ingest totals show their change against the
+  previous 30 days. `GET /api/v1/ingest/health` gains `runs.lastDurationMs` and
+  `GET /api/v1/admin/job-runs` gains `durationMs`.
+- `GET /api/v1/reports` and `/api/v1/reports/export` accept `search`, `sort`
+  (`reportId`, `orgName`, `beginDate`) and `dir` (`asc`, `desc`).
 
 ### Changed
 
@@ -142,6 +178,21 @@ signing secret is entered again.
   days is no longer flagged after three.
 - `GET /api/v1/stats/top-ips` and the source data of the API no longer carry
   `emailsSentCount`, which was always zero; `totalMessages` is the count.
+- `GET /api/v1/stats/trend?period=week` labels weeks by ISO week (`2026-01`), so
+  the week that contains 1 January is one point. Some week numbers differ from
+  before.
+- A poll logs one line for all mail processed before instead of several per
+  message, and marks known mail as read only once, so the job log grows far more
+  slowly.
+- Failure reports about a domain without aggregate reports yet wait in the
+  mailbox for up to two days instead of being filed as processed.
+- An IPv6 address is one source however a receiver writes it. The first start
+  joins the addresses already stored under several spellings, with their
+  reviews.
+- The report analysis is kept while the app runs, so opening the same report
+  again does not call the provider. **Re-analyze** asks for a new one.
+- The installer refuses mailbox and ingestion fields it would not store.
+  Mailboxes are added under **Settings**.
 
 ### Fixed
 
@@ -186,6 +237,101 @@ signing secret is entered again.
   domain's own hosts instead of placeholders.
 - The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
   record.
+- Users: an account with "All domains" can be created and edited again, and
+  changing a restricted account to "All domains" lifts the restriction.
+- Users: allowed domains match in any letter case, so `Example.com` no longer
+  leaves an account with no data.
+- An ingest run that stopped on an unexpected error is recorded as failed, with
+  its reason, instead of as a success.
+- The overview no longer shows the time until recovery as the duration of a
+  crashed ingest run.
+- A change too small for one decimal reads `+<0.1%` or `-<0.1%` instead of
+  `0.0%`.
+- A custom date range on the reports page, its export and the reports and stats
+  API includes the whole of its last day. A `to` with an explicit time is used
+  as given.
+- A custom date range no longer moves back a day in browsers west of UTC.
+- The diagnostics page and its AI insights count the same whole UTC days as the
+  overview.
+- The change against the previous window on the reports page compares the same
+  number of whole days.
+- A report shows Pass and 100.0% only when every message passes, and Fail and
+  0.0% only when none does.
+- Searching and sorting the reports list cover every matching report, not only
+  the loaded page, and the export follows the search.
+- The home page no longer says "Failure rate worsened" when the rate did not
+  change.
+- The event timeline of a source lists the events of the same reports its totals
+  count.
+- The domain History tab and the timeline API cover whole UTC days, without part
+  of an extra one.
+- Mail polling starts within a minute of saving the first mailbox, and follows a
+  changed interval, without a restart.
+- Polling intervals above 59 minutes, or that do not divide an hour, are kept. A
+  run starts one interval after the last one started, manual runs included.
+- Mails without a Message-ID are no longer mistaken for one another when they
+  share a UID across folders or after the server renumbers them.
+- With all folders selected, container folders such as Gmail's `[Gmail]` are
+  skipped, and a folder that cannot be opened no longer stops the others from
+  being read.
+- A run in which mail could not be downloaded, listed or searched is recorded as
+  failed and sends the `ingest.failed` alert.
+- A mail with several reports is no longer filed as processed while one of them
+  is unread. It is retried when an attachment did not arrive, and stays in place
+  on the unreadable list when one is corrupt or too large.
+- A run whose process stopped midway is recorded as failed and no longer counts
+  as the last successful run.
+- Stopping a run shows as canceling until it has ended, and a new run cannot
+  start beside it.
+- A run started after a stopped one continues where that one ended instead of
+  downloading its messages again.
+- SPF: a record that authorizes every sender is flagged, and macros, `redirect`,
+  `exists`, lookup counts and permanent errors are judged the way receivers do.
+- MTA-STS, TLS-RPT and records inherited by subdomains are read the way senders
+  do.
+- The SPF generator keeps its count and its advice right for the record it
+  shows.
+- A diagnostics page is no longer marked as not saved when only an unrelated
+  lookup failed, and the domain index says "Not checked" when a check got no
+  complete answer.
+- The record generators start again from the record found by the latest check.
+- Reports whose attachment has an unusual content type, or with several SPF
+  elements in a record, are read. A zip that holds several reports is refused
+  instead of read in part.
+- Escaped characters in the XML of a report, such as `&amp;`, are decoded.
+- Alert rules for a compliance drop are paused per domain, checked afresh after
+  an edit, and warn when they look back further than reports are kept.
+- A webhook whose endpoint redirects in a way that drops the event is recorded
+  as failed.
+- An acknowledged issue comes back when it happens again.
+- Report lists tell a failed request and an empty filter from having no reports.
+- AI answers that were cut off are reported instead of shown as complete,
+  provider failures are named, and models that reason get room for their answer.
+- The daily ingest activity shows every one of its days, also those without a
+  run, and compares whole days.
+- Verdicts, issue history and processed messages always show the latest answer.
+  The operator review lists every domain of a source, and accounts that cannot
+  record verdicts see them read-only.
+- Settings: typed values, test results and the outcome of a save stay with the
+  form they belong to, Enter runs the action of its field, a section says when
+  it could not load, and copying works over plain HTTP.
+- The model picker works with the keyboard and with screen readers.
+- Buttons that send a webhook test or snooze an issue are off until the request
+  ends.
+- Unknown webhook ids are answered with 404, and malformed ids and dates
+  with 400.
+- Signing in with SSO on the public host returns to it, client credentials with
+  special characters are encoded, and an unreachable identity provider is
+  reported as such.
+- The in-app update runs one at a time, says when it ended, works on a checkout
+  pinned to a release tag, and puts the previous packages back when the build
+  fails. The version shown is the one running.
+- A GeoIP database is used as soon as it is downloaded, and a missing one no
+  longer clears the known countries.
+- The IPs page says when the last SNDS sync failed, and disconnecting SNDS
+  clears the list of flagged ranges.
+- A migration that was interrupted can be run again, and `INGESTION_*` variables
+  no longer replace saved settings once an account exists.
 
 ## [0.6.0] - 2026-12-17
 
