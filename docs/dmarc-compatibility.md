@@ -15,9 +15,10 @@ RFC 7489 tags still found in DNS.
 
 ## Known differences
 
-- **Inherited policy.** The app reads `_dmarc.<domain>` only. The public checker
-  also walks up the DNS tree, so a subdomain without a record of its own can
-  show an inherited policy there and "No DMARC record" in the app.
+- **The `np` tag.** A subdomain without a record of its own shows the policy it
+  inherits from a parent, found with the DNS tree walk. The app assumes that a
+  monitored domain exists, so it applies `sp` or `p` and never `np`. The public
+  checker answers "unknown" when the parent's record has `np`.
 - **Damaged records.** A receiver treats a record with an invalid or missing `p`
   and a valid `rua` as `p=none`, and ignores errors in optional tags such as
   `adkim`. The app reports both as invalid.

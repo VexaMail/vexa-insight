@@ -21,7 +21,7 @@ export function buildDnsPromptSection(dns: DiagnosticsDnsSummary): string {
   - valid: ${String(dns.spfValid)}${dns.spfWarning ? `\n  - warning: ${dns.spfWarning}` : ''}
   - SPF checks:
   - ${formatSpfCheckSummary(dns)}
-- DMARC record: ${dns.dmarcRecord ?? notConfiguredLabel}
+- DMARC record: ${dns.dmarcRecord ?? notConfiguredLabel}${dns.dmarcInheritedFrom ? `\n  - inherited from: ${dns.dmarcInheritedFrom}` : ''}
   - policy: ${dns.dmarcPolicy ?? 'none'}
   - valid: ${String(dns.dmarcValid)}${formatDmarcWarnings(dns)}
   - parsed DMARC tags: ${formatDmarcTags(dns)}

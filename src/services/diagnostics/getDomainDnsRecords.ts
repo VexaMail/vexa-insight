@@ -1,10 +1,10 @@
 import type { DnsDiagnostics } from '@/types/diagnostics'
-import { deriveDmarcSummary } from './deriveDmarcSummary'
 import { deriveSpfSummary } from './deriveSpfSummary'
 import { parseDkimRecord } from './parseDkimRecord'
 import { probeDkim } from './probeDkim'
 import { resolveARecords } from './resolveARecords'
 import { resolveBimi } from './resolveBimi'
+import { resolveDmarc } from './resolveDmarc'
 import { resolveMtaSts } from './resolveMtaSts'
 import { resolveMxSafe } from './resolveMxSafe'
 import { resolveNsRecords } from './resolveNsRecords'
@@ -19,7 +19,7 @@ export async function getDomainDnsRecords(
 ): Promise<DnsDiagnostics> {
   const [
     txtRecords,
-    dmarcTxt,
+    dmarc,
     mxRecords,
     dkimRecords,
     bimi,
@@ -30,7 +30,7 @@ export async function getDomainDnsRecords(
     spfTree,
   ] = await Promise.all([
     resolveTxtSafe(domain),
-    resolveTxtSafe(`_dmarc.${domain}`),
+    resolveDmarc(domain),
     resolveMxSafe(domain),
     probeDkim(domain, reportedSelectors),
     resolveBimi(domain),
@@ -45,7 +45,7 @@ export async function getDomainDnsRecords(
     domain,
     txtRecords,
     ...deriveSpfSummary(txtRecords),
-    ...deriveDmarcSummary(dmarcTxt),
+    ...dmarc,
     dkim: dkimRecords,
     dkimParsedRecords: dkimRecords.map((record) => parseDkimRecord(record)),
     mx: sortMxRecords(mxRecords),

@@ -26,6 +26,7 @@ export function makeDiagnosticsDnsSummary(
     ],
     dmarcRecord: 'v=DMARC1; p=none; rua=mailto:dmarc@example.com',
     dmarcPolicy: 'none',
+    dmarcInheritedFrom: null,
     dmarcValid: false,
     dmarcWarnings: ['Unknown tag `pxt`.'],
     dmarcTags: [

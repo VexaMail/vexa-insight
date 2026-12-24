@@ -90,6 +90,9 @@ signing secret is entered again.
   inside `sp` or `np` when one of them comes first. The scores of affected
   domains change on their next check; see
   [DMARC tag compatibility](docs/dmarc-compatibility.md).
+- **A subdomain covered by its parent's DMARC record** shows that policy and
+  where it comes from, instead of "No DMARC record". The finding, the score, the
+  setup guides and the AI analysis use it too.
 - The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
   record.
 

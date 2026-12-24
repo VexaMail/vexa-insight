@@ -1,5 +1,6 @@
 import type { DnsDiagnostics } from '@/types/diagnostics'
 import type { DiagnosticsDnsSummary } from '../contracts/DiagnosticsDnsSummary'
+import { buildDmarcDnsSummary } from './buildDmarcDnsSummary'
 
 /** Transforms raw DNS diagnostics into a compact AI-ready shape. */
 export function buildDiagnosticsDnsSummary(
@@ -17,15 +18,7 @@ export function buildDiagnosticsDnsSummary(
         detail: check.detail,
       })),
     })),
-    dmarcRecord: dns.dmarc,
-    dmarcPolicy: dns.dmarcPolicy,
-    dmarcValid: dns.dmarcValid,
-    dmarcWarnings: dns.dmarcWarnings,
-    dmarcTags: dns.dmarcTags.map((tag) => ({
-      tag: tag.tag,
-      value: tag.value,
-      description: tag.description,
-    })),
+    ...buildDmarcDnsSummary(dns),
     dkimSelectors: dns.dkimParsedRecords.map((record) => ({
       selector: record.selector,
       valid: record.valid,

@@ -9,6 +9,8 @@ export type DiagnosticsDnsSummary = {
   }[]
   dmarcRecord: string | null
   dmarcPolicy: string | null
+  /** The parent whose record covers the domain, null when it has its own. */
+  dmarcInheritedFrom: string | null
   dmarcValid: boolean
   dmarcWarnings: string[]
   dmarcTags: { tag: string; value: string; description: string }[]

@@ -1,6 +1,7 @@
-import { CopyIconButton, Panel, StatusPill } from '@/components/ui'
+import { Panel, StatusPill } from '@/components/ui'
 import { ArrowRight, Globe } from 'lucide-react'
 import Link from 'next/link'
+import { DmarcRecordLine } from './DmarcRecordLine'
 import { DnsCheckRow } from './DnsCheckRow'
 import type { DomainDnsTabProps } from './DomainDnsTabProps'
 
@@ -9,6 +10,7 @@ export function DomainDnsTab({
   domainName,
   score,
   dmarcRecord,
+  dmarcInherited,
 }: Readonly<DomainDnsTabProps>) {
   const gradeTone = {
     A: 'success',
@@ -37,14 +39,11 @@ export function DomainDnsTab({
         </>
       }
     >
-      <div className="border-border flex items-start gap-2 border-b px-4 py-3">
-        <code className="text-foreground min-w-0 flex-1 font-mono text-xs break-all">
-          {dmarcRecord ?? `No DMARC record at _dmarc.${domainName}`}
-        </code>
-        {dmarcRecord ? (
-          <CopyIconButton value={dmarcRecord} label="DMARC record" />
-        ) : null}
-      </div>
+      <DmarcRecordLine
+        domainName={domainName}
+        record={dmarcRecord}
+        inherited={dmarcInherited}
+      />
       <ul className="divide-border divide-y">
         {score.checks.map((check) => (
           <DnsCheckRow key={check.id} check={check} />

@@ -1,5 +1,6 @@
 import type { PublicCheck } from '../../types/public-check/PublicCheck'
 import { readDmarcTags } from '../../utils/dmarc-record/readDmarcTags'
+import { toSubdomainDmarcRecord } from '../../utils/dmarc-record/toSubdomainDmarcRecord'
 import { buildPublishedDmarcCheck } from './buildPublishedDmarcCheck'
 
 export function buildInheritedPublicDmarcCheck(
@@ -17,9 +18,7 @@ export function buildInheritedPublicDmarcCheck(
         'The record contains np=. Determining whether this author domain exists requires additional DNS evidence; its effective policy is not scored.',
       records: [record],
     }
-  const effective = tags.get('sp') ?? tags.get('p') ?? 'none'
-  const adapted = record.replace(/(^|;)\s*p\s*=[^;]*/i, `$1 p=${effective}`)
-  const check = buildPublishedDmarcCheck(adapted)
+  const check = buildPublishedDmarcCheck(toSubdomainDmarcRecord(record))
   return {
     ...check,
     summary: `Inherited DMARC from ${source}. ${check.summary}`,

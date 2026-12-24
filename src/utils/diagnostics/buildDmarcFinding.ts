@@ -1,9 +1,13 @@
 import type { DiagnosticsFinding, DnsDiagnostics } from '@/types/diagnostics'
 import { buildDmarcPolicyFinding } from './buildDmarcPolicyFinding'
+import { buildInheritedDmarcFinding } from './buildInheritedDmarcFinding'
 import { dmarcFindingBase } from './dmarcFindingBase'
 
 export function buildDmarcFinding(dns: DnsDiagnostics): DiagnosticsFinding {
   const base = { ...dmarcFindingBase(dns), fix: null }
+  if (dns.dmarc === null && dns.dmarcInherited) {
+    return buildInheritedDmarcFinding(dns, dns.dmarcInherited)
+  }
   if (dns.dmarc === null) {
     return {
       ...base,

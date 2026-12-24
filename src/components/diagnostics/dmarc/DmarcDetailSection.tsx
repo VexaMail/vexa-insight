@@ -8,17 +8,23 @@ export function DmarcDetailSection({
   open,
   onToggle,
 }: Readonly<DmarcDetailSectionProps>) {
+  const inherited = dns.dmarcInherited
   return (
     <CollapsibleSection
       id="dmarc"
       open={open}
       onToggle={onToggle}
       title="DMARC Configuration"
-      found={dns.dmarc !== null}
+      found={dns.dmarc !== null || Boolean(dns.dmarcInherited)}
       icon={<ShieldCheck className="text-primary h-6 w-6" />}
       helpText="DMARC tells receiving mail servers what to do when messages fail SPF and DKIM alignment checks."
     >
-      <RecordDisplay label="DMARC" record={dns.dmarc} />
+      <RecordDisplay
+        label={
+          inherited ? `DMARC, inherited from ${inherited.source}` : 'DMARC'
+        }
+        record={dns.dmarc ?? inherited?.record ?? null}
+      />
       <ProtocolExplainer
         title="What this record is for"
         summary="DMARC builds on SPF and DKIM alignment. Start with monitoring, then move to quarantine or reject once you are confident all legitimate senders are covered."

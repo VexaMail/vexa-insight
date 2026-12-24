@@ -21,6 +21,7 @@ export async function DnsTabLoader({
         domainName={domainName}
         score={computeDomainScore(dns)}
         dmarcRecord={dns.dmarc}
+        dmarcInherited={dns.dmarcInherited}
       />
       <DnsHistoryPanel domainId={domainId} entries={history} />
     </div>

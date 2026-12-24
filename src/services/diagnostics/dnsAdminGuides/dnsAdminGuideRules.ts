@@ -27,13 +27,17 @@ export const dnsAdminGuideRules: readonly DnsAdminGuideRule[] = [
       dns.spf !== null && dns.spfValid && dns.spfWarning !== null,
     build: createSpfHardeningGuide,
   },
-  { applies: (dns) => dns.dmarc === null, build: createMissingDmarcGuide },
+  {
+    applies: (dns) => dns.dmarc === null && !dns.dmarcInherited,
+    build: createMissingDmarcGuide,
+  },
   {
     applies: (dns) => dns.dmarc !== null && !dns.dmarcValid,
     build: createInvalidDmarcGuide,
   },
   {
-    applies: (dns) => dns.dmarcPolicy === 'none',
+    applies: (dns) =>
+      (dns.dmarcInherited?.policy ?? dns.dmarcPolicy) === 'none',
     build: createMonitoringOnlyDmarcGuide,
   },
   {
