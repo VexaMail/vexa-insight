@@ -17,7 +17,10 @@ export async function fetchProviderModels(
   const cacheKey = buildCacheKey(providerId, apiKey)
 
   const cached = getCachedModels(cacheKey)
-  if (cached) return cached
+  if (cached) {
+    console.info(`[ai:models] cache hit for ${providerId}`)
+    return cached
+  }
 
   const existing = getInflightRequest(cacheKey)
   if (existing) return existing

@@ -11,6 +11,5 @@ export function getCachedModels(key: string): ProviderModelInfo[] | null {
     providerModelCacheStore.delete(key)
     return null
   }
-  console.info(`[ai:models] cache hit for ${key}`)
   return entry.models
 }
