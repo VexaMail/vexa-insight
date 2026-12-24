@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1e79efa4-77c9-4573-9d42-d370d882f182",
   "title": "Report coverage gaps",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "high",
@@ -17,5 +17,10 @@
     "`reports.stopped` webhook). Still to do: per reporting organisation, so a",
     "domain that loses Microsoft but keeps Google is flagged (pescheckit).",
     "2026-12-08: design spec docs/specs/2026-12-08-coverage-gaps-per-reporter.md; per-reporter detection already exists on the domain page, missing is the notification."
+  ],
+  "closed": "2026-12-24",
+  "result": "Report coverage gaps",
+  "evidence": [
+    "bf17c24a: reports.reporter_stopped webhook, sent once per silence with a threshold of twice the receiver's usual gap. Tests in test/reporterSilences.test.ts and test/reporterCoverage.test.ts; all parts of check:ci passed after removing one unused export."
   ]
 }

@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-32ebe5d6-8521-408f-af59-f4f4c2f680b1",
   "title": "Show the inherited DMARC policy of a monitored subdomain instead of a missing record",
-  "state": "pending",
+  "state": "in_progress",
   "category": "public-website-follow-up-2026-10-21",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "discovered_from": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
   "notes": [
     "The app reads _dmarc.<domain> only, so a subdomain covered by its parent is reported as 'No DMARC record' with 0 points. src/services/public-check/discoverInheritedPublicDmarc.ts already does the RFC 9989 tree walk."
