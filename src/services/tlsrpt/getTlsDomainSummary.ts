@@ -1,6 +1,7 @@
 import { getDb, tlsReportPolicies, tlsReports } from '@/lib/db'
 import type { TlsDomainSummaryRow } from '@/types/tlsrpt'
-import { desc, eq, max, sql, sum } from 'drizzle-orm'
+import { desc, eq, max, sql } from 'drizzle-orm'
+import { totalSessions } from './totalSessions'
 
 /**
  * TLS session totals for one policy domain, per reporting organisation and
@@ -13,8 +14,10 @@ export function getTlsDomainSummary(domainName: string): TlsDomainSummaryRow[] {
       orgName: tlsReports.orgName,
       policyType: tlsReportPolicies.policyType,
       reportCount: sql<number>`count(distinct ${tlsReports.id})`,
-      successfulSessionCount: sum(tlsReportPolicies.successfulSessionCount),
-      failedSessionCount: sum(tlsReportPolicies.failedSessionCount),
+      successfulSessionCount: totalSessions(
+        tlsReportPolicies.successfulSessionCount,
+      ),
+      failedSessionCount: totalSessions(tlsReportPolicies.failedSessionCount),
       lastEndDate,
     })
     .from(tlsReportPolicies)
@@ -28,8 +31,8 @@ export function getTlsDomainSummary(domainName: string): TlsDomainSummaryRow[] {
     orgName: row.orgName,
     policyType: row.policyType,
     reportCount: row.reportCount,
-    successfulSessionCount: Number(row.successfulSessionCount ?? 0),
-    failedSessionCount: Number(row.failedSessionCount ?? 0),
+    successfulSessionCount: row.successfulSessionCount,
+    failedSessionCount: row.failedSessionCount,
     lastEndDate: row.lastEndDate ?? 0,
   }))
 }

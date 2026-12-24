@@ -1,6 +1,7 @@
 export * from '../../validators/dmarc/validateDmarcSignature'
 export * from './constants'
 export * from './extractXmlFromBuffer'
+export { isPlausibleMessageCount } from './isPlausibleMessageCount'
 export { isPlausibleReportPeriod } from './isPlausibleReportPeriod'
 export * from './maxFilesInArchive'
 export * from './maxFileSize'

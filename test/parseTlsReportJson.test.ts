@@ -109,6 +109,37 @@ describe('the date range of a TLS report', () => {
   })
 })
 
+describe('session count limits', () => {
+  const withCounts = (successful: unknown, failed: unknown) =>
+    Buffer.from(
+      FIXTURE.toString('utf-8')
+        .replace(
+          /("total-successful-session-count":\s*)\d+/,
+          `$1${JSON.stringify(successful)}`,
+        )
+        .replace(
+          /("failed-session-count":\s*)\d+/,
+          `$1${JSON.stringify(failed)}`,
+        ),
+    )
+
+  it.each([
+    ['a count over the limit', 1_000_000_001, 1],
+    ['an unsafe count', '9e18', 1],
+    ['a failure detail over the limit', 1, 9e18],
+    ['counts that add up over the limit', 600_000_000, 600_000_000],
+  ])('refuses %s', (_name, successful, failed) => {
+    const json = withCounts(successful, failed)
+    expect(() => parseTlsReportJson(json)).toThrow(/session count/)
+    expect(parseTlsReportFileToResult(json)).toBeNull()
+  })
+
+  it('still reads a count that is not a number as 0', () => {
+    const report = parseTlsReportJson(withCounts('many', null))
+    expect(report.policies[0]?.successfulSessionCount).toBe(0)
+  })
+})
+
 describe('parseTlsReportFileToResult', () => {
   it('parses a gzipped report whatever its filename says', () => {
     const report = parseTlsReportFileToResult(gzipSync(FIXTURE))

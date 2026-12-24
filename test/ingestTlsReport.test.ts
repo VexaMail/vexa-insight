@@ -86,4 +86,28 @@ describe('ingestTlsReport', () => {
     ])
     expect(getTlsDomainFailures('sub.example.com')).toEqual([])
   })
+
+  it('still totals a domain whose stored counts add up past 64 bits', () => {
+    const report = parseTlsReportJson(FIXTURE)
+    const stored = {
+      ...report,
+      policies: report.policies.map((policy) => ({
+        ...policy,
+        successfulSessionCount: 9e18,
+        failureDetails: policy.failureDetails.map((detail) => ({
+          ...detail,
+          failedSessionCount: 9e18,
+        })),
+      })),
+    }
+    ingestTlsReport(stored)
+    ingestTlsReport({ ...stored, reportId: 'second-day' })
+
+    expect(getTlsDomainSummary('example.com')[0]?.successfulSessionCount).toBe(
+      18e18,
+    )
+    expect(getTlsDomainFailures('example.com')[0]?.failedSessionCount).toBe(
+      18e18,
+    )
+  })
 })

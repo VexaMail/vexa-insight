@@ -1,4 +1,5 @@
 import type { TlsReport } from '@/types/tlsrpt'
+import { assertTlsReportCounts } from './assertTlsReportCounts'
 import { isJsonRecord } from './isJsonRecord'
 import { MAX_TLS_REPORT_ROWS } from './maxTlsReportRows'
 import { readJsonString } from './readJsonString'
@@ -7,7 +8,8 @@ import { readTlsReportPolicy } from './readTlsReportPolicy'
 
 /**
  * Parses an SMTP TLS report (RFC 8460 section 4) from its JSON bytes.
- * Throws on malformed JSON, a missing required field or too many entries.
+ * Throws on malformed JSON, a missing required field, too many entries or
+ * session counts no real report carries.
  */
 export function parseTlsReportJson(jsonBuffer: Buffer): TlsReport {
   const rawJson = jsonBuffer.toString('utf-8')
@@ -29,6 +31,7 @@ export function parseTlsReportJson(jsonBuffer: Buffer): TlsReport {
   if (rows > MAX_TLS_REPORT_ROWS) {
     throw new RangeError('Invalid TLS-RPT: too many policies or details')
   }
+  assertTlsReportCounts(policies)
 
   return {
     reportId,
