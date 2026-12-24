@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-0dfec1c7-1bab-41ae-b758-6266bfa696f5",
+  "title": "+all and a bare all are never flagged in domain diagnostics",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/analyzeSyntax.ts:27`.",
+    "",
+    "Scenario: For v=spf1 +all (or v=spf1 all), which authorizes every sender, extractSpfWarning returns null and buildSpfFinding reports 'Valid', severity pass, 'No change needed'. analyzeConfiguration adds no enforcement check at all, and analyzeSyntax says no 'all' mechanism was found. The public checker (getPublicSpfIssues) marks the same record as needing attention. Uppercase -ALL is also reported as missing.",
+    "",
+    "Evidence: extractSpfWarning.ts warns only on multiple records or '~all', so 'v=spf1 +all' and 'v=spf1 all' give a null warning. buildSpfFinding then returns pass, 'Valid', 'No change needed', with full score, and no hardening guide (it needs a warning). analyzeConfiguration.ts matches only ' -all', ' ~all', ' ?all', so it adds no enforcement check. Uppercase ' -ALL' is missed as well. Title is slightly overstated: analyzeSyntax.ts:26-34 does show a failed check, but with the wrong message ('No \"all\" mechanism found'). getPublicSpfIssues.ts:9-13 flags +all and bare all. No test covers +all in diagnostics.",
+    "",
+    "Smallest fix: Parse the all term once, case-insensitively with its optional qualifier. Warn on + or no qualifier in extractSpfWarning, add a failed configuration check, and count it as a present 'all' mechanism."
+  ]
+}

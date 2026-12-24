@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-d98b9c06-4404-45c2-91a0-328e5cb18e38",
+  "title": "An emailed gzip or zip DMARC part with no filename is downloaded and then discarded",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/imap/parseDmarcAttachmentsFromParts.ts:25`.",
+    "",
+    "Scenario: A reporter sends an application/gzip part with no filename. isDmarcCandidateLeaf accepts it, the name falls back to 'attachment', and extractXmlFromBuffer selects the format by extension only, so it returns null and the report is never ingested.",
+    "",
+    "Evidence: isDmarcCandidateLeaf accepts application/gzip or application/zip with a null filename. parseDmarcAttachmentsFromParts falls back to 'attachment' when neither the body structure nor the part metadata has a name. extractXmlFromBuffer picks the format by extension only and returns null. The TLS fallback gunzips by magic bytes but requires JSON starting with '{', so XML is rejected and the part is skipped. It only affects senders that omit the filename, which RFC 7489 reporters normally supply.",
+    "",
+    "Smallest fix: When the name has no known extension, pick the format from the magic bytes (1f 8b, PK, '<') or from the part's content type."
+  ]
+}

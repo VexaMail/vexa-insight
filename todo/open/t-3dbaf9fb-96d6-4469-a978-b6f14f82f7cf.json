@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-3dbaf9fb-96d6-4469-a978-b6f14f82f7cf",
+  "title": "A repeated include is labelled a cycle and its nested lookups are not counted",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/buildSpfTreeNode.ts:21`.",
+    "",
+    "Scenario: The visited set is shared by the whole tree. With include:a.example include:b.example, where both include c.example, the second c.example becomes a 'Cycle detected' leaf with lookupCount 0 although there is no cycle. RFC 7208 counts its terms again, so a record that needs 13 lookups can show 9/10 with no limit warning. The lookup planner, which expands records the same way, undercounts too.",
+    "",
+    "Evidence: buildSpfTreeNode.ts:21-24 adds each domain to state.visited and never removes it. The set is shared by the whole walk (resolveSpfTree.ts:9). A second include of the same domain becomes a 'cycle' leaf with lookupCount 0 (createSpfTreeLeaf). The include term itself is still counted in the parent, but the repeated record's nested lookups are lost, so lookupCount and exceedsLookupLimit undercount. planSpfRecord.ts uses the same builder. The only cycle test (spfTreeLimits.test.ts:29) is a true ancestor cycle, which an ancestor-path set still detects.",
+    "",
+    "Smallest fix: Keep only the current ancestor path in visited (delete the domain after expanding it). The node budget still bounds the work."
+  ]
+}

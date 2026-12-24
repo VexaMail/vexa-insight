@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-5b978ec3-5518-4126-a4dd-332d4d3f513c",
+  "title": "Changing AI provider keeps the previous provider's model and key status",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useAiSettingsFields.ts:17`.",
+    "",
+    "Scenario: Saved: provider A with a model. Select provider B, type B's key and Save without touching the model: A's model id is stored for B and AI requests use a model B does not have. Before saving, B also shows A's masked key and the 'Configured' status.",
+    "",
+    "Evidence: useAiSettingsFields.handleProviderChange keeps model and apiKey. apiKeyMasked and isConfigured come from the stored settings regardless of the selected provider. The save sends form.model, the PUT stores it for the new provider without checking it, and resolveEffectiveModel uses any non-empty string. Partial mitigation: once the new provider's list loads, the trigger shows '<model> (unavailable)' with warning styling (isSavedModelMissing), so the severity is lowered. Saving is not blocked.",
+    "",
+    "Smallest fix: In handleProviderChange clear model and apiKey, and derive the masked key and configured state only when the selected provider equals the stored one."
+  ]
+}

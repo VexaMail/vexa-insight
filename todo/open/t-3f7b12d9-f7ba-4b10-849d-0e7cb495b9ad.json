@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-3f7b12d9-f7ba-4b10-849d-0e7cb495b9ad",
+  "title": "SPF generator adds an 'all' term to a redirect= record",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/diagnostics/spfPrefillFromRecord.ts:26`.",
+    "",
+    "Scenario: The published record is 'v=spf1 redirect=_spf.example.com'. The generator produces 'v=spf1 ~all' and tells the user to add the unsupported redirect term back. A redirect is ignored when the record has an 'all' mechanism, so the published result softfails every sender.",
+    "",
+    "Evidence: For 'v=spf1 redirect=...', spfPrefillFromRecord.ts:26 sets all to 'softfail' and lists redirect= as unsupported. buildSpfRecord always appends -all or ~all, giving 'v=spf1 ~all'. SpfGenerator.tsx:34 tells the user to add the dropped terms back, but redirect= is ignored when 'all' is present. The preview and notice are visible, but the advice is wrong.",
+    "",
+    "Smallest fix: When the record has redirect= and no 'all', leave out the default 'all' or warn that the two cannot be combined."
+  ]
+}

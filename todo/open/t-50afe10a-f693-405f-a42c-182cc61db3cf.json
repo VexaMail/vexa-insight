@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-50afe10a-f693-405f-a42c-182cc61db3cf",
+  "title": "Clearing AI settings deletes the stored key without confirmation",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/AiSettingsActions.tsx:27`.",
+    "",
+    "Scenario: A single click on Clear sends providerId null, which wipes the provider, model and encrypted key. The key cannot be recovered from the app, while deleting a webhook, rule or server asks first.",
+    "",
+    "Evidence: AiSettingsActions' Clear calls onClear directly. useAiSettingsClear PUTs providerId null, and updateAiSettings nulls the provider, model, encrypted key and IV. There is no confirm, while webhooks, rules and servers use ConfirmDeleteDialog. A UX safeguard gap; the key can be re-entered from the vendor or the user's own copy.",
+    "",
+    "Smallest fix: Put Clear behind the existing confirmation dialog."
+  ]
+}

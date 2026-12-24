@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-fb1209b7-2a8a-4975-bd6a-c438e6007ffc",
+  "title": "Gemini response without candidates or parts is reported as a network failure",
+  "state": "pending",
+  "category": "artificial-intelligence",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/ai/providers/gemini/parseGeminiGenerateContentResponse.ts:12`.",
+    "",
+    "Scenario: Gemini returns HTTP 200 with no candidates (blocked prompt) or a candidate with no content.parts (length or safety stop). json.candidates[0] or content.parts[0] throws a TypeError, which is mapped to PROVIDER_UNAVAILABLE 'Unable to reach the AI service. Check your network connection.'",
+    "",
+    "Evidence: parseGeminiGenerateContentResponse evaluates `json.candidates[0]?.content.parts[0]?.text`. A missing `candidates`, a candidate without `content`, or content without `parts` throws TypeError inside adapter.complete, and wrapProviderError maps it to PROVIDER_UNAVAILABLE. An empty `candidates: []` does not throw and gives ''. The effect is a misleading error message only.",
+    "",
+    "Smallest fix: Use json.candidates?.[0]?.content?.parts, join the text parts, and raise MALFORMED_RESPONSE with the block or finish reason when there is no text."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-014336d4-dd63-4e37-aeb8-fbacd7f4b632",
+  "title": "One message without a terminal event unlocks every processed message of that run",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/job/repairStuckEvents.ts:40`.",
+    "",
+    "Scenario: A user aborts a poll after some messages were processed. The loop in runFetchAndIngest breaks with the next collected message still at step downloading. At the next run repairStuckEvents deletes all processed_messages rows with that jobRunId, not only the stuck message. Messages still in scanned folders are downloaded again, and those moved elsewhere disappear from the processed list for good. Poll events are kept until retention removes them.",
+    "",
+    "Evidence: On abort, runFetchAndIngest.ts:27 breaks after the generator has already emitted 'downloading' for the yielded message, so its latest event is non-terminal. runIngestJob still flushes the event buffer. repairStuckEvents then selects that job_run_id and deletes every processed_messages row with inArray(jobRunId), not only the stuck message. It repeats on later runs while the old events exist. Re-ingest is idempotent, so the effect is re-downloads and lost processed-list entries for moved mail.",
+    "",
+    "Smallest fix: Delete only the processed_messages rows that match the stuck (job run, account, message) entries, or emit a terminal event for the collected message on abort and delete nothing run-wide."
+  ]
+}

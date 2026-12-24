@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-d5a20dfc-fa3e-4faa-b048-c3de0b01ffa8",
+  "title": "Webhook Test button stays enabled while the ping is in flight",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useWebhooksSection.ts:26`.",
+    "",
+    "Scenario: Double-click Test on an endpoint that answers slowly: sendTest sets no busy state, so two test.ping deliveries are sent and recorded.",
+    "",
+    "Evidence: useWebhooksSection.sendTest never sets actions.busyId, and WebhookTestButton is disabled only by busyId === endpoint.id or not ready. The POST handler in webhooks/[id]/route.ts has no dedupe or rate limit, so a double click emits two test.ping deliveries.",
+    "",
+    "Smallest fix: Track the id being tested and include it in the button's busy condition."
+  ]
+}

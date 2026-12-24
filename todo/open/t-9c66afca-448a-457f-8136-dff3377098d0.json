@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-9c66afca-448a-457f-8136-dff3377098d0",
+  "title": "Self-update panel keeps the restart error after it recovers",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useSelfUpdate.ts:18`.",
+    "",
+    "Scenario: During an update the app restarts and one poll fails, setting 'Request failed (...)'. Later polls succeed and update the log, but load() never clears the error, so the finished update still looks failed until a reload.",
+    "",
+    "Evidence: useSelfUpdate.load() only calls setStatus on success; setError(null) appears only in start(). useSelfUpdatePolling keeps calling load while log.running, so one failed poll during a restart leaves 'Request failed (...)' in SelfUpdatePanel after later polls succeed. A network-level failure sets the fetch error text the same way.",
+    "",
+    "Smallest fix: Call setError(null) after a successful status fetch in load(), taking care not to erase an error from the apply action."
+  ]
+}

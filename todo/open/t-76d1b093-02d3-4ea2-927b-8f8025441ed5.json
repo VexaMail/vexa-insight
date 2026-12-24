@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-76d1b093-02d3-4ea2-927b-8f8025441ed5",
+  "title": "Redirect-only and a/mx-only SPF records get failing checks with harmful advice",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/analyzeSyntax.ts:33`.",
+    "",
+    "Scenario: v=spf1 redirect=_spf.example.com is correct, yet the check says 'SPF record should end with -all, ~all, or ?all'. Following that makes receivers ignore redirect (RFC 7208 6.1), so every legitimate message fails. v=spf1 mx -all (also a or exists only) fails 'Authorized senders defined' with 'No authorized senders', because analyzeAuthorization looks only for ip4, ip6 and include.",
+    "",
+    "Evidence: analyzeSyntax.ts:26-34 has no redirect exception, so 'v=spf1 redirect=...' fails with 'SPF record should end with -all, ~all, or ?all'. Adding an all makes redirect ignored (the code's own hasSpfAllMechanism and extractSpfEffectiveLookupMechanisms apply that rule). analyzeAuthorization.ts:6-16 accepts only ip4:, ip6:, include:, so 'v=spf1 mx -all', a-only, exists-only and redirect-only records fail 'Authorized senders defined'. These checks render in SpfDetailSection through spfValidationCategories.",
+    "",
+    "Smallest fix: Pass the 'all' check when the record has a redirect= and no all. In analyzeAuthorization also accept a, mx, exists and redirect terms."
+  ]
+}

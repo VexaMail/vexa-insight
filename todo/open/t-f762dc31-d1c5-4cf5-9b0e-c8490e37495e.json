@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-f762dc31-d1c5-4cf5-9b0e-c8490e37495e",
+  "title": "Every fresh install is treated as partially installed, so the mailbox step is hidden and its fields are discarded",
+  "state": "pending",
+  "category": "public-domain-checker",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/install/hasInitializedSettings.ts:17`.",
+    "",
+    "Scenario: Migration 0003 seeds the app_settings row, and the installer refuses to run without SECRET_KEY, so on a brand new database hasInitializedSettings is true. The page shows 'Complete setup / Your database is initialized' and never renders the mailbox and ingestion fields. README says to connect the DMARC mailbox in the web installer. A scripted POST /api/install carrying imapAccounts or ingestion settings returns success and silently stores none of them. The full-setup branch is unreachable. test/installStateMarker.test.ts asserts the environment-key behaviour, so it looks deliberate, but the docs and the API contract do not say it.",
+    "",
+    "Evidence: Migration 0003 inserts the app_settings row. hasInitializedSettings returns true when installedAt is null and SECRET_KEY is usable. Both the install page (InstallSecretKeyNotice otherwise) and POST /api/install require that key, so with no users isPartiallyInstalled is always true. InstallForm then hides InstallFullSetupFields, validateInstallBody skips imapAccounts and ingestion fields, and completeInstall returns after markInstalled without calling updateSettings, so the POST reports success and drops them. README says to connect the DMARC mailbox in the web installer, which is not possible. The behaviour is deliberate in code (the doc comment and test/installStateMarker.test.ts), so the defect is the unreachable full-setup branch, the docs and the silent discard. The mailbox can still be added under Settings.",
+    "",
+    "Smallest fix: Decide which is intended. Either drop the unreachable full-setup branch and its API fields and update README to say the mailbox is added under Settings, or treat an instance with installedAt null and no configured mailbox as a fresh install."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-50d20b84-0ab6-4314-8f65-e15f96e1c576",
+  "title": "An earlier AI success timer erases a later error",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useAiSettingsStatus.ts:18`.",
+    "",
+    "Scenario: Save succeeds, then within the timeout a second Save or Clear fails. The first timer still fires and sets the message to empty and the status to idle, so the error disappears almost at once.",
+    "",
+    "Evidence: useAiSettingsStatus.reportSuccess starts a setTimeout and never stores or clears it. A later save or clear that fails within AI_SETTINGS_MESSAGE_MS has its message emptied and status reset to idle by the older timer.",
+    "",
+    "Smallest fix: Keep the timer id in a ref and clear it before setting any new status."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tadu": 2,
+  "id": "t-37abbbe6-0759-4c93-b874-6c1283153e57",
+  "title": "A partial PUT of the AI settings erases the stored provider and API key",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/admin/ai-settings/route.ts:52`.",
+    "",
+    "Scenario: All fields of aiSettingsUpdateSchema are optional. An API client sends only {\"model\": \"...\"} or only {\"apiKey\": \"...\"}. The route passes providerId ?? null, and updateAiSettings treats a null provider as 'clear configuration': the encrypted key, provider and model are wiped and the response is 200. With providerId present but model omitted, the model is reset to null.",
+    "",
+    "Evidence: All three fields of aiSettingsUpdateSchema are optional. ai-settings/route.ts:52-57 passes providerId ?? null, and updateAiSettings with a falsy provider nulls provider, key, IV and model, then returns 200. So {model} or {apiKey} alone wipes the configuration. With a providerId and no model, aiModel: model ?? null resets the model. The bundled UI always sends providerId and model (useAiSettingsSave), and clear sends an explicit null, so only direct API-key clients are affected. The key can be re-entered, hence low.",
+    "",
+    "Smallest fix: Clear only when providerId is explicitly null. When it is undefined, keep the stored provider or answer 400, and leave model untouched when omitted.",
+    "",
+    "Same root cause, also reported as \"AI settings PUT without providerId erases the provider, key and model\" at `app/api/v1/admin/ai-settings/route.ts:53` (commit aca584a).",
+    "",
+    "Scenario: An API client sends PUT {\"model\":\"some-model\"} or {}, both valid under the schema because providerId is optional. 'providerId ?? null' reaches updateAiSettings as a clear request, deleting the encrypted key and returning 200. Similarly, a PUT with a provider but no model stores model null.",
+    "",
+    "Evidence: The schema makes providerId, apiKey and model all optional and nullable. The route passes `providerId ?? null`, and updateAiSettings clears provider, key, IV and model when providerId is falsy, so `{}` or a model-only PUT erases the settings. A PUT with a provider but no model stores model null. The UI always sends providerId and model, and only its clear action sends null, so this affects direct admin API clients only.",
+    "",
+    "Smallest fix: Clear only when providerId is explicitly null; reject or ignore an absent providerId, and leave the model unchanged when it is undefined."
+  ]
+}

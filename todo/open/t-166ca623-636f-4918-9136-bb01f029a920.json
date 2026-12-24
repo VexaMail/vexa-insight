@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-166ca623-636f-4918-9136-bb01f029a920",
+  "title": "Ingest overwrites stored countries with null when the GeoIP data is missing",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/geoip/upsertIpsBatch.ts:55`.",
+    "",
+    "Scenario: A database is restored on a host without data/geoip. getGeoip returns the always-null fallback, and every ingested address whose location is older than 30 days has its known countryCode replaced with null. upsertIp.ts and refresh.ts do the same.",
+    "",
+    "Evidence: getGeoip returns {lookup: () => null} when the data files are missing. upsertIpsBatch.ts and upsertIp.ts then call updateIpLocation for rows older than 30 days, which sets countryCode to the null unconditionally. refresh.ts does the same in its own update. Known countries are overwritten, and can be recovered only by a later refresh or re-ingest once the data exists.",
+    "",
+    "Smallest fix: When no database is loaded, skip the location update and only touch lastSeenAt."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-1850f51b-c7f8-4288-a738-41e9483fe5da",
+  "title": "Self-update rollback leaves the new dependencies with the old build",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `scripts/self-update.sh:86`.",
+    "",
+    "Scenario: pnpm install succeeds for the new release and the build then fails. Rollback restores git HEAD and .next but not node_modules. At the next restart the old build runs against the new packages (for example a newer Next.js) and can fail to start.",
+    "",
+    "Evidence: rollback() in self-update.sh restores only git HEAD and .next, never node_modules, after pnpm install has already succeeded. deploy/ecosystem.config.cjs runs 'pnpm run start' (next start), which resolves from the root node_modules, so that setup is exposed at the next restart. Narrower than claimed: deploy/vexa.service runs .next/standalone/server.js, whose traced dependencies are inside .next and are restored with the snapshot.",
+    "",
+    "Smallest fix: Run 'pnpm install --frozen-lockfile' inside rollback() after the git reset."
+  ]
+}

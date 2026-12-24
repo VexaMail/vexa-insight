@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-d1e9b437-54b8-4d88-9c96-fde6c5a92e15",
+  "title": "A compliance alert for one domain silences every other domain for the whole window",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/alerts/findComplianceMatches.ts:12`.",
+    "",
+    "Scenario: A rule with no domain (every domain), windowDays 7, fires for domain A on Monday. On Tuesday domain B's pass rate collapses. The rule returns [] without evaluating until the next Monday. A compliance_drop for B can then be lost for good, because the low days now sit in both the current and the previous window. The Settings copy says 'at most once per window', but nothing tells the owner that other domains go unwatched.",
+    "",
+    "Evidence: findComplianceMatches.ts:12 returns [] for the whole rule while now - lastFiredAt < window. recordAlertFiring stores one lastFiredAt per rule, and domainName null means every domain. So after domain A fires, B is not evaluated for up to windowDays (max 90). The 'once per window' wording in the schema comment and AlertRulesSection shows a per-rule cooldown is intended, but not that other domains go unwatched. Correction: the Monday/Tuesday 'lost for good' example is wrong. The windows do not overlap, so at day 7 current = days 0-7 (mostly low) and previous = days -7 to 0 (clean), and daily runs continue after that. A drop_alert is lost only in a narrower case, e.g. B's collapse began a few days before A's firing, was still under threshold then, and is diluted across both windows by the time evaluation resumes. The certain effect is a delay of up to one window.",
+    "",
+    "Smallest fix: Apply the cooldown per (rule, domain): evaluate on every run and drop only the matches whose domain already appears in a firing of this rule younger than windowDays."
+  ]
+}

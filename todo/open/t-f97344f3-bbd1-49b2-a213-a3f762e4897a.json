@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-f97344f3-bbd1-49b2-a213-a3f762e4897a",
+  "title": "A monitored subdomain without its own NS records is shown as 'No DNS answer' and its score is hidden",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/resolveNsRecords.ts:14`.",
+    "",
+    "Scenario: Monitor mail.example.com, a name inside the example.com zone with working SPF, DKIM and DMARC. resolveNs answers ENODATA, so nsRecords is []. buildDiagnosticsOverviewCheck stores resolved=false, the overview shows the 'No DNS answer' pill instead of grade and protocol dots on every refresh and ranks the row after all scored ones, and the detail page warns that the domain may not resolve. Monitored subdomains are supported (inherited DMARC is shown for them).",
+    "",
+    "Evidence: resolveNsRecords.ts returns [] on ENODATA, the normal answer for a name that is not a zone cut. buildDiagnosticsOverviewCheck.ts sets resolved = nsRecords.length > 0 with no parent walk and no A, MX or TXT fallback. OverviewScore.tsx then shows 'No DNS answer' in place of score and grade, OverviewProtocols.tsx hides the dots, loadDiagnosticsOverview.ts ranks the row 101, and DiagnosticsView.tsx:23 shows UnresolvedDomainNotice ('may not resolve'). Subdomains are supported: resolveDmarc.ts walks the tree for inherited DMARC, and evaluateDomainSpf accepts subdomain senders. No guard found.",
+    "",
+    "Smallest fix: Do not use NS presence alone as the 'domain resolves' signal: walk up to the parent labels for NS, or treat the run as resolved when any of NS, A, MX or TXT answered (buildDiagnosticsOverviewCheck.ts and DiagnosticsView.tsx)."
+  ]
+}

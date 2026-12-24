@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-d69228f6-f72b-494a-a9ce-d0f3476c1a02",
+  "title": "Records with more than one auth_results/spf element are stored with SPF 'none'",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/dmarc/readAuthResults.ts:11`.",
+    "",
+    "Scenario: The aggregate report schema allows several spf elements (for example HELO and MAIL FROM). The XML parser then returns an array, ['result'] on it is undefined, and spfAuthResult becomes 'none' even when one of them is pass. Source classification, SPF auth metrics and IP views then count that mail as not SPF-authenticated. DKIM already handles the array form.",
+    "",
+    "Evidence: readAuthResults.ts:11-13 casts auth_results.spf to a record and reads ['result']. parser.ts sets no isArray, so repeated spf elements parse to an array and the value is undefined. normalizeSpfAuthResult then returns 'none'. normalizeDkimResults handles the array form, SPF has no equivalent, and no other normalisation sits between. writeReportEvents stores the value, and ipDetailSelection, queryEventsBySpfAuth and the report source rows read it.",
+    "",
+    "Smallest fix: Normalise spf to an array and pick a deterministic result: the pass entry if any, preferring mfrom scope, else the first."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-9cc33faa-dd21-469b-9de5-2d2d460a91e5",
+  "title": "Snooze duration buttons stay enabled while the request is in flight",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/issues/IssueSnoozeMenu.tsx:35`.",
+    "",
+    "Scenario: Double-click a duration, or click two durations, on a slow connection. useIssueAction keeps the menu open until the response arrives, so each click posts another snooze event. The history shows duplicates and the later one sets the snooze end.",
+    "",
+    "Evidence: IssueSnoozeMenu.tsx:31-40 buttons have no disabled state. useIssueAction closes the menu only after postIssueEvent resolves, and only the trigger is disabled while pending, so the open popover accepts more clicks. recordIssueEvent is a plain insert and the POST route does no de-duplication, so duplicate snooze events are recorded.",
+    "",
+    "Smallest fix: Disable the menu buttons while an action is pending."
+  ]
+}

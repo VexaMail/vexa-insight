@@ -1,0 +1,28 @@
+{
+  "tadu": 2,
+  "id": "t-81d9c8fd-861d-4392-920f-3802dda630f1",
+  "title": "Failure reports that arrive before the domain's first aggregate report are lost for good",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/forensic/ingestForensicReport.ts:23`.",
+    "",
+    "Scenario: On a fresh install, or for a newly reporting domain, domain rows are only created by aggregate report ingest. A failure report processed earlier in the same backfill gets unknown_domain, which counts as skipped, so the mail is recorded as processed and post-processed. After the aggregate report creates the domain it is never read again.",
+    "",
+    "Evidence: ingestForensicReport.ts:23 returns unknown_domain with ingested:false. ingestOneAttachment reduces that to {ingested:false}, ingestMessageAttachments counts it as skipped, and ingestCollectedMessage finalizes (insertProcessedMessage plus post-processing). The only non-demo domain insert is getOrCreateDomainId, called from aggregate ingest. runFetchAndIngest ingests in scan order with no aggregate-first pass. Dropping reports for unmonitored domains is deliberate and tested; losing those that arrive before the domain's first aggregate report follows from it.",
+    "",
+    "Smallest fix: Treat unknown_domain like an unreadable message (keep it in the mailbox and retry later) instead of finalizing it, or ingest aggregate reports of a batch before failure reports.",
+    "",
+    "Same root cause, also reported as \"Failure report for a not-yet-known domain or over the daily cap is finalised and never retried\" at `src/services/forensic/ingestForensicReport.ts:23` (commit aca584a).",
+    "",
+    "Scenario: On a first scan, a failure report has a lower UID than the first aggregate report for its domain. findMonitoredDomain only finds domains already stored, so the result is unknown_domain without an error. The message is counted as skipped, recorded as processed and possibly moved to Trash. After the domain appears moments later the failure report is never read again. A report rejected by daily_cap is handled the same way.",
+    "",
+    "Evidence: ingestForensicReport returns unknown_domain or daily_cap, ingestOneAttachment maps that to ingested=false with no error, and ingestCollectedMessage finalizes and post-processes. No retry: processed_messages blocks it, and full rescan clears only unparsed_messages. This contradicts the ingestCollectedMessage comment ('only when all of them ingested or were already stored'). Dropping reports for unmonitored domains and over the cap is intentional and tested (test/ingestForensicReport.test.ts). The defect is the first-scan ordering case (UIDs processed ascending, domain created only by aggregate reports) and the move or trash of mail that was not stored.",
+    "",
+    "Smallest fix: For unknown_domain, leave the message unrecorded and unmoved so a later poll can retry it (or process failure reports after aggregate reports in a run). At minimum, do not apply move or trash post-processing to mail whose report was not stored."
+  ]
+}

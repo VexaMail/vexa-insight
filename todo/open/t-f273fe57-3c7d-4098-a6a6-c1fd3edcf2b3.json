@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-f273fe57-3c7d-4098-a6a6-c1fd3edcf2b3",
+  "title": "SPF lookup tree and planner do not count ptr",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/isSpfLookupMechanism.ts:6`.",
+    "",
+    "Scenario: A record with ten include/a/mx lookups plus ptr is shown as 10/10 and within the limit. RFC 7208 4.6.4 counts ptr, and the app's own sender evaluator returns permerror for it.",
+    "",
+    "Evidence: isSpfLookupMechanism.ts:5-16 has no ptr case. It feeds extractSpfLookupMechanisms, expandSpfRecord (tree and planner counts), and analyzeLimits omits ptr too. The evaluator counts it (matchSpfPtr.ts:21 calls countSpfLookup, permerror past 10), and public-check/extractPublicSpfLookupTerms.ts adds ptr separately. Partial mitigation: analyzeConfiguration fails a 'deprecated PTR' check, but the count is still wrong.",
+    "",
+    "Smallest fix: Treat ptr and ptr:domain as lookup mechanisms."
+  ]
+}

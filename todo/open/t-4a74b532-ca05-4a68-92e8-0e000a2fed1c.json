@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-4a74b532-ca05-4a68-92e8-0e000a2fed1c",
+  "title": "In-app update always fails on a checkout pinned to a release tag",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `scripts/self-update.sh:107`.",
+    "",
+    "Scenario: docs/UPDATING.md suggests 'git checkout v0.2.0' to pin a tag, which leaves HEAD detached. The UI posts an empty body (no ref), so the script runs 'git pull --ff-only', which fails on a detached HEAD: the offered update rolls back every time.",
+    "",
+    "Evidence: docs/UPDATING.md:116 suggests pinning with git checkout v0.2.0, which detaches HEAD. startSelfUpdate.ts posts {}, so the route passes ref null and the script runs git pull --ff-only (line ~107). That fails when not on a branch, then rollback and exit 6. Every UI-triggered update on such a checkout fails, without damage.",
+    "",
+    "Smallest fix: Have the UI send ref 'v' + latestVersion (already accepted by the API), so the script checks out the advertised release."
+  ]
+}

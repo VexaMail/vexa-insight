@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-2deeb062-9ddb-48c0-9228-eef49573233c",
+  "title": "Alert rules warn that no webhook subscribes while webhooks are loading or failed to load",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/AlertRulesSection.tsx:34`.",
+    "",
+    "Scenario: The webhook list is empty until its request returns, or stays empty if it fails. The rules section then states 'No enabled webhook subscribes to ...' although endpoints exist.",
+    "",
+    "Evidence: SettingsNotificationSections passes webhooks.collection.items, which is [] while loading and after a failed load. AlertDeliveryWarning computes receivers from that list alone and says no enabled webhook subscribes. It shows only when rules exist and their events are listed.",
+    "",
+    "Smallest fix: Render the delivery warning only when the webhook collection has loaded without error."
+  ]
+}

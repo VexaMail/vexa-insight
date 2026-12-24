@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-06a98f97-b579-4b15-8dd1-2e27f423fddf",
+  "title": "Webhook update and delete report success for ids that do not exist and accept trailing junk in the id",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/admin/webhooks/[id]/route.ts:76`.",
+    "",
+    "Scenario: DELETE or PATCH on a missing endpoint id answers 200 {deleted|updated: true} and writes an audit entry for a change that never happened. Number.parseInt accepts '1abc' as 1, so a malformed id acts on endpoint 1. The alert-rules and own-senders routes use parseIdParam and answer 404.",
+    "",
+    "Evidence: webhooks/[id]/route.ts PATCH and DELETE call updateWebhookEndpoint and deleteWebhookEndpoint, which return void and ignore the affected row count. They then write an audit event and answer 200. Number.parseInt accepts '1abc' as 1. Correction to the fix: parseIdParam (src/utils/api) also uses Number.parseInt, so it accepts '1abc' too, and the alert-rules and own-senders routes share that. Rejecting trailing characters needs a strict digits check.",
+    "",
+    "Smallest fix: Use parseIdParam, return the affected-row result from updateWebhookEndpoint and deleteWebhookEndpoint, and answer 404 when nothing changed."
+  ]
+}

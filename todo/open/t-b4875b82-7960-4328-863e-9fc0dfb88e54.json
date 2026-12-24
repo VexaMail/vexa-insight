@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-b4875b82-7960-4328-863e-9fc0dfb88e54",
+  "title": "Issue history is not refetched after an action on the issue",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/issues/useIssueHistory.ts:16`.",
+    "",
+    "Scenario: With the state filter on 'all', open a row's history, close it, acknowledge the issue and open the history again. The row stays mounted and status is 'ready', so the cached list is shown without the acknowledgement.",
+    "",
+    "Evidence: useIssueHistory.ts:16 returns early when status is 'ready'. IssueQueueRow is keyed by issue.id and calls the hook itself. router.refresh() after an action keeps that state, and the 'all states' filter (filterIssues.ts) keeps the row listed. Reopening the history therefore shows the cached events without the new one.",
+    "",
+    "Smallest fix: Refetch every time the history is opened (still skipping while a load is in flight)."
+  ]
+}

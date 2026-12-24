@@ -1,0 +1,28 @@
+{
+  "tadu": 2,
+  "id": "t-a939c5e6-15dc-42b7-b895-4fbb33d0b89e",
+  "title": "Reports list silently ignores from, to and domain when domainId is given",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/reports/route.ts:30`.",
+    "",
+    "Scenario: GET /api/v1/reports?domainId=1&from=2026-01-01&to=2026-01-31 returns every report ever stored for the domain: the domainId branch returns before the date range is parsed and never passes domain. The total is presented as if the filter had applied.",
+    "",
+    "Evidence: reports/route.ts:30-41 returns from the domainId branch before dateRangeQuerySchema is parsed. It passes only domainId and org to getReportsByDomainId, which has no date or domain condition, so total counts every report for that domain. buildReportsQuery can send date parameters and domainId together.",
+    "",
+    "Smallest fix: Pass the parsed from and to (and domain) through the domain branch, or route domainId through the same filtered query as the other branches.",
+    "",
+    "Same root cause, also reported as \"Domain Reports tab org options are date-limited but its list is all-time\" at `src/hooks/reports/useReportsFilterOptions.ts:13` (commit aca584a).",
+    "",
+    "Scenario: On a domain page the list request with domainId ignores from, to and days (route.ts line 30), but the org-options request sends the dashboard date filter (30 days by default). An organization whose reports are all older than that appears in the table but cannot be selected in the filter.",
+    "",
+    "Evidence: DomainReportsTab renders ReportsTable with domainId. The list route's domainId branch calls getReportsByDomainId without any date. useReportsFilterOptions sends dateFilterParams (store default days=30) to org-options, whose route applies dateRangeQuerySchema and getDateRangeConditions. Organisations with only older reports appear in the list but not in the select.",
+    "",
+    "Smallest fix: Send no date parameters to org-options when domainId is set."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-7ee6593b-9d18-45d0-8740-9f477835a687",
+  "title": "Ingest 'Last N days' counts days with runs, not the window, and hides outages",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/job/getIngestActivity.ts:10`.",
+    "",
+    "Scenario: The query takes now minus 30x24h and groups by UTC date without zero-filling; the summary uses activity.length as `days`. With a continuously running scheduler there are 31 dates, so tiles read 'Last 31 days' with a partial first day. With runs on only 2 days they read 'Last 2 days'. Days with no runs disappear from the chart and sparklines, so a scheduler outage is invisible.",
+    "",
+    "Evidence: getIngestActivity filters runAt >= now - 30*24h and groups by UTC date with no zero-fill; summarizeIngestActivity sets days = activity.length, shown as 'Last N days' in IngestKpiTiles, IngestVolumeRow and IngestErrorsRow. Continuous runs give 31 buckets (partial first day), and days without runs vanish. The scheduler-staleness check (checkIngestFreshness) flags a current outage, but past gaps stay invisible in the chart.",
+    "",
+    "Smallest fix: Start the window at UTC midnight 29 days ago and return all 30 days, zero-filled."
+  ]
+}

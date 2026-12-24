@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-db7aa673-cbcf-4da0-8b4b-1717b30520d8",
+  "title": "TLS-RPT record with a report address that has no mailto: or https: scheme is reported as valid",
+  "state": "pending",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/resolveTlsRpt.ts:25`.",
+    "",
+    "Scenario: 'v=TLSRPTv1; rua=reports@example.com' passes because any non-empty rua counts. The app shows 'Published', 'Reports go to reports@example.com' and awards the points, but sending servers cannot use that URI, so no TLS reports ever arrive. buildTlsRptFinding's own failure text says rua must be a mailto: or https: address.",
+    "",
+    "Evidence: resolveTlsRpt.ts:18-28 splits the rua value on ',' and sets valid = hasVersion && ruaAddresses.length > 0, with no scheme check (also no check that the version tag starts the record). 'rua=reports@example.com' gives valid=true. buildTlsRptFinding.ts then shows 'Published' and 'Reports go to reports@example.com', and scoreTlsRpt.ts awards the points, although the same finding's failure text requires mailto: or https:.",
+    "",
+    "Smallest fix: Set valid only when the version tag starts the record and every rua entry begins with 'mailto:' or 'https:'."
+  ]
+}

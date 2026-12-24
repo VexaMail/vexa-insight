@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-1b9cce03-4718-450f-adc3-ce7048b70d6b",
+  "title": "SPF lookup planner keeps the previous record's result after the form changes",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/diagnostics/generator/SpfGenerator.tsx:38`.",
+    "",
+    "Scenario: Count the lookups (result 'Within the limit'), then add several include terms. The record preview changes but useSpfPlan keeps the old plan, so the panel still says the new record is within the limit when it may exceed 10 lookups.",
+    "",
+    "Evidence: useSpfPlan keeps plan in useState and clears it only through a new run(). SpfGenerator.tsx:38 renders SpfPlanner without a key, and SpfPlanner never compares record with the planned one. SpfPlannerResult does not show which record was counted, so 'Within the limit' stays beside an edited preview.",
+    "",
+    "Smallest fix: Render <SpfPlanner key={record} ... /> so the plan resets when the record changes."
+  ]
+}

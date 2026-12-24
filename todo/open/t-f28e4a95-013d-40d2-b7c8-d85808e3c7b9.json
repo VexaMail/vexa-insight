@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-f28e4a95-013d-40d2-b7c8-d85808e3c7b9",
+  "title": "Header 'Mark legitimate' button stays stale after the verdict changes in Operator review",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/ips/SourceReviewRow.tsx:16`.",
+    "",
+    "Scenario: A source is marked legitimate, then changed to unauthorized in Operator review. SourceReviewRow passes no onSaved, so nothing refreshes, and useSourceReview never re-syncs from its initial verdict. The header keeps showing 'Legitimate for <domain>', disabled.",
+    "",
+    "Evidence: SourceReviewRow.tsx:16-20 calls useSourceReview without onSaved, so nothing refreshes. IpLegitimateSenderAction gets no key in IpLegitimateSenderButton, and useSourceReview holds useState(initialVerdict) with no re-sync. After the verdict changes to unauthorized in the panel, the header stays 'Legitimate for <domain>' and disabled for a single-domain source. A refresh alone would not fix it without the key.",
+    "",
+    "Smallest fix: Pass onSaved calling router.refresh() in SourceReviewRow and key IpLegitimateSenderAction by the current verdict."
+  ]
+}

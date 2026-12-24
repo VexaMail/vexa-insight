@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-fef54d48-842f-464f-b39b-8a76f8355b5b",
+  "title": "Model picker keyboard and screen reader support is broken",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useScrollHighlightedChildIntoView.ts:13`.",
+    "",
+    "Scenario: Arrow down past the visible rows: children[highlightIndex] is off by one because 'Default (auto)' is the first child, so the highlighted row stays out of view. The search input has no aria-activedescendant, so arrow moves are not announced; 'Default (auto)' cannot be reached with arrows; the clear-search X button (ModelComboboxSearch.tsx:27) has no accessible name.",
+    "",
+    "Evidence: ModelComboboxList renders the 'Default (auto)' option as the first child (plus a no-match div only when the list is empty), so listRef.children[highlightIndex] is the row before the highlighted one; arrowing down leaves the highlight just out of view. No aria-activedescendant or option ids exist. Arrow keys index only the filtered models, so Default is reachable by Tab but not by arrows. The X button in ModelComboboxSearch has only an icon and no label.",
+    "",
+    "Smallest fix: Scroll children[highlightIndex + 1] (or query the highlighted element), set ids on options with aria-activedescendant, and add aria-label to the X button."
+  ]
+}

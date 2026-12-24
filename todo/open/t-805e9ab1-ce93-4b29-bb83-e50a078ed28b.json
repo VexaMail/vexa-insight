@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-805e9ab1-ce93-4b29-bb83-e50a078ed28b",
+  "title": "Settings validation errors are shown as raw Zod JSON",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/admin/settings/route.ts:44`.",
+    "",
+    "Scenario: Clear the project name (or enter another invalid value) and save: the save bar prints the whole serialized issues array from parsed.error.message.",
+    "",
+    "Evidence: app/api/v1/admin/settings/route.ts returns parsed.error.message; the project uses zod ^4.6.7, where that is the JSON-serialized issues array. saveSettings throws it and the save bar prints it. An empty project name reaches this: the input has maxLength but no required, and the schema has trim().min(1).",
+    "",
+    "Smallest fix: Return the first issue's field path and message, as the ai-settings route does with issues[0].message."
+  ]
+}

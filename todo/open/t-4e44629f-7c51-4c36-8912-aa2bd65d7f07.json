@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-4e44629f-7c51-4c36-8912-aa2bd65d7f07",
+  "title": "IP overview timeline applies the pass/fail filter to the first loaded page only",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/ips/IpOverviewTimeline.tsx:18`.",
+    "",
+    "Scenario: A source has more than 50 events in the window, the newest 50 all pass and older ones fail. Choosing the fail filter filters only ctx.logs (the first page of 50) and shows 'No event in the window matches this filter.', although failures exist in the window.",
+    "",
+    "Evidence: getIpDetailPageData calls getIpLogs with no event filter (default limit 50, newest first). IpOverviewTimeline.tsx:18-21 applies filterIpEvents only to those rows, then slices to IP_OVERVIEW_TIMELINE_SIZE (2). The events search param never reaches the query, so failures older than the newest 50 show 'No event in the window matches this filter.'",
+    "",
+    "Smallest fix: Fetch the overview events with the filter applied on the server when the filter is not 'all'."
+  ]
+}

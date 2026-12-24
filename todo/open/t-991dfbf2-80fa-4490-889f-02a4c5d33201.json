@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-991dfbf2-80fa-4490-889f-02a4c5d33201",
+  "title": "An unreachable identity provider makes /api/auth/oidc/start throw an unhandled error",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/auth/oidc/start/route.ts:33`.",
+    "",
+    "Scenario: The IdP discovery endpoint is down or returns an error. discoverIssuer throws with no handler, so the user who clicks the SSO button gets a bare 500 and no audit or readable message is produced by this route.",
+    "",
+    "Evidence: oidc/start/route.ts:33 awaits discoverIssuer with no try/catch. discoverIssuer throws on a non-OK status, and fetch throws on network errors and the timeout. proxy.ts passes /api/ routes straight through, so nothing converts the error and Next answers a bare 500. Next's default server log still records it, and no data or security effect follows.",
+    "",
+    "Smallest fix: Wrap discovery in try/catch and return a 502 (or redirect to /login with an error), logging the cause."
+  ]
+}

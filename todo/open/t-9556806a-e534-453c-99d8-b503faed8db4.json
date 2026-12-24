@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-9556806a-e534-453c-99d8-b503faed8db4",
+  "title": "Search box keeps the old text after the date range changes on the IP page",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/ips/useIpSectionSearch.ts:16`.",
+    "",
+    "Scenario: Search related domains or events for a term, then change the date range. useIpSectionList resets the query and shows unfiltered rows, but the input keeps its own useState copy and still displays the term.",
+    "",
+    "Evidence: useIpSectionSearch.ts:16 is useState(value) and its effect depends only on the debounced text. useIpSectionList resets query to the default when filterKey changes, but the toolbar and input are not keyed, so the old term stays visible over unfiltered rows. This relies on App Router keeping client state across a search-param change, which the hook's own prevFilterKey reset assumes. Not run in a browser.",
+    "",
+    "Smallest fix: Re-sync the local text when value changes, or key the toolbar by the list's filter key."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "tadu": 2,
+  "id": "t-41c9a1f2-b724-4fa7-9347-e70d20baaaf5",
+  "title": "Number fields replace 0 or an emptied value with a default while typing",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/IpHostnameNumberField.tsx:34`.",
+    "",
+    "Scenario: The field and schema allow 0 to 10. Typing 0 runs `parseInt('0') || 3`, so the value jumps to 3 and 3 is what gets saved.",
+    "",
+    "Evidence: IpHostnameNumberField.tsx:34 runs `parseInt(e.target.value) || fallback`. The ip-max-retries spec has min 0 and fallback 3, and settingsUpdateSchema allows 0 to 10. Typing 0 commits 3. Narrow scope: one advanced setting.",
+    "",
+    "Smallest fix: Fall back only when the parsed value is NaN.",
+    "",
+    "Same root cause, also reported as \"Emptied number fields snap to a default while typing\" at `src/components/settings/ImapAccountServerFields.tsx:48` (commit aca584a).",
+    "",
+    "Scenario: Select the port, delete it to type 143: the field immediately becomes 993 and the typed digits are appended (993143). The ingestion interval, days back and IP hostname number fields do the same with their fallbacks.",
+    "",
+    "Evidence: The port uses `parseInt(v,10) || 993`, the interval `|| 60`, days back falls back to DEFAULT_DAYS_BACK and the hostname fields use `|| fallback`, all on onChange of a controlled input. Emptying a field refills it at once. Selecting all and typing over it is unaffected. Out-of-range results are rejected by input max or Zod, not saved silently.",
+    "",
+    "Smallest fix: Keep the raw string while editing and apply the fallback on blur or at save."
+  ]
+}

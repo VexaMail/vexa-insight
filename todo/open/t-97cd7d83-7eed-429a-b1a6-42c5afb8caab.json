@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-97cd7d83-7eed-429a-b1a6-42c5afb8caab",
+  "title": "IPv6 source addresses are stored as written, so one server can appear as several sources",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/geoip/normalizeIp.ts:7`.",
+    "",
+    "Scenario: One reporter writes 2001:DB8:0:0:0:0:0:1 and another 2001:db8::1. They become two ip_addresses rows with separate statistics. A trusted-source decision or IP lookup made on one form does not match the other.",
+    "",
+    "Evidence: normalizeIp only trims and strips brackets. isUsableSourceIp accepts any isIP form. upsertIpsBatch stores and matches that exact string, with no canonicalisation elsewhere on the path. Two spellings of one IPv6 address become two ip_addresses rows, and string-keyed tables (source reviews, hostname enrichment) do not match across them. This needs reporters that write non-canonical forms.",
+    "",
+    "Smallest fix: Canonicalise IPv6 (lowercase, compressed form) in normalizeIp and use it wherever stored IPs are compared. Existing rows need merging."
+  ]
+}

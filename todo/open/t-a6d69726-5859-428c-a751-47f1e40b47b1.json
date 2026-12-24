@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-a6d69726-5859-428c-a751-47f1e40b47b1",
+  "title": "AI, folder and update errors are not announced to screen readers",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/AiSettingsMessage.tsx:14`.",
+    "",
+    "Scenario: A screen reader user saves an invalid AI key, or a folder creation or update check fails: the message is rendered with no role or live region, so nothing is announced.",
+    "",
+    "Evidence: AiSettingsMessage renders a plain div. FolderPicker state.error, FolderPickerCreateForm createError, the UpdateStatusSection error and the SelfUpdatePanel error are plain <p> elements with no role or aria-live. SettingsSection and Panel add no live region.",
+    "",
+    "Smallest fix: Add role=\"alert\" to error messages and role=\"status\" to success messages."
+  ]
+}

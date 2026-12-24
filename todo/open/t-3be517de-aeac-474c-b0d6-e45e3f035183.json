@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-3be517de-aeac-474c-b0d6-e45e3f035183",
+  "title": "Disconnecting SNDS leaves the blocked/flagged IP list on screen as current",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/snds/disconnectSnds.ts:7`.",
+    "",
+    "Scenario: An IP range is listed as blocked, then the admin disconnects SNDS. sndsIpStatus rows are never cleared and nothing refreshes them, so the IPs page keeps showing them under 'Listed by SNDS' with no date, months after Microsoft has delisted the range.",
+    "",
+    "Evidence: disconnectSnds.ts only clears connection fields. The sole delete of sndsIpStatus is in replaceSndsStatusRows, reached only from a sync, and syncSnds exits early with no token. getSndsReputationPanel still returns the status rows when sndsIpData rows exist, and SndsStatusList shows them without a date. If no per-IP rows were ever stored, the panel is hidden after disconnect. It needs an explicit admin disconnect.",
+    "",
+    "Smallest fix: Delete the sndsIpStatus rows in disconnectSnds; they are current-state data, not history."
+  ]
+}

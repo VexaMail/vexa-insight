@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-14f5ac71-bcf7-448e-b896-0be9823601b7",
+  "title": "A failed envelope fetch is swallowed and the run is recorded as successful",
+  "state": "pending",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/imap/processChunk.ts:35`.",
+    "",
+    "Scenario: The IMAP connection drops partway through a large folder. Each remaining chunk's fetchEnvelopesForChunk throws, processChunk logs to the console and returns the chunk as done. The run finishes with success true and errorCount 0, the progress text says the mails were scanned, and no ingest-failure notification fires. If this persists, reports age out of the ingestionDaysBack window unnoticed.",
+    "",
+    "Evidence: processChunk.ts:35-38 catches any envelope fetch error, logs it and returns done. Nothing reaches the run errors. Checked in imapflow 2.15.1 (installed copy in another local checkout): fetch on a dead connection throws NoConnection, which is caught here. search with no mailbox returns undefined, which processFolder turns into 'No emails found'. logout() swallows NoConnection and does not throw. So with a single folder the run finalizes with errors=[], success=true, and notifyIngestFailure is not called. A server-side FETCH rejection is swallowed the same way.",
+    "",
+    "Smallest fix: Let the error propagate to the account level, or append it to the run's errors so the job run is marked failed."
+  ]
+}

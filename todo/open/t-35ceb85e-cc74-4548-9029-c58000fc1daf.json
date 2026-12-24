@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-35ceb85e-cc74-4548-9029-c58000fc1daf",
+  "title": "Diagnostics AI results stay on screen after the date range changes",
+  "state": "pending",
+  "category": "artificial-intelligence",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/ai/useDiagnosticsInsights.ts:19`.",
+    "",
+    "Scenario: Run an analysis for one window, then change the date filter on the same domain. The route segment does not change, so the panel stays mounted and keeps the old findings next to the new window's statistics; an in-flight request for the old window also still lands.",
+    "",
+    "Evidence: useDiagnosticsInsights keeps state in useState and never resets it when startDate or endDate change. The date filter in DiagnosticsHeaderControls changes only the query string of the same [domain] route via router.replace in a transition, so client state survives (App Router does not key segments by search params; inferred from framework behaviour, not run). The panel carries no key and stays mounted inside a CSS-hidden tab. Score and stats update while the old AI result remains. A domain change does reset it.",
+    "",
+    "Smallest fix: Key AiDiagnosticsInsightsPanel on domainId, startDate and endDate (for the rolling days window, key on the days/from/to parameters rather than the computed timestamps)."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-a2dfde30-21aa-4bc9-ac9a-b3e6d619d7c7",
+  "title": "The IPs page gives no sign that the SNDS sync is failing",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/snds/getSndsReputationPanel.ts:18`.",
+    "",
+    "Scenario: The refresh token is revoked or expires and every daily sync ends with status 'error'. The IPs page still shows the last stored reputation rows and the undated 'Listed by SNDS' list as if current. Only the Settings page shows the error.",
+    "",
+    "Evidence: getSndsReputationPanel returns only rows and statusRows. SndsReputationCard has no sync status or error, and syncSnds records them only on the connection row used by Settings. The reputation rows do show reportDate (SndsReputationRow.tsx:20), so only the 'Listed by SNDS' list is undated. This is a missing staleness indicator, not wrong data computation.",
+    "",
+    "Smallest fix: Return lastSyncStatus, lastSyncError and lastSyncAt with the panel and show a stale-data warning on the card when the last sync failed."
+  ]
+}

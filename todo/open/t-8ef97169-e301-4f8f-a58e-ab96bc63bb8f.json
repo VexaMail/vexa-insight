@@ -1,0 +1,28 @@
+{
+  "tadu": 2,
+  "id": "t-8ef97169-e301-4f8f-a58e-ab96bc63bb8f",
+  "title": "AI insight routes accept invalid dates and answer 500 on malformed JSON",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/ai/diagnostics-insights/route.ts:50`.",
+    "",
+    "Scenario: startDate 'abc' passes the string-only schema and becomes an Invalid Date passed into the stats and report queries. Their failures are swallowed by Promise.allSettled, so the caller gets no 400: the result is an analysis built with missing or empty traffic data, or an unrelated INSUFFICIENT_DATA error. A malformed JSON body on this route and on report-insights reaches aiErrorResponse as a SyntaxError without a code and returns 500 UNKNOWN.",
+    "",
+    "Evidence: diagnosticsInsightsRequestSchema accepts any string, and the route builds new Date(startDate). toUnixSeconds then yields NaN, which SQLite binds as NULL, so the date conditions match no rows and the analysis runs on empty traffic data with no 400. request.json() sits inside the try in both AI routes, and a SyntaxError has no 'code', so aiErrorResponse returns 500 UNKNOWN. One detail in the claim is wrong: the queries do not fail or get swallowed by allSettled for invalid dates, they return empty results, so INSUFFICIENT_DATA is not the expected outcome.",
+    "",
+    "Smallest fix: Validate both dates in diagnosticsInsightsRequestSchema, and answer 400 when request.json() throws in both routes.",
+    "",
+    "Same root cause, also reported as \"Invalid startDate or endDate is accepted and triggers an analysis of empty data\" at `app/api/v1/ai/diagnostics-insights/route.ts:50` (commit aca584a).",
+    "",
+    "Scenario: An API call with startDate 'abc' passes the schema (string only). new Date gives an Invalid Date, the query bound becomes NaN, no rows match, and the paid model call analyses zero messages and returns 200.",
+    "",
+    "Evidence: The schema accepts any string and the route passes new Date('abc'). toUnixSeconds yields NaN, which better-sqlite3/SQLite binds as NULL, so both date comparisons match no rows. getDiagnosticStats then returns zeroed stats rather than failing, the report aggregate is null, INSUFFICIENT_DATA is not thrown, and the provider is still called with DNS data and empty statistics, returning 200. No test covers invalid date strings. The UI only sends ISO strings, so this needs a direct API call with ai:invoke.",
+    "",
+    "Smallest fix: Validate both fields as ISO dates in diagnosticsInsightsRequestSchema and answer 400 otherwise."
+  ]
+}
