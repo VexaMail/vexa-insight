@@ -1,2 +1,7 @@
+export type { PublicCheck } from './PublicCheck'
+export type { PublicCheckError } from './PublicCheckError'
 export type { PublicDomainPageProps } from './PublicDomainPageProps'
 export type { PublicLayoutProps } from './PublicLayoutProps'
+export type { PublicPtrName } from './PublicPtrName'
+export type { PublicReverseDnsFormProps } from './PublicReverseDnsFormProps'
+export type { PublicReverseDnsReport } from './PublicReverseDnsReport'

@@ -12,7 +12,7 @@ export function PublicCheckCard({ check }: Readonly<PublicCheckCardProps>) {
         </h3>
         <PublicCheckBadge status={check.status} />
       </div>
-      <p className="font-medium">{check.summary}</p>
+      <p className="font-medium wrap-break-word">{check.summary}</p>
       {check.dkimKeys?.length ? <PublicDkimKeys keys={check.dkimKeys} /> : null}
       <PublicCheckExplanation check={check} />
       {check.records.length > 0 && (

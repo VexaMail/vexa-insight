@@ -35,6 +35,7 @@ describe('public website boundary', () => {
   })
   it.each([
     '/api/public/domain-check',
+    '/api/public/reverse-dns',
     '/vexa-insight-logo.svg',
     '/vexa-insight-logo-dark.svg',
     '/_next/static/test.js',
@@ -164,16 +165,19 @@ describe('public crawler metadata', () => {
       '<loc>https://insight.vexamail.com/</loc>',
     )
   })
-  it('lists the DKIM lookup page in the sitemap and rewrites it', async () => {
-    const origin = publicSiteUrl
-    const sitemap = routePublicSite(new NextRequest(`${origin}/sitemap.xml`))
-    expect(await sitemap?.text()).toContain(`<loc>${origin}/dkim-checker</loc>`)
-    expect(
-      routePublicSite(new NextRequest(`${origin}/dkim-checker`))?.headers.get(
-        rewriteHeader,
-      ),
-    ).toBe(`${origin}/website/dkim-checker`)
-  })
+  it.each(['/dkim-checker', '/reverse-dns'])(
+    'lists the tool page %s in the sitemap and rewrites it',
+    async (page) => {
+      const origin = publicSiteUrl
+      const sitemap = routePublicSite(new NextRequest(`${origin}/sitemap.xml`))
+      expect(await sitemap?.text()).toContain(`<loc>${origin}${page}</loc>`)
+      expect(
+        routePublicSite(new NextRequest(`${origin}${page}`))?.headers.get(
+          rewriteHeader,
+        ),
+      ).toBe(`${origin}/website${page}`)
+    },
+  )
   it('advertises only the public sitemap in robots', async () => {
     const response = routePublicSite(
       new NextRequest('https://insight.vexamail.com/robots.txt'),

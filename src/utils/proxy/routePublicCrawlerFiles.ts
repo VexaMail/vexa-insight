@@ -1,5 +1,6 @@
 import { publicSiteUrl } from '@/constants/public-site'
 import { NextResponse } from 'next/server'
+import { publicSitePages } from './publicSitePages'
 
 export function routePublicCrawlerFiles(
   path: string,
@@ -14,9 +15,13 @@ export function routePublicCrawlerFiles(
         },
       },
     )
-  if (path === '/sitemap.xml')
+  if (path === '/sitemap.xml') {
+    const pages = Array.from(
+      publicSitePages.keys(),
+      (page) => `<url><loc>${publicSiteUrl}${page}</loc></url>`,
+    ).join('')
     return new NextResponse(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${publicSiteUrl}/</loc></url><url><loc>${publicSiteUrl}/dkim-checker</loc></url></urlset>`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages}</urlset>`,
       {
         headers: {
           'Content-Type': 'application/xml; charset=utf-8',
@@ -24,5 +29,6 @@ export function routePublicCrawlerFiles(
         },
       },
     )
+  }
   return undefined
 }

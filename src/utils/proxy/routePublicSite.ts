@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { isPublicSiteRequest } from './isPublicSiteRequest'
+import { publicSitePages } from './publicSitePages'
 import { publicSitePaths } from './publicSitePaths'
 import { routePublicCrawlerFiles } from './routePublicCrawlerFiles'
 import { routePublicDomain } from './routePublicDomain'
@@ -10,14 +11,10 @@ export function routePublicSite(
 ): NextResponse | undefined {
   const path = request.nextUrl.pathname
   if (isPublicSiteRequest(request)) {
-    if (path === '/') {
+    const page = publicSitePages.get(path)
+    if (page) {
       const destination = request.nextUrl.clone()
-      destination.pathname = '/website'
-      return NextResponse.rewrite(destination)
-    }
-    if (path === '/dkim-checker') {
-      const destination = request.nextUrl.clone()
-      destination.pathname = '/website/dkim-checker'
+      destination.pathname = page
       return NextResponse.rewrite(destination)
     }
     const crawlerFile = routePublicCrawlerFiles(path)

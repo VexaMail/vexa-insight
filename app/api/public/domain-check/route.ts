@@ -1,9 +1,9 @@
 import {
-  allowPublicCheck,
+  answerPublicCheck,
   getPublicDomainReport,
   normalizePublicDomain,
+  refusePublicCheck,
 } from '@/services/public-check'
-import { clientIpFromHeaders } from '@/utils/security'
 import { normalizePublicDkimLabel } from '@/validators/public-check'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -28,26 +28,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       },
       { status: 400 },
     )
-  if (!allowPublicCheck(clientIpFromHeaders(request.headers) ?? 'anonymous')) {
-    return NextResponse.json(
-      { error: 'Too many checks. Please wait a minute and try again.' },
-      { status: 429, headers: { 'Retry-After': '60' } },
+  return (
+    refusePublicCheck(request.headers) ??
+    answerPublicCheck(async () =>
+      getPublicDomainReport(domain, selector || undefined),
     )
-  }
-  try {
-    const report = await getPublicDomainReport(domain, selector || undefined)
-    if (!report)
-      return NextResponse.json(
-        { error: 'The checker is busy. Please try again shortly.' },
-        { status: 503, headers: { 'Retry-After': '10' } },
-      )
-    return NextResponse.json(report, {
-      headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
-    })
-  } catch {
-    return NextResponse.json(
-      { error: 'The DNS check could not finish. Please try again shortly.' },
-      { status: 503 },
-    )
-  }
+  )
 }

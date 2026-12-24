@@ -1,4 +1,7 @@
-export { allowPublicCheck } from './allowPublicCheck'
+export { answerPublicCheck } from './answerPublicCheck'
 export { generatePublicDomainMetadata } from './generatePublicDomainMetadata'
 export { getPublicDomainReport } from './getPublicDomainReport'
+export { getPublicReverseDnsReport } from './getPublicReverseDnsReport'
+export { normalizePublicAddress } from './normalizePublicAddress'
 export { normalizePublicDomain } from './normalizePublicDomain'
+export { refusePublicCheck } from './refusePublicCheck'

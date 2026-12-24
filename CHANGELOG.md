@@ -131,6 +131,8 @@ upgrade: reports are now unique by more than their id.
 - **Check a sender against SPF.** The "Authentication flow" tab of Diagnostics
   shows the SPF result a receiver would reach for one address, why, and each
   term it read.
+- **The public site looks up reverse DNS.** `/reverse-dns` shows the names of a
+  mail server's address and whether one of them resolves back to it.
 - **The public DKIM lookup explains the key**: its size and whether it is
   usable, short, revoked, duplicated or malformed. It used to say only that a
   record was there, and said nothing about a revoked one.
