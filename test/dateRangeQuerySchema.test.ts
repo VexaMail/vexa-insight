@@ -20,6 +20,12 @@ describe('dateRangeQuerySchema', () => {
     expect(to?.toISOString()).toBe('2024-02-01T00:00:00.000Z')
   })
 
+  it('includes the whole UTC day of a to without a time', () => {
+    const { from, to } = parseQuery('from=2024-01-01&to=2024-02-01')
+    expect(from?.toISOString()).toBe('2024-01-01T00:00:00.000Z')
+    expect(to?.toISOString()).toBe('2024-02-01T23:59:59.000Z')
+  })
+
   it('drops unparsable dates instead of rejecting the request', () => {
     expect(parseQuery('from=not-a-date&to=also-bad')).toEqual({
       from: undefined,
