@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Shared DropdownMenu, SplitButton and ScoreRing in `src/components/ui`;",
   "evidence": [
-    "14c312a: IssueSnoozeMenu uses DropdownMenu with controlled open state; test/issues/IssueSnoozeMenu.test.tsx covers keyboard, focus return and closing after the save. SplitButton and ScoreRing were already in src/components/ui"
+    "337b1e9: IssueSnoozeMenu uses DropdownMenu with controlled open state; test/issues/IssueSnoozeMenu.test.tsx covers keyboard, focus return and closing after the save. SplitButton and ScoreRing were already in src/components/ui"
   ]
 }

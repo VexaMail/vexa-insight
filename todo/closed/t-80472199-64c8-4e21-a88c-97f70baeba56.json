@@ -22,6 +22,6 @@
   "closed": "2026-12-24",
   "result": "Re-check `extract-zip`: the advisory names `>=2.0.2` and no such release",
   "evidence": [
-    "5260107: override dropped, @puppeteer/browsers resolves to 3.3.3 and extract-zip is not in pnpm-lock.yaml; audit:check reports 0 advisories, lhci --version prints 0.18.0 and lhci healthcheck passes"
+    "b942800: override dropped, @puppeteer/browsers resolves to 3.3.3 and extract-zip is not in pnpm-lock.yaml; audit:check reports 0 advisories, lhci --version prints 0.18.0 and lhci healthcheck passes"
   ]
 }
