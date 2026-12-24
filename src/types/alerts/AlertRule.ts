@@ -6,7 +6,7 @@ export type AlertRule = {
   readonly kind: AlertRuleKind
   /** Null applies the rule to every monitored domain. */
   readonly domainName: string | null
-  /** Percentage points for a drop, percent for a floor. */
+  /** Percentage points for a drop, percent for a floor; unused by new_source. */
   readonly threshold: number
   readonly windowDays: number
   readonly minMessages: number

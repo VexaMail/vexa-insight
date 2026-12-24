@@ -273,8 +273,10 @@ parses aggregate, failure (RUF) and TLS-RPT reports.
   a domain is left out of the unauthorized-sender alert.
 - Alert rules, checked daily: a domain's DMARC pass rate falling by a number of
   points against the previous window, or staying under a floor, fires
-  `auth.fail_rate_spike`; each rule sets its window, minimum volume and domain
-  (`/api/v1/admin/alert-rules`).
+  `auth.fail_rate_spike`, and a new address sending mail as a domain fires
+  `new_source.detected`; each rule sets its window, minimum volume and domain
+  (`/api/v1/admin/alert-rules`). The last 100 firings of each rule are kept
+  under History.
 - Prometheus metrics at `/api/v1/metrics` and an OpenAPI 3.1 spec at
   `/api/v1/openapi.json`.
 
@@ -560,20 +562,20 @@ The following endpoints are stable and meant for automation:
 - `GET /api/v1/openapi.json` — machine-readable spec of public endpoints.
 
 Outbound webhooks are configured in Settings, for the events
-`unauthorized_source.detected`, `auth.fail_rate_spike`, `ingest.failed`,
-`snds.reputation_alert`, `tls.failure_detected`, `failure_report.received`,
-`reports.stopped`, `reports.reporter_stopped`, `dns.record_changed` and
-`update.available`. Each endpoint receives a generic JSON envelope (`event`,
-`timestamp`, `source`, `data`) by `POST`, optionally signed with an HMAC-SHA256
-`x-vexa-signature` header when the endpoint has a secret. Each request has a 5s
-timeout; network errors, timeouts, HTTP 429 and 5xx are retried up to three
-times after 1, 4 and 16 seconds, while other 4xx responses and URLs rejected by
-the SSRF guard are not. The event, status, error and attempt count of the last
-50 deliveries are stored per endpoint, without the payload, and shown under
-History in Settings and by `GET /api/v1/admin/webhooks/<id>/deliveries`. Slack
-and Microsoft Teams expect their own payload shapes, so they need a small
-receiver or relay in front of this envelope, and native adapters are Phase 2 on
-the roadmap.
+`unauthorized_source.detected`, `auth.fail_rate_spike`, `new_source.detected`,
+`ingest.failed`, `snds.reputation_alert`, `tls.failure_detected`,
+`failure_report.received`, `reports.stopped`, `reports.reporter_stopped`,
+`dns.record_changed` and `update.available`. Each endpoint receives a generic
+JSON envelope (`event`, `timestamp`, `source`, `data`) by `POST`, optionally
+signed with an HMAC-SHA256 `x-vexa-signature` header when the endpoint has a
+secret. Each request has a 5s timeout; network errors, timeouts, HTTP 429 and
+5xx are retried up to three times after 1, 4 and 16 seconds, while other 4xx
+responses and URLs rejected by the SSRF guard are not. The event, status, error
+and attempt count of the last 50 deliveries are stored per endpoint, without the
+payload, and shown under History in Settings and by
+`GET /api/v1/admin/webhooks/<id>/deliveries`. Slack and Microsoft Teams expect
+their own payload shapes, so they need a small receiver or relay in front of
+this envelope, and native adapters are Phase 2 on the roadmap.
 
 ---
 

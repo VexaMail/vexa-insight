@@ -1,3 +1,7 @@
+export type { AlertFiring } from './AlertFiring'
 export type { AlertMatch } from './AlertMatch'
 export type { AlertRule } from './AlertRule'
+export type { ComplianceMatch } from './ComplianceMatch'
 export type { DomainComplianceTotals } from './DomainComplianceTotals'
+export type { NewSourceMatch } from './NewSourceMatch'
+export type { NewSourceTotals } from './NewSourceTotals'

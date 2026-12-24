@@ -1,3 +1,4 @@
+import { ALERT_RULE_EVENTS } from '@/constants/alerts'
 import type { AlertRuleEditorDialogProps } from './AlertRuleEditorDialogProps'
 import { AlertRuleIdentityFields } from './AlertRuleIdentityFields'
 import { AlertRuleKindField } from './AlertRuleKindField'
@@ -12,7 +13,7 @@ export function AlertRuleEditorDialog({
     <EditorDialogShell
       open={editor.open}
       title={editor.editingId === null ? 'Add alert rule' : 'Edit alert rule'}
-      description="A matching domain sends auth.fail_rate_spike to the webhooks subscribed to it."
+      description={`A firing rule sends ${ALERT_RULE_EVENTS[editor.form.kind]} to the webhooks subscribed to it.`}
       error={editor.error}
       saving={editor.saving}
       onClose={editor.close}

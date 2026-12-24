@@ -1,7 +1,8 @@
+import { ALERT_RULE_KINDS } from '@/constants/alerts'
 import { ALERT_RULE_KIND_DESCRIPTIONS } from '@/constants/settings'
 import type { AlertRuleFieldsProps } from './AlertRuleFieldsProps'
 
-/** The rule kind as two radio cards, each with what it watches. */
+/** The rule kind as radio cards, each with what it watches. */
 export function AlertRuleKindField({
   form,
   setForm,
@@ -12,7 +13,7 @@ export function AlertRuleKindField({
         Kind
       </legend>
       <div className="grid gap-2 sm:grid-cols-2">
-        {(['compliance_drop', 'compliance_below'] as const).map((kind) => (
+        {ALERT_RULE_KINDS.map((kind) => (
           <label
             key={kind}
             htmlFor={`alert-rule-kind-${kind}`}

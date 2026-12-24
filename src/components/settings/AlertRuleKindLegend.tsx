@@ -1,22 +1,19 @@
 import { IconTile } from '@/components/ui'
+import { ALERT_RULE_KINDS } from '@/constants/alerts'
 import { ALERT_RULE_KIND_DESCRIPTIONS } from '@/constants/settings'
-import { ArrowDownToLine, TrendingDown } from 'lucide-react'
+import { AlertRuleKindIcon } from './AlertRuleKindIcon'
 
 /** What each rule kind watches, one line each. */
 export function AlertRuleKindLegend() {
   return (
     <div className="mb-4 grid gap-2 sm:grid-cols-2">
-      {(['compliance_drop', 'compliance_below'] as const).map((kind) => (
+      {ALERT_RULE_KINDS.map((kind) => (
         <div
           key={kind}
           className="border-border bg-secondary/40 flex items-start gap-3 rounded-lg border p-3"
         >
           <IconTile size="sm" tone="info">
-            {kind === 'compliance_drop' ? (
-              <TrendingDown />
-            ) : (
-              <ArrowDownToLine />
-            )}
+            <AlertRuleKindIcon kind={kind} />
           </IconTile>
           <div className="min-w-0">
             <p className="text-foreground text-sm font-medium">

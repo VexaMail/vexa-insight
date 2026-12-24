@@ -70,6 +70,14 @@ signing secret is entered again.
 
 ### Added
 
+- **Alert on a new source.** A new kind of alert rule fires once for each
+  address that starts sending mail as a domain and reaches a minimum volume
+  (`new_source.detected` webhook). Your own servers, sources marked legitimate
+  or a forwarder, and domains without older reports are left out. Existing
+  webhook endpoints get the event only after it is ticked in Settings.
+- **Alert rule history.** Settings lists the last 100 firings of each rule with
+  the domains or addresses it fired for, and
+  `GET /api/v1/admin/alert-rules/{id}/firings` returns them (migration `0052`).
 - **Check a sender against SPF.** The "Authentication flow" tab of Diagnostics
   shows the SPF result a receiver would reach for one address, why, and each
   term it read.

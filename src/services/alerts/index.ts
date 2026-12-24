@@ -1,5 +1,6 @@
 export { createAlertRule } from './createAlertRule'
 export { deleteAlertRule } from './deleteAlertRule'
+export { listAlertFirings } from './listAlertFirings'
 export { listAlertRules } from './listAlertRules'
 export { runScheduledAlertEvaluation } from './runScheduledAlertEvaluation'
 export { updateAlertRule } from './updateAlertRule'

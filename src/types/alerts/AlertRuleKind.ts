@@ -1,1 +1,2 @@
-export type AlertRuleKind = 'compliance_drop' | 'compliance_below'
+export type AlertRuleKind =
+  'compliance_drop' | 'compliance_below' | 'new_source'

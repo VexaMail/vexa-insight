@@ -16,6 +16,7 @@ export { testImapConnection } from './testImapConnection'
 
 export * from './buildSettingsUpdatePayload'
 export { callAdminApi } from './callAdminApi'
+export { describeAlertMatch } from './describeAlertMatch'
 export { describeAlertRule } from './describeAlertRule'
 export { fetchAiSettings } from './fetchAiSettings'
 export { fetchGeoIpSettings } from './fetchGeoIpSettings'

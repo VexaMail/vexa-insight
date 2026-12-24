@@ -1,3 +1,4 @@
+export { alertFirings } from './alert-firings'
 export { alertRules } from './alert-rules'
 export { appSettings } from './app-settings'
 export { auditLog } from './audit-log'

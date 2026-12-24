@@ -1,6 +1,6 @@
 import type {
-  AlertMatch,
   AlertRule,
+  ComplianceMatch,
   DomainComplianceTotals,
 } from '@/types/alerts'
 import { complianceRate } from './complianceRate'
@@ -14,8 +14,8 @@ export function matchAlertRule(
   rule: AlertRule,
   current: ReadonlyMap<string, DomainComplianceTotals>,
   previous: ReadonlyMap<string, DomainComplianceTotals>,
-): AlertMatch[] {
-  const matches: AlertMatch[] = []
+): ComplianceMatch[] {
+  const matches: ComplianceMatch[] = []
   for (const [domain, now] of current) {
     if (rule.domainName !== null && rule.domainName !== domain) continue
     if (now.total < rule.minMessages) continue

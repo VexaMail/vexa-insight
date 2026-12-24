@@ -11,7 +11,7 @@ export const GET = withApiAuth(async (): Promise<NextResponse> => {
   return NextResponse.json({ data: await listAlertRules() })
 })
 
-/** Rules fire `auth.fail_rate_spike` through the configured webhooks. */
+/** A firing rule sends the event of its kind to the configured webhooks. */
 export const POST = withApiAuth(
   async (request: NextRequest): Promise<NextResponse> => {
     const denied = await requirePermission('settings:write')

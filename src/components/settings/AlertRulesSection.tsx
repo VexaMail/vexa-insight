@@ -1,3 +1,4 @@
+import { alertRuleEvents } from '@/utils/alerts'
 import { BellRing } from 'lucide-react'
 import { AdminListNotice } from './AdminListNotice'
 import { AlertDeliveryWarning } from './AlertDeliveryWarning'
@@ -10,7 +11,7 @@ import { ListEmptyState } from './ListEmptyState'
 import { SectionAddButton } from './SectionAddButton'
 import { SettingsSection } from './SettingsSection'
 
-/** Compliance alert rules, checked daily, saved the moment they change. */
+/** Alert rules, checked daily, saved the moment they change. */
 export function AlertRulesSection({
   rules,
   webhooks,
@@ -23,13 +24,15 @@ export function AlertRulesSection({
       icon={<BellRing />}
       iconTone="info"
       title="Alert rules"
-      description="Checked once a day. A rule fires at most once per window and sends the auth.fail_rate_spike webhook event."
+      description="Checked once a day. A compliance rule fires at most once per window, a new-source rule once per address. Each firing is kept and sent to your webhooks."
       actions={
         <SectionAddButton label="Add rule" onClick={editor.openCreate} />
       }
     >
       <AlertRuleKindLegend />
-      <AlertDeliveryWarning webhooks={webhooks} />
+      {alertRuleEvents(collection.items).map((event) => (
+        <AlertDeliveryWarning key={event} event={event} webhooks={webhooks} />
+      ))}
       <AdminListNotice notice={actions.notice} error={collection.error} />
       {collection.items.length === 0 ? (
         <ListEmptyState

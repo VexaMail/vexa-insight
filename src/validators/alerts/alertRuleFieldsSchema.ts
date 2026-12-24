@@ -6,7 +6,7 @@ import { z } from 'zod'
  */
 export const alertRuleFieldsSchema = z.object({
   name: z.string().trim().min(1).max(120),
-  kind: z.enum(['compliance_drop', 'compliance_below']),
+  kind: z.enum(['compliance_drop', 'compliance_below', 'new_source']),
   domainName: z.string().trim().toLowerCase().min(1).max(253).nullable(),
   threshold: z.number().gt(0).max(100),
   windowDays: z.number().int().min(1).max(90),

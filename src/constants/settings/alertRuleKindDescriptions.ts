@@ -16,4 +16,9 @@ export const ALERT_RULE_KIND_DESCRIPTIONS: Record<
     line: 'Fires when a domain’s DMARC pass rate over the window is under the threshold.',
     unit: '%',
   },
+  new_source: {
+    label: 'New source',
+    line: 'Fires once for each address that sent nothing for the domain before the window and at least the minimum of messages since.',
+    unit: null,
+  },
 }

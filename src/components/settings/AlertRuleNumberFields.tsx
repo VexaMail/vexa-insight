@@ -7,18 +7,21 @@ export function AlertRuleNumberFields({
   form,
   setForm,
 }: Readonly<AlertRuleFieldsProps>) {
+  const { unit } = ALERT_RULE_KIND_DESCRIPTIONS[form.kind]
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <AlertRuleNumberField
-        id="alert-rule-threshold"
-        label="Threshold"
-        unit={ALERT_RULE_KIND_DESCRIPTIONS[form.kind].unit}
-        value={form.threshold}
-        step="0.1"
-        onChange={(threshold) => {
-          setForm((prev) => ({ ...prev, threshold }))
-        }}
-      />
+      {unit === null ? null : (
+        <AlertRuleNumberField
+          id="alert-rule-threshold"
+          label="Threshold"
+          unit={unit}
+          value={form.threshold}
+          step="0.1"
+          onChange={(threshold) => {
+            setForm((prev) => ({ ...prev, threshold }))
+          }}
+        />
+      )}
       <AlertRuleNumberField
         id="alert-rule-window"
         label="Window"

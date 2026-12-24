@@ -1,4 +1,5 @@
 import type { AdminApiResult, AlertRuleFormState } from '@/types/settings'
+import { isAlertThresholdValid } from './isAlertThresholdValid'
 
 /** The alert rule request body; numbers are checked the way the API checks them. */
 export function toAlertRulePayload(
@@ -9,7 +10,7 @@ export function toAlertRulePayload(
   const minMessages = Number(form.minMessages)
   if (form.name.trim() === '')
     return { ok: false, message: 'Name is required.' }
-  if (!(threshold > 0 && threshold <= 100)) {
+  if (!isAlertThresholdValid(form)) {
     return { ok: false, message: 'Threshold must be above 0 and at most 100.' }
   }
   if (!Number.isInteger(windowDays) || windowDays < 1 || windowDays > 90) {
@@ -25,7 +26,7 @@ export function toAlertRulePayload(
       name: form.name.trim(),
       kind: form.kind,
       domainName: domain === '' ? null : domain,
-      threshold,
+      ...(form.kind === 'new_source' ? {} : { threshold }),
       windowDays,
       minMessages,
       enabled: form.enabled,

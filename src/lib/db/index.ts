@@ -5,6 +5,7 @@ export { resolveDbFilePath } from './resolveDbFilePath'
 export { rewriteDatabaseFile } from './rewriteDatabaseFile'
 export { runMigrations } from './runMigrations'
 export {
+  alertFirings,
   alertRules,
   appSettings,
   auditLog,

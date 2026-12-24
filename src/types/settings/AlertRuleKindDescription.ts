@@ -2,6 +2,6 @@
 export type AlertRuleKindDescription = {
   readonly label: string
   readonly line: string
-  /** Unit of the threshold: percentage points or percent. */
-  readonly unit: string
+  /** Percentage points or percent; null for a kind without a threshold. */
+  readonly unit: string | null
 }

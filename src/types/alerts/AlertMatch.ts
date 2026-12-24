@@ -1,8 +1,5 @@
-export type AlertMatch = {
-  readonly domain: string
-  /** DMARC pass rate in the last window, percent with one decimal. */
-  readonly currentRate: number
-  /** Same for the window before it; null for a floor rule. */
-  readonly previousRate: number | null
-  readonly messages: number
-}
+import type { ComplianceMatch } from './ComplianceMatch'
+import type { NewSourceMatch } from './NewSourceMatch'
+
+/** What a rule fired for; only a new source carries an `ip`. */
+export type AlertMatch = ComplianceMatch | NewSourceMatch
