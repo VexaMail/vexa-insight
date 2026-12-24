@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-50454b35-9e40-4cc0-a9b7-c149043b02e0",
   "title": "**P2 — Email header analyzer (app; browser-only public version",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
@@ -19,5 +19,10 @@
     "    evidence model.",
     "2026-12-08 triage: candidate bot/b885cd54 was rejected: forged Authentication-Results trusted, comment parsing flaws, display-name alignment spoofing.",
     "2026-12-16: the header analyzer from branch bot/b885cd54 (16c8d658, kept in ~/Backups/git-archive-2026-12-16/vexa-insight.bundle) was not merged; see the review in triage/verdicts.json of that archive for what it gets wrong before reusing it."
+  ],
+  "closed": "2026-12-24",
+  "result": "**P2 — Email header analyzer (app; browser-only public version",
+  "evidence": [
+    "Fixed on main in e2283261 (feat(diagnostics): explain the headers of a received message), together with the tests of that commit."
   ]
 }
