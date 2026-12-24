@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "A mail with several reports is filed as processed when only some were read",
   "evidence": [
-    "commit 0eb2032; test/partlyReadMail.test.ts"
+    "commit 8fe206f5; test/partlyReadMail.test.ts"
   ]
 }

@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "Poll intervals above 59 minutes still run every hour",
   "evidence": [
-    "commit 8ac6afe; test/ingestScheduler.test.ts, test/ingestHealthVerdicts.test.ts"
+    "commit bb343a8e; test/ingestScheduler.test.ts, test/ingestHealthVerdicts.test.ts"
   ]
 }

@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "A run in which every download failed is recorded as successful",
   "evidence": [
-    "commit fa05bb5; test/failedDownload.test.ts"
+    "commit bec3097e; test/failedDownload.test.ts"
   ]
 }

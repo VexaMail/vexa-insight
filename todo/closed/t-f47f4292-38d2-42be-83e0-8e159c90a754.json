@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "A mail without a Message-ID is taken for another one with the same UID",
   "evidence": [
-    "commit 6c68f04; test/mailWithoutMessageId.test.ts"
+    "commit 5dc5203a; test/mailWithoutMessageId.test.ts"
   ]
 }

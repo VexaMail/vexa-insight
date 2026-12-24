@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "One folder that cannot be opened stops the whole mailbox",
   "evidence": [
-    "commit 9ae81e5; test/unreadableFolder.test.ts"
+    "commit 53fb86ae; test/unreadableFolder.test.ts"
   ]
 }

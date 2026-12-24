@@ -14,6 +14,6 @@
   "closed": "2026-12-24",
   "result": "Every poll logs several rows for each mail processed before",
   "evidence": [
-    "commit 4a6d414; test/knownMailEvents.test.ts"
+    "commit 31c74af2; test/knownMailEvents.test.ts"
   ]
 }
