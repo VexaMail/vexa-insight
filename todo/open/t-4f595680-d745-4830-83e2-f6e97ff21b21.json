@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-4f595680-d745-4830-83e2-f6e97ff21b21",
   "title": "**P2 — SMTP, STARTTLS and certificate health (app; bounded public tool",
-  "state": "pending",
+  "state": "in_progress",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "    later).** Reference: MXToolbox SMTP and MTA-STS diagnostics. First step:",
     "    design a server-side transport probe with public-address validation,",
