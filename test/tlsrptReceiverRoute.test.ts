@@ -6,7 +6,11 @@ import {
   tlsReports,
 } from '@/lib/db'
 import { getOrCreateDomainId } from '@/services/reports'
-import { MAX_TLS_REPORT_ROWS, MAX_TLS_REPORT_SIZE } from '@/utils/tlsrpt'
+import {
+  MAX_TLS_REPORT_ROWS,
+  MAX_TLS_REPORT_SIZE,
+  parseTlsReportJson,
+} from '@/utils/tlsrpt'
 import type { NextRequest } from 'next/server'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -21,6 +25,7 @@ const REPORT = readFileSync(
   path.join(__dirname, 'fixtures', 'tlsrpt', 'sts-with-failures.json'),
 )
 
+const MONITORED = 'example.com'
 const TLSRPT_JSON = 'application/tlsrpt+json'
 
 async function post(
@@ -67,11 +72,23 @@ describe('POST /api/v1/tlsrpt', () => {
   })
 
   it('stores a gzipped report once and accepts the retry', async () => {
-    await getOrCreateDomainId(getDb(), 'example.com')
+    await getOrCreateDomainId(getDb(), MONITORED)
     const gz = gzipSync(REPORT)
     expect((await post(gz, 'application/tlsrpt+gzip')).status).toBe(201)
     expect((await post(gz, 'application/tlsrpt+gzip')).status).toBe(200)
     expect(getDb().select().from(tlsReports).all()).toHaveLength(1)
+  })
+
+  it('keeps only the policies of monitored domains', async () => {
+    await getOrCreateDomainId(getDb(), MONITORED)
+    expect((await post(REPORT, TLSRPT_JSON)).status).toBe(201)
+    const policies = getDb().select().from(tlsReportPolicies).all()
+    expect(policies.map((p) => p.policyDomain)).toEqual([MONITORED])
+    const raw = getDb().select().from(tlsReports).get()?.rawJson ?? ''
+    expect(raw).not.toContain('sub.example.com')
+    expect(parseTlsReportJson(Buffer.from(raw)).policies).toMatchObject([
+      { policyDomain: MONITORED, successfulSessionCount: 120 },
+    ])
   })
 
   it('refuses a small body that inflates past the size limit', async () => {
