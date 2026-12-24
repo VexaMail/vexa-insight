@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-6ec788be-2e21-41d9-b8d3-cb90f44f553d",
+  "title": "Match a user's allowed domains in any letter case",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "closed": "2026-12-24",
+  "result": "Match a user's allowed domains in any letter case",
+  "evidence": [
+    "360b599; test/getAllowedDomainIds.test.ts, test/userInputSchemas.test.ts"
+  ]
+}

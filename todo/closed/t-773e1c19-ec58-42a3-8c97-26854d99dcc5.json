@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-773e1c19-ec58-42a3-8c97-26854d99dcc5",
+  "title": "Save and lift the \"All domains\" setting in the user form",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "closed": "2026-12-24",
+  "result": "Save and lift the \"All domains\" setting in the user form",
+  "evidence": [
+    "0dae995; test/usersRouteAllowedDomains.test.ts"
+  ]
+}
