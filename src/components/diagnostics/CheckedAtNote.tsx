@@ -5,12 +5,12 @@ import { formatRunAt } from '@/utils/format'
 import { Clock } from 'lucide-react'
 import type { CheckedAtNoteProps } from './CheckedAtNoteProps'
 
-/** When the lookups ran and how long ago; the title says what is cached. */
+/** When the lookups ran and how long ago; the title says what is reused. */
 export function CheckedAtNote({ checkedAt }: Readonly<CheckedAtNoteProps>) {
   const age = useRelativeAge(checkedAt)
   return (
     <div
-      title="DKIM, SPF, DMARC and MX are looked up on every run; the SPF tree, MTA-STS, TLS-RPT, BIMI, A and NS answers are reused for up to 5 minutes."
+      title="A run is shown again for up to 5 minutes. Run diagnostics looks every record up again."
       className="flex items-center gap-2.5"
     >
       <Clock aria-hidden className="text-muted-foreground h-5 w-5 shrink-0" />

@@ -1,24 +1,17 @@
+import type { DiagnosticsCacheHolder } from '@/types/diagnostics'
 import { trackDnsLookupFailures } from './trackDnsLookupFailures'
 
 export async function withDiagnosticsCache<T>(
   key: string,
   ttlMs: number,
   loader: () => Promise<T>,
-  shouldCache: (value: T) => boolean = () => true,
+  shouldCache: (value: T, failedHosts: readonly string[]) => boolean = (
+    _value,
+    failedHosts,
+  ) => failedHosts.length === 0,
 ): Promise<T> {
-  const cache =
-    (
-      globalThis as typeof globalThis & {
-        __vexaDiagnosticsCache?: Map<string, { expiresAt: number; value: T }>
-      }
-    ).__vexaDiagnosticsCache ??
-    new Map<string, { expiresAt: number; value: T }>()
-
-  ;(
-    globalThis as typeof globalThis & {
-      __vexaDiagnosticsCache?: Map<string, { expiresAt: number; value: T }>
-    }
-  ).__vexaDiagnosticsCache = cache
+  const holder = globalThis as DiagnosticsCacheHolder<T>
+  const cache = (holder.__vexaDiagnosticsCache ??= new Map())
 
   const cached = cache.get(key)
   const now = Date.now()
@@ -28,8 +21,8 @@ export async function withDiagnosticsCache<T>(
   }
 
   const { value, failedHosts } = await trackDnsLookupFailures(loader)
-  // A failed lookup is not remembered, so the next run asks again.
-  if (failedHosts.length === 0 && shouldCache(value)) {
+  // By default a failed lookup is not remembered, so the next run asks again.
+  if (shouldCache(value, failedHosts)) {
     cache.set(key, { expiresAt: now + ttlMs, value })
   }
 

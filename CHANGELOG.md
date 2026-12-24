@@ -84,6 +84,10 @@ signing secret is entered again.
 
 ### Changed
 
+- **The diagnostics page reuses a domain's DNS run for 5 minutes**, with the
+  time it ran, instead of repeating it on every visit and date change. **Run
+  diagnostics** and **Check now** look every record up again, and the DKIM
+  lookups no longer wait for one another.
 - **Source verdicts count everywhere.** A source marked forwarder or
   unauthorized no longer appears as a new failing source or in the top failing
   sources, and the enforcement check reads each source the way it was marked. A

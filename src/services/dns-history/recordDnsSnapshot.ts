@@ -1,5 +1,6 @@
 import { dnsSnapshots, getDb } from '@/lib/db'
 import {
+  forgetDomainDnsRun,
   getDomainDnsRecords,
   trackDnsLookupFailures,
 } from '@/services/diagnostics'
@@ -13,7 +14,7 @@ import {
 import { getLatestDnsRecords } from './getLatestDnsRecords'
 
 /**
- * Looks the domain up, stores every record that differs from the last stored
+ * Looks the domain up live, stores every record that differs from the last stored
  * value, and announces `dns.record_changed` for each one that had a previous
  * value. The first snapshot of a domain is a baseline and announces nothing. A
  * record whose lookup failed keeps its last value: no answer is not a removal.
@@ -23,6 +24,7 @@ export async function recordDnsSnapshot(
   source: DnsSnapshotSource,
   nowMs = Date.now(),
 ): Promise<DnsRecordChange[]> {
+  forgetDomainDnsRun(domainName)
   const { value: dns, failedHosts } = await trackDnsLookupFailures(async () =>
     getDomainDnsRecords(domainName),
   )

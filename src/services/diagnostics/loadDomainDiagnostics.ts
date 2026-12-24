@@ -11,23 +11,19 @@ import { buildDiagnosticsAdminGuides } from './buildDiagnosticsAdminGuides'
 import { buildDiagnosticsOverviewCheck } from './buildDiagnosticsOverviewCheck'
 import { computeDomainScore } from './computeDomainScore'
 import { getDiagnosticStats } from './getDiagnosticStats'
-import { getDomainDnsRecords } from './getDomainDnsRecords'
-import { getReportedDkimSelectors } from './getReportedDkimSelectors'
+import { getDomainDnsRun } from './getDomainDnsRun'
 import { storeDiagnosticsOverviewCheck } from './storeDiagnosticsOverviewCheck'
-import { trackDnsLookupFailures } from './trackDnsLookupFailures'
 
 /**
  * Loads, in parallel, everything the diagnostics page shows for a domain, and
- * keeps the live run for the diagnostics index unless a failed lookup left it incomplete.
+ * keeps the DNS run for the diagnostics index unless a failed lookup left it incomplete.
  */
 export async function loadDomainDiagnostics(
   domainId: number,
   domainName: string,
   { queryFromDate, queryToDate }: DiagnosticsQueryWindow,
 ): Promise<DomainDiagnosticsData> {
-  const checkedAt = new Date().toISOString()
-  const selectors = await getReportedDkimSelectors(domainId, domainName)
-  const [summaryResponse, stats, { value: dns, failedHosts }] =
+  const [summaryResponse, stats, { dns, failedHosts, checkedAt }] =
     await Promise.all([
       getDomainsSummaryAll(queryFromDate, queryToDate),
       getDiagnosticStats({
@@ -35,9 +31,7 @@ export async function loadDomainDiagnostics(
         startDate: queryFromDate,
         endDate: queryToDate,
       }),
-      trackDnsLookupFailures(async () =>
-        getDomainDnsRecords(domainName, selectors),
-      ),
+      getDomainDnsRun(domainId, domainName),
     ])
   const score = computeDomainScore(dns)
   if (!isDiagnosticsRunIncomplete(dns, failedHosts)) {

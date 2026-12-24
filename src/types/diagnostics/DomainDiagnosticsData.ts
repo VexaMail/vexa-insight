@@ -14,6 +14,6 @@ export type DomainDiagnosticsData = {
   readonly score: DomainScore
   readonly guides: DiagnosticsAdminGuide[]
   readonly findings: readonly DiagnosticsFinding[]
-  /** ISO timestamp of the live DNS run. */
+  /** ISO timestamp of the DNS run shown. */
   readonly checkedAt: string
 }

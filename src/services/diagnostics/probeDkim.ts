@@ -13,7 +13,7 @@ export async function probeDkim(
   domain: string,
   reportedSelectors: readonly string[] = [],
 ): Promise<DkimRecord[]> {
-  const wildcardRevocation = await resolveWildcardDkimRevocation(domain)
+  const wildcardLookup = resolveWildcardDkimRevocation(domain)
   const reported = new Set(reportedSelectors)
   const selectors = [
     ...reported,
@@ -21,7 +21,10 @@ export async function probeDkim(
   ]
   return Promise.all(
     selectors.map(async (selector) => {
-      const txt = await resolveTxtSafe(`${selector}._domainkey.${domain}`)
+      const [wildcardRevocation, txt] = await Promise.all([
+        wildcardLookup,
+        resolveTxtSafe(`${selector}._domainkey.${domain}`),
+      ])
       const flat = txt.map((chunks) => chunks.join('')).join('; ')
       const fromReports = reported.has(selector)
       if (!isDkimKeyRecord(flat)) {

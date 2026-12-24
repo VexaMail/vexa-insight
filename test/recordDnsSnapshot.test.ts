@@ -11,6 +11,7 @@ const lookup = vi.hoisted(() => ({
 const dispatch = vi.hoisted(() => vi.fn())
 
 vi.mock('@/services/diagnostics', () => ({
+  forgetDomainDnsRun: vi.fn(),
   getDomainDnsRecords: vi.fn(async () => Promise.resolve(lookup.current)),
   trackDnsLookupFailures: async (run: () => Promise<unknown>) => ({
     value: await run(),

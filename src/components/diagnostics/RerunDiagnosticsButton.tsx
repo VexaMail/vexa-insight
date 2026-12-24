@@ -11,7 +11,7 @@ import { RunDiagnosticsMenu } from './RunDiagnosticsMenu'
 export function RerunDiagnosticsButton({
   base,
 }: Readonly<RerunDiagnosticsButtonProps>) {
-  const { isPending, rerun } = useDiagnosticsRerun()
+  const { isPending, rerun } = useDiagnosticsRerun(base.domain)
   const Icon = isPending ? RefreshCw : Play
   return (
     <SplitButton
