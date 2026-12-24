@@ -211,6 +211,8 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- Checking the "new source" alert rules takes a fraction of a second on a large
+  database. With a million records it stopped the instance for over a minute.
 - Exporting a long reports list no longer stops the instance from answering
   anyone else until it is done, and takes a fraction of the time.
 - Failure reports: the sender's domain and the authentication results are no

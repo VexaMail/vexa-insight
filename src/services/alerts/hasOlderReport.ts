@@ -6,7 +6,9 @@ import { alias } from 'drizzle-orm/sqlite-core'
 
 /**
  * Condition on the outer query's `domains` row: it has a report that ended
- * before `since`, from the address `ipAddressId` when that is given.
+ * before `since`, from the address `ipAddressId` when that is given. The `+`
+ * keeps SQLite from reading every older record of the domain for each address:
+ * those of the address are far fewer.
  */
 export function hasOlderReport(since: number, ipAddressId?: SQLiteColumn): SQL {
   const older = alias(normalizedEvents, 'older')
@@ -19,7 +21,9 @@ export function hasOlderReport(since: number, ipAddressId?: SQLiteColumn): SQL {
           ipAddressId === undefined
             ? undefined
             : eq(older.ipAddressId, ipAddressId),
-          eq(older.domainId, domains.id),
+          ipAddressId === undefined
+            ? eq(older.domainId, domains.id)
+            : sql`+${older.domainId} = ${domains.id}`,
           lt(older.reportEndDate, since),
         ),
       ),
