@@ -3,7 +3,10 @@ import type {
   DiagnosticsQueryWindow,
   DomainDiagnosticsData,
 } from '@/types/diagnostics'
-import { buildDiagnosticsFindings } from '@/utils/diagnostics'
+import {
+  buildDiagnosticsFindings,
+  isDiagnosticsRunIncomplete,
+} from '@/utils/diagnostics'
 import { buildDiagnosticsAdminGuides } from './buildDiagnosticsAdminGuides'
 import { buildDiagnosticsOverviewCheck } from './buildDiagnosticsOverviewCheck'
 import { computeDomainScore } from './computeDomainScore'
@@ -15,7 +18,7 @@ import { trackDnsLookupFailures } from './trackDnsLookupFailures'
 
 /**
  * Loads, in parallel, everything the diagnostics page shows for a domain, and
- * keeps the live run for the diagnostics index unless a lookup failed in it.
+ * keeps the live run for the diagnostics index unless a failed lookup left it incomplete.
  */
 export async function loadDomainDiagnostics(
   domainId: number,
@@ -37,7 +40,7 @@ export async function loadDomainDiagnostics(
       ),
     ])
   const score = computeDomainScore(dns)
-  if (failedHosts.length === 0) {
+  if (!isDiagnosticsRunIncomplete(dns, failedHosts)) {
     await storeDiagnosticsOverviewCheck(
       domainId,
       buildDiagnosticsOverviewCheck({ dns, checkedAt }),

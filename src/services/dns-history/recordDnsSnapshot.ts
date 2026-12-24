@@ -29,10 +29,7 @@ export async function recordDnsSnapshot(
   const changes = diffTrackedDnsRecords(
     await getLatestDnsRecords(domainName),
     flattenTrackedDnsRecords(dns),
-  ).filter(
-    ({ recordKind }) =>
-      !isTrackedRecordUnknown(recordKind, domainName, failedHosts),
-  )
+  ).filter((change) => !isTrackedRecordUnknown(change, domainName, failedHosts))
   if (changes.length === 0) return []
   const observedAt = Math.floor(nowMs / 1000)
   await getDb()

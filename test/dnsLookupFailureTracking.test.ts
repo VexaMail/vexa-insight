@@ -38,6 +38,8 @@ describe('DNS lookup failure tracking', () => {
     ['ECONNREFUSED', [DOMAIN]],
     ['ENODATA', []],
     ['ENOTFOUND', []],
+    // A report can carry a selector that makes a malformed name.
+    ['EBADNAME', []],
   ])('reads %s as failed hosts %j', async (code, failedHosts) => {
     mockResolveTxt.mockRejectedValueOnce(dnsError(code))
     expect(

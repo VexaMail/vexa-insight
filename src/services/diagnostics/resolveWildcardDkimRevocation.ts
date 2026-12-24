@@ -1,3 +1,4 @@
+import { wildcardDkimProbePrefix } from '@/constants/diagnostics'
 import { randomUUID } from 'node:crypto'
 import { resolveTxtSafe } from './resolveTxtSafe'
 
@@ -6,7 +7,7 @@ export async function resolveWildcardDkimRevocation(
   domain: string,
 ): Promise<string | null> {
   const records = await resolveTxtSafe(
-    `insight-${randomUUID()}._domainkey.${domain}`,
+    `${wildcardDkimProbePrefix}${randomUUID()}._domainkey.${domain}`,
   )
   const record = records.length === 1 ? records[0]?.join('').trim() : undefined
   return record && /(?:^|;)\s*p\s*=\s*(?:;|$)/.test(record) ? record : null

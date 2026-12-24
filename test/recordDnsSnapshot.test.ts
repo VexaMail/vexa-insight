@@ -106,6 +106,20 @@ describe('recordDnsSnapshot', () => {
     expect(dispatch).toHaveBeenCalledTimes(1)
   })
 
+  it('still records what answered when another lookup failed', async () => {
+    lookup.current = makeDnsDiagnostics({
+      dkim: [{ selector: 'mail', record: DKIM_RECORD, valid: true }],
+    })
+    await recordDnsSnapshot(DOMAIN, 'scheduled', 1e12)
+    lookup.current = makeDnsDiagnostics({ spf: SPF_AFTER })
+    // An unrelated selector and the MX lookup at the apex got no answer.
+    lookup.failedHosts = [DOMAIN, `retired._domainkey.${DOMAIN}`]
+    expect(await recordDnsSnapshot(DOMAIN, 'scheduled', 2e12)).toEqual([
+      { recordKind: 'dkim:mail', previous: DKIM_RECORD, current: null },
+      { recordKind: 'spf', previous: SPF_BEFORE, current: SPF_AFTER },
+    ])
+  })
+
   it('stores nothing when the records are unchanged', async () => {
     lookup.current = makeDnsDiagnostics()
     await recordDnsSnapshot(DOMAIN, 'scheduled', 1e12)
