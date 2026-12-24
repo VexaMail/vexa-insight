@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-d3e36696-9637-4c07-b58e-05f91e266b92",
+  "title": "OIDC client_secret_basic sends the id and secret without form-encoding",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/auth/oidc/exchangeCodeForTokens.ts:30`.",
+    "",
+    "Scenario: A client secret containing '+' or '%' is base64-encoded raw. A provider that follows RFC 6749 section 2.3.1 form-decodes it, gets a different secret and answers invalid_client, so every SSO login fails.",
+    "",
+    "Evidence: exchangeCodeForTokens.ts base64-encodes `${clientId}:${clientSecret}` raw. RFC 6749 section 2.3.1 requires form-urlencoding each part first. No validation in envSchema restricts the secret's characters. A provider that form-decodes would read '+' as a space, or misread '%xx', and answer invalid_client. Failure depends on both those characters in the secret and a provider that decodes; no specific provider was tested.",
+    "",
+    "Smallest fix: Form-urlencode clientId and clientSecret separately before joining them with ':' and base64-encoding."
+  ],
+  "closed": "2026-12-24",
+  "result": "OIDC client_secret_basic sends the id and secret without form-encoding",
+  "evidence": [
+    "Fixed on main in 2559c872 (fix(auth): form-encode the OIDC client id and secret in the token request), together with the tests of that commit."
+  ]
+}

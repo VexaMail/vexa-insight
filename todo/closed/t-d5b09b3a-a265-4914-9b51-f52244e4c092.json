@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-d5b09b3a-a265-4914-9b51-f52244e4c092",
+  "title": "Record generator forms keep the old values after a new diagnostics run",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/diagnostics/useGeneratorFields.ts:14`.",
+    "",
+    "Scenario: DNS was changed from p=none to p=reject, then the operator presses Run diagnostics. useState(initial) keeps the first values, so the untouched DMARC form still generates p=none, although the tab says each form starts from the records published at the last run.",
+    "",
+    "Evidence: useGeneratorFields.ts:14 is useState(initial) with no re-sync. rerunDomainDiagnostics calls refresh(), which re-renders server data and keeps client state. RecordGeneratorTab renders the four generators without keys, and DiagnosticsTabPanel only hides inactive tabs, so they stay mounted. The tab text says each form starts from the last run.",
+    "",
+    "Smallest fix: Key each generator by its serialized initial values (leaving out values derived from the check time) so it remounts when the published record changes."
+  ],
+  "closed": "2026-12-24",
+  "result": "Record generator forms keep the old values after a new diagnostics run",
+  "evidence": [
+    "Fixed on main in 24dcbbdb (fix(ui): keep what a page shows in step with what was saved), together with the tests of that commit."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-aa385dae-b757-46d0-81b5-14b53b0ff8a7",
+  "title": "A downloaded GeoIP database is not used until the server restarts",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/geoip/getGeoip.ts:24`.",
+    "",
+    "Scenario: geoip-lite loads its data into memory at import and the module is cached here. The update runs in a forked child and nothing in the parent calls reloadData. After 'Database updated successfully!' the running server keeps resolving countries from the old data until restart. Addresses stamped with no country before the first download are also not re-resolved on ingest for 30 days.",
+    "",
+    "Evidence: getGeoip.ts caches the imported module, and geoip-lite reads its data when imported (stated in the code comment; node_modules is absent, so the library was not inspected). updateDb.ts only forks the updater. rg finds no reloadData call in src, app or docs. An update to an already loaded database therefore needs a restart. A first download is picked up without one, because the fallback is not cached. newIpRow stamps locationLastUpdate even with a null country, so ingest does not retry those rows for 30 days; the manual POST /admin/geoip/refresh does select them.",
+    "",
+    "Smallest fix: After a successful updater exit, call the loaded module's reloadDataSync() (or clear the cached module if it was never loaded), then re-resolve rows with a null countryCode."
+  ],
+  "closed": "2026-12-24",
+  "result": "A downloaded GeoIP database is not used until the server restarts",
+  "evidence": [
+    "Fixed on main in 5342dc2e (fix(geoip): use a downloaded database without a restart), together with the tests of that commit."
+  ]
+}

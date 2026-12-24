@@ -1,0 +1,37 @@
+{
+  "tadu": 2,
+  "id": "t-941faca6-65ad-4445-a395-7d3a1522d582",
+  "title": "A crashed ingest run counts as successful in the ingest health views",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/ingest/queryRunHealth.ts:14`.",
+    "",
+    "Scenario: Restart the process during an ingest run. startJobRun inserted the row with success=true, errorCount=0 and completedAt null, and nothing fixes it: repairStaleRunningStatus clears isRunning after 2 minutes, so the 5-minute checkAndRecoverStuckJob returns early. Job Runs shows the run as Failed (read-time rule in getJobRunHistory), but the ingest health panel shows the last run as successful and clean, uses it as the last successful run, and counts 0 failed runs; the activity chart also counts it as successful. A run still in progress also counts as the last success.",
+    "",
+    "Evidence: startJobRun inserts success=true, errorCount=0, completedAt null. Only finalizeJobRun and checkAndRecoverStuckJob close a row. repairStaleRunningStatus (>2 min) clears isRunning and activeJobRunId without touching job_runs, after which the 5-min recovery returns early. instrumentation.ts has no startup repair. queryLastRunHealth, queryRunHealth, getIngestActivity and getLastSuccessfulRunAt ignore completedAt; only getJobRunHistory derives 'stalled' at read time. Condition: a status read or cron tick must hit the 2-5 minute window first. If the first one after the crash comes later than 5 minutes, checkAndRecoverStuckJob does mark the row failed. An in-progress run also counts as last success.",
+    "",
+    "Smallest fix: When repairing a stale poll status (and at startup), mark the orphaned job_runs row success=false with errorCount and completedAt; make success queries require completedAt IS NOT NULL.",
+    "",
+    "Same root cause, also reported as \"An interrupted run stays recorded as successful\" at `src/services/job/startJobRun.ts:12` (commit aca584a).",
+    "",
+    "Scenario: The process is restarted during a poll. The job_runs row was inserted with success true and completedAt null. After two minutes without heartbeat, any status read (dashboard health, for example) runs repairStaleRunningStatus, which clears isRunning and activeJobRunId without touching the row, so checkAndRecoverStuckJob can no longer mark it failed. The row counts as the last successful run and not as a failure. A run still in progress is also reported as the last success.",
+    "",
+    "Evidence: startJobRun inserts success=true with completedAt null. repairStaleRunningStatus (2 min) clears isRunning and activeJobRunId without touching job_runs, so checkAndRecoverStuckJob (5 min) then finds isRunning false. getLastSuccessfulRunAt and queryRunHealth/queryLastRunHealth filter or read `success` alone, so an interrupted or still-running row counts as the last success and not as a failure. Severity lowered: getJobRunHistory.ts:22-23 already shows such rows as failed with an explanation, so only the health summary and last-check values are wrong, until the next run. No failure notification is sent for it.",
+    "",
+    "Smallest fix: Have the success queries require completedAt to be set (or insert success false and set it in finalizeJobRun), and make repairStaleRunningStatus mark the active job run failed."
+  ],
+  "closed": "2026-12-24",
+  "result": "A crashed ingest run counts as successful in the ingest health views",
+  "evidence": [
+    "Fixed on main in 1c88e87e (fix(ingest): record a run whose process died as failed), together with the tests of that commit."
+  ]
+}

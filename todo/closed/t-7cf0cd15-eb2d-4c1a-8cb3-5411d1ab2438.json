@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-7cf0cd15-eb2d-4c1a-8cb3-5411d1ab2438",
+  "title": "Env values overwrite saved settings when the first admin was created with the recovery CLI",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/settings-store/seedSettingsFromEnv.ts:18`.",
+    "",
+    "Scenario: On a fresh instance the first admin is created with `recovery create-admin` instead of /install. createAdminAccount never calls markInstalled, so installed_at stays NULL, while isInstalled() is true (SECRET_KEY set and a user exists), which locks /install for good. seedSettingsFromEnv therefore runs again on every uncached getConfig(), including right after each settings save. docker-compose.yml always sets INGESTION_INTERVAL_MINUTES=60 and INGESTION_DAYS_BACK=30, so a saved 90-day window or a changed interval reverts to 30/60 and older report mail is not fetched. README says the stored value wins after first boot.",
+    "",
+    "Evidence: Path holds. src/services/recovery/createAdminAccount.ts only calls createUser and records an event. markInstalled() is called only from completeInstall.ts. Migration 0032 backfills installed_at only where secret_key <> 'CHANGE_ME', which does not apply to a fresh instance. isInstalled() is then true (row, env key, one user). getConfig() runs seedSettingsFromEnv() on every uncached call, and its only guards are installedAt !== null and a SECRET_KEY of 32+ characters. updateSettings invalidates the cache, so the next getConfig() overwrites the saved interval and days-back with the env values. docker-compose.yml always sets 60 and 30. If the cache is empty during a save with imapAccounts, the getConfig() call inside the updateSettings transaction overwrites the values there too. README line 383 and .env.example say the stored value wins. No test covers it. Trigger is narrow: the first admin must come from the CLI, which the docs present as recovery, not setup.",
+    "",
+    "Smallest fix: Call markInstalled() when createAdminAccount creates an account and installed_at is NULL. Also make seedSettingsFromEnv return when any user already exists, which repairs instances already in this state."
+  ],
+  "closed": "2026-12-24",
+  "result": "Env values overwrite saved settings when the first admin was created with the recovery CLI",
+  "evidence": [
+    "Fixed on main in 3827217a (fix: apply a migration file whole and keep saved settings and dialogs), together with the tests of that commit."
+  ]
+}

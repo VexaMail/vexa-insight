@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-9d03c7c9-47f6-4e86-84cc-8c2a9564187b",
+  "title": "Per-message download and read failures are not counted as run errors",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/imap/processOneMessageUid.ts:40`.",
+    "",
+    "Scenario: downloadMany or assertPartsDownloaded throws for a report on every poll. The catch block only emits a progress event and returns null, so nothing is added to the run's errors. job_runs shows success true with errorCount 0 and notifyIngestFailure is never called, while the report is never ingested. Ingest failures, by contrast, are counted in runFetchAndIngest.",
+    "",
+    "Evidence: processOneMessageUid.ts catch calls reportMessageError, which only emits an onEmailProgress 'error' event, and returns null. processUnprocessedUids skips nulls, so runFetchAndIngest never sees it and totals.errors is unchanged. job_runs then shows success=true and errorCount 0, with no ingest-failure notification. The error is visible only in the per-message poll events. The fix must keep the unreadable-mail path (recordUnparsedMessage) distinct.",
+    "",
+    "Smallest fix: Return the error line from processOneMessageUid (or pass an error collector down) and push it into the run totals, as deferFailedMessage results already are."
+  ],
+  "closed": "2026-12-24",
+  "result": "Per-message download and read failures are not counted as run errors",
+  "evidence": [
+    "Fixed on main in bec3097e (fix(ingest): fail a run in which mail could not be downloaded or listed), together with the tests of that commit."
+  ]
+}

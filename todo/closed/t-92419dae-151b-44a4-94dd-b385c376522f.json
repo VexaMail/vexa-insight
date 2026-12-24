@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-92419dae-151b-44a4-94dd-b385c376522f",
+  "title": "Read-only viewers get verdict buttons that always fail",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/ips/IpOperatorReview.tsx:17`.",
+    "",
+    "Scenario: A user with the viewer role (no reports:write) opens an IP page, sees the verdict buttons and 'Mark legitimate', and every click ends in 'Not saved' or 'Not saved, retry' with no mention of permissions. The issues queue hides its actions for the same role.",
+    "",
+    "Evidence: rolePermissions gives viewer only reports:read and ai:invoke. The sources/reviews PUT and DELETE require reports:write. IpDetailView, IpOperatorReview, SourceReviewPanel and IpHeaderActions have no write check, so the controls render and end in 'Not saved'. The issue queue gates its actions on issue.canAct. The server correctly refuses, so this is UX only.",
+    "",
+    "Smallest fix: Resolve the write permission on the server and hide or disable the verdict controls without it."
+  ],
+  "closed": "2026-12-24",
+  "result": "Read-only viewers get verdict buttons that always fail",
+  "evidence": [
+    "Fixed on main in 24dcbbdb (fix(ui): keep what a page shows in step with what was saved), together with the tests of that commit."
+  ]
+}

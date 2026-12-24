@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-8300397f-44fa-4b7b-82a8-6949a08e6173",
+  "title": "Opening a report spends a provider call every time",
+  "state": "done",
+  "category": "artificial-intelligence",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/ai/useAiAutoTrigger.ts:14`.",
+    "",
+    "Scenario: Any user with ai:invoke opens a report, switches to the Metadata or XML tab and back, or reloads. The panel remounts, the ref guard is lost and a new paid request is sent with the report data; results are not cached. Browsing several reports also hits the 10 per minute limit, after which manual analysis returns 429.",
+    "",
+    "Evidence: useAiAutoTrigger guards only with a per-mount ref. The report AI panel is rendered only in the default report tab, so returning to it or reloading remounts it and posts again. generateReportInsights caches nothing. The only limit is 10 per minute per caller under the 'ai-report' prefix.",
+    "",
+    "Smallest fix: Start the analysis from a button as the diagnostics panel does, or cache the result per report on the server and reuse it."
+  ],
+  "closed": "2026-12-24",
+  "result": "Opening a report spends a provider call every time",
+  "evidence": [
+    "Fixed on main in b9925d10 (fix(ai): stop showing cut-off answers as complete and name provider failures), together with the tests of that commit."
+  ]
+}

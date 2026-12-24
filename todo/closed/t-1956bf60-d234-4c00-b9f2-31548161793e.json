@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-1956bf60-d234-4c00-b9f2-31548161793e",
+  "title": "OIDC callback redirects to the server bind address after a successful login",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/auth/oidc/callback/route.ts:42`.",
+    "",
+    "Scenario: The official image sets HOSTNAME=0.0.0.0, so request.url in a route handler is built from the bind address (the repo states this in isLoopbackHostname and loopbackHosts). With SSO behind a reverse proxy, a successful login runs new URL('/', request.url) and sends the browser to http://0.0.0.0:3000/ instead of the public site. Not reproduced at runtime.",
+    "",
+    "Evidence: callback/route.ts:42 redirects to new URL('/', request.url). Dockerfile sets HOSTNAME=0.0.0.0 and PORT=3000. Checked in an installed Next 16.5.3 (the version package.json pins): resolve-routes.js builds initURL as protocol://opts.hostname:port + req.url unless experimental.trustHostHeader, which next.config.ts does not set, and the NextRequest adapter uses initURL as request.url. Route handler Location headers are not relativized (only middleware and config routes are). proxy.ts passes /api/ through. The browser is therefore sent to http(s)://0.0.0.0:3000/. The sample nginx and Caddy configs add no Location rewrite for that host. The CHANGELOG records the same bind-address URL problem for the install check. Not run live.",
+    "",
+    "Smallest fix: Build the target from the configured public URL: new URL('/', env.OIDC_REDIRECT_URI)."
+  ],
+  "closed": "2026-12-24",
+  "result": "OIDC callback redirects to the server bind address after a successful login",
+  "evidence": [
+    "Fixed on main in 3d973b36 (fix(auth): return to the public site after an SSO login), together with the tests of that commit."
+  ]
+}

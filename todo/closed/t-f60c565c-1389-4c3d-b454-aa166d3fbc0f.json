@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-f60c565c-1389-4c3d-b454-aa166d3fbc0f",
+  "title": "Processed email viewer can show the previous message's content",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/ingest/useProcessedEmailsTable.ts:21`.",
+    "",
+    "Scenario: In the message viewer, press Next or Previous quickly. Each press starts a content request with no stale-response check, so a slower earlier response can set the XML of the previous message under the current message's header. Found by code reading; not run.",
+    "",
+    "Evidence: handleViewEmail starts a new fetch each time with no abort or messageId check. Navigator's onNavigate calls onView (handleViewEmail), and the header switches immediately, so a late earlier response can set fileContent/contentError under the newer message, and its finally clears the loading flag early. Needs out-of-order responses from the content endpoint; not run.",
+    "",
+    "Smallest fix: Track the current messageId in a ref, or abort the previous request, and ignore responses that do not match."
+  ],
+  "closed": "2026-12-24",
+  "result": "Processed email viewer can show the previous message's content",
+  "evidence": [
+    "Fixed on main in 24dcbbdb (fix(ui): keep what a page shows in step with what was saved), together with the tests of that commit."
+  ]
+}

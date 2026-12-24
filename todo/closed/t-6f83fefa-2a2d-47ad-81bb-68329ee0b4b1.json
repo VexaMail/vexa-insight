@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-6f83fefa-2a2d-47ad-81bb-68329ee0b4b1",
+  "title": "A failed reports request is shown as 'No reports yet'",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/reports/useReportsFetch.ts:21`.",
+    "",
+    "Scenario: The API answers 401, 400 or 500 with an error body. res.ok is not checked, json.data is undefined, the reducer stores it, and ReportsTable renders the empty state telling the user to upload a file or configure IMAP, although the data exists. A network failure is an unhandled rejection.",
+    "",
+    "Evidence: useReportsFetch never checks res.ok. An error body has no `data`, so FETCH_SUCCESS stores undefined. ReportsTable tests `data == null`, which matches undefined, and renders ReportsTableEmpty ('No reports yet...'). There is try/finally with no catch, so a network failure or non-JSON body is an unhandled rejection; with data still null it shows the same empty state.",
+    "",
+    "Smallest fix: Check res.ok and catch errors, keep an error state in the reducer and render an error message instead of the empty state."
+  ],
+  "closed": "2026-12-24",
+  "result": "A failed reports request is shown as 'No reports yet'",
+  "evidence": [
+    "Fixed on main in 1379533a (fix(reports): tell a failed or filtered list from an empty one), together with the tests of that commit."
+  ]
+}

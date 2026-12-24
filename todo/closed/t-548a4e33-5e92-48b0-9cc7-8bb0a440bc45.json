@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-548a4e33-5e92-48b0-9cc7-8bb0a440bc45",
+  "title": "rotate-key reports failure after the new key is already committed when the file rewrite fails",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/settings/reencryptStoredSecrets.ts:38`.",
+    "",
+    "Scenario: The re-encryption transaction commits, then VACUUM fails (disk full, since it needs roughly a second copy of the database, or the database is locked). The CLI prints a failure, so the operator keeps the old SECRET_KEY. Every stored credential is now unreadable with it, and rerunning rotate-key fails because decrypting with the old key throws. Nothing says the rotation succeeded.",
+    "",
+    "Evidence: reencryptStoredSecrets.ts commits the transaction, then calls rewriteDatabaseFile() with no try/catch. A VACUUM error propagates through rotateEncryptionKey and the rotate-key command, so the audit event is skipped and scripts/recovery.ts prints '[recovery] Failed: ...' and exits 1. The rows are already under the new key. A rerun with the old SECRET_KEY throws in decryptSecret (reencryptImapPasswords.ts). Severity is overstated: it needs VACUUM to fail on a stopped instance, and nothing is lost if SECRET_KEY is set to the new value, which the operator typed. The real defect is the misleading failure message.",
+    "",
+    "Smallest fix: Catch errors from rewriteDatabaseFile here and still return the moved count. Warn that the secrets are now under the new key, that SECRET_KEY must be updated, and that the VACUUM and WAL truncate must be rerun after freeing space."
+  ],
+  "closed": "2026-12-24",
+  "result": "rotate-key reports failure after the new key is already committed when the file rewrite fails",
+  "evidence": [
+    "Fixed on main in 04fb0172 (fix(db): finish an interrupted rewrite of the database file at the next start), together with the tests of that commit."
+  ]
+}

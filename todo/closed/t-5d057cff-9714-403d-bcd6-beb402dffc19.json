@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-5d057cff-9714-403d-bcd6-beb402dffc19",
+  "title": "A ZIP with several XML reports ingests only the first and reports success",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/dmarc/processZipEntry.ts:34`.",
+    "",
+    "Scenario: A user uploads one ZIP holding three reports (up to 10 entries are allowed). Only the first .xml entry is read, the response is 201, and the other two are dropped without any message. The same happens to a mailed ZIP, which is then finalized.",
+    "",
+    "Evidence: processZipEntry.ts:34 skips every .xml entry once currentXmlBuffer is set. parseDmarcFile returns a single ParseResult, so upload answers 201 and a mailed ZIP is finalized with no warning. The 10-entry limit does not stop multiple XML files. test/zipEdgeCases.test.ts asserts the first-entry behaviour, so it is intentional at the extractor level and that test would need updating, but the other reports are still dropped silently.",
+    "",
+    "Smallest fix: Refuse an archive with more than one XML entry with a clear error, or ingest every entry."
+  ],
+  "closed": "2026-12-24",
+  "result": "A ZIP with several XML reports ingests only the first and reports success",
+  "evidence": [
+    "Fixed on main in 79ade615 (fix(ingestion): refuse a zip that holds several reports), together with the tests of that commit."
+  ]
+}

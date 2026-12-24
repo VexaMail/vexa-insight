@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-c5c31882-e49e-4867-a763-ced5bada17b3",
+  "title": "A load error on the domain page is shown as 404",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/(app)/domains/[domain]/getDomainDetail.tsx:55`.",
+    "",
+    "Scenario: Any query failure (for example a busy or corrupt database) is caught without logging and returns null; the page then calls notFound() for a domain that exists, and nothing records the cause.",
+    "",
+    "Evidence: getDomainDetail wraps every load in `catch { return null }` with no log, and page.tsx calls notFound() on null after getDomainByName has already confirmed the domain exists. A query failure therefore shows as 404 and skips app/error.tsx.",
+    "",
+    "Smallest fix: Remove the catch-all so the error boundary handles it, or log and rethrow; keep null only for a missing summary."
+  ],
+  "closed": "2026-12-24",
+  "result": "A load error on the domain page is shown as 404",
+  "evidence": [
+    "Fixed on main in 1379533a (fix(reports): tell a failed or filtered list from an empty one), together with the tests of that commit."
+  ]
+}

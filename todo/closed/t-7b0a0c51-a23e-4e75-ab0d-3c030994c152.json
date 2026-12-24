@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-7b0a0c51-a23e-4e75-ab0d-3c030994c152",
+  "title": "Diagnostics overview rows that were not checked show 'Checking' forever",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/diagnostics/overview/OverviewScore.tsx:10`.",
+    "",
+    "Scenario: A batch request fails, or a domain's DNS run is incomplete and no previous check exists (refreshDiagnosticsOverview returns null for it). Rows without a check keep the spinner. In the incomplete case the hook still counts the domain as done, so the progress line says 'Every domain was checked within the last day' next to a row that is still spinning.",
+    "",
+    "Evidence: OverviewScore.tsx:10-18 renders a spinning 'Checking' whenever check is null. runDiagnosticsOverviewCheck returns null for an incomplete run with no previous check, and refreshDiagnosticsOverview keeps row.check (null). useDiagnosticsOverviewRows still adds batch.length to done, so the progress line says 'Every domain was checked within the last day'. On a failed batch the loop returns and the unchecked rows keep spinning, although the progress line does show the error. Display only.",
+    "",
+    "Smallest fix: Show 'Not checked' when no run is in progress for the row, and report domains whose run was incomplete instead of counting them as checked."
+  ],
+  "closed": "2026-12-24",
+  "result": "Diagnostics overview rows that were not checked show 'Checking' forever",
+  "evidence": [
+    "Fixed on main in 24dcbbdb (fix(ui): keep what a page shows in step with what was saved), together with the tests of that commit."
+  ]
+}

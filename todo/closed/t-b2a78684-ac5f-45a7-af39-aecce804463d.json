@@ -1,0 +1,33 @@
+{
+  "tadu": 2,
+  "id": "t-b2a78684-ac5f-45a7-af39-aecce804463d",
+  "title": "XML character references are stored undecoded",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/dmarc/parser.ts:7`.",
+    "",
+    "Scenario: With processEntities: false, a valid org_name such as 'A &amp; B' or a report_id or override comment containing &lt; or &gt; is stored and displayed with the literal entity text in lists, filters and CSV exports. This follows from the parser option; it was not executed here.",
+    "",
+    "Evidence: parser.ts sets processEntities:false. In fast-xml-parser 5.12.1 (the lockfile version, source read from an identical installed copy), replaceEntitiesValue returns the raw value when processEntities is not enabled, so neither predefined nor numeric references are decoded. readReportMetadata stores the strings via str() and no later decoding step exists in src. Not executed.",
+    "",
+    "Smallest fix: Keep DOCTYPE and ENTITY rejection (assertSafeDmarcXml) and decode only the predefined and numeric references in the string fields.",
+    "",
+    "Same root cause, also reported as \"XML entities are stored literally from DMARC reports\" at `src/utils/dmarc/parser.ts:7` (commit aca584a).",
+    "",
+    "Scenario: An org_name of 'Smith &amp; Co' is stored and shown as 'Smith &amp; Co' because processEntities is false. The same applies to report_id and comments.",
+    "",
+    "Evidence: utils/dmarc/parser.ts sets processEntities: false. The fast-xml-parser docs (Context7) confirm that replaceEntitiesValue then returns values untouched, predefined entities included. No later decode step exists in src, so org_name, report_id, comments and similar fields are stored and shown with the literal '&amp;'. utils/ips/extractIpRawRecords.ts has the same setting.",
+    "",
+    "Smallest fix: Keep DTD and entity declarations rejected, and decode only the five predefined XML entities and numeric references on the extracted strings."
+  ],
+  "closed": "2026-12-24",
+  "result": "XML character references are stored undecoded",
+  "evidence": [
+    "Fixed on main in f3800701 (fix(ingest): decode XML references and wait for the domain of a failure report), together with the tests of that commit."
+  ]
+}

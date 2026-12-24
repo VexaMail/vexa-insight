@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-414833a9-9779-4668-ba9c-5780e9915ea2",
+  "title": "Enter in a section's own field saves the whole settings form instead",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/FolderPickerCreateForm.tsx:15`.",
+    "",
+    "Scenario: The new-folder path, AI API key, MaxMind license key and SNDS redirect inputs all sit inside the main settings form, whose only submit button is Save configuration. Paste an AI or MaxMind key and press Enter: the main settings are saved, 'saved successfully' appears, and the key is not stored. Any pending edit, including a removed mailbox and its processed-message history, is persisted too. Enter on a new folder path does not create the folder.",
+    "",
+    "Evidence: SettingsFormSections, including the folder create form, AI key, MaxMind key and SNDS redirect inputs, render inside the SettingsConfigForm <form>. The only submit button there is SettingsSaveBar's; the section buttons are type=button and none of these inputs handles Enter. Enter therefore runs handleSubmit, which PUTs the main settings. A mailbox already removed from the form is then deleted with its processed_messages and jobPollEvents rows (deleteRemovedImapAccounts). Exception: no submit happens while the save button is disabled.",
+    "",
+    "Smallest fix: On each of these inputs handle Enter with preventDefault and call the section's own action (create folder, save AI settings, save license key, finish SNDS)."
+  ],
+  "closed": "2026-12-24",
+  "result": "Enter in a section's own field saves the whole settings form instead",
+  "evidence": [
+    "Fixed on main in dfbb2d25 (fix(settings): keep typed values, test results and errors where they belong), together with the tests of that commit."
+  ]
+}

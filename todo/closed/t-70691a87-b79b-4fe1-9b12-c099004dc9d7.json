@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-70691a87-b79b-4fe1-9b12-c099004dc9d7",
+  "title": "Index job_poll_events by run, mailbox and message",
+  "state": "done",
+  "category": "performance",
+  "type": "chore",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The run view reads one run by scanning the whole table: about 115 ms at 2 million rows. Add an index on (job_run_id, imap_account_id, message_uid, id); it needs a migration."
+  ],
+  "closed": "2026-12-24",
+  "result": "Index job_poll_events by run, mailbox and message",
+  "evidence": [
+    "Fixed on main in f3800701 (fix(ingest): decode XML references and wait for the domain of a failure report), together with the tests of that commit."
+  ]
+}

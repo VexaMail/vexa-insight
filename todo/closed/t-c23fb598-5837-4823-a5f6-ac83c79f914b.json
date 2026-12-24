@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-c23fb598-5837-4823-a5f6-ac83c79f914b",
+  "title": "SPF records written with another letter case are reported missing",
+  "state": "done",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/deriveSpfSummary.ts:8`.",
+    "",
+    "Scenario: 'V=SPF1 -all' is a valid record (the version string is case-insensitive) but the diagnostics report 'No SPF record' and score 0, while the public checker accepts it. The same prefix test also counts 'v=spf10 ...' as an SPF record, which can produce a false 'Multiple SPF records'.",
+    "",
+    "Evidence: deriveSpfSummary.ts:8 and extractSpfRecordFromTxt.ts:3 use startsWith('v=spf1'). 'V=SPF1 -all' is reported as no SPF record, score 0, and 'v=spf10 ...' counts as an SPF record. The evaluator (fetchSpfRecord.ts:29) and the public checker (buildPublicSpfCheck.ts:9) use /^v=spf1(?: |$)/i or an equivalent. analyzeSyntax.ts:11 has the same case-sensitive prefix test and needs the same fix.",
+    "",
+    "Smallest fix: Select records with /^v=spf1( |$)/i, here and in extractSpfRecordFromTxt."
+  ],
+  "closed": "2026-12-24",
+  "result": "SPF records written with another letter case are reported missing",
+  "evidence": [
+    "Fixed on main in b2c54244 (fix(diagnostics): judge an SPF record the way receivers do), together with the tests of that commit."
+  ]
+}

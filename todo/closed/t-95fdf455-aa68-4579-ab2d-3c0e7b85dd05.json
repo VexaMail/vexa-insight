@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-95fdf455-aa68-4579-ab2d-3c0e7b85dd05",
+  "title": "Diagnostics says the run was not saved when it was saved",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/diagnostics/DiagnosticsView.tsx:23`.",
+    "",
+    "Scenario: Only an unused DKIM selector fails to resolve while another DKIM key is valid. isDiagnosticsRunIncomplete returns false, so the run is cached and stored, but failedHosts is not empty and UnresolvedDomainNotice is shown, saying the run was not saved.",
+    "",
+    "Evidence: loadDomainDiagnostics.ts:37 stores the run when isDiagnosticsRunIncomplete is false, which includes failed unused DKIM selectors once another key is valid. DiagnosticsView.tsx:23 shows UnresolvedDomainNotice whenever failedHosts.length > 0, and that notice says 'this run was not saved'.",
+    "",
+    "Smallest fix: Pass the incomplete flag to the view and use it for the not-saved notice, keeping the no-NS case."
+  ],
+  "closed": "2026-12-24",
+  "result": "Diagnostics says the run was not saved when it was saved",
+  "evidence": [
+    "Fixed on main in 24dcbbdb (fix(ui): keep what a page shows in step with what was saved), together with the tests of that commit."
+  ]
+}

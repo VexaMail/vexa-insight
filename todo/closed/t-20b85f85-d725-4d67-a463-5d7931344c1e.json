@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-20b85f85-d725-4d67-a463-5d7931344c1e",
+  "title": "MTA-STS enforce passes even when the policy does not cover the domain's MX hosts",
+  "state": "done",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/diagnostics/buildMtaStsModeFinding.ts:10`.",
+    "",
+    "Scenario: After a mail provider change the policy still lists mx: mail.old.example while the MX record is mx.new.example, with mode: enforce. The app shows severity pass and 'No change needed'. Senders that apply MTA-STS refuse to deliver to every listed MX (RFC 8461 4.1 and 5), so inbound mail is being lost.",
+    "",
+    "Evidence: buildMtaStsModeFinding.ts:10-21 returns pass and 'No change needed' for mode enforce and only counts the policy mx entries. No code compares dns.mtaSts.mxRecords with dns.mx: MtaStsChecksTable only lists them, mtaStsFieldsFromDns only prefills the generator (preferring the served list), and scoreMtaSts ignores them. A stale mx list therefore passes with full score.",
+    "",
+    "Smallest fix: Match each current MX exchange against the policy mx patterns (exact name or single-label wildcard) and report a high finding for unmatched hosts."
+  ],
+  "closed": "2026-12-24",
+  "result": "MTA-STS enforce passes even when the policy does not cover the domain's MX hosts",
+  "evidence": [
+    "Fixed on main in 22180e26 (fix(diagnostics): read MTA-STS, TLS-RPT and subdomains the way senders do), together with the tests of that commit."
+  ]
+}

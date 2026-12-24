@@ -1,0 +1,45 @@
+{
+  "tadu": 2,
+  "id": "t-5cb2a00d-c397-4f1f-b6e7-0382faf7b39b",
+  "title": "A custom date range drops the reports of its end date",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/reports/formatters/dateRangeConditions.ts:15`.",
+    "",
+    "Scenario: The date picker writes to=2026-01-15 (buildCustomRangeParams.ts). parseDateRangeParams and dateRangeQuerySchema parse it as 2026-01-15T00:00:00Z, and the condition is reportEndDate <= that instant. A DMARC report for 15 January ends at 23:59:59Z, so it is missing from the reports list, CSV export, by-org, SPF/DKIM, trend and option endpoints. from=to=2026-01-15 shows nothing. buildDiagnosticStatsWhere.ts:20 and diagnosticsEventFilter.ts:20 do the same. The overview (day-indexed rollup) and the IP pages (endOfUtcDayTimestamp) include that day, so figures disagree between screens.",
+    "",
+    "Evidence: The path is complete. buildCustomRangeParams writes yyyy-MM-dd. parseLenientDate (dateRangeQuerySchema) and parseDateRangeParams turn it into 00:00:00Z. getDateRangeConditions then applies lte(reportEndDate, that instant), as do buildDiagnosticStatsWhere.ts:20 and diagnosticsEventFilter.ts:20. Nothing adjusts `to` in between: resolveDiagnosticsQueryWindow passes toDate through, and parseReportsWindowFilter sets to: toDate. Used by the list and export (latestReportsConditions), by-org, SPF/DKIM, trend, the option endpoints and queryScopedReportCount. The rollup (rollupDayConditions, floor to day index) and buildIpDateRange (endOfUtcDayTimestamp) include the whole day, so screens disagree. A report ending 23:59:59Z on the `to` day is excluded. One ending 00:00:00Z of the following day is excluded too. No test covers this. Severity lowered: wrong filtered views and exports, but no stored data is lost or exposed. Fix caveat: previousReportsWindow derives its length from to - from, so check it with the new bound.",
+    "",
+    "Smallest fix: Bound with endOfUtcDayTimestamp(to) in getDateRangeConditions and in the two diagnostics filters, or move that to one shared helper. Check previousReportsWindow (to = from - 1s) so the previous and current windows do not overlap. Add a test with a report ending 23:59:59Z on the `to` day.",
+    "",
+    "Same root cause, also reported as \"A custom date range on diagnostics excludes the whole last day\" at `src/utils/diagnostics/resolveDiagnosticsQueryWindow.ts:13` (commit aca584a).",
+    "",
+    "Scenario: The range is from=to=2026-03-10. The end bound is midnight UTC at the start of that day, and buildDiagnosticStatsWhere keeps only reportEndDate <= that instant. Every report ending during 10 March is excluded, so the statistics are zero, and the guides and next actions built from them describe a domain with no traffic. The IP pages treat the same range as ending at the end of the UTC day.",
+    "",
+    "Evidence: parseDateRangeParams does new Date('yyyy-MM-dd'), which is midnight UTC. resolveDiagnosticsQueryWindow.ts:12-13 passes it through unchanged, and loadDomainDiagnostics hands it to getDiagnosticStats. buildDiagnosticStatsWhere.ts:18-21 keeps reportEndDate <= that instant. With from=to, begin >= 00:00 and end <= 00:00 matches no normal report. buildIpDateRange instead applies endOfUtcDayTimestamp to 'to'.",
+    "",
+    "Smallest fix: Set the query end date to the end of the UTC day in resolveDiagnosticsQueryWindow.",
+    "",
+    "Same root cause, also reported as \"Custom date range drops the whole last day on the reports page\" at `src/services/reports/formatters/dateRangeConditions.ts:15` (commit aca584a).",
+    "",
+    "Scenario: Pick a custom range ending 10 March. '2026-03-10' is parsed as 00:00 UTC, and the filter is reportEndDate <= that instant, so reports ending at 23:59:59 on 10 March are excluded from the list, export, KPI strip, option lists and trends. from == to returns nothing. The dashboard and the IP views count the last day in full (buildIpDateRange uses end of day). The last trend point is empty, and the previous-window comparison covers one day of reports more than the current window.",
+    "",
+    "Evidence: parseDateRangeParams (page) and parseLenientDate (dateRangeQuerySchema, API) both turn `to=YYYY-MM-DD` into 00:00 UTC. getDateRangeConditions applies lte(reportEndDate, that second) with no end-of-day step. Every caller passes `to` through raw: latestReportsConditions (list, KPI strip, trends), org and domain options. buildIpDateRange, by contrast, uses endOfUtcDayTimestamp. So reports ending after 00:00:00 on the last day are dropped; only an end stamp of exactly midnight survives, so from==to matches almost nothing. previousReportsWindow is from-len-1s to from-1s with len=to-from, so with 23:59:59 end stamps it spans one more report-day than the current window. No test covers getDateRangeConditions. Severity lowered from high: view and export correctness for custom ranges only, no stored data affected.",
+    "",
+    "Smallest fix: Treat `to` as inclusive of its UTC day (for example `lt(reportEndDate, startOfDay(to) + 86400)` or the existing endOfUtcDayTimestamp), and compute the previous window from that exclusive end."
+  ],
+  "closed": "2026-12-24",
+  "result": "A custom date range drops the reports of its end date",
+  "evidence": [
+    "Fixed on main in 2e896bc7 (fix(reports): include the whole last day of a custom date range), together with the tests of that commit."
+  ]
+}

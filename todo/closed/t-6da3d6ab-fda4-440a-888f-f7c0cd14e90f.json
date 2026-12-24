@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-6da3d6ab-fda4-440a-888f-f7c0cd14e90f",
+  "title": "Update Database is enabled by an unsaved license key that is not used",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/GeoIpSection.tsx:41`.",
+    "",
+    "Scenario: Type a MaxMind key without saving and click Update Database. The stream uses only the stored key: with none it fails with 'MaxMind License Key is missing'; with an old one it downloads with the old key while the new one sits in the field.",
+    "",
+    "Evidence: GeoIpSection.tsx:41 and useGeoIp set canUpdate to hasLicenseKey || licenseKey !== ''. openGeoIpUpdateStream sends only a ticket, createUpdateDbStream calls updateGeoIpDb without a key, and loadGeoIpUpdateTarget uses the stored key or throws 'MaxMind License Key is missing'.",
+    "",
+    "Smallest fix: Set canUpdate to hasLicenseKey only, or save the typed key before updating."
+  ],
+  "closed": "2026-12-24",
+  "result": "Update Database is enabled by an unsaved license key that is not used",
+  "evidence": [
+    "Fixed on main in dfbb2d25 (fix(settings): keep typed values, test results and errors where they belong), together with the tests of that commit."
+  ]
+}

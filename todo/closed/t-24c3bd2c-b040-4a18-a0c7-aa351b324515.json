@@ -1,0 +1,33 @@
+{
+  "tadu": 2,
+  "id": "t-24c3bd2c-b040-4a18-a0c7-aa351b324515",
+  "title": "Several MTA-STS or TLS-RPT records are concatenated and reported as one valid record",
+  "state": "done",
+  "category": "diagnostics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/diagnostics/joinTxtRecordsAbout.ts:13`.",
+    "",
+    "Scenario: _mta-sts.example.com holds both 'v=STSv1; id=1;' and 'v=STSv1; id=2;' (an id rotation that added a record instead of replacing it). RFC 8461 and RFC 8460 say senders must treat more than one matching record as not implemented. The app joins the strings, finds 'v=STSv1' and 'id=', and gives MTA-STS full points. Two _smtp._tls records likewise read as 'Published' with a garbled report address. The keyword filter also keeps unrelated text: a wildcard TXT containing 'hosts' matches /sts/i and is shown as a broken MTA-STS record instead of a missing one.",
+    "",
+    "Evidence: joinTxtRecordsAbout.ts joins all keyword-matching records with ''. resolveMtaSts.ts then checks only raw.includes('v=STSv1') and an id= regex, so two records give valid=true, and scoreMtaSts gives full points when the policy file is reachable. resolveTlsRpt.ts likewise: the first rua= match is taken and valid=true. The address is garbled when the first record has no trailing ';'. /sts/i also matches 'hosts', so unrelated wildcard text yields raw non-null with valid=false, shown as 'Record does not validate' (high) instead of missing. test/wildcardTxtRecords.test.ts covers only text without the keyword ('v=spf1 -all') and no duplicate records.",
+    "",
+    "Smallest fix: In resolveMtaSts and resolveTlsRpt keep only records that start with the version tag ('v=STSv1' / 'v=TLSRPTv1'), and mark the result invalid when more than one remains, naming the duplicate.",
+    "",
+    "Same root cause, also reported as \"Multiple MTA-STS or TLS-RPT records are concatenated and reported valid\" at `src/services/diagnostics/resolveMtaSts.ts:16` (commit aca584a).",
+    "",
+    "Scenario: _mta-sts holds both 'v=STSv1; id=1' and 'v=STSv1; id=2' after an edit that added instead of replaced. The records are joined and shown as valid. RFC 8461 3.1 says senders must then treat the domain as having no policy. resolveTlsRpt does the same for two TLSRPTv1 records (RFC 8460 3), so no reports are sent while the app shows the record as fine.",
+    "",
+    "Evidence: joinTxtRecordsAbout.ts concatenates every matching TXT record with ''. resolveMtaSts.ts:22-28 marks valid when the joined string includes 'v=STSv1' and matches id=, so two records pass. resolveTlsRpt.ts:16-25 does the same, and the first rua= can also absorb the start of the next record. No record count check exists. wildcardTxtRecords.test.ts covers only unrelated records next to one protocol record. RFC 8461 3.1 and RFC 8460 3 require exactly one.",
+    "",
+    "Smallest fix: Keep only TXT records that start with v=STSv1 or v=TLSRPTv1, and report invalid unless exactly one remains."
+  ],
+  "closed": "2026-12-24",
+  "result": "Several MTA-STS or TLS-RPT records are concatenated and reported as one valid record",
+  "evidence": [
+    "Fixed on main in 22180e26 (fix(diagnostics): read MTA-STS, TLS-RPT and subdomains the way senders do), together with the tests of that commit."
+  ]
+}

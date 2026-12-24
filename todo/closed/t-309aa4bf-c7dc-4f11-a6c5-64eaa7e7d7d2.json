@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-309aa4bf-c7dc-4f11-a6c5-64eaa7e7d7d2",
+  "title": "A slow editor save closes the next dialog the user opened",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useEditorDialog.ts:39`.",
+    "",
+    "Scenario: Save a webhook, rule or server, press Escape while it is still saving, then open another item and type. When the first request resolves it calls setOpen(false) or setError on the new dialog, discarding the typed values or showing the other item's error.",
+    "",
+    "Evidence: EditorDialogShell calls onClose on Escape or Cancel with no saving guard. useEditorDialog is one state instance per collection, and submit() later calls setSaving, setError and setOpen(false) with no generation check. This applies when the same section's dialog is reopened (webhook, rule or server) while the old request is still pending. It needs a slow request.",
+    "",
+    "Smallest fix: Keep a generation counter bumped in show() and close(), and ignore results from an older generation."
+  ],
+  "closed": "2026-12-24",
+  "result": "A slow editor save closes the next dialog the user opened",
+  "evidence": [
+    "Fixed on main in 3827217a (fix: apply a migration file whole and keep saved settings and dialogs), together with the tests of that commit."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-a2cc69ed-7c26-4bdb-8bd8-48b8966d72f8",
+  "title": "A new mailbox row remounts on every keystroke in Server or Username",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/components/settings/ImapAccountsSection.tsx:43`.",
+    "",
+    "Scenario: Click Add mailbox and type in Server. The row key for an unsaved account is `new-${server}-${username}`, so each character changes the key, React remounts the row and the input loses focus after one character. The same happens in Username. Two blank new accounts also share the key `new--`.",
+    "",
+    "Evidence: ImapAccountsSection.tsx:43 keys unsaved rows as `new-${server}-${username}`. ImapAccountServerFields and the credential fields call onUpdate on each change, and useImapAccountsForm replaces the entry, so the key changes on every keystroke and React remounts ImapAccountRow with its inputs. newImapAccountEntry gives id 0, server '' and username '', so two blank rows share the key `new--`. The a11y test only renders static props. No guard. Pasting a whole value still works.",
+    "",
+    "Smallest fix: Give each unsaved account a stable client-side id and use it as the key (the list index for id 0 is the smallest change)."
+  ],
+  "closed": "2026-12-24",
+  "result": "A new mailbox row remounts on every keystroke in Server or Username",
+  "evidence": [
+    "Fixed on main in e90fe8df (fix(settings): keep a new mailbox row in place while its fields are typed), together with the tests of that commit."
+  ]
+}

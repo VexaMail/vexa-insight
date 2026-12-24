@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-6aa709f2-56e4-4805-8a2f-15c9e071005c",
+  "title": "Failure reports about subdomains are stored but never shown or exported",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/forensic/getForensicReportsForDomain.ts:34`.",
+    "",
+    "Scenario: Only example.com is monitored and a failure report arrives for mail.example.com. findMonitoredDomain accepts it, it is stored and counts against example.com's daily cap. The domain page, the failure-reports API and its CSV filter with an exact reported_domain match, and mail.example.com has no domain row, so the report cannot be seen anywhere.",
+    "",
+    "Evidence: findMonitoredDomain accepts any suffix match and insertForensicReport stores the full reportedDomain. getForensicReportsForDomain.ts:34 filters with exact eq. It is the only listing reader of forensicReports (domain page and failure-reports route); the other readers are the two cap counters, which use forensicDomainScope, and pruning. A subdomain gets no domains row from a failure report, so the stored report is not visible unless that subdomain later gets its own row. The fix should also escape LIKE wildcards, since '_' can occur in names.",
+    "",
+    "Smallest fix: Filter with forensicDomainScope(domainName.toLowerCase()), excluding subdomains that are monitored domains of their own if access is per domain."
+  ],
+  "closed": "2026-12-24",
+  "result": "Failure reports about subdomains are stored but never shown or exported",
+  "evidence": [
+    "Fixed on main in 1379533a (fix(reports): tell a failed or filtered list from an empty one), together with the tests of that commit."
+  ]
+}

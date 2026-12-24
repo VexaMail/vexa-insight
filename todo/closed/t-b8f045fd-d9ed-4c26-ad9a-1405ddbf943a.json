@@ -1,0 +1,33 @@
+{
+  "tadu": 2,
+  "id": "t-b8f045fd-d9ed-4c26-ad9a-1405ddbf943a",
+  "title": "Self-update has no guard against a second concurrent run",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `app/api/v1/admin/apply-update/route.ts:51`.",
+    "",
+    "Scenario: A second POST (client retry after a timeout, or two admins) arrives while the first update is still installing or building. A second detached self-update.sh starts in the same checkout. It removes .next.pre-update and copies the half-built .next over it, and records the already-updated HEAD as the rollback target. If either build then fails, rollback restores a broken build or the wrong commit.",
+    "",
+    "Evidence: apply-update/route.ts calls runSelfUpdate with no running check. runSelfUpdate.ts spawns a detached bash each time. self-update.sh has no lock: it does rm -rf .next.pre-update, cp -a .next, and takes previous_sha=HEAD, which a first run may already have moved. The dirty-tree guard does not stop a second run unless the build modifies tracked files. Severity is overstated: POST needs the admin API key, and the route returns immediately after spawning, so a timeout retry is unlikely. It takes a deliberate or accidental second POST during an install or build. Not verified: whether Next 16.5.3 refuses a concurrent build. If it does, the second run's rollback would still move the .next snapshot over the first build's output.",
+    "",
+    "Smallest fix: Take an exclusive lock in scripts/self-update.sh before the backup step (atomic mkdir lock with a trap to release it, or flock where available), and have the route answer 409 while the lock is held.",
+    "",
+    "Same root cause, also reported as \"The self-update panel never enters the running state after Apply, so a second update can be started on top of the first\" at `src/services/updates/runSelfUpdate.ts:18` (commit aca584a).",
+    "",
+    "Scenario: The POST route spawns the script and reads the log at once, before the script has written anything, so the response has running=false. useSelfUpdatePolling only polls while running is true, so the panel shows the old log and an enabled 'Apply update now' button. A second click (or a second tab) starts a second script in the same checkout: concurrent checkout, install and build, and the second run can snapshot the first run's half-built .next as its rollback copy. Neither the route nor the script holds a lock.",
+    "",
+    "Evidence: The POST route calls runSelfUpdate (async detached spawn) and then getSelfUpdateStatus synchronously, before bash has written to the log. With no log, a terminated log or a stale log, running=false. useSelfUpdatePolling polls only while running is true. isSelfUpdateApplyDisabled then leaves the button enabled once isStarting clears, provided an update is still listed. Neither the route nor self-update.sh takes a lock, so a second confirmed click starts a concurrent run in the same checkout, which does rm -rf .next.pre-update and copies the current .next over it. Exception: if an earlier log is unterminated and under 5 minutes old, running reads true.",
+    "",
+    "Smallest fix: Take an exclusive lock in scripts/self-update.sh (mkdir lock removed by a trap), have POST /apply-update refuse with 409 while it is held, and derive running from the lock so the POST response already says true."
+  ],
+  "closed": "2026-12-24",
+  "result": "Self-update has no guard against a second concurrent run",
+  "evidence": [
+    "Fixed on main in 918533c0 (fix(updates): run one self-update at a time and show when it ends), together with the tests of that commit."
+  ]
+}

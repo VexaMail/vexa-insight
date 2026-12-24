@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-4d267076-5f23-41f3-ab02-c09a4402b856",
+  "title": "README understates what report analysis sends to the provider",
+  "state": "done",
+  "category": "artificial-intelligence",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `README.md:158`.",
+    "",
+    "Scenario: The data-flow table says AI analysis sends aggregated DMARC findings and DNS records. Report analysis actually sends up to 50,000 characters of the raw report XML (with only IPs and emails redacted), plus the reporting organization and related domain names.",
+    "",
+    "Evidence: The README table row for AI analysis lists only aggregated DMARC findings and DNS records. Report analysis also sends the reporting organisation name, related domains and up to 50,000 characters of redacted raw report XML (buildReportAnalysisPrompt).",
+    "",
+    "Smallest fix: Describe the raw-XML content in that row, or stop including the XML in the report prompt."
+  ],
+  "closed": "2026-12-24",
+  "result": "README understates what report analysis sends to the provider",
+  "evidence": [
+    "Fixed on main in b9925d10 (fix(ai): stop showing cut-off answers as complete and name provider failures), together with the tests of that commit."
+  ]
+}

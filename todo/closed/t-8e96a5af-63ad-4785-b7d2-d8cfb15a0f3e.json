@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-8e96a5af-63ad-4785-b7d2-d8cfb15a0f3e",
+  "title": "Copy buttons report success or fail silently without clipboard access",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/hooks/settings/useApiKeyActions.ts:12`.",
+    "",
+    "Scenario: On a self-hosted instance served over plain HTTP, navigator.clipboard is undefined: Copy API key throws and nothing is shown. The upgrade-command Copy buttons (useUpdateStatus.ts:36) do the same. A rejected write still reports 'copied'.",
+    "",
+    "Evidence: useApiKeyActions.ts:12 does `void navigator.clipboard.writeText(apiKey)` and then sets the success message unconditionally. With no navigator.clipboard (insecure context) it throws before any message. A rejected promise still reports 'copied'. useUpdateStatus.ts:36 has no feedback at all, so it fails silently. No guard exists.",
+    "",
+    "Smallest fix: Check navigator.clipboard, await writeText, and show success or an error from the result."
+  ],
+  "closed": "2026-12-24",
+  "result": "Copy buttons report success or fail silently without clipboard access",
+  "evidence": [
+    "Fixed on main in dfbb2d25 (fix(settings): keep typed values, test results and errors where they belong), together with the tests of that commit."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "tadu": 2,
+  "id": "t-fdc31d14-9f06-4418-b9a3-fb0ef8741ce0",
+  "title": "Report search and column sorting only cover the loaded page",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
+  "notes": [
+    "Verified by code review at commit aca584a: `src/utils/reports/filterAndSortReports.ts:11`.",
+    "",
+    "Scenario: With 200 reports and a page size of 25, search for a report ID that is on page 3: the table shows no match although the report exists, and the pagination still reports the unfiltered total. Sorting by begin date (the default) reorders only the 25 rows the server picked by ingestion time, so after a backfill the newest periods are not on page 1.",
+    "",
+    "Evidence: filterAndSortReports runs over data.items only (useFilteredReports). buildReportsQuery sends neither search nor sort, and getReports/getReportsInDateRange order by ingestedAt before limit/offset. Pagination uses the server total, unaffected by the search. The domain path paginates the same way. The code comments show client-side filtering is intentional, but the search box ('Search by report ID or organization...') does not say it covers only the page.",
+    "",
+    "Smallest fix: Send search and sort to /api/v1/reports and apply them in SQL before pagination."
+  ],
+  "closed": "2026-12-24",
+  "result": "Report search and column sorting only cover the loaded page",
+  "evidence": [
+    "Fixed on main in a9df56f5 (fix(reports): search and sort the whole reports list, not the loaded page), together with the tests of that commit."
+  ]
+}

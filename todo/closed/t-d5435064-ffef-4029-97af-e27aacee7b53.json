@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-d5435064-ffef-4029-97af-e27aacee7b53",
+  "title": "A successful or rolled-back self-update shows 'Updating…' for five more minutes",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Verified by code review at commit aca584a: `src/services/updates/readSelfUpdateLog.ts:27`.",
+    "",
+    "Scenario: On success the script writes 'Sending SIGTERM to parent PID ...' after the 'self-update succeeded' line; on a rollback it writes git output after the ERROR line. isTerminated checks only the last line, so running stays true and the button stays disabled until the log is five minutes old.",
+    "",
+    "Evidence: On success self-update.sh echoes 'Sending SIGTERM to parent PID ...' after the succeeded line (the API always sets VEXA_PARENT_PID). On build or checkout failure, rollback() echoes 'ROLLBACK: ...' and git reset output after the ERROR line. readSelfUpdateLog.ts:25-29 checks only the last line, so running stays true until the log is 5 minutes old and the apply button stays disabled. The existing test covers only a log whose last line is the success line.",
+    "",
+    "Smallest fix: Have the script always write one final terminator line through an EXIT trap, after all other output, and match on that line."
+  ],
+  "closed": "2026-12-24",
+  "result": "A successful or rolled-back self-update shows 'Updating…' for five more minutes",
+  "evidence": [
+    "Fixed on main in 918533c0 (fix(updates): run one self-update at a time and show when it ends), together with the tests of that commit."
+  ]
+}
