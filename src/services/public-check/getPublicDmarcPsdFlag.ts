@@ -1,5 +1,5 @@
-import { getPublicDmarcTags } from './getPublicDmarcTags'
+import { readDmarcTags } from '../../utils/dmarc-record/readDmarcTags'
 
 export function getPublicDmarcPsdFlag(record: string): string | undefined {
-  return getPublicDmarcTags(record).get('psd')?.toLowerCase()
+  return readDmarcTags(record).get('psd')?.toLowerCase()
 }

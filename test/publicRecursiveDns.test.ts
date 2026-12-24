@@ -1,9 +1,9 @@
 import type { Resolver } from 'node:dns/promises'
 import { describe, expect, it, vi } from 'vitest'
-import { getEffectivePublicDmarcRecord } from '../src/services/public-check/getEffectivePublicDmarcRecord'
 import { getPublicDmarcWalkNames } from '../src/services/public-check/getPublicDmarcWalkNames'
 import { resolvePublicDmarcCheck } from '../src/services/public-check/resolvePublicDmarcCheck'
 import { resolvePublicSpfCheck } from '../src/services/public-check/resolvePublicSpfCheck'
+import { toEffectiveDmarcRecord } from '../src/utils/dmarc-record/toEffectiveDmarcRecord'
 import { normalizePublicDkimLabel } from '../src/validators/public-check/normalizePublicDkimLabel'
 
 describe('bounded public DNS evidence', () => {
@@ -162,12 +162,12 @@ describe('bounded public DNS evidence', () => {
     ).toBeNull()
   })
   it('lowers test-mode DMARC enforcement without changing the raw record', () => {
-    expect(getEffectivePublicDmarcRecord('v=DMARC1; p=reject; t=y')).toContain(
+    expect(toEffectiveDmarcRecord('v=DMARC1; p=reject; t=y')).toContain(
       'p=quarantine',
     )
-    expect(
-      getEffectivePublicDmarcRecord('v=DMARC1; p=quarantine; t=y'),
-    ).toContain('p=none')
+    expect(toEffectiveDmarcRecord('v=DMARC1; p=quarantine; t=y')).toContain(
+      'p=none',
+    )
   })
   it.each(['google', 'selector1', 's2026.provider'])(
     'accepts selector %s',

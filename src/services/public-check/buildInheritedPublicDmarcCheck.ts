@@ -1,12 +1,12 @@
 import type { PublicCheck } from '../../types/public-check/PublicCheck'
+import { readDmarcTags } from '../../utils/dmarc-record/readDmarcTags'
 import { buildPublishedDmarcCheck } from './buildPublishedDmarcCheck'
-import { getPublicDmarcTags } from './getPublicDmarcTags'
 
 export function buildInheritedPublicDmarcCheck(
   record: string,
   source: string,
 ): PublicCheck {
-  const tags = getPublicDmarcTags(record)
+  const tags = readDmarcTags(record)
   if (tags.has('np'))
     return {
       name: 'DMARC',

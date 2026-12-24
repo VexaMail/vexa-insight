@@ -1,3 +1,4 @@
+import { readDmarcTags } from '@/utils/dmarc-record'
 import { hasDmarcRua } from './hasDmarcRua'
 import { parseDmarcPct } from './parseDmarcPct'
 
@@ -9,7 +10,11 @@ export function describeDmarcDeductions(
   const notes: string[] = []
   const pct = parseDmarcPct(dmarcRecord)
 
-  if (policy === 'none') {
+  const published = readDmarcTags(dmarcRecord).get('p')?.toLowerCase()
+
+  if (published !== undefined && published !== policy) {
+    notes.push(`t=y lowers the published p=${published} by one level`)
+  } else if (policy === 'none') {
     notes.push('p=none only monitors; move to quarantine, then reject')
   }
 

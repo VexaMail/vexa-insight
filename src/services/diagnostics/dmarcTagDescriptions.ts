@@ -1,5 +1,6 @@
 import { describeDmarcPolicy } from './describeDmarcPolicy'
 import { describeFoTag } from './describeFoTag'
+import { describePsdTag } from './describePsdTag'
 
 /** Human explanation of each DMARC tag, given the value it carries. */
 export const dmarcTagDescriptions: Record<string, (value: string) => string> = {
@@ -8,6 +9,13 @@ export const dmarcTagDescriptions: Record<string, (value: string) => string> = {
   p: (v) => describeDmarcPolicy(v),
   sp: (v) =>
     `The policy that will be applied to DMARC failing emails sent from a subdomain. Currently set to "${v}".`,
+  np: (v) =>
+    `The policy that will be applied to DMARC failing emails sent from a subdomain that does not exist. Currently set to "${v}".`,
+  t: (v) =>
+    v.toLowerCase() === 'y'
+      ? 'Test mode. Asks receivers to apply each policy one level lower: reject acts as quarantine, and quarantine as none.'
+      : 'Test mode is off, so receivers apply the policies as published.',
+  psd: (v) => describePsdTag(v),
   rua: (v) => `Request the receiving server to send aggregate reports to ${v}.`,
   ruf: (v) => `Request the receiving server to send forensic reports to ${v}.`,
   adkim: (v) =>

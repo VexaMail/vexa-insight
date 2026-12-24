@@ -24,5 +24,9 @@ export function dmarcFieldsFromTags(
     strictDkim: value('adkim') === 's',
     strictSpf: value('aspf') === 's',
     reportAnyFailure: value('fo').includes('1'),
+    keptTags: ['np', 'psd', 't']
+      .filter((tag) => value(tag) !== '')
+      .map((tag) => `${tag}=${value(tag)}`)
+      .join('; '),
   }
 }

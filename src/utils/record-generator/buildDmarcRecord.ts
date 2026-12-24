@@ -13,5 +13,6 @@ export function buildDmarcRecord(options: DmarcRecordOptions): string {
   tags.push(...buildDmarcReportingTags(options))
   if (options.strictDkim) tags.push('adkim=s')
   if (options.strictSpf) tags.push('aspf=s')
+  if (options.extraTags) tags.push(options.extraTags)
   return tags.join('; ')
 }

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-1cca4d26-e3ee-460a-8ccf-865fffa6d1ef",
+  "title": "Decide how pct counts in the app's DMARC score",
+  "state": "pending",
+  "category": "public-website-follow-up-2026-10-21",
+  "type": "task",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "discovered_from": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
+  "notes": [
+    "RFC 9989 removed pct and gives no rule for existing records. The app subtracts a flat 10 below 100; the public checker scales the policy points by pct. Options: drop the deduction, keep it, or use the public scoring so both agree (recommended in docs/specs/2026-12-08-private-diagnostics-dmarc-tags.md). It moves stored grades. The same change should drop pct=100 from the examples in the AI diagnostics prompt."
+  ]
+}

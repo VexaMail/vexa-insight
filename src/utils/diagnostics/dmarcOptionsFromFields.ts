@@ -20,5 +20,6 @@ export function dmarcOptionsFromFields(
     strictDkim: fields.strictDkim,
     strictSpf: fields.strictSpf,
     reportAnyFailure: fields.reportAnyFailure,
+    extraTags: fields.keptTags,
   }
 }

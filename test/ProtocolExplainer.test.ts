@@ -105,7 +105,7 @@ describe('protocol explainer content in detail sections', () => {
     expect(markup).toContain('What this record is for')
     expect(markup).toContain('_dmarc.example.com')
     expect(markup).toContain(
-      'v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100',
+      'v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com',
     )
   })
 })

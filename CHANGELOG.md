@@ -72,6 +72,14 @@ signing secret is entered again.
   known value instead of announcing a removal, the domain page says that lookups
   failed and does not store the run, and a stored score is replaced by an
   incomplete run only after seven days.
+- **Diagnostics follow the current DMARC standard, RFC 9989.** A record with
+  `t`, `np`, `psd` or an unknown tag is no longer called invalid. `t=y` is shown
+  as test mode and scored one policy level lower. `p` is no longer read from
+  inside `sp` or `np` when one of them comes first. The scores of affected
+  domains change on their next check; see
+  [DMARC tag compatibility](docs/dmarc-compatibility.md).
+- The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
+  record.
 
 ## [0.6.0] - 2026-12-17
 

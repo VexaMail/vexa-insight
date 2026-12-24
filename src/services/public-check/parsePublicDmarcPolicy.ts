@@ -1,12 +1,11 @@
 import type { PublicDmarcPolicy } from '../../types/public-check/PublicDmarcPolicy'
 import { deriveDmarcSummary } from '../diagnostics/deriveDmarcSummary'
+import { extractDmarcErrors } from '../diagnostics/extractDmarcErrors'
 
 export function parsePublicDmarcPolicy(record: string): PublicDmarcPolicy {
   const normalized = record.trim().replace(/^v\s*=\s*DMARC1/, 'v=DMARC1')
   const summary = deriveDmarcSummary([[normalized]])
-  const issues = summary.dmarcWarnings.filter(
-    (issue) => !issue.startsWith('Unknown tag '),
-  )
+  const issues = extractDmarcErrors(normalized)
   const versionTags = summary.dmarcTags.filter((tag) =>
     tag.tag.startsWith('v='),
   )

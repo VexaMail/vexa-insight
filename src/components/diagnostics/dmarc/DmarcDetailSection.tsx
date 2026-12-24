@@ -23,7 +23,7 @@ export function DmarcDetailSection({
         title="What this record is for"
         summary="DMARC builds on SPF and DKIM alignment. Start with monitoring, then move to quarantine or reject once you are confident all legitimate senders are covered."
         exampleHost={`_dmarc.${dns.domain}`}
-        exampleValue={`v=DMARC1; p=quarantine; rua=mailto:dmarc@${dns.domain}; pct=100`}
+        exampleValue={`v=DMARC1; p=quarantine; rua=mailto:dmarc@${dns.domain}`}
       />
 
       {dns.dmarcWarnings.length > 0 && (

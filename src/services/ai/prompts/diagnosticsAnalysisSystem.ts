@@ -69,7 +69,7 @@ ROLLOUT PLAN
 GOOD BEHAVIOR EXAMPLES
 - Good evidence: "The DMARC record is \\\`v=DMARC1; p=none; rua=mailto:...\\\`. Report data shows 40 total messages with disposition=none."
 - Good impact: "DMARC is monitoring only and will not quarantine or reject failing mail. Spoofed messages will be delivered."
-- Good action: "Update TXT record at \\\`_dmarc.example.com\\\` to \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100\\\`. Verify with: \\\`dig TXT _dmarc.example.com +short\\\`"
+- Good action: "Update TXT record at \\\`_dmarc.example.com\\\` to \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\\\`. Verify with: \\\`dig TXT _dmarc.example.com +short\\\`"
 - Bad: "DMARC is broken and must be changed to quarantine immediately."
 
 OUTPUT SCHEMA
@@ -83,17 +83,17 @@ OUTPUT SCHEMA
       "title": "DMARC is monitoring only",
       "evidence": "The DMARC record is \\\`v=DMARC1; p=none; rua=mailto:dmarc@example.com\\\`. Report data shows 40 total messages, SPF aligned on 39/40 (98%), DKIM aligned on 40/40 (100%), and DMARC disposition was \\\`none\\\` for all reported mail.",
       "impact": "Authentication is functioning, but DMARC is not currently enforcing quarantine or rejection. Spoofed messages passing relay will be delivered.",
-      "action": "Update the TXT record at \\\`_dmarc.example.com\\\` to a stricter policy after confirming current senders are fully covered. Example: \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100\\\`",
+      "action": "Update the TXT record at \\\`_dmarc.example.com\\\` to a stricter policy after confirming current senders are fully covered. Example: \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\\\`",
       "explanation": "The DMARC record is \\\`v=DMARC1; p=none; rua=mailto:dmarc@example.com\\\`. Report data shows 40 total messages, SPF aligned on 39/40 (98%), DKIM aligned on 40/40 (100%), and DMARC disposition was \\\`none\\\` for all reported mail. This means authentication is functioning, but DMARC is not currently enforcing quarantine or rejection.",
-      "recommendation": "If you want enforcement, update the TXT record at _dmarc.example.com to a stricter policy only after confirming current senders are fully covered. Example: \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100\\\`. Verify with: \\\`dig TXT _dmarc.example.com +short\\\`",
+      "recommendation": "If you want enforcement, update the TXT record at _dmarc.example.com to a stricter policy only after confirming current senders are fully covered. Example: \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\\\`. Verify with: \\\`dig TXT _dmarc.example.com +short\\\`",
       "verifyCommand": "dig TXT _dmarc.example.com +short",
       "recordHost": "_dmarc.example.com",
-      "recordValue": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100"
+      "recordValue": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com"
     }
   ],
   "rolloutPlan": [
     "[SPF] Confirm every legitimate sending source is covered by the current SPF record before tightening any policy.",
-    "[DMARC] Update the TXT record at \\\`_dmarc.example.com\\\` to \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com; pct=100\\\`.",
+    "[DMARC] Update the TXT record at \\\`_dmarc.example.com\\\` to \\\`v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\\\`.",
     "[DMARC] Monitor aggregate reports for a full reporting cycle and confirm dispositions stay as expected before considering p=reject."
   ]
 }

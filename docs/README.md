@@ -12,6 +12,7 @@ usage.
 | [ai-gateway-lane](ai-gateway-lane.md)                           | Optional AI gateway lane for the offline prompt-eval harness.                 |
 | [agent-access](agent-access.md)                                 | Read-only JSON routes for agents and scripts, by question, and how to auth.   |
 | [real-message-test](real-message-test.md)                       | Design and trust boundary of the real-message authentication test.            |
+| [dmarc-compatibility](dmarc-compatibility.md)                   | How published DMARC tags are read against RFC 9989 and older tags.            |
 | [delivery-checks](delivery-checks.md)                           | Specification of the controlled end-to-end send and receive checks.           |
 | [inbox-placement-assessment](inbox-placement-assessment.md)     | Seed accounts, provider access, cost and retention for placement tests.       |
 | [sender-health-overview](sender-health-overview.md)             | Design of the per-sender evidence view: lanes, observation states, freshness. |

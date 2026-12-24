@@ -12,4 +12,6 @@ export type DmarcRecordOptions = {
   readonly strictSpf?: boolean | undefined
   /** `fo=1` asks for a failure report when any mechanism fails. */
   readonly reportAnyFailure?: boolean | undefined
+  /** More tags to add at the end, such as `np=reject; t=y`. */
+  readonly extraTags?: string | undefined
 }

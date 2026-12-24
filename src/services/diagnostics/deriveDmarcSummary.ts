@@ -1,5 +1,6 @@
 import type { DmarcSummary } from '@/types/diagnostics'
-import { extractDmarcWarnings } from './extractDmarcWarnings'
+import { extractDmarcErrors } from './extractDmarcErrors'
+import { extractDmarcNotes } from './extractDmarcNotes'
 import { parseDmarcPolicy } from './parseDmarcPolicy'
 import { parseDmarcTags } from './parseDmarcTags'
 
@@ -7,12 +8,13 @@ import { parseDmarcTags } from './parseDmarcTags'
 export function deriveDmarcSummary(dmarcTxt: string[][]): DmarcSummary {
   const dmarcFlat = dmarcTxt.flat().join('')
   const dmarc = dmarcFlat.length > 0 ? dmarcFlat : null
-  const dmarcWarnings = dmarc ? extractDmarcWarnings(dmarc) : []
+  const errors = dmarc ? extractDmarcErrors(dmarc) : []
+  const notes = dmarc ? extractDmarcNotes(dmarc) : []
   return {
     dmarc,
     dmarcPolicy: dmarc ? parseDmarcPolicy(dmarc) : null,
-    dmarcWarnings,
-    dmarcValid: dmarc !== null && dmarcWarnings.length === 0,
+    dmarcWarnings: [...errors, ...notes],
+    dmarcValid: dmarc !== null && errors.length === 0,
     dmarcTags: dmarc ? parseDmarcTags(dmarc) : [],
   }
 }

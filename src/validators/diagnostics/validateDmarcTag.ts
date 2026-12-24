@@ -1,4 +1,5 @@
 import { isValidDmarcPct } from './isValidDmarcPct'
+import { policyTagLabels } from './policyTagLabels'
 
 /**
  * Validates a single DMARC tag name/value pair.
@@ -9,11 +10,9 @@ export function validateDmarcTag(
   value: string,
   validPolicies: Set<string>,
 ): string | null {
-  if (name === 'p' && !validPolicies.has(value.toLowerCase())) {
-    return `Invalid policy "${value}". Must be none, quarantine, or reject.`
-  }
-  if (name === 'sp' && !validPolicies.has(value.toLowerCase())) {
-    return `Invalid subdomain policy "${value}". Must be none, quarantine, or reject.`
+  const policyLabel = policyTagLabels.get(name)
+  if (policyLabel && !validPolicies.has(value.toLowerCase())) {
+    return `Invalid ${policyLabel} "${value}". Must be none, quarantine, or reject.`
   }
   if (name === 'pct' && !isValidDmarcPct(value)) {
     return `Invalid pct value "${value}". Must be 0-100.`
