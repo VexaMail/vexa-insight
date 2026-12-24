@@ -28,8 +28,8 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:dev": "next build",
+    "build": "tsx scripts/check-build-folder.ts && next build && tsx scripts/assemble-standalone.ts",
+    "build:dev": "pnpm run build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0 --cache --cache-location .eslintcache",
     "lint:fast": "oxlint --deny-warnings .",

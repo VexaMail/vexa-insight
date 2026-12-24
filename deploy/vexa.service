@@ -17,10 +17,10 @@
 ;
 ; This project builds with `output: standalone`, which `next start` refuses
 ; to serve. The unit runs the standalone server directly, and that server
-; only serves what sits next to it — after every `pnpm run build`, assemble:
-;   cp -r public .next/standalone/public
-;   cp -r .next/static .next/standalone/.next/static
-;   cp -r drizzle .next/standalone/drizzle
+; only serves what sits next to it: `pnpm run build` puts the public files and
+; the static assets there. Relative paths, the database included, start at
+; WorkingDirectory; up to 0.6.0 they started at .next/standalone, which every
+; build deletes (see docs/UPDATING.md).
 ; HOSTNAME defaults to 0.0.0.0 in the standalone server; 127.0.0.1 below
 ; keeps the port loopback-only so it is reachable through the reverse proxy
 ; alone. Remove it only if the host firewall filters the port.

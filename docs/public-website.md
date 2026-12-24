@@ -22,8 +22,6 @@ For a fresh production build and local preview:
 
 ```sh
 PUBLIC_SITE_ONLY=true pnpm build
-cp -R public .next/standalone/public
-cp -R .next/static .next/standalone/.next/static
 PUBLIC_SITE_ONLY=true HOSTNAME=127.0.0.1 PORT=3137 node .next/standalone/server.js
 ```
 

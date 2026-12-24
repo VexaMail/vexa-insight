@@ -226,8 +226,10 @@ const config = defineConfig([
     files: [
       'src/lib/db/applySqlFile.ts',
       'src/lib/db/runMigrations.ts',
+      'src/lib/enterInstallRoot.ts',
       'src/services/ai/evals/writeEvalArtifact.ts',
       'src/services/backup/createDatabaseSnapshot.ts',
+      'src/services/backup/findDatabaseFiles.ts',
       'src/services/geoip/ensureGeoipDataDir.ts',
       'src/services/geoip/hasGeoipData.ts',
       'src/services/updates/internals/isGitCheckout.ts',

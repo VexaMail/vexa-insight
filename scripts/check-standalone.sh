@@ -11,6 +11,9 @@
 #    It is run with a missing data directory, so it loads its dependencies
 #    and exits before touching the network.
 #
+# 3. The public files and the static assets must be there: the build script
+#    adds them, and the server does not start a usable page without them.
+#
 # Run after `pnpm run build`; CI does so in the build job.
 
 set -euo pipefail
@@ -45,6 +48,13 @@ else
     status=1
   fi
 fi
+
+for folder in public .next/static; do
+  if [[ ! -d "$STANDALONE/$folder" ]]; then
+    echo "check-standalone: $STANDALONE/$folder is missing; the server would answer 404 for it" >&2
+    status=1
+  fi
+done
 
 if (( status != 0 )); then
   exit 1

@@ -122,6 +122,31 @@ pnpm run start
 Migrations run automatically on boot (`instrumentation.ts`). Back up your
 database (`./data/vexa.db` by default) before any major version bump.
 
+### If the server runs as `node .next/standalone/server.js`
+
+This is what [`deploy/vexa.service`](../deploy/vexa.service) does. Up to 0.6.0,
+a relative `DATABASE_URL`, which is the default, put the database in
+`.next/standalone/data`, and **the next build deleted it**. From this version
+the database is in `data/` of the installation.
+
+`pnpm run build` refuses to run while there is a database in the build folder.
+Move it once, with the service stopped, and back it up:
+
+```bash
+sudo systemctl stop vexa
+ls data                                  # must not list a vexa.db
+mv .next/standalone/data/* data/
+pnpm exec tsx scripts/backup-db.ts       # prints where the copy is
+pnpm run build
+sudo systemctl start vexa
+```
+
+If `data/` already has a `vexa.db`, do not mix the files of the two. Move the
+whole `data` folder aside first, and keep the one your reports are in.
+
+An absolute `DATABASE_URL` was never affected, nor were Docker, Helm and
+`pnpm start`.
+
 ## One-time post-upgrade steps
 
 Migrations are automatic, but a few releases add derived tables that must be

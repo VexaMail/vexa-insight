@@ -14,6 +14,12 @@ After the upgrade, going back to 0.6.0 breaks webhook signatures until each
 signing secret is entered again, and needs the database backup taken before the
 upgrade: reports are now unique by more than their id.
 
+**If a source install runs `node .next/standalone/server.js`, as the systemd
+example does, do not build before reading
+[this](docs/UPDATING.md#if-the-server-runs-as-node-nextstandaloneserverjs).** Up
+to 0.6.0 its database could be inside the folder that a build deletes.
+`pnpm run build` now refuses to delete it.
+
 ### Security
 
 - Users restricted to some domains no longer see alert rules set for other
@@ -215,6 +221,10 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- The database of a source install that runs `node .next/standalone/server.js`
+  is kept in `data/`, not in the build folder, where the next build deleted it.
+  The build also puts the static files next to that server, and Settings can now
+  offer the update from the dashboard for it.
 - Screen readers get a name for the icon links of the domains table, the home
   link and the source filters, and the facts of a report, a source and the
   ingest page read as lists. The raw XML of a report scrolls with the keyboard.

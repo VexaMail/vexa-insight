@@ -7,6 +7,10 @@ export async function register(): Promise<void> {
   // The standalone public checker never opens a database or starts mail jobs.
   if (process.env['PUBLIC_SITE_ONLY'] === 'true') return
 
+  // Before anything reads or creates a file under a relative path.
+  const { enterInstallRoot } = await import('@/lib/enterInstallRoot')
+  enterInstallRoot()
+
   // Fail-fast environment validation. Throws on invalid env with a clear
   // Zod error before any other module loads.
   await import('@/lib/env')
