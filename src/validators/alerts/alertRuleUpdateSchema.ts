@@ -1,3 +1,3 @@
-import { alertRuleInputSchema } from './alertRuleInputSchema'
+import { alertRuleFieldsSchema } from './alertRuleFieldsSchema'
 
-export const alertRuleUpdateSchema = alertRuleInputSchema.partial()
+export const alertRuleUpdateSchema = alertRuleFieldsSchema.partial()

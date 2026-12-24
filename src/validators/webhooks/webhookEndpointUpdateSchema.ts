@@ -1,3 +1,6 @@
 import { webhookEndpointInputSchema } from './webhookEndpointInputSchema'
 
-export const webhookEndpointUpdateSchema = webhookEndpointInputSchema.partial()
+/** `enabled` drops its default, or an update without it would re-enable. */
+export const webhookEndpointUpdateSchema = webhookEndpointInputSchema
+  .extend({ enabled: webhookEndpointInputSchema.shape.enabled.unwrap() })
+  .partial()

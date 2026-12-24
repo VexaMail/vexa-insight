@@ -126,6 +126,10 @@ signing secret is entered again.
 
 ### Fixed
 
+- **Switching an alert rule on or off keeps the rest of the rule.** It reset the
+  window to 7 days, the minimum to 100 messages and the domain to all domains.
+  Check the rules you have paused or resumed before this version. Changing a
+  webhook through the API without `enabled` no longer re-enables a paused one.
 - **A mailbox that has processed mail can be removed.** Saving the settings
   failed with a foreign key error. Its message records go with it; the reports
   stay. A settings change that is refused no longer keeps part of its values.
