@@ -39,7 +39,8 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   try {
     await completeOidcLogin({ issuer, code, codeVerifier: verifier })
-    return NextResponse.redirect(new URL('/', request.url))
+    // Not request.url: the server builds that from its bind address.
+    return NextResponse.redirect(new URL('/', env.OIDC_REDIRECT_URI))
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
     await recordAuditEvent({
