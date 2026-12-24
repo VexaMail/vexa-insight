@@ -93,6 +93,7 @@ describe('buildDiagnosticsAdminGuides: per-protocol DNS guides', () => {
           raw: 'v=STSv1; id=20240101',
           valid: true,
           policyFileAccessible: false,
+          policyProblem: null,
           policyHost: 'mta-sts.example.com',
           mode: 'enforce',
           fileAge: null,

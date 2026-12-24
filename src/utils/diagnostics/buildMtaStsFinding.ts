@@ -2,7 +2,9 @@ import type {
   DiagnosticsFinding,
   DiagnosticsFindingsInput,
 } from '@/types/diagnostics'
+import { buildInvalidMtaStsRecordFinding } from './buildInvalidMtaStsRecordFinding'
 import { buildMtaStsModeFinding } from './buildMtaStsModeFinding'
+import { buildUnusableMtaStsFileFinding } from './buildUnusableMtaStsFileFinding'
 import { mtaStsFindingBase } from './mtaStsFindingBase'
 import { mtaStsPolicyId } from './mtaStsPolicyId'
 
@@ -27,22 +29,9 @@ export function buildMtaStsFinding({
       tileHint: 'Optional hardening',
     }
   }
-  if (!dns.mtaSts.valid || !dns.mtaSts.policyFileAccessible) {
-    const unreachable = dns.mtaSts.valid
-    return {
-      ...base,
-      severity: 'high',
-      state: unreachable
-        ? 'Policy file unreachable'
-        : 'Record does not validate',
-      detail: unreachable
-        ? `The TXT record exists but ${policyUrl} did not answer with a policy.`
-        : 'The TXT record must read v=STSv1; id=<policy id>.',
-      recommendation: `Serve the policy over HTTPS at ${policyUrl} with a valid certificate, then change the id.`,
-      fix: null,
-      tileValue: unreachable ? 'No policy' : 'Invalid',
-      tileHint: unreachable ? 'TXT found, file missing' : 'TXT does not parse',
-    }
+  if (!dns.mtaSts.valid) return buildInvalidMtaStsRecordFinding(dns)
+  if (!dns.mtaSts.policyFileAccessible || dns.mtaSts.policyProblem !== null) {
+    return buildUnusableMtaStsFileFinding(dns)
   }
   return buildMtaStsModeFinding(dns)
 }

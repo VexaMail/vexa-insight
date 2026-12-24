@@ -4,6 +4,7 @@ import type {
 } from '@/types/diagnostics'
 import {
   buildDiagnosticsFindings,
+  isDomainResolved,
   toDiagnosticsProtocolState,
 } from '@/utils/diagnostics'
 import { computeDomainScore } from './computeDomainScore'
@@ -15,7 +16,7 @@ export function buildDiagnosticsOverviewCheck(
   const score = computeDomainScore(input.dns)
   return {
     checkedAt: input.checkedAt,
-    resolved: input.dns.nsRecords.length > 0,
+    resolved: isDomainResolved(input.dns),
     grade: score.grade,
     percentage: score.percentage,
     protocols: buildDiagnosticsFindings(input).map(toDiagnosticsProtocolState),

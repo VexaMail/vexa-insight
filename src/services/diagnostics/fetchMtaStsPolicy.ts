@@ -7,9 +7,9 @@ import { markDnsLookupFailure } from './markDnsLookupFailure'
 import { MTA_STS_POLICY_MAX_BYTES } from './mtaStsPolicyMaxBytes'
 
 /**
- * Fetches the policy file over HTTPS. An unreachable file is reported as
- * inaccessible; a reachable file whose body cannot be read, or is over the size or
- * time limit, still counts as accessible, with no fields.
+ * Fetches the policy file over HTTPS the way senders do, so a redirect is not
+ * followed (RFC 8461 3.3) and counts as inaccessible. A file that answers but
+ * is not a usable policy is accessible, with the reason in `policyProblem`.
  */
 export async function fetchMtaStsPolicy(
   domain: string,
@@ -18,6 +18,7 @@ export async function fetchMtaStsPolicy(
   const res = await safeFetch(policyUrl, {
     method: 'GET',
     timeoutMs: DNS_TIMEOUT_MS,
+    followRedirects: false,
   })
   if (isTemporaryDnsFailure(res.error?.message)) {
     markDnsLookupFailure(`mta-sts.${domain}`)
@@ -25,6 +26,7 @@ export async function fetchMtaStsPolicy(
   if (!res.ok || !res.response || !res.response.ok) {
     return {
       policyFileAccessible: false,
+      policyProblem: null,
       mode: null,
       fileAge: null,
       mxRecords: [],
@@ -41,6 +43,7 @@ export async function fetchMtaStsPolicy(
     // Policy body not readable
     return {
       policyFileAccessible: true,
+      policyProblem: 'its body is unreadable or larger than 64 KB',
       mode: null,
       fileAge: null,
       mxRecords: [],

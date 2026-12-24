@@ -10,7 +10,7 @@ export function createSpfPermerrorGuide(
     id: 'spf-permerror-traffic',
     severity: 'high',
     title: 'Historical data shows SPF PermError',
-    summary: `${String(stats.spf_permerror)} SPF PermError events were observed across ${String(stats.failedEvents)} failed events.`,
+    summary: `${String(stats.spf_permerror)} of ${String(stats.totalEvents)} observed events ended in SPF PermError.`,
     whyItMatters:
       'This indicates the issue is not only theoretical in DNS: real mail is already failing because of SPF syntax or excessive lookups.',
     howToFix:

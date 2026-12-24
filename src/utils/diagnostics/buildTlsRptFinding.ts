@@ -1,4 +1,5 @@
 import type { DiagnosticsFinding, DnsDiagnostics } from '@/types/diagnostics'
+import { describeTlsRptRecord } from './describeTlsRptRecord'
 import { dmarcRuaMailto } from './dmarcRuaMailto'
 
 export function buildTlsRptFinding(dns: DnsDiagnostics): DiagnosticsFinding {
@@ -32,9 +33,7 @@ export function buildTlsRptFinding(dns: DnsDiagnostics): DiagnosticsFinding {
     ...base,
     severity: dns.tlsRpt.valid ? 'pass' : 'medium',
     state: dns.tlsRpt.valid ? 'Published' : 'Record does not validate',
-    detail: dns.tlsRpt.valid
-      ? `Reports go to ${dns.tlsRpt.ruaAddresses.join(', ')}.`
-      : 'The record must read v=TLSRPTv1; rua=<mailto: or https: address>.',
+    detail: describeTlsRptRecord(dns.tlsRpt),
     recommendation: dns.tlsRpt.valid
       ? 'No change needed.'
       : 'Fix the record so sending servers know where to report.',

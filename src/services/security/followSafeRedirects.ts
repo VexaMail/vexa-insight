@@ -26,14 +26,15 @@ import type { SafeFetchResult } from './SafeFetchResult'
 export async function followSafeRedirects(
   input: FollowSafeRedirectsInput,
 ): Promise<SafeFetchResult> {
-  const { url, addresses, init, signal, keepMethod, hop } = input
+  const { url, addresses, init, signal, keepMethod, followRedirects, hop } =
+    input
   const response = (await fetch(url, {
     ...init,
     redirect: 'manual',
     signal,
     dispatcher: createPinnedDispatcher(addresses),
   } as UndiciRequestInit)) as unknown as Response
-  const target = resolveRedirectTarget(response, url)
+  const target = followRedirects ? resolveRedirectTarget(response, url) : null
   if (target === null) {
     return {
       ok: true,
@@ -65,6 +66,7 @@ export async function followSafeRedirects(
     init: nextInit,
     signal,
     keepMethod,
+    followRedirects,
     hop: hop + 1,
   })
 }

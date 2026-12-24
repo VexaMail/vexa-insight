@@ -1,11 +1,15 @@
 import type { DiagnosticsFinding, DnsDiagnostics } from '@/types/diagnostics'
+import { buildMtaStsMxMismatchFinding } from './buildMtaStsMxMismatchFinding'
 import { mtaStsFindingBase } from './mtaStsFindingBase'
+import { uncoveredMtaStsHosts } from './uncoveredMtaStsHosts'
 
 /** A served policy, judged by its mode. */
 export function buildMtaStsModeFinding(
   dns: DnsDiagnostics,
 ): DiagnosticsFinding {
   const mode = dns.mtaSts.mode ?? 'unknown'
+  const uncovered = mode === 'none' ? [] : uncoveredMtaStsHosts(dns)
+  if (uncovered.length > 0) return buildMtaStsMxMismatchFinding(dns, uncovered)
   const mx = `${String(dns.mtaSts.mxRecords.length)} MX in policy`
   if (mode === 'enforce') {
     return {

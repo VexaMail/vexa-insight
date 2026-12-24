@@ -26,6 +26,9 @@ export function MtaStsChecksTable({ mta }: Readonly<MtaStsChecksTableProps>) {
           <CheckRow label="Valid Record">{mta.valid ? 'Yes' : 'No'}</CheckRow>
           <CheckRow label="Policy File Accessible">
             {mta.policyFileAccessible ? 'Yes' : 'No'}
+            {mta.policyProblem === null
+              ? null
+              : `, but senders ignore it: ${mta.policyProblem}`}
           </CheckRow>
           <CheckRow label="Mode">
             <span className="capitalize">{mta.mode ?? 'Unknown'}</span>

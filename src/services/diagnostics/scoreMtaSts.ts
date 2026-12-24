@@ -25,6 +25,14 @@ export function scoreMtaSts(dns: DnsDiagnostics): DomainScoreCheck {
     }
   }
 
+  if (dns.mtaSts.policyProblem !== null) {
+    return {
+      ...base,
+      earned: 3,
+      detail: 'Record published but the policy file is not usable.',
+    }
+  }
+
   return {
     ...base,
     earned: domainScoreWeights.mtaSts,

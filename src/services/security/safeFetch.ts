@@ -41,6 +41,7 @@ export async function safeFetch(
     timeoutMs = 10_000,
     allowDispatch = true,
     keepMethod = false,
+    followRedirects = true,
     ...init
   } = options
   if (!allowDispatch) {
@@ -64,6 +65,7 @@ export async function safeFetch(
       init,
       signal: controller.signal,
       keepMethod,
+      followRedirects,
       hop: 0,
     })
   } catch (err) {

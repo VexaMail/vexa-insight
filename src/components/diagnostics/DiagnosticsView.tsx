@@ -1,4 +1,4 @@
-import { countActionableFindings } from '@/utils/diagnostics'
+import { countActionableFindings, isDomainResolved } from '@/utils/diagnostics'
 import { DiagnosticsHeader } from './DiagnosticsHeader'
 import { DiagnosticsInPageLinks } from './DiagnosticsInPageLinks'
 import { DiagnosticsTabNav } from './DiagnosticsTabNav'
@@ -20,7 +20,7 @@ export function DiagnosticsView(props: Readonly<DiagnosticsViewProps>) {
     <div className="flex flex-col space-y-6">
       <DiagnosticsInPageLinks />
       <DiagnosticsHeader {...props} />
-      {props.dns.nsRecords.length === 0 || props.failedHosts.length > 0 ? (
+      {!isDomainResolved(props.dns) || props.failedHosts.length > 0 ? (
         <UnresolvedDomainNotice
           domain={props.currentDomainName}
           failedHosts={props.failedHosts}

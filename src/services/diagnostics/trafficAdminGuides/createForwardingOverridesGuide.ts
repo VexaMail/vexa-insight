@@ -10,7 +10,7 @@ export function createForwardingOverridesGuide(
     id: 'forwarding-overrides',
     severity: 'medium',
     title: 'There is a meaningful volume of forwarded mail',
-    summary: `Forwarding overrides account for ${String(stats.dmarc_override_forwarded)} of ${String(stats.failedEvents)} failed events.`,
+    summary: `Forwarding overrides account for ${String(stats.dmarc_override_forwarded)} of ${String(stats.totalEvents)} observed events.`,
     whyItMatters:
       'Forwarding often breaks SPF and sometimes DKIM when the message is modified. If you do not understand this pattern, it is easy to misread it as a configuration failure.',
     howToFix:

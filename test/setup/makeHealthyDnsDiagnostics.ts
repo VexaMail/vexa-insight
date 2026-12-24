@@ -44,6 +44,7 @@ export function makeHealthyDnsDiagnostics(
       raw: 'v=STSv1; id=20240101',
       valid: true,
       policyFileAccessible: true,
+      policyProblem: null,
       policyHost: 'mta-sts.example.com',
       mode: 'enforce',
       fileAge: null,

@@ -12,14 +12,14 @@ export function createTrafficAdminGuides(
 ): DiagnosticsAdminGuide[] {
   const guides: DiagnosticsAdminGuide[] = []
   const spfPermerrorRatio =
-    stats.failedEvents > 0 ? stats.spf_permerror / stats.failedEvents : 0
+    stats.totalEvents > 0 ? stats.spf_permerror / stats.totalEvents : 0
   const spfUnalignedRatio =
     stats.totalEvents > 0 ? stats.spf_pass_unaligned / stats.totalEvents : 0
   const dkimFailureRatio =
     stats.totalEvents > 0 ? stats.dkim_all_fail / stats.totalEvents : 0
   const forwardedRatio =
-    stats.failedEvents > 0
-      ? stats.dmarc_override_forwarded / stats.failedEvents
+    stats.totalEvents > 0
+      ? stats.dmarc_override_forwarded / stats.totalEvents
       : 0
 
   if (spfPermerrorRatio >= 0.05) guides.push(createSpfPermerrorGuide(stats))

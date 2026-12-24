@@ -1,4 +1,5 @@
 import type { DnsAdminGuideRule } from '@/types/diagnostics'
+import { uncoveredMtaStsHosts } from '@/utils/diagnostics'
 import { findDmarcPolicyDamage } from '@/utils/dmarc-record'
 import { allowsEverySpfSender } from '@/utils/spf'
 
@@ -11,6 +12,7 @@ import { createMissingMtaStsGuide } from './createMissingMtaStsGuide'
 import { createMissingSpfGuide } from './createMissingSpfGuide'
 import { createMissingTlsRptGuide } from './createMissingTlsRptGuide'
 import { createMonitoringOnlyDmarcGuide } from './createMonitoringOnlyDmarcGuide'
+import { createMtaStsMxMismatchGuide } from './createMtaStsMxMismatchGuide'
 import { createMtaStsPolicyUnreachableGuide } from './createMtaStsPolicyUnreachableGuide'
 import { createSpfHardeningGuide } from './createSpfHardeningGuide'
 import { createSpfOpenToAllGuide } from './createSpfOpenToAllGuide'
@@ -64,8 +66,17 @@ export const dnsAdminGuideRules: readonly DnsAdminGuideRule[] = [
   },
   {
     applies: (dns) =>
-      dns.mtaSts.raw !== null && !dns.mtaSts.policyFileAccessible,
+      dns.mtaSts.raw !== null &&
+      (!dns.mtaSts.policyFileAccessible || dns.mtaSts.policyProblem !== null),
     build: createMtaStsPolicyUnreachableGuide,
+  },
+  {
+    applies: (dns) =>
+      dns.mtaSts.mode === 'enforce' &&
+      dns.mtaSts.valid &&
+      dns.mtaSts.policyProblem === null &&
+      uncoveredMtaStsHosts(dns).length > 0,
+    build: createMtaStsMxMismatchGuide,
   },
   {
     applies: (dns) => dns.tlsRpt.raw === null,

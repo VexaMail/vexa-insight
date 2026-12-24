@@ -11,11 +11,12 @@ describe('buildDiagnosticsAdminGuides: traffic thresholds', () => {
       makeHealthyDnsDiagnostics(),
       makeQuietDiagnosticStats({
         totalEvents: 100,
-        failedEvents: 20,
-        spf_permerror: 1, // 1/20 = 0.05 (>= 0.05)
+        // Nothing was blocked: the policy may still be p=none.
+        failedEvents: 0,
+        spf_permerror: 5, // 5/100 = 0.05 (>= 0.05)
         spf_pass_unaligned: 5, // 5/100 = 0.05 (>= 0.05)
         dkim_all_fail: 5, // 5/100 = 0.05 (>= 0.05)
-        dmarc_override_forwarded: 2, // 2/20 = 0.10 (>= 0.10)
+        dmarc_override_forwarded: 10, // 10/100 = 0.10 (>= 0.10)
       }),
       GRADE_A_SCORE,
     )
@@ -34,10 +35,10 @@ describe('buildDiagnosticsAdminGuides: traffic thresholds', () => {
       makeQuietDiagnosticStats({
         totalEvents: 100,
         failedEvents: 25,
-        spf_permerror: 1, // 1/25 = 0.04
+        spf_permerror: 4, // 0.04
         spf_pass_unaligned: 4, // 0.04
         dkim_all_fail: 4, // 0.04
-        dmarc_override_forwarded: 2, // 2/25 = 0.08
+        dmarc_override_forwarded: 9, // 0.09
       }),
       GRADE_A_SCORE,
     )

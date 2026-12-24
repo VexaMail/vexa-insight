@@ -1,18 +1,23 @@
 import type { MtaStsPolicyFields } from '@/types/diagnostics'
+import { findMtaStsPolicyProblem } from './findMtaStsPolicyProblem'
 
-/**
- * Reads mode, max_age and the mx lines out of an MTA-STS policy body.
- */
+/** Reads the `key: value` lines of an MTA-STS policy body (RFC 8461 3.2). */
 export function parseMtaStsPolicyText(policyText: string): MtaStsPolicyFields {
-  const modeMatch = /mode:\s*(\S+)/.exec(policyText)
-  const ageMatch = /max_age:\s*(\d+)/.exec(policyText)
-  const mxRecords: string[] = []
-  for (const m of policyText.matchAll(/mx:\s*(\S+)/g)) {
-    if (m[1]) mxRecords.push(m[1])
+  const lines = policyText
+    .split(/\r?\n/)
+    .map((line) => /^\s*([a-z_]+)\s*:\s*(\S+)\s*$/.exec(line))
+  const values = (key: string) =>
+    lines.flatMap((line) => (line?.[1] === key ? [line[2] ?? ''] : []))
+  const fields = {
+    mode: values('mode')[0] ?? null,
+    fileAge: values('max_age')[0] ?? null,
+    mxRecords: values('mx'),
   }
   return {
-    mode: modeMatch?.[1] ?? null,
-    fileAge: ageMatch?.[1] ?? null,
-    mxRecords,
+    ...fields,
+    policyProblem: findMtaStsPolicyProblem(
+      values('version')[0] ?? null,
+      fields,
+    ),
   }
 }

@@ -10,8 +10,10 @@ export function dmarcFieldsFromTags(
   const value = (tag: string) => dmarcTagValue(tags, tag)
   const addresses = (tag: string) =>
     splitList(value(tag)).map(stripMailto).join(', ')
-  const policy = value('p') || 'none'
-  const subdomainPolicy = value('sp')
+  // Receivers read these values without letter case.
+  const keyword = (tag: string) => value(tag).toLowerCase()
+  const policy = keyword('p') || 'none'
+  const subdomainPolicy = keyword('sp')
   return {
     policy,
     subdomainPolicy:
@@ -21,8 +23,8 @@ export function dmarcFieldsFromTags(
     percent: value('pct') || '100',
     rua: addresses('rua'),
     ruf: addresses('ruf'),
-    strictDkim: value('adkim') === 's',
-    strictSpf: value('aspf') === 's',
+    strictDkim: keyword('adkim') === 's',
+    strictSpf: keyword('aspf') === 's',
     reportAnyFailure: value('fo').includes('1'),
     keptTags: ['np', 'psd', 't']
       .filter((tag) => value(tag) !== '')
