@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6bae0bd2-9931-4081-a716-ff37df3d040a",
   "title": "Reports list and detail: KPI tiles with trends, report identity header,",
-  "state": "in_progress",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "normal",
@@ -12,5 +12,10 @@
     "tabs shipped (120e19d, e68127f). Left: RUA grouping views (source, result,",
     "receiver, host, country) and a per-row trend column, which needs per-report",
     "history."
+  ],
+  "closed": "2026-12-24",
+  "result": "Reports list and detail: KPI tiles with trends, report identity header,",
+  "evidence": [
+    "Reports page groups the window by source, result, receiver, host and country (c135ab0f); each list row draws the pass rate of its receiver's last reports (e7e24259). test/reportsGroups.test.ts, test/reportsGroupPanel.test.tsx, test/reportPassRateTrend.test.ts; full gate 1,630 tests and production build pass."
   ]
 }
