@@ -1,9 +1,12 @@
 import { appSettings, getDb } from '@/lib/db'
+import { encryptSecret } from '@/services/crypto'
+import { resolveSecretKey } from '@/services/settings-store'
 import { eq } from 'drizzle-orm'
 
 /**
- * Stores the MaxMind license key on the app settings row. Returns false
- * when no settings row exists (nothing was updated).
+ * Stores the MaxMind license key, encrypted, on the app settings row. Returns
+ * false when no settings row exists (nothing was updated). Throws without a
+ * SECRET_KEY, because the alternative is to store the license key in clear.
  */
 export async function setGeoIpMaxmindLicenseKey(
   licenseKey: string,
@@ -17,7 +20,13 @@ export async function setGeoIpMaxmindLicenseKey(
 
   await db
     .update(appSettings)
-    .set({ geoipMaxmindLicenseKey: licenseKey, updatedAt: new Date() })
+    .set({
+      geoipMaxmindLicenseKey: encryptSecret(
+        licenseKey.trim(),
+        resolveSecretKey() ?? '',
+      ),
+      updatedAt: new Date(),
+    })
     .where(eq(appSettings.id, settings.id))
 
   return true

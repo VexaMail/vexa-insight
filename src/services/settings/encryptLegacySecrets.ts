@@ -1,6 +1,7 @@
 import { finishDatabaseRewrite } from '@/lib/db'
 import { encryptLegacyWebhookSecrets } from '@/services/notifications'
 import { encryptLegacyImapPasswords } from './encryptLegacyImapPasswords'
+import { encryptLegacyMaxmindLicenseKey } from './encryptLegacyMaxmindLicenseKey'
 
 /**
  * Boot step that encrypts the credentials earlier releases stored in clear.
@@ -11,6 +12,7 @@ import { encryptLegacyImapPasswords } from './encryptLegacyImapPasswords'
 export function encryptLegacySecrets(): void {
   const upgrades = [
     ['IMAP passwords', () => encryptLegacyImapPasswords().migrated],
+    ['MaxMind license keys', encryptLegacyMaxmindLicenseKey],
     ['webhook signing secrets', encryptLegacyWebhookSecrets],
   ] as const
   for (const [label, upgrade] of upgrades) {

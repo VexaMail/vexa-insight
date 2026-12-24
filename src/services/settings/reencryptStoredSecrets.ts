@@ -3,13 +3,14 @@ import { reencryptWebhookSecrets } from '@/services/notifications'
 import { reencryptSndsSecrets } from '@/services/snds'
 import { reencryptAiApiKey } from './reencryptAiApiKey'
 import { reencryptImapPasswords } from './reencryptImapPasswords'
+import { reencryptMaxmindLicenseKey } from './reencryptMaxmindLicenseKey'
 
 /**
  * Re-encrypts every secret that hangs off the instance key so a rotation does
  * not orphan them.
  *
- * The stored IMAP passwords, the AI provider key, the SNDS tokens and the
- * webhook signing secrets are all encrypted with a key derived from
+ * The stored IMAP passwords, the AI provider key, the MaxMind license key,
+ * the SNDS tokens and the webhook signing secrets are all encrypted with a key derived from
  * `SECRET_KEY`. Writing a new key without touching them leaves ciphertext nobody
  * can read: the next configuration load throws, the mailbox stops being polled,
  * and the only visible symptom is a decryption error far from the settings page
@@ -33,6 +34,7 @@ export function reencryptStoredSecrets(
     const count =
       reencryptImapPasswords(oldSecretKey, newSecretKey) +
       reencryptAiApiKey(oldSecretKey, newSecretKey) +
+      reencryptMaxmindLicenseKey(oldSecretKey, newSecretKey) +
       reencryptSndsSecrets(oldSecretKey, newSecretKey) +
       reencryptWebhookSecrets(oldSecretKey, newSecretKey)
     if (count > 0) requestDatabaseRewrite()

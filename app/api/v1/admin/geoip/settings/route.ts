@@ -7,6 +7,7 @@ import {
 import { geoipSettingsUpdateSchema } from '@/validators/geoip'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { rejectUnstorableLicenseKey } from './rejectUnstorableLicenseKey'
 
 export async function GET(request: NextRequest) {
   const auth = requireAdminAuth(request)
@@ -58,6 +59,9 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     )
   }
+
+  const rejected = rejectUnstorableLicenseKey(parsed.data.licenseKey)
+  if (rejected) return rejected
 
   const updated = await setGeoIpMaxmindLicenseKey(parsed.data.licenseKey)
   if (!updated) {

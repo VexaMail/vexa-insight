@@ -641,11 +641,11 @@ migrations for schema changes).
 
 ### Where the encryption key lives
 
-Stored IMAP passwords and the AI provider key are encrypted with a key derived
-from `SECRET_KEY`, and `SECRET_KEY` comes from the environment. Nothing writes
-it to disk inside the database, there is no settings field for it, and there is
-no fallback that reads it back out of `vexa.db`. A leaked database file is
-therefore not enough to recover a mailbox password.
+Stored IMAP passwords, the AI provider key and the MaxMind license key are
+encrypted with a key derived from `SECRET_KEY`, and `SECRET_KEY` comes from the
+environment. Nothing writes it to disk inside the database, there is no settings
+field for it, and there is no fallback that reads it back out of `vexa.db`. A
+leaked database file is therefore not enough to recover a mailbox password.
 
 The cost is the obvious one: lose the key and the stored credentials are gone
 with it. Back it up wherever you keep the rest of your secrets. Rotate it with
