@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-da84b8d1-1c05-450a-bbd3-ef6935d891a2",
   "title": "`/diagnostics/[domain]` still runs a live DNS check with no cache on every",
-  "state": "pending",
+  "state": "in_progress",
   "category": "diagnostics-load-time-2026-10-19",
   "type": "perf",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    visit, which takes several seconds; a spinner shows meanwhile. The index",
     "    no longer waits on DNS: it reads stored runs and refreshes stale ones in",
