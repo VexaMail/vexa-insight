@@ -1,3 +1,4 @@
+export { assertPartsDownloaded } from './assertPartsDownloaded'
 export { buildCollectedMessage } from './buildCollectedMessage'
 export * from './buildDmarcSearchQuery'
 export * from './buildFetchAttachmentsContext'

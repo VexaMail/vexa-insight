@@ -34,6 +34,7 @@ export {
   tlsReportFailures,
   tlsReportPolicies,
   tlsReports,
+  unparsedMessages,
   updateState,
   users,
   webhookEndpoints,

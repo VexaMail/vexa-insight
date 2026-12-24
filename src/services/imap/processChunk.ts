@@ -1,4 +1,3 @@
-import { getProcessedMessageIdsByMessageIds } from '@/services/processed-messages'
 import type { CollectedMessage, ProcessChunkInput } from '@/types/imap'
 import { chunkScanMessage } from '@/utils/imap'
 import type { FetchMessageObject } from 'imapflow'
@@ -7,6 +6,7 @@ import { buildUidToMidMap } from './buildUidToMidMap'
 import { emitStatus } from './emitStatus'
 import { fetchEnvelopesForChunk } from './fetchEnvelopesForChunk'
 import { filterChunkUids } from './filterChunkUids'
+import { lookupSeenMessageIds } from './lookupSeenMessageIds'
 import { processUnprocessedUids } from './processUnprocessedUids'
 import { reportBatchProgress } from './reportBatchProgress'
 
@@ -38,17 +38,14 @@ export async function* processChunk(
   }
 
   const { uidToMidMap, messageIdsToLookup } = buildUidToMidMap(envMessages)
-  const processedIdsSet = await getProcessedMessageIdsByMessageIds(
-    account.id,
-    messageIdsToLookup,
-  )
+  const seen = await lookupSeenMessageIds(account.id, messageIdsToLookup)
   const uidsToProcessFull = await filterChunkUids({
     client,
     account,
     folder,
     chunk,
     uidToMidMap,
-    processedIdsSet,
+    ...seen,
     options,
   })
 

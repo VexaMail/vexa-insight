@@ -80,4 +80,20 @@ describe('job_runs timing', () => {
     expect(row?.processed).toBe(7)
     expect(row?.ingested).toBe(5)
   })
+
+  it('forgets unreadable mail only on a full rescan', async () => {
+    const { getDb, imapAccounts } = await import('@/lib/db')
+    const { getUnparsedMessageIds, insertUnparsedMessage } =
+      await import('@/services/processed-messages')
+    const { runIngestJob } = await import('../src/services/job/runIngestJob')
+    getDb().insert(imapAccounts).values({ id: 1, label: 'test' }).run()
+    const mid = '<unreadable@example.com>'
+    await insertUnparsedMessage(1, mid)
+
+    await runIngestJob()
+    expect((await getUnparsedMessageIds(1, [mid])).size).toBe(1)
+
+    await runIngestJob({ fullRescan: true })
+    expect((await getUnparsedMessageIds(1, [mid])).size).toBe(0)
+  })
 })

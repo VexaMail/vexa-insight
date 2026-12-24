@@ -1,5 +1,6 @@
 import { getDb } from '@/lib/db'
 import { getConfig } from '@/services/config'
+import { clearUnparsedMessages } from '@/services/processed-messages'
 import { beginPollStatus } from './beginPollStatus'
 import { createJobEventBuffer } from './createJobEventBuffer'
 import { createPollStatusCoalescer } from './createPollStatusCoalescer'
@@ -28,6 +29,7 @@ export async function runIngestJob(options: RunIngestJobOptions = {}): Promise<{
   const fullRescan = options.fullRescan === true
 
   await repairStuckEvents()
+  if (fullRescan) await clearUnparsedMessages()
 
   const db = getDb()
   const jobRunId = await startJobRun(db)

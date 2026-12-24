@@ -5,6 +5,7 @@ import type {
 } from '@/types/imap'
 import { findArfPartIds, parseArfParts } from '@/utils/forensic'
 import {
+  assertPartsDownloaded,
   buildCollectedMessage,
   tagAttachmentSourceMessageId,
 } from '@/utils/imap'
@@ -24,7 +25,10 @@ export async function collectForensicReport(
   )
   const parts = await client.downloadMany(uidStr, partIds, { uid: true })
   const forensicReport = parseArfParts(parts, ids)
-  if (forensicReport === null) return null
+  if (forensicReport === null) {
+    assertPartsDownloaded(parts, partIds)
+    return null
+  }
 
   const attachments: AttachmentResult[] = [
     { buffer: Buffer.alloc(0), filename: 'feedback-report', forensicReport },

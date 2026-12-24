@@ -1,5 +1,8 @@
+export * from './clearUnparsedMessages'
 export * from './getProcessedMessageContent'
 export * from './getProcessedMessageIdsByMessageIds'
 export * from './getProcessedMessages'
+export * from './getUnparsedMessageIds'
 export * from './insertProcessedMessage'
+export * from './insertUnparsedMessage'
 export type { ProcessedMessageRow } from './ProcessedMessageRow'

@@ -4,9 +4,10 @@ import { isDmarcCandidate } from '@/utils/imap'
 import { handleAlreadyProcessed } from './handleAlreadyProcessed'
 
 /**
- * UIDs of the chunk that are report candidates and not yet processed: an
- * aggregate or TLS report by subject, or a failure report by MIME structure,
- * since failure reports often keep the reported message's subject.
+ * UIDs of the chunk that are report candidates and neither processed nor known
+ * to be unreadable: an aggregate or TLS report by subject, or a failure report
+ * by MIME structure, since failure reports often keep the reported message's
+ * subject.
  */
 export async function filterChunkUids({
   client,
@@ -15,6 +16,7 @@ export async function filterChunkUids({
   chunk,
   uidToMidMap,
   processedIdsSet,
+  unparsedIdsSet,
   options,
 }: FilterChunkUidsInput): Promise<number[]> {
   const uids: number[] = []
@@ -37,7 +39,7 @@ export async function filterChunkUids({
         info,
         options,
       })
-    } else {
+    } else if (!unparsedIdsSet.has(info.mid)) {
       uids.push(uid)
     }
   }

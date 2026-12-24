@@ -99,6 +99,10 @@ signing secret is entered again.
 
 ### Fixed
 
+- **Report mail that cannot be read is downloaded once**, not on every poll. The
+  run shows an error for it and the message stays in its mailbox; the next
+  version, or a full rescan, tries it again (migration `0047`). It also made the
+  next poll download the other reports of its run again.
 - A source's address stays on one line in its page header; a long hostname is
   shortened instead.
 - **A DNS failure is no longer read as a missing record.** SERVFAIL and refused

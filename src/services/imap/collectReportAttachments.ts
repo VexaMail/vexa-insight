@@ -4,6 +4,7 @@ import { getDmarcCandidatePartIds } from '@/utils/imap'
 import { collectForensicReport } from './collectForensicReport'
 import { collectMessageAttachments } from './collectMessageAttachments'
 import { notifyProgress } from './notifyProgress'
+import { recordUnparsedMessage } from './recordUnparsedMessage'
 
 /**
  * Collects the reports in one message: the ARF parts when its structure is a
@@ -25,6 +26,9 @@ export async function collectReportAttachments(
     step: 'downloading',
   })
 
-  if (isFailureReport) return collectForensicReport(input)
-  return collectMessageAttachments({ ...input, partIds })
+  const message = isFailureReport
+    ? await collectForensicReport(input)
+    : await collectMessageAttachments({ ...input, partIds })
+  if (message === null) await recordUnparsedMessage(input)
+  return message
 }
