@@ -14,6 +14,7 @@ export function TlsRptGenerator({
   initial,
 }: Readonly<TlsRptGeneratorProps>) {
   const { values, setField } = useGeneratorFields(initial)
+  const destinations = splitList(values.destinations)
   return (
     <Panel
       icon={<FileText />}
@@ -33,7 +34,12 @@ export function TlsRptGenerator({
         <RecordPreview
           kind="TXT"
           host={`_smtp._tls.${domain}`}
-          value={buildTlsRptRecord(splitList(values.destinations))}
+          value={buildTlsRptRecord(destinations)}
+          missing={
+            destinations.length === 0
+              ? 'Enter where the reports go to get the record.'
+              : undefined
+          }
         />
       </div>
     </Panel>

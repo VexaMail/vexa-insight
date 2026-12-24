@@ -65,6 +65,27 @@ describe('buildDiagnosticsAdminGuides: per-protocol DNS guides', () => {
     expect(monitoring?.severity).toBe('medium')
   })
 
+  it('writes the missing MTA-STS policy with the MX hosts of the domain', () => {
+    const healthy = makeHealthyDnsDiagnostics()
+    const guides = buildDiagnosticsAdminGuides(
+      makeHealthyDnsDiagnostics({
+        mx: [
+          { priority: 10, exchange: 'mx1.example.com.' },
+          { priority: 20, exchange: 'mx2.example.com' },
+        ],
+        mtaSts: { ...healthy.mtaSts, raw: null },
+      }),
+      makeQuietDiagnosticStats(),
+      GRADE_A_SCORE,
+    )
+
+    const missing = guides.find((guide) => guide.id === 'missing-mta-sts')
+    expect(missing?.howToFix).toContain(
+      '`mx: mx1.example.com`, `mx: mx2.example.com`',
+    )
+    expect(missing?.howToFix).not.toMatch(/<[a-z]+>/)
+  })
+
   it('flags an unreachable MTA-STS policy file as high severity', () => {
     const guides = buildDiagnosticsAdminGuides(
       makeHealthyDnsDiagnostics({

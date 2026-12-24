@@ -11,8 +11,7 @@ export function createMtaStsPolicyUnreachableGuide(
       'The MTA-STS TXT record exists, but the `/.well-known/mta-sts.txt` file does not respond correctly over HTTPS.',
     whyItMatters:
       'The TXT record alone does not enable protection. If the file cannot be read, other MTAs cannot apply the policy.',
-    howToFix:
-      'Serve the policy file from `mta-sts.<domain>` with a valid TLS certificate, HTTP 200 status, and content that matches your real MX hosts.',
+    howToFix: `Serve the policy file from \`mta-sts.${dns.domain}\` with a valid TLS certificate, HTTP 200 status, and content that matches your real MX hosts.`,
     verifySteps: [
       `curl -i https://mta-sts.${dns.domain}/.well-known/mta-sts.txt`,
       'Validate the TLS certificate for the `mta-sts` host.',

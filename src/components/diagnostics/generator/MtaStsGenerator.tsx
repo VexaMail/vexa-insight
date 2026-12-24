@@ -17,6 +17,7 @@ export function MtaStsGenerator({
   initial,
 }: Readonly<MtaStsGeneratorProps>) {
   const fields = useGeneratorFields(initial)
+  const policy = mtaStsOptionsFromFields(fields.values)
   return (
     <Panel
       icon={<Lock />}
@@ -29,11 +30,21 @@ export function MtaStsGenerator({
           kind="TXT"
           host={`_mta-sts.${domain}`}
           value={buildMtaStsTxtRecord(fields.values.id)}
+          missing={
+            /[a-z0-9]/i.test(fields.values.id)
+              ? undefined
+              : 'Enter a policy id to get the record.'
+          }
         />
         <RecordPreview
           kind="HTTPS"
           host={`https://mta-sts.${domain}/.well-known/mta-sts.txt`}
-          value={buildMtaStsPolicy(mtaStsOptionsFromFields(fields.values))}
+          value={buildMtaStsPolicy(policy)}
+          missing={
+            policy.mode !== 'none' && policy.mx.length === 0
+              ? 'Enter at least one MX host to get the policy.'
+              : undefined
+          }
         />
       </div>
     </Panel>

@@ -6,6 +6,7 @@ export function RecordPreview({
   kind,
   host,
   value,
+  missing,
 }: Readonly<RecordPreviewProps>) {
   return (
     <div className="border-border bg-muted/40 space-y-2 rounded-lg border p-3">
@@ -16,11 +17,17 @@ export function RecordPreview({
           </span>
           <span className="text-foreground font-mono break-all">{host}</span>
         </p>
-        <CopyButton text={value} label="Copy" />
+        {missing === undefined ? (
+          <CopyButton text={value} label="Copy" />
+        ) : null}
       </div>
-      <pre className="text-foreground font-mono text-xs break-all whitespace-pre-wrap">
-        {value}
-      </pre>
+      {missing === undefined ? (
+        <pre className="text-foreground font-mono text-xs break-all whitespace-pre-wrap">
+          {value}
+        </pre>
+      ) : (
+        <p className="text-muted-foreground text-xs">{missing}</p>
+      )}
     </div>
   )
 }

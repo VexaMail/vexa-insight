@@ -3,4 +3,6 @@ export type RecordPreviewProps = {
   readonly kind: string
   readonly host: string
   readonly value: string
+  /** What the form still needs; shown instead of a value that is not valid. */
+  readonly missing?: string | undefined
 }

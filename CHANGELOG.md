@@ -176,6 +176,9 @@ signing secret is entered again.
 - **A wildcard TXT record** no longer makes DMARC, BIMI, MTA-STS and TLS-RPT
   look published but invalid.
 - `p=reject; t=y` is no longer shown as finished on the path to enforcement.
+- The record generator no longer offers a TLS-RPT record without a report
+  address or an MTA-STS policy without MX hosts, and the setup guides name the
+  domain's own hosts instead of placeholders.
 - The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
   record.
 
