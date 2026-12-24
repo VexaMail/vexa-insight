@@ -6,6 +6,7 @@ import { spfOptionsFromFields } from '@/utils/diagnostics'
 import { buildSpfRecord } from '@/utils/record-generator'
 import { Send } from 'lucide-react'
 import { RecordPreview } from './RecordPreview'
+import { SpfDroppedTerms } from './SpfDroppedTerms'
 import { SpfGeneratorForm } from './SpfGeneratorForm'
 import type { SpfGeneratorProps } from './SpfGeneratorProps'
 import { SpfPlanner } from './SpfPlanner'
@@ -25,17 +26,10 @@ export function SpfGenerator({
     >
       <div className="space-y-4">
         <SpfGeneratorForm {...fields} />
-        {prefill.unsupported.length === 0 ? null : (
-          <p className="text-warning text-xs">
-            Not carried over from the published record:{' '}
-            <code className="font-mono break-all">
-              {prefill.unsupported.join(' ')}
-            </code>
-            . Add them back to the copied value if they are still needed.
-          </p>
-        )}
+        <SpfDroppedTerms terms={prefill.unsupported} />
         <RecordPreview kind="TXT" host={domain} value={record} />
-        <SpfPlanner domainId={domainId} record={record} />
+        {/* A count holds for the record it was made for, so a new one starts over. */}
+        <SpfPlanner key={record} domainId={domainId} record={record} />
       </div>
     </Panel>
   )
