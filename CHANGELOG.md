@@ -102,6 +102,10 @@ upgrade: reports are now unique by more than their id.
 
 ### Added
 
+- **Two-factor authentication for accounts that sign in with a password.** Turn
+  it on under `Account`, in the menu at the top right, with any authenticator
+  app. Ten recovery codes cover a lost phone, and `disable-2fa` in the recovery
+  CLI covers lost codes. Sign-ins through an identity provider are not affected.
 - **Reports by source, result, receiver, host and country.** The reports page
   adds up the messages of the same window and filters by each of them, with the
   share that passed DMARC.

@@ -1,23 +1,19 @@
 'use client'
 
-import type { ActionState } from '@/actions/ActionState'
-import { loginAction } from '@/actions/login'
 import {
   AuthScreen,
+  LoginCodeField,
   LoginErrorBanner,
   LoginPasswordField,
   LoginSubmitButton,
   LoginTrustPills,
   LoginUsernameField,
 } from '@/components/login'
+import { useLoginForm } from '@/hooks/login'
 import { ShieldCheck } from 'lucide-react'
-import { useActionState } from 'react'
 
 export default function LoginPage() {
-  const [state, formAction, isPending] = useActionState<ActionState, FormData>(
-    loginAction,
-    undefined,
-  )
+  const form = useLoginForm()
 
   return (
     <AuthScreen
@@ -27,11 +23,14 @@ export default function LoginPage() {
       icon={<ShieldCheck />}
       footer={<LoginTrustPills />}
     >
-      <form action={formAction} className="space-y-4">
-        <LoginErrorBanner state={state} />
-        <LoginUsernameField />
-        <LoginPasswordField />
-        <LoginSubmitButton isPending={isPending} />
+      <form action={form.formAction} className="space-y-4">
+        <LoginErrorBanner state={form.state} />
+        <LoginUsernameField value={form.username} onChange={form.setUsername} />
+        <LoginPasswordField value={form.password} onChange={form.setPassword} />
+        {form.state?.needsCode ? (
+          <LoginCodeField inputRef={form.codeRef} />
+        ) : null}
+        <LoginSubmitButton isPending={form.isPending} />
       </form>
     </AuthScreen>
   )

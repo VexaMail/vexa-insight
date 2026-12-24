@@ -6,6 +6,7 @@
  *   npx tsx scripts/recovery.ts create-admin <username> <password>
  *   npx tsx scripts/recovery.ts reset-password <username> <password>
  *   npx tsx scripts/recovery.ts promote-user <username>
+ *   npx tsx scripts/recovery.ts disable-2fa <username>
  *   npx tsx scripts/recovery.ts rotate-key <new-secret-key>
  *   npx tsx scripts/recovery.ts hard-reset --confirm
  *

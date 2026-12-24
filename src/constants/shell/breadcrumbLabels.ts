@@ -1,5 +1,6 @@
 /** Breadcrumb text for route segments whose path is not the page's name. */
 export const BREADCRUMB_LABELS: Readonly<Record<string, string>> = {
+  account: 'Account',
   ips: 'Sending sources',
   ingest: 'Ingestion',
   issues: 'Issues',

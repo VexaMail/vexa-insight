@@ -1,5 +1,6 @@
 import { createAdminAccount } from './createAdminAccount'
 import { deleteEveryUser } from './deleteEveryUser'
+import { disableTwoFactor } from './disableTwoFactor'
 import { promoteAccountToAdmin } from './promoteAccountToAdmin'
 import { recordRecoveryEvent } from './recordRecoveryEvent'
 import { requireRecoveryArgs } from './requireRecoveryArgs'
@@ -34,6 +35,11 @@ export const recoveryCommands: Record<
     const [username] = requireRecoveryArgs(args, 1) as [string]
     await promoteAccountToAdmin(username)
     return `"${username}" is now an admin.`
+  },
+  'disable-2fa': async (args) => {
+    const [username] = requireRecoveryArgs(args, 1) as [string]
+    await disableTwoFactor(username)
+    return `Two-factor authentication removed from "${username}".`
   },
   'rotate-key': async (args) => {
     const [newKey] = requireRecoveryArgs(args, 1) as [string]

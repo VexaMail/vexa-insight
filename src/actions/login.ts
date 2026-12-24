@@ -4,10 +4,9 @@ import { recordAuditEvent } from '@/services/audit'
 import {
   createSession,
   findUserByUsername,
-  recordLoginFailure,
   verifyPassword,
 } from '@/services/auth'
-import { maskUnknownUsername, requestClientMeta } from '@/utils/auth'
+import { requestClientMeta } from '@/utils/auth'
 import { checkRateLimit, getRateLimitKeyFromHeaders } from '@/utils/rateLimit'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
@@ -17,6 +16,8 @@ import { LOGIN_USER_LIMIT } from './loginUserLimit'
 import { loginUserRateLimitKey } from './loginUserRateLimitKey'
 import { LOGIN_WINDOW_MS } from './loginWindowMs'
 import { readCredentials } from './readCredentials'
+import { recordBadCredentials } from './recordBadCredentials'
+import { refuseSecondFactor } from './refuseSecondFactor'
 
 export async function loginAction(
   state: ActionState,
@@ -32,7 +33,7 @@ export async function loginAction(
   if (!credentials) {
     return { error: 'Username and password are required' }
   }
-  const { username, password } = credentials
+  const { username, password, code } = credentials
 
   const userKey = loginUserRateLimitKey(username)
   if (!checkRateLimit(userKey, LOGIN_USER_LIMIT, LOGIN_WINDOW_MS)) {
@@ -46,24 +47,13 @@ export async function loginAction(
     existingUser?.passwordHash ?? '',
   )
 
-  if (!existingUser) {
-    await recordLoginFailure({
-      ...meta,
-      actorEmail: maskUnknownUsername(username),
-      reason: 'unknown_user',
-    })
+  if (!existingUser || !validPassword) {
+    await recordBadCredentials(username, existingUser, meta)
     return { error: 'Invalid username or password' }
   }
 
-  if (!validPassword) {
-    await recordLoginFailure({
-      ...meta,
-      actorId: existingUser.id,
-      actorEmail: existingUser.username,
-      reason: 'bad_password',
-    })
-    return { error: 'Invalid username or password' }
-  }
+  const refused = await refuseSecondFactor(existingUser, code, meta)
+  if (refused) return refused
 
   await createSession(existingUser.id)
   await recordAuditEvent({

@@ -1,8 +1,8 @@
-import { Avatar, AvatarFallback } from '@/components/ui'
-import { LogOut, User } from 'lucide-react'
+import { Avatar, AvatarFallback, ConsoleLink } from '@/components/ui'
+import { LogOut, ShieldCheck, User } from 'lucide-react'
 import type { ProfileMenuProps } from './ProfileMenuProps'
 
-/** The avatar button and the sign-out dropdown it opens. */
+/** The avatar button and the account dropdown it opens. */
 export function ProfileMenu({
   isOpen,
   menuRef,
@@ -30,6 +30,15 @@ export function ProfileMenu({
           <div className="border-border text-muted-foreground mb-1 border-b px-4 py-2 text-sm">
             <p className="font-medium">Signed in</p>
           </div>
+
+          <ConsoleLink
+            href="/account"
+            onClick={onToggle}
+            className="hover:bg-accent focus-visible:bg-accent flex min-h-10 w-full items-center px-4 text-sm outline-none"
+          >
+            <ShieldCheck className="text-muted-foreground mr-2 h-4 w-4" />
+            Account
+          </ConsoleLink>
 
           <button
             onClick={onSignOut}

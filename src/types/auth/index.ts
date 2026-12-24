@@ -1,3 +1,4 @@
+export type { AccountIdentity } from './AccountIdentity'
 export type { BuildAuthorizationUrlInput } from './BuildAuthorizationUrlInput'
 export type { CompleteOidcLoginInput } from './CompleteOidcLoginInput'
 export type { ExchangeCodeInput } from './ExchangeCodeInput'

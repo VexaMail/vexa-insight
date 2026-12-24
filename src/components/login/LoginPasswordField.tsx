@@ -4,8 +4,9 @@ import {
 } from '@/constants/login'
 import { KeyRound } from 'lucide-react'
 import { ForgotPasswordButton } from './ForgotPasswordButton'
+import type { LoginTextFieldProps } from './LoginTextFieldProps'
 
-export function LoginPasswordField() {
+export function LoginPasswordField({ value, onChange }: LoginTextFieldProps) {
   return (
     <div>
       <div className="mb-1 flex items-center justify-between">
@@ -25,6 +26,10 @@ export function LoginPasswordField() {
           type="password"
           autoComplete="current-password"
           required
+          value={value}
+          onChange={(event) => {
+            onChange(event.target.value)
+          }}
           className={`${LOGIN_INPUT_CLASS_NAME} pl-9`}
         />
       </div>

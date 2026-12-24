@@ -166,6 +166,20 @@ docker exec -it vexa node dist/recovery.cjs \
 `create-admin` and `promote-user` are available the same way. See
 [Password recovery](../README.md#password-recovery).
 
+**You lost the phone with your authenticator app.** Sign in with one of the
+recovery codes shown when you turned two-factor authentication on, then turn it
+off under `Account` and set it up again. Without the codes, take it off from the
+server:
+
+```bash
+docker exec -it vexa node dist/recovery.cjs disable-2fa admin@example.com
+```
+
+**Every authenticator code is refused.** Check that the clocks of the server and
+the phone are right: a code is valid for about a minute and works once. After
+`SECRET_KEY` was changed without `rotate-key`, the stored secret cannot be read
+and only the recovery codes work.
+
 **You lost every admin account.** Back up the database first, then clear the
 accounts so `/install` unlocks and hands you a fresh token:
 

@@ -1,6 +1,7 @@
 import { finishDatabaseRewrite, getDb, requestDatabaseRewrite } from '@/lib/db'
 import { reencryptWebhookSecrets } from '@/services/notifications'
 import { reencryptSndsSecrets } from '@/services/snds'
+import { reencryptTwoFactorSecrets } from '@/services/two-factor'
 import { reencryptAiApiKey } from './reencryptAiApiKey'
 import { reencryptImapPasswords } from './reencryptImapPasswords'
 import { reencryptMaxmindLicenseKey } from './reencryptMaxmindLicenseKey'
@@ -10,8 +11,8 @@ import { reencryptMaxmindLicenseKey } from './reencryptMaxmindLicenseKey'
  * not orphan them.
  *
  * The stored IMAP passwords, the AI provider key, the MaxMind license key,
- * the SNDS tokens and the webhook signing secrets are all encrypted with a key derived from
- * `SECRET_KEY`. Writing a new key without touching them leaves ciphertext nobody
+ * the SNDS tokens, the webhook signing secrets and the authenticator secrets are
+ * all encrypted with a key derived from `SECRET_KEY`. Writing a new key without touching them leaves ciphertext nobody
  * can read: the next configuration load throws, the mailbox stops being polled,
  * and the only visible symptom is a decryption error far from the settings page
  * where it was caused.
@@ -36,7 +37,8 @@ export function reencryptStoredSecrets(
       reencryptAiApiKey(oldSecretKey, newSecretKey) +
       reencryptMaxmindLicenseKey(oldSecretKey, newSecretKey) +
       reencryptSndsSecrets(oldSecretKey, newSecretKey) +
-      reencryptWebhookSecrets(oldSecretKey, newSecretKey)
+      reencryptWebhookSecrets(oldSecretKey, newSecretKey) +
+      reencryptTwoFactorSecrets(oldSecretKey, newSecretKey)
     if (count > 0) requestDatabaseRewrite()
     return count
   })

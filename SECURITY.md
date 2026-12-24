@@ -60,6 +60,10 @@ When evaluating reports, these are the components most likely to be impactful:
   is complete.
 - **Login** — rate-limited to 5 attempts per minute per IP, scrypt +
   `crypto.timingSafeEqual` for password verification.
+- **Two-factor authentication** — optional per account, for password sign-in
+  (RFC 6238). Each code works once, wrong ones are limited to 10 in 15 minutes
+  per account, the secret is encrypted with `SECRET_KEY`, and recovery codes are
+  stored as digests. Turning it on or off takes the current password.
 - **IMAP credentials** — stored encrypted at rest in the database using
   AES-256-GCM. The encryption key is derived from `SECRET_KEY` via HKDF-SHA256
   (salt `vexa-imap-pwd-v1`, info `aes-gcm`); each ciphertext carries its own

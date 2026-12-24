@@ -30,3 +30,5 @@ export type AuditAction =
   | 'own_sender.updated'
   | 'own_sender.deleted'
   | 'unreadable_mail.retried'
+  | 'auth.two_factor.enabled'
+  | 'auth.two_factor.disabled'

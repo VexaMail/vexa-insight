@@ -1,0 +1,6 @@
+export { checkSecondFactor } from './checkSecondFactor'
+export { confirmTwoFactorSetup } from './confirmTwoFactorSetup'
+export { hasTwoFactor } from './hasTwoFactor'
+export { reencryptTwoFactorSecrets } from './reencryptTwoFactorSecrets'
+export { removeTwoFactor } from './removeTwoFactor'
+export { startTwoFactorSetup } from './startTwoFactorSetup'

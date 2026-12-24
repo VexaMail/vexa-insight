@@ -1,0 +1,1 @@
+export const SECOND_FACTOR_WINDOW_MS = 15 * 60_000

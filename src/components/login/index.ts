@@ -1,5 +1,6 @@
 export { AuthScreen } from './AuthScreen'
 export { AuthWordmark } from './AuthWordmark'
+export { LoginCodeField } from './LoginCodeField'
 export { LoginErrorBanner } from './LoginErrorBanner'
 export { LoginPasswordField } from './LoginPasswordField'
 export { LoginSubmitButton } from './LoginSubmitButton'

@@ -41,6 +41,7 @@ export {
   unparsedMessageParts,
   unparsedMessages,
   updateState,
+  userTwoFactor,
   users,
   webhookDeliveries,
   webhookEndpoints,

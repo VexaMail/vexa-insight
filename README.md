@@ -423,6 +423,9 @@ npx tsx scripts/recovery.ts reset-password existingadmin@example.com NewPwd456!
 # promote user to admin
 npx tsx scripts/recovery.ts promote-user someuser@example.com
 
+# remove two-factor authentication from an account that lost its phone and codes
+npx tsx scripts/recovery.ts disable-2fa someuser@example.com
+
 # hard reset (deletes all users; unlocks /install) — destructive
 npx tsx scripts/recovery.ts hard-reset --confirm
 ```
