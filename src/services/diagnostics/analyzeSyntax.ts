@@ -1,5 +1,6 @@
 import type { SpfCheckResult } from '@/types/diagnostics'
-import { findSpfAllTerm } from '@/utils/spf'
+import { findSpfAllTerm, isSpfRecord, readSpfTerms } from '@/utils/spf'
+import { readSpfSyntaxError } from './readSpfSyntaxError'
 
 export function analyzeSyntax(
   spf: string,
@@ -7,12 +8,16 @@ export function analyzeSyntax(
 ): SpfCheckResult[] {
   const checks: SpfCheckResult[] = []
 
+  const syntaxError = isSpfRecord(spf)
+    ? readSpfSyntaxError(spf)
+    : 'Record does not start with v=spf1'
   checks.push({
     name: 'Valid SPF record',
-    passed: spf.startsWith('v=spf1'),
-    detail: spf.startsWith('v=spf1')
-      ? 'Record starts with v=spf1.'
-      : 'Record does not start with v=spf1.',
+    passed: syntaxError === null,
+    detail:
+      syntaxError === null
+        ? 'Record starts with v=spf1 and every term can be read.'
+        : `${syntaxError}.`,
   })
 
   checks.push({
@@ -25,12 +30,16 @@ export function analyzeSyntax(
   })
 
   const hasAllMechanism = findSpfAllTerm(spf) !== null
+  // Without `all`, the redirected record decides for every other sender.
+  const redirects = readSpfTerms(spf).some((term) => term.name === 'redirect')
   checks.push({
     name: 'Contains "all" mechanism',
-    passed: hasAllMechanism,
+    passed: hasAllMechanism || redirects,
     detail: hasAllMechanism
       ? 'Record contains an "all" mechanism.'
-      : 'No "all" mechanism found. SPF record should end with -all or ~all.',
+      : redirects
+        ? 'The record it redirects to decides, so it needs no "all" mechanism.'
+        : 'No "all" mechanism found. SPF record should end with -all or ~all.',
   })
 
   return checks

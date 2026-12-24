@@ -1,9 +1,9 @@
 import type { SpfTreeNode } from '@/types/diagnostics'
 
-/** A tree node with no record to expand: the domain was already visited or has no SPF. */
+/** A tree node with no record to expand: a loop, no SPF, or a failed lookup. */
 export function createSpfTreeLeaf(
   domain: string,
-  reason: 'cycle' | 'missing',
+  reason: 'cycle' | 'missing' | 'unresolved',
 ): SpfTreeNode {
   return {
     domain,
@@ -11,7 +11,8 @@ export function createSpfTreeLeaf(
     mechanisms: [],
     children: [],
     lookupCount: 0,
-    missingRecord: reason === 'missing',
+    missingRecord: reason !== 'cycle',
+    lookupFailed: reason === 'unresolved',
     cycleDetected: reason === 'cycle',
     exceedsLookupLimit: false,
     ignoredRedirect: null,

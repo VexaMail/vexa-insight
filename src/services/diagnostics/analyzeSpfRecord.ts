@@ -1,4 +1,4 @@
-import type { SpfValidationCategory } from '@/types/diagnostics'
+import type { SpfTreeNode, SpfValidationCategory } from '@/types/diagnostics'
 import { analyzeAuthorization } from './analyzeAuthorization'
 import { analyzeConfiguration } from './analyzeConfiguration'
 import { analyzeDependencies } from './analyzeDependencies'
@@ -8,6 +8,7 @@ import { analyzeSyntax } from './analyzeSyntax'
 export function analyzeSpfRecord(
   spf: string | null,
   allSpfRecords: string[],
+  tree: SpfTreeNode | null = null,
 ): SpfValidationCategory[] {
   if (!spf) {
     return [
@@ -26,7 +27,7 @@ export function analyzeSpfRecord(
 
   const syntaxChecks = analyzeSyntax(spf, allSpfRecords)
   const configChecks = analyzeConfiguration(spf)
-  const limitChecks = analyzeLimits(spf)
+  const limitChecks = analyzeLimits(spf, tree)
   const authChecks = analyzeAuthorization(spf)
   const depChecks = analyzeDependencies(spf)
 

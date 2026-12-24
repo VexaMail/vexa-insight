@@ -23,6 +23,8 @@ describe('getDomainDnsRecords — SPF', () => {
     mockResolveTxt.mockImplementation(async (host: string) => {
       if (host === DOMAIN)
         return Promise.resolve([['v=spf1 include:_spf.google.com -all']])
+      if (host === '_spf.google.com')
+        return Promise.resolve([['v=spf1 ip4:192.0.2.0/24 ~all']])
       return Promise.resolve([])
     })
     mockResolveMx.mockResolvedValue([])
@@ -71,6 +73,8 @@ describe('getDomainDnsRecords — SPF', () => {
     mockResolveTxt.mockImplementation(async (host: string) => {
       if (host === DOMAIN)
         return Promise.resolve([['v=spf1 include:_spf.google.com ~all']])
+      if (host === '_spf.google.com')
+        return Promise.resolve([['v=spf1 ip4:192.0.2.0/24 ~all']])
       return Promise.resolve([])
     })
     mockResolveMx.mockResolvedValue([])

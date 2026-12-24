@@ -1,16 +1,35 @@
-import type { SpfSummary } from '@/types/diagnostics'
+import type { SpfSummary, SpfTreeNode } from '@/types/diagnostics'
+import { isSpfRecord } from '@/utils/spf'
 import { analyzeSpfRecord } from './analyzeSpfRecord'
 import { extractSpfWarning } from './extractSpfWarning'
+import { findSpfPermerror } from './findSpfPermerror'
 
-/** Picks and validates the SPF record among the apex TXT records. */
-export function deriveSpfSummary(txtRecords: string[][]): SpfSummary {
+/**
+ * Picks and validates the SPF record among the apex TXT records. The lookup
+ * tree is cached for a few minutes, so one built from an earlier record is
+ * left out rather than held against the current one.
+ */
+export function deriveSpfSummary(
+  txtRecords: string[][],
+  spfTree: SpfTreeNode | null = null,
+): SpfSummary {
   const allTxt = txtRecords.map((r) => r.join(''))
-  const allSpfRecords = allTxt.filter((r) => r.startsWith('v=spf1'))
+  const allSpfRecords = allTxt.filter(isSpfRecord)
   const spf = allSpfRecords[0] ?? null
+  if (spf === null) {
+    return {
+      spf,
+      spfValid: false,
+      spfWarning: null,
+      spfValidationCategories: analyzeSpfRecord(null, []),
+    }
+  }
+  const tree = spfTree?.record === spf ? spfTree : null
+  const permerror = findSpfPermerror(spf, allSpfRecords, tree)
   return {
     spf,
-    spfValid: allSpfRecords.length === 1,
-    spfWarning: spf ? extractSpfWarning(spf, allSpfRecords) : null,
-    spfValidationCategories: analyzeSpfRecord(spf, allSpfRecords),
+    spfValid: permerror === null,
+    spfWarning: permerror ?? extractSpfWarning(spf),
+    spfValidationCategories: analyzeSpfRecord(spf, allSpfRecords, tree),
   }
 }

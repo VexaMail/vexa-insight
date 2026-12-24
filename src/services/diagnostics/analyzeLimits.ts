@@ -1,24 +1,27 @@
-import type { SpfCheckResult } from '@/types/diagnostics'
+import type { SpfCheckResult, SpfTreeNode } from '@/types/diagnostics'
+import { extractSpfEffectiveLookupMechanisms } from './extractSpfEffectiveLookupMechanisms'
+import { SPF_LOOKUP_LIMIT } from './spfLookupLimit'
 
-export function analyzeLimits(spf: string): SpfCheckResult[] {
+export function analyzeLimits(
+  spf: string,
+  tree: SpfTreeNode | null,
+): SpfCheckResult[] {
   const checks: SpfCheckResult[] = []
 
-  const includeCount = (spf.match(/include:/gi) ?? []).length
-  const aCount = (spf.match(/(?:^|[\s+~?-])a(?=[:/\s]|$)/gi) ?? []).length
-  const mxCount = (spf.match(/(?:^|[\s+~?-])mx(?=[:/\s]|$)/gi) ?? []).length
-  const redirectCount = (spf.match(/redirect=/gi) ?? []).length
-  const existsCount = (spf.match(/exists:/gi) ?? []).length
-
-  const estimatedLookups =
-    includeCount + aCount + mxCount + redirectCount + existsCount
-  const withinLimit = estimatedLookups <= 10
+  const lookups =
+    tree?.lookupCount ?? extractSpfEffectiveLookupMechanisms(spf).length
+  const counted =
+    tree === null
+      ? `Estimated ${String(lookups)} DNS lookups`
+      : `${String(lookups)} DNS lookups with every include expanded`
+  const withinLimit = lookups <= SPF_LOOKUP_LIMIT
 
   checks.push({
     name: 'DNS lookup limit (max 10)',
     passed: withinLimit,
     detail: withinLimit
-      ? `Estimated ${String(estimatedLookups)} DNS lookups (within the 10-lookup limit).`
-      : `Estimated ${String(estimatedLookups)} DNS lookups. Exceeds the 10-lookup limit, which causes PermError.`,
+      ? `${counted} (within the 10-lookup limit).`
+      : `${counted}. Exceeds the 10-lookup limit, which causes PermError.`,
   })
 
   const recordLength = spf.length

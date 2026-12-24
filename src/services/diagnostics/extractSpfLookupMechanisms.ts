@@ -1,14 +1,13 @@
+import { readSpfTerms } from '@/utils/spf'
 import { isSpfLookupMechanism } from './isSpfLookupMechanism'
 
 /**
  * Extracts the SPF terms that consume DNS lookups (include, redirect, a, mx,
- * exists), with any leading qualifier (+ - ~ ?) stripped.
+ * ptr, exists), without their qualifier (+ - ~ ?) and with the name in lower
+ * case.
  */
 export function extractSpfLookupMechanisms(record: string): string[] {
-  return record
-    .trim()
-    .split(/\s+/)
-    .slice(1)
-    .map((term) => term.replace(/^[+\-~?]/, ''))
-    .filter((term) => isSpfLookupMechanism(term))
+  return readSpfTerms(record)
+    .filter(isSpfLookupMechanism)
+    .map(({ name, rest }) => `${name}${rest}`)
 }

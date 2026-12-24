@@ -13,7 +13,11 @@ export function SpfTreeNodeHeader({
       <span className="text-muted-foreground text-xs">
         {node.lookupCount} lookup{node.lookupCount === 1 ? '' : 's'}
       </span>
-      {node.missingRecord ? <SpfTreeNodeFlag label="No SPF record" /> : null}
+      {node.missingRecord ? (
+        <SpfTreeNodeFlag
+          label={node.lookupFailed === true ? 'Lookup failed' : 'No SPF record'}
+        />
+      ) : null}
       {node.cycleDetected ? <SpfTreeNodeFlag label="Cycle detected" /> : null}
       {node.exceedsLookupLimit ? (
         <SpfTreeNodeFlag label="Exceeds 10-lookup limit" />

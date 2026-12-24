@@ -2,7 +2,8 @@ import type { SpfTreeBuildState, SpfTreeNode } from '@/types/diagnostics'
 import { createSpfTreeLeaf } from './createSpfTreeLeaf'
 import { expandSpfRecord } from './expandSpfRecord'
 import { extractSpfRecordFromTxt } from './extractSpfRecordFromTxt'
-import { resolveTxtSafe } from './resolveTxtSafe'
+import { markDnsLookupFailure } from './markDnsLookupFailure'
+import { resolveTxtOrNull } from './resolveTxtOrNull'
 import { SPF_TREE_MAX_NODES } from './spfTreeMaxNodes'
 
 /**
@@ -18,21 +19,28 @@ export async function buildSpfTreeNode(
   state.nodeCount += 1
 
   const normalized = domain.toLowerCase()
-  if (state.visited.has(normalized)) {
+  if (state.ancestors.has(normalized)) {
     return createSpfTreeLeaf(normalized, 'cycle')
   }
-  state.visited.add(normalized)
   if (state.isAllowedTarget && !state.isAllowedTarget(normalized)) {
     return createSpfTreeLeaf(normalized, 'missing')
   }
 
-  const record = extractSpfRecordFromTxt(await resolveTxtSafe(normalized))
+  const txtRecords = await resolveTxtOrNull(normalized)
+  if (txtRecords === null) {
+    markDnsLookupFailure(normalized)
+    return createSpfTreeLeaf(normalized, 'unresolved')
+  }
+  const record = extractSpfRecordFromTxt(txtRecords)
   if (record === null) {
     return createSpfTreeLeaf(normalized, 'missing')
   }
-  return expandSpfRecord(
+  state.ancestors.add(normalized)
+  const node = await expandSpfRecord(
     { domain: normalized, record, depth },
     state,
     buildSpfTreeNode,
   )
+  state.ancestors.delete(normalized)
+  return node
 }

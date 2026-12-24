@@ -2,6 +2,7 @@ import type {
   SpfEvaluationScope,
   SpfEvaluationState,
 } from '@/types/diagnostics'
+import { isSpfRecord } from '@/utils/spf'
 import { queryCountedSpfDns } from './queryCountedSpfDns'
 import { querySpfDns } from './querySpfDns'
 import { requireSpfDnsRecords } from './requireSpfDnsRecords'
@@ -24,9 +25,7 @@ export async function fetchSpfRecord(
           domain,
         )
       : await queryCountedSpfDns<string[]>(domain, 'TXT', state)
-  const records = answers
-    .map((chunks) => chunks.join(''))
-    .filter((text) => /^v=spf1(?: |$)/i.test(text))
+  const records = answers.map((chunks) => chunks.join('')).filter(isSpfRecord)
   if (records.length > 1) {
     throw new SpfAbort(
       'permerror',

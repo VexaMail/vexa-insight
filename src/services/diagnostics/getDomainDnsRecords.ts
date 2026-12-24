@@ -44,7 +44,7 @@ export async function getDomainDnsRecords(
   return {
     domain,
     txtRecords,
-    ...deriveSpfSummary(txtRecords),
+    ...deriveSpfSummary(txtRecords, spfTree),
     ...dmarc,
     dkim: dkimRecords,
     dkimParsedRecords: dkimRecords.map((record) => parseDkimRecord(record)),

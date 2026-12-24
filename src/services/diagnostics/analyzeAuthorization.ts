@@ -1,19 +1,16 @@
 import type { SpfCheckResult } from '@/types/diagnostics'
+import { definesSpfSenders } from './definesSpfSenders'
 
 export function analyzeAuthorization(spf: string): SpfCheckResult[] {
   const checks: SpfCheckResult[] = []
 
-  const hasIp4 = spf.includes('ip4:')
-  const hasIp6 = spf.includes('ip6:')
-  const hasInclude = spf.includes('include:')
-
+  const hasSenders = definesSpfSenders(spf)
   checks.push({
     name: 'Authorized senders defined',
-    passed: hasIp4 || hasIp6 || hasInclude,
-    detail:
-      hasIp4 || hasIp6 || hasInclude
-        ? 'Authorized sending sources are defined in the record.'
-        : 'No authorized senders (ip4, ip6, include) found in the record.',
+    passed: hasSenders,
+    detail: hasSenders
+      ? 'Authorized sending sources are defined in the record.'
+      : 'No authorized senders (ip4, ip6, a, mx, include, exists or redirect) found in the record.',
   })
 
   const hasBroadIp4 = /ip4:\d+\.\d+\.\d+\.\d+\/\d{1,2}/.test(spf)

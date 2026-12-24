@@ -22,7 +22,7 @@ export async function planSpfRecord(
     expandSpfRecord(
       { domain: normalized, record: candidate, depth: 0 },
       {
-        visited: new Set([normalized]),
+        ancestors: new Set([normalized]),
         nodeCount: 1,
         isAllowedTarget: isPublicDnsName,
       },

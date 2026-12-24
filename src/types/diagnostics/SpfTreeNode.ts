@@ -6,6 +6,8 @@ export type SpfTreeNode = {
   children: SpfTreeNode[]
   lookupCount: number
   missingRecord: boolean
+  /** The record is missing because its lookup failed, not because there is none. */
+  lookupFailed?: boolean
   cycleDetected: boolean
   exceedsLookupLimit: boolean
   /**

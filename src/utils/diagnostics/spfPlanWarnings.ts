@@ -4,10 +4,14 @@ import type { SpfTreeNode } from '@/types/diagnostics'
 export function spfPlanWarnings(node: SpfTreeNode): string[] {
   const warnings: string[] = []
   if (node.missingRecord) {
-    warnings.push(`${node.domain} publishes no SPF record`)
+    warnings.push(
+      node.lookupFailed === true
+        ? `${node.domain} could not be looked up, so its lookups are not counted`
+        : `${node.domain} publishes no SPF record`,
+    )
   }
   if (node.cycleDetected) {
-    warnings.push(`${node.domain} is included twice: an include loop`)
+    warnings.push(`${node.domain} includes itself: an include loop`)
   }
   if (node.macroMechanisms.length > 0) {
     warnings.push(

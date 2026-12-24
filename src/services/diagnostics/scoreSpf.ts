@@ -22,7 +22,7 @@ export function scoreSpf(dns: DnsDiagnostics): DomainScoreCheck {
       ...base,
       earned: 10,
       detail:
-        'SPF record found but invalid. Fix the syntax to earn full credit.',
+        'SPF record found but receivers reject it. Fix it to earn full credit.',
     }
   }
 
