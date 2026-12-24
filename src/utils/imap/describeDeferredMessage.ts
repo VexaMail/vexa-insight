@@ -2,8 +2,11 @@ import type { FinalizeProcessedMessageInput } from '@/types/imap'
 
 /** The per-poll error line for a message left in its mailbox for a retry. */
 export function describeDeferredMessage(
-  finalize: FinalizeProcessedMessageInput,
+  message: Pick<
+    FinalizeProcessedMessageInput,
+    'folder' | 'messageId' | 'uidStr'
+  >,
   reason: string,
 ): string {
-  return `message ${finalize.messageId} (uid ${finalize.uidStr} in ${finalize.folder}) left in place for the next poll: ${reason}`
+  return `message ${message.messageId} (uid ${message.uidStr} in ${message.folder}) left in place for the next poll: ${reason}`
 }

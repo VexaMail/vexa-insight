@@ -1,6 +1,5 @@
 import type { CollectedMessage, ProcessChunkInput } from '@/types/imap'
 import { chunkScanMessage } from '@/utils/imap'
-import type { FetchMessageObject } from 'imapflow'
 import { buildUidToMidMap } from './buildUidToMidMap'
 
 import { emitStatus } from './emitStatus'
@@ -29,14 +28,7 @@ export async function* processChunk(
     startTime: input.startTime,
   })
 
-  let envMessages: FetchMessageObject[]
-  try {
-    envMessages = await fetchEnvelopesForChunk(client, chunk)
-  } catch (err) {
-    console.error('[ingest] bulk fetch envelopes failed:', err)
-    return done
-  }
-
+  const envMessages = await fetchEnvelopesForChunk(input)
   const { uidToMidMap, messageIdsToLookup } = buildUidToMidMap(
     input,
     envMessages,

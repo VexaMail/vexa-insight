@@ -16,7 +16,9 @@ export async function* processFolder(
   )
 
   const uids = await client.search(buildDmarcSearchQuery(since), { uid: true })
-  const uidList = Array.isArray(uids) ? uids : []
+  // imapflow answers a refused search with `false` instead of throwing.
+  if (!Array.isArray(uids)) throw new Error('the mail server refused to search')
+  const uidList = uids
   const folderTotalEmails = uidList.length
   if (folderTotalEmails === 0) {
     await emitStatus(
