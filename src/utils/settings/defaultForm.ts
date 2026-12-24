@@ -21,6 +21,10 @@ export const DEFAULT_FORM: SettingsFormState = {
   ipHostnameManualRefreshEnabled: true,
   ipHostnameAllowPrivateIps: false,
   ipHostnameNegativeCacheHours: 24,
+  retentionReportsDays: 0,
+  retentionProcessedMessagesDays: 0,
+  retentionAuditLogDays: 0,
+  retentionPollEventsDays: 90,
   ai: {
     providerId: null,
     apiKeyMasked: null,

@@ -1,6 +1,7 @@
 import { domains, getDb, ipAddresses, normalizedEvents } from '@/lib/db'
 import type { TimelineEvent } from '@/types/timeline'
 import { eq, sql } from 'drizzle-orm'
+import { newSourcesSince } from './newSourcesSince'
 
 /** Sources whose first report for this domain falls after `since`. */
 export async function getNewSourceEvents(
@@ -20,7 +21,9 @@ export async function getNewSourceEvents(
     .innerJoin(ipAddresses, eq(normalizedEvents.ipAddressId, ipAddresses.id))
     .where(eq(domains.name, domainName))
     .groupBy(ipAddresses.ip)
-    .having(sql`min(${normalizedEvents.reportBeginDate}) >= ${since}`)
+    .having(
+      sql`min(${normalizedEvents.reportBeginDate}) >= ${newSourcesSince(since)}`,
+    )
   return rows.map((row) => ({
     at: row.firstSeen,
     kind: 'new_source',

@@ -24,6 +24,10 @@ describe('rowToConfig ingestion window', () => {
     ipHostnameManualRefreshEnabled: true,
     ipHostnameAllowPrivateIps: false,
     ipHostnameNegativeCacheHours: 24,
+    retentionReportsDays: 0,
+    retentionProcessedMessagesDays: 0,
+    retentionAuditLogDays: 0,
+    retentionPollEventsDays: 90,
   }
 
   const configFor = (ingestionDaysBack: number) =>

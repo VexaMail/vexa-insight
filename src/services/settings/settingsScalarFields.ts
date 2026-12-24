@@ -22,4 +22,8 @@ export const settingsScalarFields: readonly (keyof SettingsUpdatePayload)[] = [
   'ipHostnameManualRefreshEnabled',
   'ipHostnameAllowPrivateIps',
   'ipHostnameNegativeCacheHours',
+  'retentionReportsDays',
+  'retentionProcessedMessagesDays',
+  'retentionAuditLogDays',
+  'retentionPollEventsDays',
 ]

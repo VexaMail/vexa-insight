@@ -1,4 +1,5 @@
 import type { SettingsFormState } from '@/types/settings'
+import { pickRetentionSettings } from '@/utils/retention'
 import { toImapAccountPayload } from './toImapAccountPayload'
 
 /** Body of PUT /api/v1/admin/settings. */
@@ -23,6 +24,7 @@ export function buildSettingsUpdatePayload(
     ipHostnameManualRefreshEnabled: form.ipHostnameManualRefreshEnabled,
     ipHostnameAllowPrivateIps: form.ipHostnameAllowPrivateIps,
     ipHostnameNegativeCacheHours: form.ipHostnameNegativeCacheHours,
+    ...pickRetentionSettings(form),
   }
   return payload
 }

@@ -1,5 +1,6 @@
 import { getImapAccountsRow, getSettingsRow } from '@/services/settings-store'
 import type { SettingsPublic } from '@/types/settings'
+import { pickRetentionSettings } from '@/utils/retention'
 import { getAiSettingsPublic } from './getAiSettingsPublic'
 
 function getSettingsPublic(): SettingsPublic | null {
@@ -40,6 +41,7 @@ function getSettingsPublic(): SettingsPublic | null {
     ipHostnameManualRefreshEnabled: row.ipHostnameManualRefreshEnabled,
     ipHostnameAllowPrivateIps: row.ipHostnameAllowPrivateIps,
     ipHostnameNegativeCacheHours: row.ipHostnameNegativeCacheHours,
+    ...pickRetentionSettings(row),
     ai: getAiSettingsPublic(),
   }
 }

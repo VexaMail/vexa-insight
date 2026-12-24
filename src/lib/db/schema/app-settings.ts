@@ -74,6 +74,18 @@ export const appSettings = sqliteTable('app_settings', {
     .notNull()
     .default(48),
 
+  /** Days each kind of data is kept; 0 keeps it forever. */
+  retentionReportsDays: integer('retention_reports_days').notNull().default(0),
+  retentionProcessedMessagesDays: integer('retention_processed_messages_days')
+    .notNull()
+    .default(0),
+  retentionAuditLogDays: integer('retention_audit_log_days')
+    .notNull()
+    .default(0),
+  retentionPollEventsDays: integer('retention_poll_events_days')
+    .notNull()
+    .default(90),
+
   aiProviderId: text('ai_provider_id'),
   aiApiKeyEncrypted: text('ai_api_key_encrypted'),
   aiApiKeyIv: text('ai_api_key_iv'),

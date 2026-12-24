@@ -1,9 +1,10 @@
 import type { SettingsAccessSectionsProps } from '@/types/settings'
 import AdvancedSection from './AdvancedSection'
 import ApiKeySection from './ApiKeySection'
+import { RetentionSection } from './RetentionSection'
 import UpdateStatusSection from './UpdateStatusSection'
 
-/** API key, instance updates and the advanced server options. */
+/** API key, instance updates, data retention and the advanced server options. */
 export function SettingsAccessSections({
   apiKey,
   form,
@@ -15,6 +16,13 @@ export function SettingsAccessSections({
       <ApiKeySection apiKey={apiKey} onCopy={onCopyApiKey} />
 
       <UpdateStatusSection apiKey={apiKey} />
+
+      <RetentionSection
+        values={form}
+        onChange={(key, days) => {
+          setForm((prev) => ({ ...prev, [key]: days }))
+        }}
+      />
 
       <AdvancedSection
         corsOrigins={form.backendCorsOrigins}

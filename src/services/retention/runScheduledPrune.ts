@@ -2,10 +2,10 @@ import { log } from '@/utils/log'
 import { pruneTables } from './pruneTables'
 
 /** Cron entry point for the daily retention prune; never throws. */
-export function runScheduledPrune(): void {
+export async function runScheduledPrune(): Promise<void> {
   try {
-    const removed = pruneTables()
-    if (removed.sessions > 0 || removed.pollEvents > 0) {
+    const removed = await pruneTables()
+    if (Object.values(removed).some((rows) => rows > 0)) {
       log.info('retention.pruned', removed)
     }
   } catch (err) {

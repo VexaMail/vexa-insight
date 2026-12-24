@@ -77,6 +77,6 @@ export function startScheduler(): void {
   // DIAGNOSTICS INDEX (daily; stores each domain's score and protocol states)
   cron.schedule(DIAGNOSTICS_CHECK_CRON, runScheduledDiagnosticsCheck)
 
-  // RETENTION (daily; expired sessions, poll events past 90 days)
+  // RETENTION (daily; expired sessions and data past the retention settings)
   cron.schedule(RETENTION_PRUNE_CRON, runScheduledPrune)
 }

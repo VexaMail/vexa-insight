@@ -1,5 +1,6 @@
 import type { appSettings } from '@/lib/db'
 import type { SettingsRow } from '@/types/config'
+import { pickRetentionSettings } from '@/utils/retention'
 
 export function toSettingsRow(
   row: typeof appSettings.$inferSelect,
@@ -24,5 +25,6 @@ export function toSettingsRow(
     ipHostnameManualRefreshEnabled: row.ipHostnameManualRefreshEnabled,
     ipHostnameAllowPrivateIps: row.ipHostnameAllowPrivateIps,
     ipHostnameNegativeCacheHours: row.ipHostnameNegativeCacheHours,
+    ...pickRetentionSettings(row),
   }
 }

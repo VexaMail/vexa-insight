@@ -1,4 +1,6 @@
-export type SettingsRow = {
+import type { RetentionSettings } from '@/types/retention'
+
+export type SettingsRow = RetentionSettings & {
   installedAt: Date | null
   projectName: string
   apiV1Str: string

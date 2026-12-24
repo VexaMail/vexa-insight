@@ -1,9 +1,10 @@
 import type { AIProviderSettingsPublic } from '@/types/ai'
+import type { RetentionSettings } from '@/types/retention'
 import type { ImapAccountPublic } from './ImapAccountPublic'
 /**
  * Settings shape returned by GET /api/v1/admin/settings (secrets masked).
  */
-export type SettingsPublic = {
+export type SettingsPublic = RetentionSettings & {
   projectName: string
   apiV1Str: string
   imapAccounts: ImapAccountPublic[]

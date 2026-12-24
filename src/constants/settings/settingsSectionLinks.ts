@@ -1,5 +1,6 @@
 import type { SettingsSectionLink } from '@/types/settings'
 import {
+  Archive,
   BellRing,
   CheckCircle2,
   Clock,
@@ -30,6 +31,12 @@ export const SETTINGS_SECTION_LINKS: readonly SettingsSectionLink[] = [
   { id: 'ai', label: 'AI provider', icon: Sparkles, group: 'Enrichment' },
   { id: 'api-key', label: 'API key', icon: Key, group: 'Instance' },
   { id: 'updates', label: 'Updates', icon: CheckCircle2, group: 'Instance' },
+  {
+    id: 'retention',
+    label: 'Data retention',
+    icon: Archive,
+    group: 'Instance',
+  },
   { id: 'advanced', label: 'Advanced', icon: Server, group: 'Instance' },
   { id: 'webhooks', label: 'Webhooks', icon: Webhook, group: 'Notifications' },
   {

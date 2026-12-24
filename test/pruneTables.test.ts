@@ -52,7 +52,7 @@ describe('pruneTables', () => {
       ])
       .run()
 
-    const result = pruneTables(NOW)
+    const result = await pruneTables(NOW)
 
     const left = db.select({ id: sessions.id }).from(sessions).all()
     expect(left.map((r) => r.id)).toEqual(['live'])
@@ -78,7 +78,7 @@ describe('pruneTables', () => {
       .values([event('old', 91), event('recent', 89)])
       .run()
 
-    const result = pruneTables(NOW)
+    const result = await pruneTables(NOW)
 
     const left = db
       .select({ uid: jobPollEvents.messageUid })

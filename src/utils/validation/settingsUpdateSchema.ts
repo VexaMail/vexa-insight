@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { imapAccountSchema } from './imapAccountSchema'
+import { retentionDaysSchema } from './retentionDaysSchema'
 
 export const settingsUpdateSchema = z.object({
   projectName: z.string().trim().min(1).max(80).optional(),
@@ -21,4 +22,9 @@ export const settingsUpdateSchema = z.object({
   ipHostnameManualRefreshEnabled: z.boolean().optional(),
   ipHostnameAllowPrivateIps: z.boolean().optional(),
   ipHostnameNegativeCacheHours: z.number().int().min(1).max(8760).optional(),
+
+  retentionReportsDays: retentionDaysSchema.optional(),
+  retentionProcessedMessagesDays: retentionDaysSchema.optional(),
+  retentionAuditLogDays: retentionDaysSchema.optional(),
+  retentionPollEventsDays: retentionDaysSchema.optional(),
 })

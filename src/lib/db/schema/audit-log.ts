@@ -5,7 +5,8 @@ import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
  * (login, install completion, role change, IMAP secret rotation, etc.).
  *
  * Writes go through `services/audit/recordAuditEvent`; never insert
- * directly so callers always include enough context.
+ * directly so callers always include enough context. Only the retention prune
+ * deletes entries, when an operator limits how long they are kept.
  */
 export const auditLog = sqliteTable(
   'audit_log',

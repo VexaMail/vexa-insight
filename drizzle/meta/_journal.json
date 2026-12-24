@@ -337,6 +337,13 @@
       "when": 1798104093898,
       "tag": "0047_unparsed_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "6",
+      "when": 1798105119060,
+      "tag": "0048_retention_settings",
+      "breakpoints": true
     }
   ]
 }

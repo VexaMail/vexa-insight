@@ -2,4 +2,9 @@
 export type PruneTablesResult = {
   readonly sessions: number
   readonly pollEvents: number
+  readonly auditEvents: number
+  readonly processedMessages: number
+  readonly reports: number
+  readonly tlsReports: number
+  readonly forensicReports: number
 }
