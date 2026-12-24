@@ -47,6 +47,18 @@ const config = defineConfig([
     },
   },
 
+  // A named region that scrolls has to take focus, or it cannot be scrolled
+  // with the keyboard (axe: scrollable-region-focusable).
+  {
+    files: ['**/*.tsx'],
+    rules: {
+      'jsx-a11y/no-noninteractive-tabindex': [
+        'error',
+        { tags: [], roles: ['tabpanel', 'region'] },
+      ],
+    },
+  },
+
   // Warnings that would otherwise be invisible to the gate. `pnpm lint` runs
   // without --max-warnings 0 and ESLint's bulk suppressions only record
   // errors, so a rule left at `warn` is either ignored by CI or blocks every

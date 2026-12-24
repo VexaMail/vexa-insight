@@ -11,7 +11,7 @@ export function IpEventStepper({
 }: Readonly<IpEventStepperProps>) {
   const observed = formatRelativeDate(row.observedAt)
   return (
-    <section aria-label={`Event of ${observed.absolute}`}>
+    <div>
       <p className="text-muted-foreground mb-3 flex items-center gap-2 text-xs">
         <span
           aria-hidden
@@ -26,6 +26,6 @@ export function IpEventStepper({
           <IpStepperItem key={step.kind} step={step} />
         ))}
       </ol>
-    </section>
+    </div>
   )
 }

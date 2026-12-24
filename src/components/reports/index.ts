@@ -1,4 +1,5 @@
 export * from './ReportDetailView'
+export { ReportFact } from './ReportFact'
 export * from './ReportsGroupPanel'
 export * from './ReportsKpiStrip'
 export * from './ReportsListPanel'

@@ -10,6 +10,7 @@ export function IpsTableToolbar({ table }: Readonly<IpsTableToolbarProps>) {
   return (
     <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
       <FilterCombobox
+        label="Country"
         value={readColumnStringFilter(table, 'countryCode')}
         onChange={(value) => {
           setColumnStringFilter(table, 'countryCode', value)
@@ -25,6 +26,7 @@ export function IpsTableToolbar({ table }: Readonly<IpsTableToolbarProps>) {
       />
 
       <FilterCombobox
+        label="Sender domain"
         value={readColumnStringFilter(table, 'hostname')}
         onChange={(value) => {
           setColumnStringFilter(table, 'hostname', value)

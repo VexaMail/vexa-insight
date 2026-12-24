@@ -7,6 +7,7 @@ export function HealthTile({
   icon,
   verdict,
   children,
+  note,
 }: Readonly<HealthTileProps>) {
   return (
     <section className="border-border bg-secondary/30 flex min-w-0 flex-col gap-3 rounded-lg border p-4">
@@ -21,7 +22,8 @@ export function HealthTile({
           </StatusPill>
         </div>
       </header>
-      <dl className="space-y-2 text-sm">{children}</dl>
+      {children ? <dl className="space-y-2 text-sm">{children}</dl> : null}
+      {note}
     </section>
   )
 }

@@ -22,7 +22,12 @@ export function XmlViewer({ rawXml }: Readonly<XmlViewerProps>) {
           rest.
         </p>
       ) : null}
-      <div className="border-border bg-muted/50 max-h-[600px] overflow-auto rounded-md border">
+      <div
+        role="region"
+        aria-label="Report XML"
+        tabIndex={0}
+        className="border-border bg-muted/50 focus-visible:ring-ring max-h-[600px] overflow-auto rounded-md border focus-visible:ring-2 focus-visible:outline-none"
+      >
         <pre className="w-max min-w-full py-3 font-mono text-[13px] leading-5">
           {lines.slice(0, MAX_XML_VIEW_LINES).map((line) => (
             <XmlLineRow key={line.number} line={line} />

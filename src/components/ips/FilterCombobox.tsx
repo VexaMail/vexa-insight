@@ -13,6 +13,7 @@ import type { FilterComboboxProps } from './FilterComboboxProps'
 import { FilterComboboxTriggerLabel } from './FilterComboboxTriggerLabel'
 
 export function FilterCombobox({
+  label,
   value,
   onChange,
   items,
@@ -30,6 +31,7 @@ export function FilterCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-label={`${label}: ${selectedItem?.label ?? placeholder}`}
           className="bg-card border-border/50 h-9 w-[240px] justify-between overflow-hidden shadow-sm transition-colors"
         >
           <FilterComboboxTriggerLabel

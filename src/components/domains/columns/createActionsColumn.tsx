@@ -16,6 +16,7 @@ export function createActionsColumn({
 > {
   return {
     id: 'actions',
+    header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => {
       const { domainName } = row.original
 
@@ -24,11 +25,13 @@ export function createActionsColumn({
           <DomainRowAction
             href={`/diagnostics/${domainName}`}
             title="Diagnostics"
+            label={`Diagnostics of ${domainName}`}
             icon={<Activity className="h-3.5 w-3.5" />}
           />
           <DomainRowAction
             href={`/domains/${domainName}`}
             title="Domain detail"
+            label={`Detail of ${domainName}`}
             icon={<ExternalLink className="h-3.5 w-3.5" />}
             onNavigate={() => {
               setScope(filtered.map((d) => d.domainName))

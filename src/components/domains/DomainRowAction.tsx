@@ -7,25 +7,28 @@ import type { DomainRowActionProps } from './DomainRowActionProps'
 export function DomainRowAction({
   href,
   title,
+  label,
   icon,
   onNavigate,
 }: DomainRowActionProps) {
   return (
-    <ConsoleLink
-      href={href}
-      title={title}
-      onClick={(e) => {
-        e.stopPropagation()
-        onNavigate?.()
-      }}
+    <Button
+      asChild
+      variant="ghost"
+      size="icon"
+      className="text-muted-foreground hover:text-foreground h-7 w-7"
     >
-      <Button
-        variant="ghost"
-        size="icon"
-        className="text-muted-foreground hover:text-foreground h-7 w-7"
+      <ConsoleLink
+        href={href}
+        title={title}
+        aria-label={label}
+        onClick={(e) => {
+          e.stopPropagation()
+          onNavigate?.()
+        }}
       >
         {icon}
-      </Button>
-    </ConsoleLink>
+      </ConsoleLink>
+    </Button>
   )
 }

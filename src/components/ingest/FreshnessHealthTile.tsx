@@ -13,6 +13,14 @@ export function FreshnessHealthTile({ health }: Readonly<IngestHealthProps>) {
       title="Data freshness"
       icon={<Hourglass />}
       verdict={freshnessVerdict(reports, now)}
+      note={
+        <ConsoleLink
+          href="/reports"
+          className="text-primary text-xs font-medium hover:underline"
+        >
+          Latest reports
+        </ConsoleLink>
+      }
     >
       <HealthFact
         label="Last report parsed"
@@ -26,14 +34,6 @@ export function FreshnessHealthTile({ health }: Readonly<IngestHealthProps>) {
       >
         {describeAge(reports.lastPeriodEnd, now)}
       </HealthFact>
-      <div className="pt-1">
-        <ConsoleLink
-          href="/reports"
-          className="text-primary text-xs font-medium hover:underline"
-        >
-          Latest reports
-        </ConsoleLink>
-      </div>
     </HealthTile>
   )
 }

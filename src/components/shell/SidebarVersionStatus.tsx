@@ -15,7 +15,7 @@ export default function SidebarVersionStatus() {
 
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <p className="text-muted-foreground/50 text-center text-[10px]">
+      <p className="text-muted-foreground text-center text-[10px]">
         Vexa Insight v{APP_VERSION}
       </p>
       {updateAvailable && latest ? (

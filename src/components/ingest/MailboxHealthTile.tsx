@@ -13,26 +13,29 @@ export function MailboxHealthTile({ health }: Readonly<IngestHealthProps>) {
       title="Mailbox connectivity"
       icon={<Inbox />}
       verdict={mailboxesVerdict(health.mailboxes)}
+      note={
+        health.mailboxes.length === 0 ? (
+          <p className="text-muted-foreground text-xs">
+            Nothing is polled until an IMAP mailbox is added.{' '}
+            <ConsoleLink
+              href={MAILBOX_SETTINGS_HREF}
+              className="text-primary font-medium hover:underline"
+            >
+              Add one in Settings
+            </ConsoleLink>
+          </p>
+        ) : null
+      }
     >
-      {health.mailboxes.length === 0 ? (
-        <p className="text-muted-foreground text-xs">
-          Nothing is polled until an IMAP mailbox is added.{' '}
-          <ConsoleLink
-            href={MAILBOX_SETTINGS_HREF}
-            className="text-primary font-medium hover:underline"
-          >
-            Add one in Settings
-          </ConsoleLink>
-        </p>
-      ) : (
-        health.mailboxes.map((mailbox) => (
-          <MailboxHealthRow
-            key={mailbox.id}
-            mailbox={mailbox}
-            now={health.now}
-          />
-        ))
-      )}
+      {health.mailboxes.length === 0
+        ? null
+        : health.mailboxes.map((mailbox) => (
+            <MailboxHealthRow
+              key={mailbox.id}
+              mailbox={mailbox}
+              now={health.now}
+            />
+          ))}
     </HealthTile>
   )
 }

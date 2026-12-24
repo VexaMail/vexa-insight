@@ -211,6 +211,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- Screen readers get a name for the icon links of the domains table, the home
+  link and the source filters, and the facts of a report, a source and the
+  ingest page read as lists. The raw XML of a report scrolls with the keyboard.
 - Reports with more than about 4,000 new source addresses are stored. They
   failed as a whole. The same goes for a day of Microsoft SNDS data about more
   than 2,000 addresses.

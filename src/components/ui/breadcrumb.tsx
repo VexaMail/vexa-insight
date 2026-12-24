@@ -19,6 +19,7 @@ export function Breadcrumbs() {
     >
       <ConsoleLink
         href="/"
+        aria-label="Overview"
         className="hover:text-foreground flex items-center transition-colors"
       >
         <Home className="h-3.5 w-3.5" />

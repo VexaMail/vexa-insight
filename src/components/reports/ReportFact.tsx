@@ -10,24 +10,24 @@ export function ReportFact({
   children,
 }: Readonly<ReportFactProps>) {
   return (
-    <div className="bg-card flex min-w-0 items-center gap-3 px-4 py-3">
-      <span
-        aria-hidden
-        className={cn(
-          'shrink-0 [&_svg]:h-5 [&_svg]:w-5',
-          tone === 'neutral'
-            ? 'text-muted-foreground'
-            : STATUS_TONE_TEXT_CLASSES[tone],
-        )}
-      >
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <dt className="text-muted-foreground truncate text-xs">{label}</dt>
-        <dd className="text-foreground mt-0.5 text-sm font-medium break-words tabular-nums">
-          {children}
-        </dd>
-      </div>
+    <div className="bg-card grid min-w-0 grid-cols-[auto_minmax(0,1fr)] content-center gap-x-3 px-4 py-3">
+      <dt className="contents">
+        <span
+          aria-hidden
+          className={cn(
+            'row-span-2 self-center [&_svg]:h-5 [&_svg]:w-5',
+            tone === 'neutral'
+              ? 'text-muted-foreground'
+              : STATUS_TONE_TEXT_CLASSES[tone],
+          )}
+        >
+          {icon}
+        </span>
+        <span className="text-muted-foreground truncate text-xs">{label}</span>
+      </dt>
+      <dd className="text-foreground mt-0.5 text-sm font-medium break-words tabular-nums">
+        {children}
+      </dd>
     </div>
   )
 }

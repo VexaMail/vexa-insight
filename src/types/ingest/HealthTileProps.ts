@@ -6,5 +6,8 @@ export type HealthTileProps = {
   readonly title: string
   readonly icon: ReactNode
   readonly verdict: HealthVerdict
-  readonly children: ReactNode
+  /** The facts: `dt` and `dd` groups. */
+  readonly children?: ReactNode
+  /** What to say or link to under the facts. */
+  readonly note?: ReactNode
 }
