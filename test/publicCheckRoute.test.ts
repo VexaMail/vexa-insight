@@ -33,9 +33,14 @@ describe('public checker resource limits', () => {
     for (let index = 0; index < 10; index += 1)
       expect(allowPublicCheck('one')).toBe(true)
     expect(allowPublicCheck('one')).toBe(false)
-    for (let index = 0; index < 49; index += 1)
+    for (let index = 0; index < 50; index += 1)
       expect(allowPublicCheck(`caller-${String(index)}`)).toBe(true)
     expect(allowPublicCheck('another')).toBe(false)
+  })
+  it('does not charge the shared budget for a caller over its own limit', () => {
+    for (let index = 0; index < 100; index += 1) allowPublicCheck('one')
+    expect(publicCheckState.count).toBe(10)
+    expect(allowPublicCheck('another')).toBe(true)
   })
   it('deduplicates concurrent checks and serves the timestamped cached report', async () => {
     const report = {
