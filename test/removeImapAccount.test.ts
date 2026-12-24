@@ -1,5 +1,5 @@
 import type { ImapAccountUpdate } from '@/types/settings'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
 import { unreadableMail } from './setup/unreadableMail'
 
@@ -58,7 +58,12 @@ describe('removing a mailbox that has processed mail', () => {
     }
   })
 
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('changes nothing when another mailbox of the payload is refused', async () => {
+    vi.stubEnv('SECRET_KEY', '')
     const { updateSettings } = await import('@/services/settings')
 
     expect(() => {

@@ -1,4 +1,4 @@
-import ReactCountryFlag from 'react-country-flag'
+import { CountryFlag } from './CountryFlag'
 import type { IpFlagProps } from './IpFlagProps'
 
 export function IpFlag({ countryCode, countryName }: IpFlagProps) {
@@ -12,10 +12,8 @@ export function IpFlag({ countryCode, countryName }: IpFlagProps) {
       }
     >
       {countryCode ? (
-        <ReactCountryFlag
+        <CountryFlag
           countryCode={countryCode}
-          svg
-          style={{ width: '1.2em', height: '1.2em' }}
           title={countryName || countryCode}
         />
       ) : (

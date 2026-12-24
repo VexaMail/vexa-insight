@@ -3,8 +3,13 @@ import type { WindowWithApiReference } from '@/types/docs'
 
 /** Renders the reference into `#vexa-api-reference` once the viewer loads. */
 export function mountApiReference(): void {
+  const container = '#vexa-api-reference'
   const viewer = (window as WindowWithApiReference).Scalar
-  viewer?.createApiReference('#vexa-api-reference', {
+  if (!viewer) return
+  // The viewer takes a container that holds anything for its own server-rendered
+  // page and tries to hydrate the loading text.
+  document.querySelector(container)?.replaceChildren()
+  viewer.createApiReference(container, {
     url: '/api/v1/openapi.json',
     withDefaultFonts: false,
     // A self-hosted console must not report its visitors to the viewer's

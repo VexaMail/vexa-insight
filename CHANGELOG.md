@@ -200,6 +200,12 @@ upgrade: reports are now unique by more than their id.
   lost when the instance was off on the day a silence started: the next daily
   check announces it, up to a week late and once per silence. The first check
   after the upgrade can repeat one from the last week.
+- Country flags are served by the instance. Each one was an image from a public
+  CDN, so they were missing without internet access and the CDN could tell which
+  countries were looked at.
+- The API reference at `/docs` loads a file the viewer's package publishes. The
+  one before was made by the CDN itself, and would have been refused once it
+  changed.
 - **Switching an alert rule on or off keeps the rest of the rule.** It reset the
   window to 7 days, the minimum to 100 messages and the domain to all domains.
   Check the rules you have paused or resumed before this version. Changing a
