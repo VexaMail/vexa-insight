@@ -1,4 +1,6 @@
 import type { DiagnosticsFinding, DnsDiagnostics } from '@/types/diagnostics'
+import { allowsEverySpfSender } from '@/utils/spf'
+import { buildOpenSpfFinding } from './buildOpenSpfFinding'
 import { spfLookupHint } from './spfLookupHint'
 
 export function buildSpfFinding(dns: DnsDiagnostics): DiagnosticsFinding {
@@ -33,6 +35,9 @@ export function buildSpfFinding(dns: DnsDiagnostics): DiagnosticsFinding {
       tileValue: 'Invalid',
       tileHint: spfLookupHint(dns),
     }
+  }
+  if (allowsEverySpfSender(dns.spf)) {
+    return { ...base, ...buildOpenSpfFinding(dns) }
   }
   const warning = dns.spfWarning
   return {

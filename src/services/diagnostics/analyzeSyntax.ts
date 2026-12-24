@@ -1,4 +1,5 @@
 import type { SpfCheckResult } from '@/types/diagnostics'
+import { findSpfAllTerm } from '@/utils/spf'
 
 export function analyzeSyntax(
   spf: string,
@@ -23,14 +24,13 @@ export function analyzeSyntax(
         : `${String(allSpfRecords.length)} SPF records found. Only one is allowed per domain.`,
   })
 
-  const hasAllMechanism =
-    spf.includes(' -all') || spf.includes(' ~all') || spf.includes(' ?all')
+  const hasAllMechanism = findSpfAllTerm(spf) !== null
   checks.push({
     name: 'Contains "all" mechanism',
     passed: hasAllMechanism,
     detail: hasAllMechanism
       ? 'Record contains an "all" mechanism.'
-      : 'No "all" mechanism found. SPF record should end with -all, ~all, or ?all.',
+      : 'No "all" mechanism found. SPF record should end with -all or ~all.',
   })
 
   return checks

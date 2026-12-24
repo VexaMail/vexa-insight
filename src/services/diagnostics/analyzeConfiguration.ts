@@ -1,32 +1,16 @@
 import type { SpfCheckResult } from '@/types/diagnostics'
+import { findSpfAllTerm } from '@/utils/spf'
+import { SPF_ENFORCEMENT_DETAILS } from './spfEnforcementDetails'
 
 export function analyzeConfiguration(spf: string): SpfCheckResult[] {
   const checks: SpfCheckResult[] = []
 
-  const usesHardFail = spf.includes(' -all')
-  const usesSoftFail = spf.includes(' ~all')
-  const usesNeutral = spf.includes(' ?all')
-
-  if (usesHardFail) {
+  const all = findSpfAllTerm(spf)
+  if (all) {
     checks.push({
       name: 'Strict enforcement (-all)',
-      passed: true,
-      detail:
-        'SPF uses -all (HardFail). Unauthorized senders will be rejected.',
-    })
-  } else if (usesSoftFail) {
-    checks.push({
-      name: 'Strict enforcement (-all)',
-      passed: false,
-      detail:
-        'SPF uses ~all (SoftFail). Consider upgrading to -all for stricter enforcement.',
-    })
-  } else if (usesNeutral) {
-    checks.push({
-      name: 'Strict enforcement (-all)',
-      passed: false,
-      detail:
-        'SPF uses ?all (Neutral). This provides no protection. Use -all or ~all.',
+      passed: all.qualifier === '-',
+      detail: SPF_ENFORCEMENT_DETAILS[all.qualifier],
     })
   }
 

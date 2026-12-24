@@ -1,3 +1,5 @@
+import { findSpfAllTerm } from '@/utils/spf'
+
 /**
  * Returns true when the record contains an `all` mechanism (with any
  * qualifier). RFC 7208 section 6.1 makes this decisive for `redirect=`:
@@ -5,9 +7,5 @@
  * relative ordering of the two terms.
  */
 export function hasSpfAllMechanism(record: string): boolean {
-  return record
-    .trim()
-    .split(/\s+/)
-    .slice(1)
-    .some((term) => term.replace(/^[+\-~?]/, '') === 'all')
+  return findSpfAllTerm(record) !== null
 }
