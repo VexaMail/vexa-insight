@@ -37,5 +37,6 @@ export {
   unparsedMessages,
   updateState,
   users,
+  webhookDeliveries,
   webhookEndpoints,
 } from './schema'

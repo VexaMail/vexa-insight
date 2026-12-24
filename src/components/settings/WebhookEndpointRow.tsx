@@ -24,7 +24,12 @@ export function WebhookEndpointRow(props: Readonly<WebhookEndpointRowProps>) {
         <WebhookEndpointUrl url={endpoint.url} />
         <WebhookEventChips events={endpoint.events} />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <WebhookDeliveryStatus endpoint={endpoint} />
+          <WebhookDeliveryStatus
+            deliveredAt={endpoint.lastDispatchAt}
+            status={endpoint.lastStatus}
+            error={endpoint.lastError}
+            attempts={endpoint.lastAttempts}
+          />
           <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
             <KeyRound className="h-3.5 w-3.5" />
             {endpoint.secret === null ? (

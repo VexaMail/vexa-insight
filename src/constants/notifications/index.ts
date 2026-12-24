@@ -1,4 +1,5 @@
 export { MAX_WEBHOOK_LIST_ITEMS } from './maxWebhookListItems'
 export { REPORT_EVENT_LIMIT } from './reportEventLimit'
 export { REPORT_EVENT_WINDOW_MS } from './reportEventWindowMs'
+export { WEBHOOK_DELIVERY_HISTORY_LIMIT } from './webhookDeliveryHistoryLimit'
 export { WEBHOOK_RETRY_DELAYS_MS } from './webhookRetryDelaysMs'

@@ -20,11 +20,8 @@ vi.mock('../src/services/notifications/listWebhookEndpoints', () => ({
       secret: null,
     })),
 }))
-vi.mock('@/lib/db', () => ({
-  webhookEndpoints: {},
-  getDb: () => ({
-    update: () => ({ set: () => ({ where: () => ({ run: () => {} }) }) }),
-  }),
+vi.mock('../src/services/notifications/recordWebhookDelivery', () => ({
+  recordWebhookDelivery: () => {},
 }))
 
 describe('dispatchWebhookEvent', () => {

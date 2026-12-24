@@ -4,6 +4,7 @@ import { agentReadPaths } from './openapi/agentReadPaths'
 import { errorSchema } from './openapi/errorSchema'
 import { observabilityPaths } from './openapi/observabilityPaths'
 import { tlsrptPaths } from './openapi/tlsrptPaths'
+import { webhookDeliveryPaths } from './openapi/webhookDeliveryPaths'
 import { webhookEndpointSchema } from './openapi/webhookEndpointSchema'
 import { webhookInputSchema } from './openapi/webhookInputSchema'
 import { webhookPaths } from './openapi/webhookPaths'
@@ -41,6 +42,7 @@ export function buildOpenApiDocument(): Record<string, unknown> {
       ...agentReadPaths,
       ...adminJobPaths,
       ...webhookPaths,
+      ...webhookDeliveryPaths,
       ...tlsrptPaths,
     },
   }

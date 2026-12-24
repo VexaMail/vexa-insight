@@ -1,9 +1,10 @@
 import { EnabledSwitch } from './EnabledSwitch'
 import { RowActionButtons } from './RowActionButtons'
 import type { WebhookEndpointRowProps } from './WebhookEndpointRowProps'
+import { WebhookHistoryButton } from './WebhookHistoryButton'
 import { WebhookTestButton } from './WebhookTestButton'
 
-/** Enable switch, test send, edit and delete of one endpoint. */
+/** Enable switch, history, test send, edit and delete of one endpoint. */
 export function WebhookEndpointRowControls({
   endpoint,
   actions,
@@ -29,6 +30,7 @@ export function WebhookEndpointRowControls({
           actions.askDelete({ id: endpoint.id, name: endpoint.name })
         }}
       >
+        <WebhookHistoryButton endpoint={endpoint} />
         <WebhookTestButton endpoint={endpoint} busy={busy} onTest={onTest} />
       </RowActionButtons>
     </div>

@@ -26,11 +26,8 @@ vi.mock('@/services/notifications/listWebhookEndpoints', () => ({
       ...endpoint,
     })),
 }))
-vi.mock('@/lib/db', () => ({
-  webhookEndpoints: {},
-  getDb: () => ({
-    update: () => ({ set: () => ({ where: () => ({ run: () => {} }) }) }),
-  }),
+vi.mock('@/services/notifications/recordWebhookDelivery', () => ({
+  recordWebhookDelivery: () => {},
 }))
 
 const { POST } = await import('../app/api/v1/admin/webhooks/[id]/route')

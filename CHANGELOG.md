@@ -75,6 +75,10 @@ signing secret is entered again.
   Older data is deleted every night. Everything is kept by default, except the
   job log, which stays at 90 days. The database file does not shrink; SQLite
   reuses the freed space.
+- **Webhook delivery history.** Settings lists the last 50 deliveries of each
+  endpoint with their event, status, error and attempts, and
+  `GET /api/v1/admin/webhooks/{id}/deliveries` returns them. Payloads are not
+  stored.
 - **`reports.reporter_stopped` webhook.** It fires once when a regular receiver
   goes quiet on a domain that others still report on. Existing endpoints get it
   only after it is ticked in Settings.

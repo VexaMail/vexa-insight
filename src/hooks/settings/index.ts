@@ -1,4 +1,5 @@
 export { useActiveSettingsSection } from './useActiveSettingsSection'
+export { useAdminCollection } from './useAdminCollection'
 export { useAiSettings } from './useAiSettings'
 export { useAlertRulesSection } from './useAlertRulesSection'
 export { useFolderPicker } from './useFolderPicker'

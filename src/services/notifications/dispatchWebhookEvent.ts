@@ -1,12 +1,11 @@
-import { getDb, webhookEndpoints } from '@/lib/db'
 import type { WebhookEvent, WebhookPayload } from '@/types/notifications'
-import { eq } from 'drizzle-orm'
 import { deliverToEndpoint } from './deliverToEndpoint'
 import { listWebhookEndpoints } from './listWebhookEndpoints'
+import { recordWebhookDelivery } from './recordWebhookDelivery'
 
 /**
  * Sends an event to every enabled endpoint subscribed to it and records each
- * outcome on the endpoint row. `retryDelaysMs` defaults to the backoff
+ * outcome. `retryDelaysMs` defaults to the backoff
  * schedule; pass `[]` for a single attempt where a caller waits on the result.
  * `onlyEndpointId` narrows delivery to that endpoint (still enabled and
  * subscribed). Returns how many endpoints it tried.
@@ -35,22 +34,11 @@ export async function dispatchWebhookEvent(
     data,
   }
   const body = JSON.stringify(payload)
-  const db = getDb()
 
   await Promise.all(
     endpoints.map(async (endpoint) => {
       const result = await deliverToEndpoint(endpoint, body, retryDelaysMs)
-      const now = new Date()
-      db.update(webhookEndpoints)
-        .set({
-          lastDispatchAt: now,
-          lastStatus: result.status ? String(result.status) : 'error',
-          lastError: result.error,
-          lastAttempts: result.attempts,
-          updatedAt: now,
-        })
-        .where(eq(webhookEndpoints.id, endpoint.id))
-        .run()
+      recordWebhookDelivery(endpoint.id, event, result)
     }),
   )
   return endpoints.length
