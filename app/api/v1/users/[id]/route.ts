@@ -2,6 +2,7 @@ import { withApiAuth } from '@/services/api'
 import { recordAuditEvent } from '@/services/audit'
 import { getSessionActor, requirePermission } from '@/services/auth'
 import { deleteUser, updateUser } from '@/services/users'
+import type { IdRouteParams } from '@/types/api'
 import { updateUserInputSchema } from '@/validators/users'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -10,7 +11,7 @@ import { userErrorResponse } from '../userErrorResponse'
 export const PUT = withApiAuth(
   async (
     request: NextRequest,
-    context: { params: Promise<{ id: string }> },
+    context: IdRouteParams,
   ): Promise<NextResponse> => {
     const denied = await requirePermission('users:write')
     if (denied) return denied
@@ -52,7 +53,7 @@ export const PUT = withApiAuth(
 export const DELETE = withApiAuth(
   async (
     _request: NextRequest,
-    context: { params: Promise<{ id: string }> },
+    context: IdRouteParams,
   ): Promise<NextResponse> => {
     const denied = await requirePermission('users:write')
     if (denied) return denied

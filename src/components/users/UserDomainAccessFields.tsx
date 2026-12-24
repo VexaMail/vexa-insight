@@ -1,4 +1,5 @@
 import { USER_SELECT_CLASS_NAME } from '@/constants/users'
+import type { UserDomainAccessFieldsProps } from './UserDomainAccessFieldsProps'
 import { UserDomainsField } from './UserDomainsField'
 
 /** Whether the user sees every domain, and which ones when not. */
@@ -7,12 +8,7 @@ export function UserDomainAccessFields({
   domainsInput,
   onModeChange,
   onDomainsChange,
-}: Readonly<{
-  domainMode: 'all' | 'selected'
-  domainsInput: string
-  onModeChange: (mode: 'all' | 'selected') => void
-  onDomainsChange: (value: string) => void
-}>) {
+}: Readonly<UserDomainAccessFieldsProps>) {
   return (
     <>
       <div className="space-y-2">

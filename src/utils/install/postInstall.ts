@@ -1,4 +1,9 @@
-import type { InstallRequestBody, InstallSubmitResult } from '@/types/install'
+import type { ApiData, ApiFailureBody } from '@/types/http'
+import type {
+  InstallRequestBody,
+  InstallSubmitResult,
+  RedirectTarget,
+} from '@/types/install'
 
 /** Posts the install and reports where to go next, or why it failed. */
 export async function postInstall(
@@ -11,17 +16,16 @@ export async function postInstall(
   })
 
   const json = (await res.json()) as
-    | { data?: { redirect?: string } }
-    | { error?: { code?: string; message?: string } }
+    Partial<ApiData<Partial<RedirectTarget>>> | ApiFailureBody
 
   if (!res.ok) {
-    const err = json as { error?: { message?: string } }
+    const err = json as ApiFailureBody
     return {
       ok: false,
       message: err.error?.message ?? `Error ${String(res.status)}`,
     }
   }
 
-  const data = (json as { data: { redirect: string } }).data
+  const data = (json as ApiData<RedirectTarget>).data
   return { ok: true, redirect: data.redirect || '/settings' }
 }

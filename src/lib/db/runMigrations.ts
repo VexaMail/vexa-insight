@@ -1,4 +1,5 @@
 import { getDatabaseUrl } from '@/lib/config'
+import type { MigrationJournal } from '@/types/migrations'
 import Database from 'better-sqlite3'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -29,9 +30,9 @@ function runMigrations(): void {
   if (!fs.existsSync(journalPath)) {
     return
   }
-  const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8')) as {
-    entries?: Array<{ tag: string }>
-  }
+  const journal = JSON.parse(
+    fs.readFileSync(journalPath, 'utf8'),
+  ) as MigrationJournal
   const entries = journal.entries ?? []
   const db = new Database(absPath)
   db.exec(MIGRATIONS_TABLE)

@@ -1,12 +1,13 @@
 import { Input } from '@/components/ui'
 import { useIpSectionSearch } from '@/hooks/ips'
 import { Search } from 'lucide-react'
+import type { ReportsSearchInputProps } from './ReportsSearchInputProps'
 
 /** Debounced search of the whole list by report id and organization. */
 export function ReportsSearchInput({
   value,
   onChange,
-}: Readonly<{ value: string; onChange: (value: string) => void }>) {
+}: Readonly<ReportsSearchInputProps>) {
   const { text, handleChange } = useIpSectionSearch({
     value,
     onSearch: onChange,

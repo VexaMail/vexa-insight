@@ -1,10 +1,11 @@
 import { getConfig } from '@/services/config'
 import { isUsableSecret, timingSafeTokenEqual } from '@/services/credentials'
+import type { ApiRejection } from '@/types/http'
 import type { NextRequest } from 'next/server'
 
 export function requireAdminAuth(
   request: NextRequest,
-): { status: 401 | 503; error: { code: string; message: string } } | null {
+): ApiRejection<401 | 503> | null {
   const config = getConfig()
   if (!isUsableSecret(config.secretKey)) {
     return {

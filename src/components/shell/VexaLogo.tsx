@@ -1,14 +1,12 @@
 import { ConsoleLink } from '@/components/ui'
 import { APP_NAME } from '@/lib/constants'
 import VexaLogoMark from './VexaLogoMark'
+import type { VexaLogoProps } from './VexaLogoProps'
 
 export default function VexaLogo({
   collapsed = false,
   projectName = APP_NAME,
-}: Readonly<{
-  collapsed?: boolean
-  projectName?: string
-}>) {
+}: Readonly<VexaLogoProps>) {
   return (
     <ConsoleLink
       href="/"

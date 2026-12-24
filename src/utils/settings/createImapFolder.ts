@@ -1,3 +1,6 @@
+import type { ApiData, ApiErrorBody } from '@/types/http'
+import type { CreatedImapFolder } from '@/types/imap'
+
 export async function createImapFolder(
   accountId: number,
   folderPath: string,
@@ -9,8 +12,7 @@ export async function createImapFolder(
     body: JSON.stringify({ accountId, folderPath }),
   })
 
-  const json = (await res.json()) as
-    { data: { path: string } } | { error: { message: string } }
+  const json = (await res.json()) as ApiData<CreatedImapFolder> | ApiErrorBody
 
   if (!res.ok || 'error' in json) {
     const msg = 'error' in json ? json.error.message : 'Failed to create folder'

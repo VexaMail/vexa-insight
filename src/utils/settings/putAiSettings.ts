@@ -1,4 +1,5 @@
 import type { AIProviderSettingsPublic } from '@/types/ai'
+import type { ApiData, ApiErrorBody } from '@/types/http'
 import type { AiSettingsSaveResult } from '@/types/settings'
 
 /** Writes the AI provider settings and normalizes the response. */
@@ -13,7 +14,7 @@ export async function putAiSettings(
       body: JSON.stringify(body),
     })
     const json = (await res.json()) as
-      { data: AIProviderSettingsPublic } | { error: { message: string } }
+      ApiData<AIProviderSettingsPublic> | ApiErrorBody
 
     if (!res.ok) {
       return {

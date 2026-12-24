@@ -1,13 +1,9 @@
 import { getDb, users } from '@/lib/db'
 import { hashPassword } from '@/services/auth'
+import type { NewUser } from '@/types/users'
 import crypto from 'node:crypto'
 
-export async function createUser(data: {
-  username: string
-  password?: string | undefined
-  role?: string | undefined
-  allowedDomains?: string[] | null | undefined
-}) {
+export async function createUser(data: NewUser) {
   const db = getDb()
   const userId = crypto.randomUUID()
 

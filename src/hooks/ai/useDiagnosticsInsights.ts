@@ -1,10 +1,11 @@
 'use client'
 
 import type {
-  AIServiceError,
+  AiFailureBody,
   DiagnosticsAnalysisResult,
   DiagnosticsInsightsState,
 } from '@/types/ai'
+import type { ApiData } from '@/types/http'
 import { useCallback, useState } from 'react'
 
 /**
@@ -30,7 +31,7 @@ export function useDiagnosticsInsights(
       })
 
       if (!response.ok) {
-        const body = (await response.json()) as { error?: AIServiceError }
+        const body = (await response.json()) as AiFailureBody
         setState({
           status: 'error',
           error: body.error ?? {
@@ -41,9 +42,7 @@ export function useDiagnosticsInsights(
         return
       }
 
-      const body = (await response.json()) as {
-        data: DiagnosticsAnalysisResult
-      }
+      const body = (await response.json()) as ApiData<DiagnosticsAnalysisResult>
       setState({ status: 'success', data: body.data })
     } catch {
       setState({

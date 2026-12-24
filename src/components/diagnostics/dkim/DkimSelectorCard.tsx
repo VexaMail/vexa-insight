@@ -1,14 +1,12 @@
-import type { DkimParsedRecord } from '@/types/diagnostics'
 import { KeyRound } from 'lucide-react'
 import { RecordDisplay } from '../shared'
 import { DkimSelectorChecks } from './DkimSelectorChecks'
 import { DkimSelectorIssues } from './DkimSelectorIssues'
+import type { DkimSelectorProps } from './DkimSelectorProps'
 import { DkimSelectorWarnings } from './DkimSelectorWarnings'
 
 /** One selector of the DKIM section: its record, issues and parsed checks. */
-export function DkimSelectorCard({
-  parsed,
-}: Readonly<{ parsed: DkimParsedRecord }>) {
+export function DkimSelectorCard({ parsed }: Readonly<DkimSelectorProps>) {
   return (
     <div className="flex flex-col gap-4 rounded-lg border p-4">
       <div className="flex items-center gap-2 border-b pb-3">

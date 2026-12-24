@@ -1,4 +1,5 @@
 import { SNDS_BACKFILL_DAYS } from '@/constants/snds'
+import type { SndsBackfillResult } from '@/types/snds'
 import { listSndsBackfillDates, parseSndsDataRows } from '@/utils/snds'
 import { fetchSndsReport } from './fetchSndsReport'
 import { listStoredSndsDates } from './listStoredSndsDates'
@@ -15,11 +16,7 @@ import { upsertSndsDataRows } from './upsertSndsDataRows'
 export async function backfillSndsDays(
   accessToken: string,
   now: Date,
-): Promise<{
-  daysFetched: number
-  rowsStored: number
-  failedDates: string[]
-}> {
+): Promise<SndsBackfillResult> {
   let daysFetched = 0
   let rowsStored = 0
   const failedDates: string[] = []

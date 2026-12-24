@@ -1,2 +1,7 @@
 export type { GeoipLookup } from './GeoipLookup'
+export type { GeoipProgressStep } from './GeoipProgressStep'
+export type { GeoIpStreamMessage } from './GeoIpStreamMessage'
+export type { GeoipUpdateProgress } from './GeoipUpdateProgress'
+export type { InsertedIpRow } from './InsertedIpRow'
 export type { IpSpelling } from './IpSpelling'
+export type { StreamTicket } from './StreamTicket'

@@ -6,6 +6,7 @@ import { isAiConfigured } from '@/services/ai'
 import { loadDomainDiagnostics } from '@/services/diagnostics'
 import { getMailServersReport } from '@/services/mail-servers'
 import { getDomainByName } from '@/services/reports'
+import type { PageProps, RouteParams } from '@/types/http'
 import {
   buildDiagnosticsQuery,
   resolveDiagnosticsQueryWindow,
@@ -18,9 +19,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
-}: {
-  readonly params: Promise<{ domain: string }>
-}): Promise<Metadata> {
+}: RouteParams<'domain'>): Promise<Metadata> {
   const { domain } = await params
   return { title: `Diagnostics – ${domain}` }
 }
@@ -28,12 +27,7 @@ export async function generateMetadata({
 export default async function DomainDiagnosticsPage({
   params,
   searchParams,
-}: {
-  readonly params: Promise<{ domain: string }>
-  readonly searchParams: Promise<{
-    [key: string]: string | string[] | undefined
-  }>
-}) {
+}: PageProps<'domain'>) {
   const { domain: domainName } = await params
   const sp = await searchParams
   const { days, fromDate, toDate } = parseDateRangeParams(sp)

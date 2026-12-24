@@ -1,3 +1,4 @@
+import type { ProgressRateAndEta } from '@/types/ingest'
 import { formatEta } from '@/utils/format'
 
 /**
@@ -10,7 +11,7 @@ export function computeProgressRateAndEta(
   currentProcessed: number,
   totalEmails: number,
   jobStartTimeMs: number | null,
-): { ratePerSecond: number; etaFormatted: string } {
+): ProgressRateAndEta {
   if (jobStartTimeMs == null) {
     return { ratePerSecond: 0, etaFormatted: 'Calculating…' }
   }

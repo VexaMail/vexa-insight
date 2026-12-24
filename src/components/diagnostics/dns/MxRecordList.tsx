@@ -6,11 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui'
+import type { MxRecordListProps } from './MxRecordListProps'
 
 /** Priority and exchange of every MX record of the domain. */
-export function MxRecordList({
-  records,
-}: Readonly<{ records: { priority: number; exchange: string }[] }>) {
+export function MxRecordList({ records }: Readonly<MxRecordListProps>) {
   return (
     <div className="flex flex-col gap-2">
       <h4 className="text-foreground text-sm font-semibold tracking-wider uppercase">

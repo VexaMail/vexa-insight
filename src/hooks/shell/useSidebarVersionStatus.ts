@@ -1,6 +1,7 @@
 'use client'
 
 import { UPDATE_CHECK_ENDPOINT_PATH } from '@/constants/updates'
+import type { ApiData } from '@/types/http'
 import type { UseSidebarVersionStatusReturn } from '@/types/shell'
 import type { UpdateStatusPublic } from '@/types/updates'
 import { useEffect, useState } from 'react'
@@ -20,7 +21,9 @@ export function useSidebarVersionStatus(): UseSidebarVersionStatusReturn {
           cache: 'no-store',
         })
         if (!response.ok) return
-        const json = (await response.json()) as { data?: UpdateStatusPublic }
+        const json = (await response.json()) as Partial<
+          ApiData<UpdateStatusPublic>
+        >
         if (!cancelled && json.data) setStatus(json.data)
       } catch {
         // intentionally silent

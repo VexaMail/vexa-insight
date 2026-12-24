@@ -1,10 +1,11 @@
 'use client'
 
 import type {
+  AiFailureBody,
   AiInsightsState,
-  AIServiceError,
   ReportAnalysisResult,
 } from '@/types/ai'
+import type { ApiData } from '@/types/http'
 import { useCallback, useState } from 'react'
 
 /**
@@ -24,7 +25,7 @@ export function useReportInsights(reportId: number) {
         })
 
         if (!response.ok) {
-          const body = (await response.json()) as { error?: AIServiceError }
+          const body = (await response.json()) as AiFailureBody
           setState({
             status: 'error',
             error: body.error ?? {
@@ -35,7 +36,7 @@ export function useReportInsights(reportId: number) {
           return
         }
 
-        const body = (await response.json()) as { data: ReportAnalysisResult }
+        const body = (await response.json()) as ApiData<ReportAnalysisResult>
         setState({ status: 'success', data: body.data })
       } catch {
         setState({

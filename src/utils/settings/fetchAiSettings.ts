@@ -1,4 +1,5 @@
 import type { AIProviderSettingsPublic } from '@/types/ai'
+import type { ApiData } from '@/types/http'
 
 /** Loads the stored AI provider settings, or null when unavailable. */
 export async function fetchAiSettings(
@@ -11,7 +12,7 @@ export async function fetchAiSettings(
       signal,
     })
     if (!res.ok) return null
-    const json = (await res.json()) as { data: AIProviderSettingsPublic }
+    const json = (await res.json()) as ApiData<AIProviderSettingsPublic>
     return json.data
   } catch {
     // Aborted or offline: the caller tells them apart by its own signal.

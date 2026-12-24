@@ -1,5 +1,6 @@
 import { Input } from '@/components/ui'
 import { USER_INPUT_CLASS_NAME } from '@/constants/users'
+import type { UserCredentialFieldsProps } from './UserCredentialFieldsProps'
 import { UserPasswordField } from './UserPasswordField'
 
 /** Username and password of the user being created or edited. */
@@ -9,13 +10,7 @@ export function UserCredentialFields({
   isEdit,
   onUsernameChange,
   onPasswordChange,
-}: Readonly<{
-  username: string
-  password: string
-  isEdit: boolean
-  onUsernameChange: (value: string) => void
-  onPasswordChange: (value: string) => void
-}>) {
+}: Readonly<UserCredentialFieldsProps>) {
   return (
     <>
       <div className="space-y-2">

@@ -1,8 +1,7 @@
+import type { PageSearchParams } from '@/types/http'
 import { parseDays } from '../mappers/parseDays'
 
-export function parseDateRangeParams(searchParams: {
-  [key: string]: string | string[] | undefined
-}) {
+export function parseDateRangeParams(searchParams: PageSearchParams) {
   const days = parseDays(searchParams['days'])
 
   let fromDate: Date | undefined

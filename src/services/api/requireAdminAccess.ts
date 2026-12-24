@@ -1,11 +1,12 @@
 import { getSession } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { isUsableSecret, timingSafeTokenEqual } from '@/services/credentials'
+import type { ApiRejection } from '@/types/http'
 import type { NextRequest } from 'next/server'
 
 export async function requireAdminAccess(
   request: NextRequest,
-): Promise<{ status: 401; error: { code: string; message: string } } | null> {
+): Promise<ApiRejection<401> | null> {
   const apiKey = request.headers.get('x-api-key')
   const auth = request.headers.get('authorization')
   const token = apiKey ?? (auth?.startsWith('Bearer ') ? auth.slice(7) : null)

@@ -1,6 +1,7 @@
 import { API_KEY_PERMISSIONS } from '@/constants/auth'
 import { hasValidApiKey } from '@/services/credentials'
 import type { Permission } from '@/types/auth'
+import type { ApiErrorBody } from '@/types/http'
 import { hasPermission } from '@/utils/auth'
 import { NextResponse } from 'next/server'
 import { getSession } from './getSession'
@@ -21,7 +22,7 @@ import { getSession } from './getSession'
  */
 export async function requirePermission(
   permission: Permission,
-): Promise<NextResponse<{ error: { code: string; message: string } }> | null> {
+): Promise<NextResponse<ApiErrorBody> | null> {
   const session = await getSession()
   const keyIsValid = session ? false : await hasValidApiKey()
   if (!session && !keyIsValid) {

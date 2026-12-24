@@ -1,7 +1,6 @@
 import { fetchMoreIpReports } from '@/actions/fetchMoreIpReports'
 import { ipReportsPageSize } from '@/constants/ips'
-import type { IpRelatedReportRow } from '@/types/IpRelatedReportRow'
-import type { IpDateRange } from '@/types/filters'
+import type { UseIpRelatedReportsInput } from '@/types/ips'
 import { ipSectionFilterKey } from '@/utils/ips'
 import { useIpSectionList } from './useIpSectionList'
 
@@ -9,11 +8,7 @@ export function useIpRelatedReports({
   initialReports,
   ip,
   dateRange,
-}: {
-  initialReports: IpRelatedReportRow[]
-  ip: string
-  dateRange: IpDateRange
-}) {
+}: UseIpRelatedReportsInput) {
   const { rows, ...rest } = useIpSectionList({
     initialRows: initialReports,
     filterKey: ipSectionFilterKey(ip, dateRange),

@@ -1,4 +1,5 @@
 import { APPLY_UPDATE_ENDPOINT_PATH } from '@/constants/updates'
+import type { ApiData, ApiFailureBody } from '@/types/http'
 import type { SelfUpdateStatus } from '@/types/updates'
 
 /** Ask the server to apply the latest update, returning the new status. */
@@ -12,14 +13,14 @@ export async function startSelfUpdate(
   })
 
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as {
-      error?: { message?: string }
-    } | null
+    const body = (await response
+      .json()
+      .catch(() => null)) as ApiFailureBody | null
     throw new Error(
       body?.error?.message ?? `Request failed (${String(response.status)})`,
     )
   }
 
-  const json = (await response.json()) as { data: SelfUpdateStatus }
+  const json = (await response.json()) as ApiData<SelfUpdateStatus>
   return json.data
 }

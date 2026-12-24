@@ -1,5 +1,6 @@
 import { SNDS_PENDING_TTL_MS, SNDS_REDIRECT_URI } from '@/constants/snds'
 import { decryptSecret, encryptSecret } from '@/services/crypto'
+import type { SndsAuthorizationResult } from '@/types/snds'
 import { extractSndsAuthCode } from '@/utils/snds'
 import { getSndsConnectionRow } from './getSndsConnectionRow'
 import { postSndsTokenRequest } from './postSndsTokenRequest'
@@ -13,7 +14,7 @@ import { saveSndsConnection } from './saveSndsConnection'
 export async function completeSndsAuthorization(
   pasted: string,
   secretKey: string,
-): Promise<{ ok: true } | { ok: false; error: string }> {
+): Promise<SndsAuthorizationResult> {
   const parsed = extractSndsAuthCode(pasted)
   if ('error' in parsed) return { ok: false, error: parsed.error }
 

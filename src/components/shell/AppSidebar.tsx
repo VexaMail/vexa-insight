@@ -1,12 +1,11 @@
 'use client'
 
+import type { AppSidebarProps } from './AppSidebarProps'
 import { SidebarNav } from './SidebarNav'
 import SidebarVersionStatus from './SidebarVersionStatus'
 import VexaLogo from './VexaLogo'
 
-export default function AppSidebar({
-  projectName,
-}: Readonly<{ projectName: string }>) {
+export default function AppSidebar({ projectName }: Readonly<AppSidebarProps>) {
   return (
     <aside className="border-sidebar-border bg-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r lg:flex print:hidden">
       <div className="flex h-16 items-center px-3">

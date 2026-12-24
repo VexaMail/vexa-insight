@@ -6,6 +6,7 @@ import {
 } from '@/lib/db'
 import { encryptSecret, isEncrypted } from '@/services/crypto'
 import { resolveSecretKey } from '@/services/settings-store'
+import type { PasswordMigrationResult } from '@/types/settings'
 import { eq } from 'drizzle-orm'
 
 /**
@@ -18,7 +19,7 @@ import { eq } from 'drizzle-orm'
  * nothing destructive. Resolves the key directly rather than through
  * `getConfig()` to avoid pulling the full config cache during early startup.
  */
-function encryptLegacyImapPasswords(): { migrated: number } {
+function encryptLegacyImapPasswords(): PasswordMigrationResult {
   const secretKey = resolveSecretKey()
   if (!secretKey) return { migrated: 0 }
   const migrated = getDb().transaction((tx) => {

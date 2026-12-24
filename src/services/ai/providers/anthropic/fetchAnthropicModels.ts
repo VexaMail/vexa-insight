@@ -1,3 +1,4 @@
+import type { AnthropicModelsPage } from '@/types/ai'
 import type { ProviderModelInfo } from '../../contracts/ProviderModelInfo'
 import { deduplicateProviderModels } from '../shared/normalize/deduplicateProviderModels'
 import { normalizeProviderModel } from '../shared/normalize/normalizeProviderModel'
@@ -35,11 +36,7 @@ export async function fetchAnthropicModels(
       )
     }
 
-    const json = (await response.json()) as {
-      data: { id: string; display_name: string; type: string }[]
-      has_more: boolean
-      last_id: string | null
-    }
+    const json = (await response.json()) as AnthropicModelsPage
 
     for (const m of json.data) {
       allModels.push(

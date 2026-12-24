@@ -1,7 +1,6 @@
-export function sameOriginRejection(): {
-  status: 403
-  error: { code: string; message: string }
-} {
+import type { ApiRejection } from '@/types/http'
+
+export function sameOriginRejection(): ApiRejection<403> {
   return {
     status: 403,
     error: {

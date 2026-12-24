@@ -1,5 +1,6 @@
 'use client'
 
+import type { ApiData } from '@/types/http'
 import type {
   FetchReportsParams,
   PaginatedReports,
@@ -26,7 +27,7 @@ export function useReportsFetch(
           { signal: ctrl.signal },
         )
         if (!res.ok) throw new Error(`HTTP ${String(res.status)}`)
-        const json = (await res.json()) as { data: PaginatedReports }
+        const json = (await res.json()) as ApiData<PaginatedReports>
         if (ctrl.signal.aborted) return
         dispatch({ type: 'FETCH_RESULT', payload: json.data })
       } catch {

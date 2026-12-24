@@ -1,11 +1,12 @@
 import { StatusPill } from '@/components/ui'
 import { Loader2 } from 'lucide-react'
+import type { JobRunStatusBadgeProps } from './JobRunStatusBadgeProps'
 
 /** Status pill of one ingestion run: running, succeeded, or failed. */
 export function JobRunStatusBadge({
   success,
   isRunning,
-}: Readonly<{ success: boolean; isRunning: boolean }>) {
+}: Readonly<JobRunStatusBadgeProps>) {
   if (isRunning) {
     return (
       <StatusPill tone="info">

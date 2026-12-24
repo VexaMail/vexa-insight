@@ -1,3 +1,4 @@
+import type { ApiData, ApiErrorBody, ApiMessage } from '@/types/http'
 import type { ConnectionTestResult } from '@/types/settings'
 
 /**
@@ -14,8 +15,7 @@ export async function testImapConnection(
     body: JSON.stringify({ accountId }),
   })
 
-  const json = (await res.json()) as
-    { data: { message: string } } | { error: { message: string } }
+  const json = (await res.json()) as ApiData<ApiMessage> | ApiErrorBody
 
   if (!res.ok || 'error' in json) {
     return {

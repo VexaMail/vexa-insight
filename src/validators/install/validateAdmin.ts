@@ -1,12 +1,11 @@
+import type { ValidatedAdmin } from '@/types/install'
 import {
   MIN_PASSWORD_LENGTH,
   PASSWORD_TOO_SHORT_MESSAGE,
 } from '../../constants/auth'
 import { isString } from '../../utils/install/isString'
 
-export function validateAdmin(
-  o: Record<string, unknown>,
-): { adminEmail: string; adminPassword: string } | { error: string } {
+export function validateAdmin(o: Record<string, unknown>): ValidatedAdmin {
   const adminEmail = o['adminEmail']
   if (!isString(adminEmail) || adminEmail.trim().length === 0) {
     return { error: 'adminEmail is required' }

@@ -5,7 +5,7 @@ import type {
   UseSndsConnectFlowReturn,
   UseSndsRunnerReturn,
 } from '@/types/settings'
-import type { SndsConnectionPublic } from '@/types/snds'
+import type { SndsAuthorizeLink, SndsConnectionPublic } from '@/types/snds'
 import { applySndsSyncResult, callSndsAdminApi } from '@/utils/settings'
 import { toSndsRedirectQuery } from '@/utils/snds'
 import { useState } from 'react'
@@ -29,7 +29,7 @@ export function useSndsConnectFlow(
     setRedirectUrl,
     handleConnect: () => {
       run(async () => {
-        const result = await callSndsAdminApi<{ authorizeUrl: string }>(
+        const result = await callSndsAdminApi<SndsAuthorizeLink>(
           apiKey,
           '/authorize',
           'POST',

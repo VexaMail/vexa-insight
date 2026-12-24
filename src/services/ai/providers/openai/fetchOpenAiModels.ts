@@ -1,3 +1,4 @@
+import type { OpenAiModelList } from '@/types/ai'
 import type { ProviderModelInfo } from '../../contracts/ProviderModelInfo'
 import { deduplicateProviderModels } from '../shared/normalize/deduplicateProviderModels'
 import { filterProviderModels } from '../shared/normalize/filterProviderModels'
@@ -21,9 +22,7 @@ export async function fetchOpenAiModels(
     throw new Error(`OpenAI models API returned ${String(response.status)}`)
   }
 
-  const json = (await response.json()) as {
-    data: { id: string; owned_by: string }[]
-  }
+  const json = (await response.json()) as OpenAiModelList
 
   const raw = json.data.map((m) =>
     normalizeProviderModel({ id: m.id, name: m.id, providerId: 'openai' }),

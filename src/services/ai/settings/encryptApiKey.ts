@@ -1,3 +1,4 @@
+import type { EncryptedApiKey } from '@/types/ai'
 import crypto from 'node:crypto'
 
 /**
@@ -7,7 +8,7 @@ import crypto from 'node:crypto'
 export function encryptApiKey(
   plaintext: string,
   secretKey: string,
-): { encrypted: string; iv: string } {
+): EncryptedApiKey {
   const key = crypto.scryptSync(secretKey, 'vexa-ai-key-salt', 32)
   const iv = crypto.randomBytes(16)
   const cipher = crypto.createCipheriv('aes-256-gcm', key, iv)

@@ -8,6 +8,8 @@ import {
   isPartiallyInstalled,
 } from '@/services/install'
 import { getEnvSecretKey } from '@/services/settings-store'
+import type { ApiData } from '@/types/http'
+import type { RedirectTarget } from '@/types/install'
 import {
   ALLOW_REMOTE_INSTALL,
   timingSafeStringEqual,
@@ -35,7 +37,7 @@ import { remoteInstallForbiddenMessage } from './remoteInstallForbiddenMessage'
  */
 export async function POST(
   request: Request,
-): Promise<NextResponse<{ data: { redirect: string } }> | InstallErrorReply> {
+): Promise<NextResponse<ApiData<RedirectTarget>> | InstallErrorReply> {
   runMigrations()
   if (isInstalled()) {
     return installErrorResponse('FORBIDDEN', 'Already installed', 403)

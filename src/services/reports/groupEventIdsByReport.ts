@@ -1,6 +1,8 @@
+import type { ReportEventRef } from '@/types/reports'
+
 /** Groups event ids by raw report so each XML is parsed once. */
 export function groupEventIdsByReport(
-  events: readonly { eventId: number; rawReportId: number }[],
+  events: readonly ReportEventRef[],
 ): Map<number, number[]> {
   const reportMap = new Map<number, number[]>()
   for (const { eventId, rawReportId } of events) {

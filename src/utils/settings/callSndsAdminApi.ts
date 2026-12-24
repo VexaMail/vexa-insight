@@ -1,3 +1,4 @@
+import type { ApiData, ApiFailureBody } from '@/types/http'
 import type { SndsApiResult } from '@/types/settings'
 
 /** Calls an SNDS admin endpoint with the admin API key and unwraps `data`. */
@@ -13,10 +14,7 @@ export async function callSndsAdminApi<T>(
       headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     })
-    const json = (await res.json()) as {
-      data?: T
-      error?: { message?: string }
-    }
+    const json = (await res.json()) as Partial<ApiData<T>> & ApiFailureBody
     if (!res.ok || json.data === undefined) {
       return { ok: false, message: json.error?.message ?? 'Request failed.' }
     }

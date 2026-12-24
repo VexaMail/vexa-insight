@@ -1,4 +1,4 @@
-import type { DiagnosticsChange } from '@/types/diagnostics'
+import type { DiagnosticsChange } from './DiagnosticsChange'
 
 /** `checkedAt` is unix seconds. */
 export type DatedDiagnosticsChange = DiagnosticsChange & {

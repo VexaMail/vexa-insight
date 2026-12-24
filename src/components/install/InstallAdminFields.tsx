@@ -1,4 +1,4 @@
-import type { InstallAction } from '@/types/install'
+import type { InstallAdminFieldsProps } from './InstallAdminFieldsProps'
 import { InstallRequiredField } from './InstallRequiredField'
 
 /** Administrator credentials created by the installer. */
@@ -6,11 +6,7 @@ export function InstallAdminFields({
   email,
   password,
   dispatch,
-}: Readonly<{
-  email: string
-  password: string
-  dispatch: React.Dispatch<InstallAction>
-}>) {
+}: Readonly<InstallAdminFieldsProps>) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <InstallRequiredField

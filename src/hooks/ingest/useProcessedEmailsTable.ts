@@ -1,4 +1,5 @@
 import { useLatestRequest, useListState } from '@/hooks/core'
+import type { RawReportBody } from '@/types/ingest'
 
 import { useState } from 'react'
 import type { ProcessedEmail } from '../../types/ingest/ProcessedEmail'
@@ -24,10 +25,7 @@ export function useProcessedEmailsTable(emails: ProcessedEmail[]) {
         const res = await fetch(
           `/api/v1/processed-messages/content?messageId=${encodeURIComponent(email.messageId)}`,
         )
-        const resData = (await res.json()) as {
-          error?: { message: string }
-          data?: { rawXml: string }
-        }
+        const resData = (await res.json()) as RawReportBody
         if (!isLatest()) return
         if (resData.error) {
           setContentError(resData.error.message)

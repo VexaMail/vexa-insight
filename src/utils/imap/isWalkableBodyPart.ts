@@ -1,11 +1,11 @@
-import type { BodyStructurePart } from '@/types/imap'
+import type { BodyPartChildren, BodyStructurePart } from '@/types/imap'
 
 /**
  * Type guard: value is a walkable body part object (has type and optional childNodes).
  */
 export function isWalkableBodyPart(
   value: unknown,
-): value is BodyStructurePart & { childNodes?: BodyStructurePart[] } {
+): value is BodyStructurePart & BodyPartChildren {
   if (value === null || value === undefined) return false
   if (typeof value !== 'object') return false
   const o = value as Record<string, unknown>

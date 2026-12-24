@@ -1,13 +1,14 @@
-import type { DiagnosticsRenderableInsight } from '@/types/ai'
+import type {
+  DiagnosticsRenderableInsight,
+  ToneInsightGroups,
+} from '@/types/ai'
 
 import { sortInsightsBySeverity } from './sortInsightsBySeverity'
 
 /** Groups insights by tone and sorts within each group by severity. */
-export function groupInsightsByTone(insights: DiagnosticsRenderableInsight[]): {
-  improvements: DiagnosticsRenderableInsight[]
-  anomalies: DiagnosticsRenderableInsight[]
-  informational: DiagnosticsRenderableInsight[]
-} {
+export function groupInsightsByTone(
+  insights: DiagnosticsRenderableInsight[],
+): ToneInsightGroups {
   const improvements: DiagnosticsRenderableInsight[] = []
   const anomalies: DiagnosticsRenderableInsight[] = []
   const informational: DiagnosticsRenderableInsight[] = []

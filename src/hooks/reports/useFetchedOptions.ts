@@ -1,5 +1,6 @@
 'use client'
 
+import type { ApiData } from '@/types/http'
 import { useEffect, useState } from 'react'
 
 /**
@@ -21,7 +22,7 @@ export function useFetchedOptions(
         const res = await fetch(query ? `${path}?${query}` : path, {
           signal: ctrl.signal,
         })
-        const json = (await res.json()) as { data: string[] }
+        const json = (await res.json()) as ApiData<string[]>
         setOptions(json.data)
       } catch (e) {
         if (e instanceof Error && e.name === 'AbortError') return

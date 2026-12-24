@@ -1,7 +1,5 @@
-import type {
-  DiagnosticsChange,
-  DiagnosticsProtocolState,
-} from '@/types/diagnostics'
+import type { DiagnosticsProtocolState } from '@/types/diagnostics'
+import type { DiagnosticsChange } from '@/types/timeline'
 
 /** The checks whose severity differs between two runs. */
 export function diffDiagnosticsProtocols(

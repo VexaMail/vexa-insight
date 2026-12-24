@@ -1,10 +1,8 @@
+import type { HttpHeader } from '@/types/http'
 import { buildDevContentSecurityPolicy } from './buildDevContentSecurityPolicy'
 
-export function buildSecurityHeaders(isProd: boolean): Array<{
-  key: string
-  value: string
-}> {
-  const headers: Array<{ key: string; value: string }> = [
+export function buildSecurityHeaders(isProd: boolean): Array<HttpHeader> {
+  const headers: Array<HttpHeader> = [
     { key: 'X-Frame-Options', value: 'DENY' },
     { key: 'X-Content-Type-Options', value: 'nosniff' },
     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

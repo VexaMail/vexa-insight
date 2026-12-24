@@ -1,4 +1,4 @@
-import type { HeaderBlock } from '@/types/forensic'
+import type { DkimIdentity, HeaderBlock } from '@/types/forensic'
 import { readTagValue } from '@/utils/mail-headers'
 import { firstHeader } from './firstHeader'
 import { firstHeaderLower } from './firstHeaderLower'
@@ -11,7 +11,7 @@ import { firstHeaderLower } from './firstHeaderLower'
 export function readDkimIdentity(
   feedback: HeaderBlock,
   headers: HeaderBlock,
-): { dkimDomain: string | null; dkimSelector: string | null } {
+): DkimIdentity {
   const signature = firstHeader(headers, 'dkim-signature')
   return {
     dkimDomain:

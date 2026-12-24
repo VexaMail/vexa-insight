@@ -3,13 +3,14 @@ import { requirePermission } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { resolveAndPersist } from '@/services/ip-hostname'
 import { getIpDetail } from '@/services/reports'
+import type { IpRouteParams } from '@/types/api'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
 export const POST = withApiAuth(
   async (
     _request: NextRequest,
-    { params }: { params: Promise<{ ip: string }> },
+    { params }: IpRouteParams,
   ): Promise<NextResponse> => {
     const denied = await requirePermission('reports:read')
     if (denied) return denied

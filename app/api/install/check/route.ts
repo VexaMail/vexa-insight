@@ -1,4 +1,6 @@
 import { getOrCreateInstallToken, isInstalled } from '@/services/install'
+import type { ApiData } from '@/types/http'
+import type { InstallReadiness } from '@/types/install'
 import { NextResponse } from 'next/server'
 
 /**
@@ -8,9 +10,7 @@ import { NextResponse } from 'next/server'
  * printed to stdout even if no remote installer has hit POST yet. The
  * actual token value is never returned in the response.
  */
-export function GET(): NextResponse<{
-  data: { installed: boolean; requiresToken: boolean }
-}> {
+export function GET(): NextResponse<ApiData<InstallReadiness>> {
   const installed = isInstalled()
   if (!installed) {
     getOrCreateInstallToken()

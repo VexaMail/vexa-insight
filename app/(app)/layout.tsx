@@ -3,6 +3,7 @@ import { APP_NAME } from '@/lib/constants'
 import { requirePageSession } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { getSettingsRow } from '@/services/settings-store'
+import type { ChildrenProps } from '@/types/ui'
 import type { Metadata } from 'next'
 
 export function generateMetadata(): Metadata {
@@ -20,11 +21,7 @@ export function generateMetadata(): Metadata {
   }
 }
 
-export default async function AppLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default async function AppLayout({ children }: Readonly<ChildrenProps>) {
   await requirePageSession()
   return <AppShell projectName={getConfig().projectName}>{children}</AppShell>
 }

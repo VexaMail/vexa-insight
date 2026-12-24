@@ -29,7 +29,7 @@ export async function executeDns(
     }
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : String(error)
-    const errorCode = (error as { code?: string }).code
+    const errorCode = (error as NodeJS.ErrnoException).code
 
     if (errorCode === 'ENOTFOUND' || errorCode === 'ENODATA') {
       return {

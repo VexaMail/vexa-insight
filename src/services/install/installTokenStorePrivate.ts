@@ -1,3 +1,5 @@
+import type { InstallTokenGlobal, InstallTokenStore } from '@/types/install'
+
 /**
  * Process-scoped install token store. Single source of truth; do NOT mutate
  * from outside this module's accessors.
@@ -7,8 +9,6 @@
  * per bundle, so the token printed at boot would never match the one the
  * install route compares against.
  */
-export const installTokenStore: { value: string | null } = ((
-  globalThis as typeof globalThis & {
-    __vexaInstallTokenStore?: { value: string | null }
-  }
+export const installTokenStore: InstallTokenStore = ((
+  globalThis as typeof globalThis & InstallTokenGlobal
 ).__vexaInstallTokenStore ??= { value: null })

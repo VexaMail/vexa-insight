@@ -1,3 +1,5 @@
+import type { GradientBarPayload } from '@/types/charts'
+
 export function GradientBarShape(props: unknown) {
   const shape = props as Record<string, unknown>
   const x = Number(shape['x'])
@@ -5,7 +7,7 @@ export function GradientBarShape(props: unknown) {
   const width = Number(shape['width'])
   const height = Number(shape['height'])
   const fill = shape['fill'] as string | undefined
-  const payload = shape['payload'] as { gradient?: string } | undefined
+  const payload = shape['payload'] as GradientBarPayload | undefined
 
   if (
     Number.isNaN(x) ||

@@ -1,3 +1,4 @@
+import type { FullRescanBody } from '@/types/ingest'
 import type { NextRequest } from 'next/server'
 
 /**
@@ -12,7 +13,7 @@ export async function parseFullRescanFlag(
     return (
       typeof body === 'object' &&
       body !== null &&
-      (body as { fullRescan?: unknown }).fullRescan === true
+      (body as FullRescanBody).fullRescan === true
     )
   } catch {
     return false

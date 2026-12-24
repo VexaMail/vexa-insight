@@ -2,6 +2,7 @@ import { withApiAuth } from '@/services/api'
 import { requirePermission } from '@/services/auth'
 import { getIpHostnameEnrichment } from '@/services/ip-hostname'
 import { getIpDetail } from '@/services/reports'
+import type { IpRouteParams } from '@/types/api'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
@@ -12,7 +13,7 @@ import { NextResponse } from 'next/server'
 export const GET = withApiAuth(
   async (
     _request: NextRequest,
-    { params }: { params: Promise<{ ip: string }> },
+    { params }: IpRouteParams,
   ): Promise<NextResponse> => {
     const denied = await requirePermission('reports:read')
     if (denied) return denied

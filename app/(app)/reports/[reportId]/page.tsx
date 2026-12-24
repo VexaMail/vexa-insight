@@ -1,3 +1,4 @@
+import type { PageProps, RouteParams } from '@/types/http'
 import type { Metadata } from 'next'
 
 import { ReportDetailView } from '@/components/reports'
@@ -11,19 +12,14 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ reportId: string }>
-}): Promise<Metadata> {
+}: RouteParams<'reportId'>): Promise<Metadata> {
   return { title: `Report ${(await params).reportId}` }
 }
 
 export default async function ReportDetailPage({
   params,
   searchParams,
-}: Readonly<{
-  params: Promise<{ reportId: string }>
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
-}>) {
+}: Readonly<PageProps<'reportId'>>) {
   const { reportId: segment } = await params
   const query = await searchParams
 

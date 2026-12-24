@@ -4,7 +4,7 @@
  */
 export function isNoConnectionError(err: unknown): boolean {
   if (!(err instanceof Error)) return false
-  const code = (err as Error & { code?: string }).code
+  const code = (err as Error & NodeJS.ErrnoException).code
   return (
     code === 'NoConnection' ||
     code === 'EConnectionClosed' ||

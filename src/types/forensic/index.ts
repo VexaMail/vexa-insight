@@ -1,4 +1,6 @@
 export * from './ArfPartIds'
+export type { AuthResultSummary } from './AuthResultSummary'
+export type { DkimIdentity } from './DkimIdentity'
 export * from './ForensicIngestResult'
 export * from './ForensicReport'
 export * from './ForensicReportRow'

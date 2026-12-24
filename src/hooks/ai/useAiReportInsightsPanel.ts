@@ -1,6 +1,6 @@
 'use client'
 
-import type { AiInsightsState } from '@/types/ai'
+import type { UseAiReportInsightsPanelReturn } from '@/types/ai'
 import { useCallback } from 'react'
 import { useAiAutoTrigger } from './useAiAutoTrigger'
 import { useReportInsights } from './useReportInsights'
@@ -12,10 +12,7 @@ import { useReportInsights } from './useReportInsights'
 export function useAiReportInsightsPanel(
   reportId: number,
   hasEvents: boolean,
-): {
-  state: AiInsightsState
-  handleAnalyze: () => void
-} {
+): UseAiReportInsightsPanelReturn {
   const { state, fetchInsights } = useReportInsights(reportId)
 
   useAiAutoTrigger(reportId, hasEvents, fetchInsights)

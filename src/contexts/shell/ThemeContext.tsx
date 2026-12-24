@@ -1,12 +1,9 @@
 'use client'
 
-import type { Theme } from '@/types/shell'
+import type { ThemeContextValue } from '@/types/shell'
 import { createContext } from 'react'
 
-export const ThemeContext = createContext<{
-  theme: Theme
-  toggleTheme: () => void
-}>({
+export const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
   toggleTheme: () => {},
 })

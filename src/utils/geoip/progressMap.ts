@@ -1,8 +1,6 @@
-export const PROGRESS_MAP: Array<{
-  pattern: RegExp
-  step: string
-  progress: number
-}> = [
+import type { GeoipProgressStep } from '@/types/geoip'
+
+export const PROGRESS_MAP: Array<GeoipProgressStep> = [
   {
     pattern: /Checking.*Country/i,
     step: 'Checking country database...',

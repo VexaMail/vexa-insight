@@ -1,3 +1,4 @@
+import type { AnalysisPrompt } from '@/types/ai'
 import type { ReportAnalysisInput } from '../contracts'
 import { createIpLabeler } from '../formatters/createIpLabeler'
 import { formatPassRate } from '../formatters/formatPassRate'
@@ -13,10 +14,9 @@ import { wrapUntrustedData } from './wrapUntrustedData'
  * Builds system and user prompts for a DMARC report analysis.
  * Redacts PII, then truncates large XML, so a cut address is never sent.
  */
-export function buildReportAnalysisPrompt(input: ReportAnalysisInput): {
-  systemPrompt: string
-  userPrompt: string
-} {
+export function buildReportAnalysisPrompt(
+  input: ReportAnalysisInput,
+): AnalysisPrompt {
   const labelIp = createIpLabeler()
   const eventLines = formatReportEventLines(input.events, labelIp)
   const redactedXml = truncateReportXml(redactReportXml(input.rawXml, labelIp))

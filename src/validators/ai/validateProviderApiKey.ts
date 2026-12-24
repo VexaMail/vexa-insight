@@ -1,4 +1,4 @@
-import type { AIProviderId } from '@/types/ai'
+import type { AIProviderId, ProviderKeyRequest } from '@/types/ai'
 
 /**
  * Validates an AI provider API key by making a lightweight health-check call.
@@ -9,10 +9,7 @@ export async function validateProviderApiKey(
   apiKey: string,
 ): Promise<boolean> {
   try {
-    const endpointMap: Record<
-      AIProviderId,
-      { url: string; headers: Record<string, string> }
-    > = {
+    const endpointMap: Record<AIProviderId, ProviderKeyRequest> = {
       openai: {
         url: 'https://api.openai.com/v1/models',
         headers: { Authorization: `Bearer ${apiKey}` },

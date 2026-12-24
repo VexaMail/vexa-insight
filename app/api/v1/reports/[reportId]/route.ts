@@ -1,5 +1,6 @@
 import { withApiAuth } from '@/services/api'
 import { getReportById } from '@/services/reports'
+import type { RouteParams } from '@/types/http'
 import { parseIdParam } from '@/utils/api'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -7,7 +8,7 @@ import { NextResponse } from 'next/server'
 export const GET = withApiAuth(
   async (
     _request: NextRequest,
-    context: { params: Promise<{ reportId: string }> },
+    context: RouteParams<'reportId'>,
   ): Promise<NextResponse> => {
     const { reportId: segment } = await context.params
     const reportId = parseIdParam(segment)

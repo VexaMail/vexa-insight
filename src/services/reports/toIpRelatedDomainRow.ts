@@ -1,13 +1,10 @@
 import type { IpRelatedDomainRow } from '@/types/IpRelatedDomainRow'
+import type { IpDomainAggregateRow } from '@/types/ips'
 
 /** Normalises the aggregate row of getIpDomains into the UI shape. */
-export function toIpRelatedDomainRow(row: {
-  domainId: number
-  domain: string
-  messageCount: number
-  firstSeenAt: number | null
-  lastSeenAt: number | null
-}): IpRelatedDomainRow {
+export function toIpRelatedDomainRow(
+  row: IpDomainAggregateRow,
+): IpRelatedDomainRow {
   return {
     domainId: row.domainId,
     domain: row.domain,

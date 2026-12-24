@@ -1,6 +1,6 @@
 'use client'
 
-import type { DiagnosticsInsightsState } from '@/types/ai'
+import type { UseAiDiagnosticsInsightsPanelReturn } from '@/types/ai'
 import { useCallback } from 'react'
 import { useDiagnosticsInsights } from '../../hooks/ai/useDiagnosticsInsights'
 
@@ -13,10 +13,7 @@ export function useAiDiagnosticsInsightsPanel(
   domainId: number,
   startDate?: string,
   endDate?: string,
-): {
-  state: DiagnosticsInsightsState
-  handleAnalyze: () => void
-} {
+): UseAiDiagnosticsInsightsPanelReturn {
   const { state, fetchInsights } = useDiagnosticsInsights(
     domainName,
     domainId,

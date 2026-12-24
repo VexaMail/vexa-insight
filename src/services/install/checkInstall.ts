@@ -1,3 +1,5 @@
+import type { ApiData } from '@/types/http'
+import type { InstallReadiness } from '@/types/install'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { INSTALL_CHECK } from '../../utils/proxy/installCheck'
@@ -46,9 +48,9 @@ export const checkInstall = (() => {
             // the app redirects to /install forever even though it is
             // installed.
             const res = await fetch(checkUrl.toString(), { cache: 'no-store' })
-            const json = (await res.json()) as {
-              data?: { installed?: boolean }
-            }
+            const json = (await res.json()) as Partial<
+              ApiData<Partial<InstallReadiness>>
+            >
             const isInstalled = json.data?.installed === true
             cachedInstalled = isInstalled
             return isInstalled

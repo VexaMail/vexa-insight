@@ -1,4 +1,4 @@
-import type { DiagnosticsFindingSeverity } from './DiagnosticsFindingSeverity'
+import type { DiagnosticsFindingSeverity } from '@/types/diagnostics'
 
 /** A protocol check that came out better or worse than the time before. */
 export type DiagnosticsChange = {

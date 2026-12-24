@@ -1,3 +1,4 @@
+import type { ApiFailureBody } from '@/types/http'
 import type { User, UserPayload } from '@/types/users'
 
 /** Creates or updates the user; resolves to the API's error message, if any. */
@@ -13,6 +14,6 @@ export async function submitUser(
   })
 
   if (res.ok) return null
-  const err = (await res.json()) as { error?: { message?: string } }
+  const err = (await res.json()) as ApiFailureBody
   return err.error?.message || 'Error occurred'
 }

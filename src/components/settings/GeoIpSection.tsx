@@ -2,13 +2,14 @@
 
 import { Database } from 'lucide-react'
 import { useGeoIp } from '../../hooks/settings/useGeoIp'
+import type { AdminApiKeyProps } from './AdminApiKeyProps'
 import { GeoIpDatabaseCard } from './GeoIpDatabaseCard'
 import { GeoIpLicenseKeyField } from './GeoIpLicenseKeyField'
 import { GeoIpSectionIntro } from './GeoIpSectionIntro'
 import { SettingsSection } from './SettingsSection'
 import { StoredStatePill } from './StoredStatePill'
 
-export function GeoIpSection({ apiKey }: Readonly<{ apiKey: string }>) {
+export function GeoIpSection({ apiKey }: Readonly<AdminApiKeyProps>) {
   const geoIp = useGeoIp(apiKey)
   const { licenseKey, hasLicenseKey, isUpdatingDb, message } = geoIp
 

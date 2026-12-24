@@ -1,15 +1,11 @@
-import type { ImapAccountInstall } from '@/types/install'
+import type { ValidatedInstallSettings } from '@/types/install'
 import { parseAccountsList } from '../../utils/install/parseAccountsList'
 import { parseIngestionDaysBack } from '../../utils/install/parseIngestionDaysBack'
 import { parseIngestionInterval } from '../../utils/install/parseIngestionInterval'
 
-export function validateSettings(o: Record<string, unknown>):
-  | {
-      imapAccounts: ImapAccountInstall[]
-      ingestionIntervalMinutes?: number | undefined
-      ingestionDaysBack: number
-    }
-  | { error: string } {
+export function validateSettings(
+  o: Record<string, unknown>,
+): ValidatedInstallSettings {
   const accountsResult = parseAccountsList(o['imapAccounts'])
   if ('error' in accountsResult) return accountsResult
 

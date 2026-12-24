@@ -1,11 +1,9 @@
 'use client'
 
-import type { ProgressStep } from '@/types/dashboard'
 import { CheckCircle2, Circle, Loader2, XCircle } from 'lucide-react'
+import type { StepIconProps } from './StepIconProps'
 
-export default function StepIcon({
-  status,
-}: Readonly<{ status: ProgressStep['status'] }>) {
+export default function StepIcon({ status }: Readonly<StepIconProps>) {
   switch (status) {
     case 'done':
       return <CheckCircle2 className="text-success h-4 w-4" />

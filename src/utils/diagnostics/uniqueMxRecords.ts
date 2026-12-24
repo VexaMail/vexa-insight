@@ -1,7 +1,7 @@
+import type { MxRecord } from '@/types/diagnostics'
+
 /** MX records with duplicate priority/exchange pairs removed. */
-export function uniqueMxRecords<
-  T extends { priority: number; exchange: string },
->(records: T[]): T[] {
+export function uniqueMxRecords<T extends MxRecord>(records: T[]): T[] {
   return [
     ...new Map(
       records.map((record) => [

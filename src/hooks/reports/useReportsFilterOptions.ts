@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReportsFilterOptions } from '@/types/reports'
 import { buildOrgOptionsQuery } from '@/utils/reports'
 import { useMemo } from 'react'
 import { useFetchedOptions } from './useFetchedOptions'
@@ -8,7 +9,7 @@ import { useFetchedOptions } from './useFetchedOptions'
 export function useReportsFilterOptions(
   dateFilterParams: string,
   domainId: number | undefined,
-): { orgOptions: string[]; domainOptions: string[] } {
+): ReportsFilterOptions {
   const orgOptionsQuery = useMemo(
     () => buildOrgOptionsQuery(dateFilterParams, domainId),
     [dateFilterParams, domainId],

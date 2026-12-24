@@ -1,9 +1,7 @@
-import type { ImapAccountInstall } from '@/types/install'
+import type { ImapAccountInstall, ParsedAccountsList } from '@/types/install'
 import { parseImapAccount } from './parseImapAccount'
 
-export function parseAccountsList(
-  rawAccounts: unknown,
-): { accounts: ImapAccountInstall[] } | { error: string } {
+export function parseAccountsList(rawAccounts: unknown): ParsedAccountsList {
   if (!Array.isArray(rawAccounts) || rawAccounts.length === 0) {
     return { error: 'imapAccounts must be a non-empty array' }
   }

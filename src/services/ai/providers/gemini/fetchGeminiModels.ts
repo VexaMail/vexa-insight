@@ -1,3 +1,4 @@
+import type { GeminiModelsPage } from '@/types/ai'
 import type { ProviderModelInfo } from '../../contracts/ProviderModelInfo'
 import { deduplicateProviderModels } from '../shared/normalize/deduplicateProviderModels'
 import { filterProviderModels } from '../shared/normalize/filterProviderModels'
@@ -33,15 +34,7 @@ export async function fetchGeminiModels(
       throw new Error(`Gemini models API returned ${String(response.status)}`)
     }
 
-    const json = (await response.json()) as {
-      models: {
-        name: string
-        displayName: string
-        description?: string
-        supportedGenerationMethods: string[]
-      }[]
-      nextPageToken?: string
-    }
+    const json = (await response.json()) as GeminiModelsPage
 
     for (const m of json.models) {
       if (!m.supportedGenerationMethods.includes('generateContent')) continue

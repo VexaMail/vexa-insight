@@ -1,1 +1,3 @@
-export const store = new Map<string, { count: number; resetAtMs: number }>()
+import type { RateLimitCounter } from '@/types/http'
+
+export const store = new Map<string, RateLimitCounter>()

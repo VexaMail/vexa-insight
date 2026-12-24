@@ -1,3 +1,4 @@
+import type { AppliedMigration } from '@/types/migrations'
 import type Database from 'better-sqlite3'
 
 /**
@@ -11,6 +12,6 @@ export function readAppliedChecksum(
 ): string | null | undefined {
   const row = db
     .prepare('SELECT checksum FROM __app_migrations WHERE tag = ?')
-    .get(tag) as { checksum: string | null } | undefined
+    .get(tag) as AppliedMigration | undefined
   return row ? row.checksum : undefined
 }

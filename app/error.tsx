@@ -2,15 +2,10 @@
 
 import { AuthScreen } from '@/components/login'
 import { Button, CopyIconButton } from '@/components/ui'
+import type { ErrorPageProps } from '@/types/ui'
 import { RotateCcw } from 'lucide-react'
 
-export default function ErrorPage({
-  error,
-  reset,
-}: Readonly<{
-  error: Error & { digest?: string }
-  reset: () => void
-}>) {
+export default function ErrorPage({ error, reset }: Readonly<ErrorPageProps>) {
   return (
     <AuthScreen
       eyebrow="Error"

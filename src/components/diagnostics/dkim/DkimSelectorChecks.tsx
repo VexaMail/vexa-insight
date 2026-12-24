@@ -6,12 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui'
-import type { DkimParsedRecord } from '@/types/diagnostics'
+import type { DkimSelectorProps } from './DkimSelectorProps'
 
 /** Parsed-field summary of one DKIM selector record. */
-export function DkimSelectorChecks({
-  parsed,
-}: Readonly<{ parsed: DkimParsedRecord }>) {
+export function DkimSelectorChecks({ parsed }: Readonly<DkimSelectorProps>) {
   const checks: [string, string][] = [
     ['Valid Record', parsed.valid ? 'Yes' : 'No'],
     ['Version', parsed.version ?? 'Unknown'],

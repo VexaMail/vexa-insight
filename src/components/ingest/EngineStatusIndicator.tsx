@@ -1,6 +1,7 @@
 'use client'
 
 import { Activity } from 'lucide-react'
+import type { EngineStatusIndicatorProps } from './EngineStatusIndicatorProps'
 import { getStatusClass } from './getStatusClass'
 import { getStatusText } from './getStatusText'
 
@@ -8,11 +9,7 @@ export function EngineStatusIndicator({
   abortStatus,
   isRunning,
   runRequested,
-}: Readonly<{
-  abortStatus: string
-  isRunning: boolean
-  runRequested: boolean
-}>) {
+}: Readonly<EngineStatusIndicatorProps>) {
   const engineStatusClass = getStatusClass(abortStatus, isRunning, runRequested)
   const engineStatusText = getStatusText(abortStatus, isRunning, runRequested)
 

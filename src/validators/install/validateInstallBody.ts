@@ -1,5 +1,5 @@
 import { INSTALL_SETTINGS_REFUSED_MESSAGE } from '@/constants/install'
-import type { InstallPayload } from '@/types/install'
+import type { InstallPayload, ValidatedInstallBody } from '@/types/install'
 import { hasInstallSettings } from './hasInstallSettings'
 import { isJsonObject } from './isJsonObject'
 import { validateAdmin } from './validateAdmin'
@@ -14,7 +14,7 @@ import { validateSettings } from './validateSettings'
 function validateInstallBody(
   body: unknown,
   isPartial: boolean = false,
-): { ok: true; payload: InstallPayload } | { ok: false; message: string } {
+): ValidatedInstallBody {
   if (!isJsonObject(body)) {
     return { ok: false, message: 'Invalid body' }
   }

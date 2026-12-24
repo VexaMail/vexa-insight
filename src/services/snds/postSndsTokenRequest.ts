@@ -1,5 +1,5 @@
 import { SNDS_CLIENT_ID, SNDS_SCOPE, SNDS_TOKEN_URL } from '@/constants/snds'
-import type { SndsTokenResponse } from '@/types/snds'
+import type { SndsTokenBody, SndsTokenResponse } from '@/types/snds'
 
 /**
  * Calls the Microsoft token endpoint for the SNDS client.
@@ -21,12 +21,7 @@ export async function postSndsTokenRequest(
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
   })
-  const json = (await res.json().catch(() => ({}))) as {
-    access_token?: string
-    refresh_token?: string
-    error?: string
-    error_description?: string
-  }
+  const json = (await res.json().catch(() => ({}))) as SndsTokenBody
   if (!res.ok || !json.access_token || !json.refresh_token) {
     const detail =
       json.error_description?.split('\n')[0] ??

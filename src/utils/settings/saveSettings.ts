@@ -1,3 +1,4 @@
+import type { ApiData, ApiFailureBody } from '@/types/http'
 import type { SettingsFormState, SettingsPublic } from '@/types/settings'
 import { buildSettingsUpdatePayload } from './buildSettingsUpdatePayload'
 
@@ -12,8 +13,7 @@ export async function saveSettings(
     body: JSON.stringify(buildSettingsUpdatePayload(form)),
   })
 
-  const json = (await res.json()) as
-    { data: SettingsPublic } | { error?: { message?: string } }
+  const json = (await res.json()) as ApiData<SettingsPublic> | ApiFailureBody
 
   if (!res.ok || !('data' in json)) {
     const message = 'error' in json ? json.error.message : undefined

@@ -3,13 +3,13 @@ import {
   INSTALL_LABEL_CLASS_NAME,
   INSTALL_PLACEHOLDER_CLASS_NAME,
 } from '@/constants/install'
-import type { InstallAction } from '@/types/install'
+import type { InstallTokenFieldProps } from './InstallTokenFieldProps'
 
 /** One-time install token, printed to the server console on startup. */
 export function InstallTokenField({
   value,
   dispatch,
-}: Readonly<{ value: string; dispatch: React.Dispatch<InstallAction> }>) {
+}: Readonly<InstallTokenFieldProps>) {
   return (
     <div>
       <label

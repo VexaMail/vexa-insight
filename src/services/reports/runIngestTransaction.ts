@@ -1,6 +1,6 @@
 import type { getDb } from '@/lib/db'
 import type { ParseResult } from '@/types/dmarc'
-import type { IngestResult } from '@/types/reports'
+import type { IngestResult, ResolvedReportIds } from '@/types/reports'
 import { computeDailyRollupDeltas } from '@/utils/reports'
 import { insertRawReport } from './insertRawReport'
 import { upsertRollupDeltas } from './upsertRollupDeltas'
@@ -15,7 +15,7 @@ import { writeReportEvents } from './writeReportEvents'
 export function runIngestTransaction(
   db: ReturnType<typeof getDb>,
   report: ParseResult,
-  resolved: { domainId: number; ipAddressIds: number[] },
+  resolved: ResolvedReportIds,
 ): IngestResult {
   const rollupDeltas = computeDailyRollupDeltas(report.events)
   const now = new Date()

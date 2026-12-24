@@ -1,4 +1,5 @@
 export { ALL_WEBHOOK_EVENTS } from './allWebhookEvents'
+export type { SignedWebhookRequest } from './SignedWebhookRequest'
 export type { WebhookDeliveryOutcome } from './WebhookDeliveryOutcome'
 export type { WebhookDeliveryResult } from './WebhookDeliveryResult'
 export type { WebhookDeliveryRow } from './WebhookDeliveryRow'

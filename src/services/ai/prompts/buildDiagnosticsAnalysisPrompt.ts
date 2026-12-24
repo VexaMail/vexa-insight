@@ -1,3 +1,4 @@
+import type { AnalysisPrompt } from '@/types/ai'
 import type { DiagnosticsAnalysisInput } from '../contracts/DiagnosticsAnalysisInput'
 import { buildDnsPromptSection } from './buildDnsPromptSection'
 import { buildReportAggregatePromptSection } from './buildReportAggregatePromptSection'
@@ -11,10 +12,7 @@ import { wrapUntrustedData } from './wrapUntrustedData'
  */
 export function buildDiagnosticsAnalysisPrompt(
   input: DiagnosticsAnalysisInput,
-): {
-  systemPrompt: string
-  userPrompt: string
-} {
+): AnalysisPrompt {
   const sections: string[] = [
     `Analyze the email security posture for domain: ${input.domainName}`,
   ]

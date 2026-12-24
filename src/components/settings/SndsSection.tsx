@@ -2,6 +2,7 @@
 
 import { MailCheck } from 'lucide-react'
 import { useSnds } from '../../hooks/settings/useSnds'
+import type { AdminApiKeyProps } from './AdminApiKeyProps'
 import { SettingsSection } from './SettingsSection'
 import { SndsActions } from './SndsActions'
 import { SndsConnectForm } from './SndsConnectForm'
@@ -10,7 +11,7 @@ import { SndsSectionIntro } from './SndsSectionIntro'
 import { StoredStatePill } from './StoredStatePill'
 
 /** Settings section that connects Microsoft SNDS and triggers a sync. */
-export function SndsSection({ apiKey }: Readonly<{ apiKey: string }>) {
+export function SndsSection({ apiKey }: Readonly<AdminApiKeyProps>) {
   const snds = useSnds(apiKey)
   const connected = snds.connection?.connected === true
 

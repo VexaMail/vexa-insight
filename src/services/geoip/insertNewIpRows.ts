@@ -1,5 +1,5 @@
 import { getDb, ipAddresses } from '@/lib/db'
-import type { GeoipLookup } from '@/types/geoip'
+import type { GeoipLookup, InsertedIpRow } from '@/types/geoip'
 import { lookupCountryCode } from './lookupCountryCode'
 import { newIpRow } from './newIpRow'
 
@@ -11,7 +11,7 @@ export async function insertNewIpRows(
   geoip: GeoipLookup,
   ips: string[],
   now: Date,
-): Promise<{ id: number; ip: string }[]> {
+): Promise<InsertedIpRow[]> {
   if (ips.length === 0) return []
   return getDb()
     .insert(ipAddresses)

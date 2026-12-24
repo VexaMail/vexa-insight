@@ -1,3 +1,4 @@
+import type { OpenRouterModelList } from '@/types/ai'
 import type { ProviderModelInfo } from '../../contracts/ProviderModelInfo'
 import { deduplicateProviderModels } from '../shared/normalize/deduplicateProviderModels'
 import { normalizeProviderModel } from '../shared/normalize/normalizeProviderModel'
@@ -21,9 +22,7 @@ export async function fetchOpenRouterModels(
     throw new Error(`OpenRouter models API returned ${String(response.status)}`)
   }
 
-  const json = (await response.json()) as {
-    data: { id: string; name: string; description?: string }[]
-  }
+  const json = (await response.json()) as OpenRouterModelList
 
   const raw = json.data.map((m) =>
     normalizeProviderModel({

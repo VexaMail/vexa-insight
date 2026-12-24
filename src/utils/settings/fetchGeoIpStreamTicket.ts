@@ -1,3 +1,6 @@
+import type { StreamTicket } from '@/types/geoip'
+import type { ApiData, ApiErrorBody } from '@/types/http'
+
 /**
  * Mints a single-use ticket for the GeoIP update SSE stream over an
  * authenticated POST, so the admin key never has to travel in the EventSource
@@ -9,8 +12,7 @@ export async function fetchGeoIpStreamTicket(apiKey: string): Promise<string> {
     headers: { 'X-API-Key': apiKey },
   })
 
-  const json = (await res.json()) as
-    { data: { ticket: string } } | { error: { message: string } }
+  const json = (await res.json()) as ApiData<StreamTicket> | ApiErrorBody
 
   if (!res.ok || 'error' in json) {
     const msg =

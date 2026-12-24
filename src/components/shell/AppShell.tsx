@@ -1,4 +1,5 @@
 import { Breadcrumbs } from '@/components/ui'
+import type { AppShellProps } from './AppShellProps'
 import AppSidebar from './AppSidebar'
 import { ConsoleBackdrop } from './ConsoleBackdrop'
 
@@ -7,7 +8,7 @@ import TopBar from './TopBar'
 export default function AppShell({
   children,
   projectName,
-}: Readonly<{ children: React.ReactNode; projectName: string }>) {
+}: Readonly<AppShellProps>) {
   return (
     <div className="flex h-screen w-full overflow-hidden print:block print:h-auto print:overflow-visible">
       <AppSidebar projectName={projectName} />

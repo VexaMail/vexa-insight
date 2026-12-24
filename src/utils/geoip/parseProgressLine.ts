@@ -1,10 +1,11 @@
+import type { GeoipUpdateProgress } from '@/types/geoip'
 import { PROGRESS_MAP } from './progressMap'
 import { STILL_WORKING_PATTERN } from './stillWorkingPattern'
 
 export function parseProgressLine(
   line: string,
   lastProgress: number,
-): { step: string; progress: number } | null {
+): GeoipUpdateProgress | null {
   // "Still working (N) ..." increments progress gradually between 35–90
   const stillWorking = STILL_WORKING_PATTERN.exec(line)
   if (stillWorking) {

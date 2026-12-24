@@ -1,5 +1,5 @@
 import { domains, getDb, normalizedEvents } from '@/lib/db'
-import type { ReportRow } from '@/types/reports'
+import type { RelatedDomain, ReportRow } from '@/types/reports'
 import { eq, inArray } from 'drizzle-orm'
 
 export async function attachRelatedDomains(
@@ -20,10 +20,7 @@ export async function attachRelatedDomains(
     .innerJoin(domains, eq(normalizedEvents.domainId, domains.id))
     .where(inArray(normalizedEvents.rawReportId, reportIds))
 
-  const domainMap = new Map<
-    number,
-    { domainId: number; domainName: string }[]
-  >()
+  const domainMap = new Map<number, RelatedDomain[]>()
   for (const row of related) {
     const list = domainMap.get(row.rawReportId) ?? []
     list.push({ domainId: row.domainId, domainName: row.domainName })

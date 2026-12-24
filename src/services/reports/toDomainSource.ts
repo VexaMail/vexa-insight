@@ -1,15 +1,10 @@
-import type { DomainSource } from '@/types/reports'
+import type { DomainSource, DomainSourceRow } from '@/types/reports'
 import type { SenderIdentity } from '@/types/senders'
 import { regionName } from './regionName'
 
 /** Maps one aggregated source row to a DomainSource, with the sender it was given. */
 export function toDomainSource(
-  row: {
-    ip: string
-    countryCode: string | null
-    count: number
-    hostname: string | null
-  },
+  row: DomainSourceRow,
   sender: SenderIdentity | null,
 ): DomainSource {
   return {

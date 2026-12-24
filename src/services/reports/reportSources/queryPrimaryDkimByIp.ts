@@ -4,6 +4,7 @@ import {
   normalizedEventDkimResults,
   normalizedEvents,
 } from '@/lib/db'
+import type { PrimaryDkimResult } from '@/types/reports'
 import { asc, eq } from 'drizzle-orm'
 
 /**
@@ -12,7 +13,7 @@ import { asc, eq } from 'drizzle-orm'
  */
 export async function queryPrimaryDkimByIp(
   rawReportId: number,
-): Promise<Map<string, { domain: string; selector: string; result: string }>> {
+): Promise<Map<string, PrimaryDkimResult>> {
   const rows = await getDb()
     .select({
       ip: ipAddresses.ip,
@@ -29,10 +30,7 @@ export async function queryPrimaryDkimByIp(
     .where(eq(normalizedEvents.rawReportId, rawReportId))
     .orderBy(asc(normalizedEvents.id), asc(normalizedEventDkimResults.id))
 
-  const byIp = new Map<
-    string,
-    { domain: string; selector: string; result: string }
-  >()
+  const byIp = new Map<string, PrimaryDkimResult>()
   for (const row of rows) {
     if (!byIp.has(row.ip)) {
       byIp.set(row.ip, {

@@ -2,6 +2,7 @@ import { ENFORCEMENT_THRESHOLDS } from '@/constants/enforcement'
 import type {
   EnforcementReadiness,
   EnforcementSourceInput,
+  ReadinessWindow,
 } from '@/types/enforcement'
 import { countFailingSourcesByKind } from './countFailingSourcesByKind'
 import { enforcementVerdict } from './enforcementVerdict'
@@ -15,7 +16,7 @@ import { toFailingSource } from './toFailingSource'
  */
 export function computeEnforcementReadiness(
   sources: readonly EnforcementSourceInput[],
-  window: { days: number; reportDays: number },
+  window: ReadinessWindow,
 ): EnforcementReadiness {
   const failing = sources
     .map(toFailingSource)

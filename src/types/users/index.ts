@@ -1,4 +1,5 @@
 export type { AllowedDomainsDisplay } from './AllowedDomainsDisplay'
+export type { NewUser } from './NewUser'
 export type { User } from './User'
 export type { UserDomainMode } from './UserDomainMode'
 export type { UserFormInput } from './UserFormInput'

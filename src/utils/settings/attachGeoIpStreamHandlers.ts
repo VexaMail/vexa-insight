@@ -1,3 +1,4 @@
+import type { GeoIpStreamMessage } from '@/types/geoip'
 import type { GeoIpProgressEvent } from '@/types/geoipProgress'
 import type { GeoIpStreamHandlers } from '@/types/settings'
 
@@ -37,7 +38,7 @@ export function attachGeoIpStreamHandlers(
     try {
       const raw = (event as MessageEvent<string | undefined>).data
       if (raw) {
-        const parsed = JSON.parse(raw) as { message?: string }
+        const parsed = JSON.parse(raw) as GeoIpStreamMessage
         if (parsed.message) message = parsed.message
       }
     } catch {

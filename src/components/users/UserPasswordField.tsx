@@ -1,17 +1,14 @@
 import { Input } from '@/components/ui'
 import { MIN_PASSWORD_LENGTH } from '@/constants/auth'
 import { USER_INPUT_CLASS_NAME } from '@/constants/users'
+import type { UserPasswordFieldProps } from './UserPasswordFieldProps'
 
 /** Password field, optional while editing an existing user. */
 export function UserPasswordField({
   password,
   isEdit,
   onChange,
-}: Readonly<{
-  password: string
-  isEdit: boolean
-  onChange: (value: string) => void
-}>) {
+}: Readonly<UserPasswordFieldProps>) {
   return (
     <div className="space-y-2">
       <label
