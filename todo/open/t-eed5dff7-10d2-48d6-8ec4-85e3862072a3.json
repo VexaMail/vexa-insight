@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-eed5dff7-10d2-48d6-8ec4-85e3862072a3",
+  "title": "Page the sending sources table on the server",
+  "state": "pending",
+  "category": "email-observability-expansion",
+  "type": "improvement",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "Measured on synthetic data at 4d76f83b: with 40,000 addresses in the window the page is 17 MB and takes 2.3 s, about 400 bytes per address. Page, sort and filter in the query, as the reports list does; the tiles and the cause chips need their own totals."
+  ]
+}
