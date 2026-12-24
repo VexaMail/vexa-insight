@@ -1,7 +1,11 @@
 import type { HandleAlreadyProcessedInput } from '@/types/imap'
 import { handlePostProcessAndReport } from '@/utils/imap'
 
-/** Report and post-process a message already in processed_messages. */
+/**
+ * Counts a message already in processed_messages, and applies what is left of
+ * its post-processing: an earlier poll may have failed to move it. No event is
+ * logged, since this happens to the same messages on every poll.
+ */
 export async function handleAlreadyProcessed({
   client,
   account,
@@ -10,25 +14,15 @@ export async function handleAlreadyProcessed({
   info,
   options,
 }: HandleAlreadyProcessedInput): Promise<void> {
-  const progress = {
-    accountId: account.id,
-    emailDate: info.date,
-    subject: info.subject,
-    uid: String(uid),
-  }
-
-  if (options.onEmailProgress) {
-    await options.onEmailProgress({ ...progress, step: 'already_processed' })
-  }
-
+  options.onAlreadyProcessed?.()
   await handlePostProcessAndReport({
     accountId: account.id,
     client,
     context: 'already processed',
     emailDate: info.date,
-    markAsReadAfterProcess: options.markAsReadAfterProcess,
+    markAsReadAfterProcess:
+      options.markAsReadAfterProcess && info.env?.flags?.has('\\Seen') !== true,
     moveToTrashAfterProcess: options.moveToTrashAfterProcess,
-    onProgress: options.onEmailProgress,
     postProcessAction: options.postProcessAction,
     postProcessFolder: options.postProcessFolder ?? null,
     sourceFolder: folder,
@@ -36,8 +30,4 @@ export async function handleAlreadyProcessed({
     trashPath: options.trashPath ?? null,
     uidStr: String(uid),
   })
-
-  if (options.onEmailProgress) {
-    await options.onEmailProgress({ ...progress, step: 'done' })
-  }
 }

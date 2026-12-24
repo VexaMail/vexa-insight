@@ -3,6 +3,7 @@ import type { FetchAndIngestHooks, FetchAndIngestResult } from '@/types/imap'
 import { buildFetchAttachmentsOptionsFromHooks } from '@/utils/imap'
 import { fetchAttachments } from './fetchAttachments'
 import { ingestCollectedMessage } from './ingestCollectedMessage'
+import { reportAlreadyProcessed } from './reportAlreadyProcessed'
 
 /**
  * Fetches DMARC report messages from IMAP (last N days) and ingests each one
@@ -23,8 +24,12 @@ export async function runFetchAndIngest(
     processed: 0,
     skipped: 0,
   }
+  let alreadyProcessed = 0
   const options = {
     ...buildFetchAttachmentsOptionsFromHooks(hooks),
+    onAlreadyProcessed: () => {
+      alreadyProcessed += 1
+    },
     onError: (line: string) => {
       result.errors.push(line)
     },
@@ -39,6 +44,10 @@ export async function runFetchAndIngest(
       result.ingested += outcome.ingested
       result.skipped += outcome.skipped
       result.errors.push(...outcome.errors)
+    }
+    // It counts as a clean poll of the mailbox, so not after an error.
+    if (result.errors.length === 0) {
+      await reportAlreadyProcessed(account.id, options, alreadyProcessed)
     }
   } catch (err: unknown) {
     const reason = err instanceof Error ? err.message : String(err)

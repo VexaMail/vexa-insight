@@ -3,7 +3,7 @@ import { isConnectionGone } from '@/utils/imap'
 import type { FetchMessageObject } from 'imapflow'
 
 /**
- * Envelopes and MIME structures of a chunk. When the server refuses the
+ * Envelopes, flags and MIME structures of a chunk. When the server refuses the
  * chunk, that is one error of the poll and the next chunk is tried; a lost
  * connection ends the folder.
  */
@@ -17,7 +17,7 @@ export async function fetchEnvelopesForChunk({
   try {
     for await (const msg of client.fetch(
       chunk.join(','),
-      { envelope: true, bodyStructure: true, uid: true },
+      { envelope: true, bodyStructure: true, flags: true, uid: true },
       { uid: true },
     )) {
       envMessages.push(msg)
