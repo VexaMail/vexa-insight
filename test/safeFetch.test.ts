@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type * as undici from 'undici'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { deliverWebhook } from '../src/services/notifications/deliverWebhook'
 import { safeFetch } from '../src/services/security/safeFetch'
 
@@ -11,7 +12,11 @@ vi.mock('node:dns/promises', () => ({
   },
 }))
 
-const fetchMock = vi.fn()
+const fetchMock = vi.hoisted(() => vi.fn())
+vi.mock('undici', async (importOriginal) => ({
+  ...(await importOriginal<typeof undici>()),
+  fetch: fetchMock,
+}))
 const ORIGIN = 'https://example.com/a'
 const PUBLIC_TARGET = 'https://example.net/final'
 
@@ -21,11 +26,6 @@ function redirectTo(location: string, status = 302): Response {
 
 beforeEach(() => {
   fetchMock.mockReset()
-  vi.stubGlobal('fetch', fetchMock)
-})
-
-afterEach(() => {
-  vi.unstubAllGlobals()
 })
 
 describe('safeFetch', () => {

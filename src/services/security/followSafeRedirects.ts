@@ -1,3 +1,4 @@
+import { fetch, type RequestInit as UndiciRequestInit } from 'undici'
 import { blockedRedirectResult } from './blockedRedirectResult'
 import { checkSafeFetchTarget } from './checkSafeFetchTarget'
 import { createPinnedDispatcher } from './createPinnedDispatcher'
@@ -18,17 +19,20 @@ import type { SafeFetchResult } from './SafeFetchResult'
  * validation resolved, so the request cannot reach an address the guard never
  * saw. Without that, the guard checks one DNS answer and `fetch` acts on
  * another.
+ *
+ * `fetch` is undici's own, not the global: the dispatcher comes from the same
+ * package, and the undici inside Node 22 and 24 rejects a newer one's.
  */
 export async function followSafeRedirects(
   input: FollowSafeRedirectsInput,
 ): Promise<SafeFetchResult> {
   const { url, addresses, init, signal, hop } = input
-  const response = await fetch(url, {
+  const response = (await fetch(url, {
     ...init,
     redirect: 'manual',
     signal,
     dispatcher: createPinnedDispatcher(addresses),
-  } as RequestInit)
+  } as UndiciRequestInit)) as unknown as Response
   const target = resolveRedirectTarget(response, url)
   if (target === null) {
     return {

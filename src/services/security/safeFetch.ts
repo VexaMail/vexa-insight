@@ -1,5 +1,6 @@
 import { checkSafeFetchTarget } from './checkSafeFetchTarget'
 import { followSafeRedirects } from './followSafeRedirects'
+import { networkErrorMessage } from './networkErrorMessage'
 import { safeFetchErrorResult } from './safeFetchErrorResult'
 import type { SafeFetchOptions } from './SafeFetchOptions'
 import type { SafeFetchResult } from './SafeFetchResult'
@@ -65,10 +66,7 @@ export async function safeFetch(
         `Request timed out after ${String(timeoutMs)}ms`,
       )
     }
-    return safeFetchErrorResult(
-      'NETWORK',
-      err instanceof Error ? err.message : 'Network error',
-    )
+    return safeFetchErrorResult('NETWORK', networkErrorMessage(err))
   } finally {
     clearTimeout(timer)
   }
