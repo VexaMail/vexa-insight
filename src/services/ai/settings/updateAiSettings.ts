@@ -2,18 +2,22 @@ import { appSettings, getDb } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import type { AIProviderId } from '../contracts'
 import { encryptApiKey } from './encryptApiKey'
+import { getAiSettings } from './getAiSettings'
 
 /**
  * Writes AI provider settings to the database.
  * Encrypts the API key before storage.
  * Pass null for providerId to clear AI configuration.
+ *
+ * A stored key is only kept for the provider it was saved with. Returns false,
+ * and writes nothing, when the provider has no stored key and none is given.
  */
 export function updateAiSettings(
   providerId: AIProviderId | null,
   apiKey: string | null,
   secretKey: string,
   model?: string | null,
-): void {
+): boolean {
   const db = getDb()
 
   if (!providerId) {
@@ -27,8 +31,11 @@ export function updateAiSettings(
       })
       .where(eq(appSettings.id, 1))
       .run()
-    return
+    return true
   }
+
+  const hasNewKey = apiKey !== null && apiKey.trim() !== ''
+  if (!hasNewKey && getAiSettings()?.providerId !== providerId) return false
 
   const updates: Record<string, unknown> = {
     aiProviderId: providerId,
@@ -36,11 +43,12 @@ export function updateAiSettings(
     updatedAt: new Date(),
   }
 
-  if (apiKey && apiKey.trim() !== '') {
+  if (hasNewKey) {
     const { encrypted, iv } = encryptApiKey(apiKey, secretKey)
     updates['aiApiKeyEncrypted'] = encrypted
     updates['aiApiKeyIv'] = iv
   }
 
   db.update(appSettings).set(updates).where(eq(appSettings.id, 1)).run()
+  return true
 }

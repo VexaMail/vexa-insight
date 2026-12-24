@@ -1,14 +1,15 @@
 import { getConfig } from '@/services/config'
+import type { AIProviderId } from '../contracts'
 import { decryptApiKey } from './decryptApiKey'
 import { getAiSettings } from './getAiSettings'
 
 /**
- * Reads and decrypts the API key stored in the database.
- * Returns empty string if no key is stored.
+ * Reads and decrypts the API key stored for the given provider.
+ * Returns empty string if that provider has no stored key.
  */
-export function resolveStoredApiKey(): string {
+export function resolveStoredApiKey(providerId: AIProviderId): string {
   const settings = getAiSettings()
-  if (!settings) return ''
+  if (settings?.providerId !== providerId) return ''
 
   const config = getConfig()
   return (

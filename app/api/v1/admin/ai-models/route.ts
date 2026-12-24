@@ -12,7 +12,8 @@ import { validationErrorResponse } from './validationErrorResponse'
  *
  * Fetches the available model catalog from a provider API.
  * Uses the AI gateway when it is configured in the environment.
- * Accepts an optional apiKey in the body; falls back to the DB-stored key.
+ * Accepts an optional apiKey in the body; falls back to the key stored
+ * for the same provider.
  */
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const auth = requireAdminAuth(request)
@@ -40,10 +41,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (isAiGatewayConfigured()) return listGatewayModels()
 
   const providerId = parsed.data.providerId
-  const apiKey = resolveModelsApiKey(parsed.data.apiKey)
+  const apiKey = resolveModelsApiKey(providerId, parsed.data.apiKey)
   if (!apiKey) {
     return validationErrorResponse(
-      'No API key provided and no saved key found. Enter an API key first.',
+      'No API key provided and none saved for this provider. Enter an API key first.',
     )
   }
 

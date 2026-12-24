@@ -6,6 +6,7 @@ import { getAiSettingsPublic } from '@/services/settings'
 import { aiSettingsUpdateSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { validationErrorResponse } from '../ai-models/validationErrorResponse'
 import { rejectInvalidApiKey } from './rejectInvalidApiKey'
 
 export function GET(request: NextRequest): NextResponse {
@@ -35,26 +36,23 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
 
   const parsed = aiSettingsUpdateSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json(
-      {
-        error: {
-          code: 'VALIDATION_ERROR',
-          message: parsed.error.issues[0]?.message ?? 'Invalid AI settings',
-        },
-      },
-      { status: 400 },
+    return validationErrorResponse(
+      parsed.error.issues[0]?.message ?? 'Invalid AI settings',
     )
   }
 
   const rejected = await rejectInvalidApiKey(parsed.data)
   if (rejected) return rejected
 
-  updateAiSettings(
+  const saved = updateAiSettings(
     parsed.data.providerId ?? null,
     parsed.data.apiKey ?? null,
     getConfig().secretKey,
     parsed.data.model,
   )
+  if (!saved) {
+    return validationErrorResponse('Enter an API key for this provider.')
+  }
   await recordSessionAuditEvent({
     action: 'settings.updated',
     targetType: 'settings',
