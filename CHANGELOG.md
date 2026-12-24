@@ -56,6 +56,14 @@ needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
 - The raw XML view renders the first 500,000 characters or 5,000 lines; the
   download is still complete.
 
+### Fixed
+
+- **A DNS failure is no longer read as a missing record.** SERVFAIL and refused
+  queries now count as "no answer", like timeouts. DNS history keeps the last
+  known value instead of announcing a removal, the domain page says that lookups
+  failed and does not store the run, and a stored score is replaced by an
+  incomplete run only after seven days.
+
 ## [0.6.0] - 2026-12-17
 
 Upgrading from 0.5.0 applies one migration (`0046`) on start; no configuration

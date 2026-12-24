@@ -1,25 +1,35 @@
-import type { DiagnosticsOverviewCheck } from '@/types/diagnostics'
+import { maxKeptDiagnosticsAgeMs } from '@/constants/diagnostics'
+import type {
+  DiagnosticsOverviewCheck,
+  DiagnosticsOverviewRow,
+} from '@/types/diagnostics'
 import { buildDiagnosticsOverviewCheck } from './buildDiagnosticsOverviewCheck'
 import { getDomainDnsRecords } from './getDomainDnsRecords'
 import { getReportedDkimSelectors } from './getReportedDkimSelectors'
 import { storeDiagnosticsOverviewCheck } from './storeDiagnosticsOverviewCheck'
-import { trackDnsTimeouts } from './trackDnsTimeouts'
+import { trackDnsLookupFailures } from './trackDnsLookupFailures'
 
 /**
  * Runs one domain's DNS checks now and stores the outcome for the index. A run
- * in which any lookup timed out is neither stored nor returned (null), so the
- * previous run stays: a timeout would otherwise read as a missing record.
+ * with a failed lookup is neither stored nor returned (null), because the
+ * failure would read as a missing record, unless the stored run is too old to
+ * keep.
  */
-export async function runDiagnosticsOverviewCheck(
-  domainId: number,
-  domainName: string,
-): Promise<DiagnosticsOverviewCheck | null> {
-  const checkedAt = new Date().toISOString()
+export async function runDiagnosticsOverviewCheck({
+  domainId,
+  domainName,
+  check: previous,
+}: DiagnosticsOverviewRow): Promise<DiagnosticsOverviewCheck | null> {
+  const now = new Date()
+  const checkedAt = now.toISOString()
   const selectors = await getReportedDkimSelectors(domainId, domainName)
-  const { value: dns, timedOut } = await trackDnsTimeouts(async () =>
+  const { value: dns, failedHosts } = await trackDnsLookupFailures(async () =>
     getDomainDnsRecords(domainName, selectors),
   )
-  if (timedOut) return null
+  const keepsPrevious =
+    previous === null ||
+    now.getTime() - Date.parse(previous.checkedAt) < maxKeptDiagnosticsAgeMs
+  if (failedHosts.length > 0 && keepsPrevious) return null
   const check = buildDiagnosticsOverviewCheck({ dns, checkedAt })
   await storeDiagnosticsOverviewCheck(domainId, check)
   return check

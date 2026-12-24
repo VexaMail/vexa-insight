@@ -9,6 +9,8 @@ export type DomainDiagnosticsData = {
   readonly domains: { id: number; name: string }[]
   readonly stats: DiagnosticStats
   readonly dns: DnsDiagnostics
+  /** Hostnames whose lookup failed, so their records are unknown. */
+  readonly failedHosts: readonly string[]
   readonly score: DomainScore
   readonly guides: DiagnosticsAdminGuide[]
   readonly findings: readonly DiagnosticsFinding[]

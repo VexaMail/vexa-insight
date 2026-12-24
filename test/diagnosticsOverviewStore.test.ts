@@ -4,7 +4,7 @@ import { insertSeedDomains } from './setup/insertSeedDomains'
 import { makeHealthyDnsDiagnostics } from './setup/makeHealthyDnsDiagnostics'
 import { setupTestDb } from './setup/setupTestDb'
 
-const lookups = vi.hoisted(() => ({ count: 0, timeout: false }))
+const lookups = vi.hoisted(() => ({ count: 0, failing: false }))
 
 vi.mock('@/services/auth', () => ({
   getAllowedDomainIds: vi.fn(async () => Promise.resolve(null)),
@@ -12,10 +12,10 @@ vi.mock('@/services/auth', () => ({
 vi.mock('@/services/diagnostics/getDomainDnsRecords', () => ({
   getDomainDnsRecords: vi.fn(async (domain: string) => {
     lookups.count += 1
-    if (lookups.timeout) {
-      const { markDnsTimeout } =
-        await import('../src/services/diagnostics/markDnsTimeout')
-      markDnsTimeout()
+    if (lookups.failing) {
+      const { markDnsLookupFailure } =
+        await import('../src/services/diagnostics/markDnsLookupFailure')
+      markDnsLookupFailure(domain)
       return makeHealthyDnsDiagnostics({ domain, dmarc: null, spf: null })
     }
     return Promise.resolve(makeHealthyDnsDiagnostics({ domain }))
@@ -41,7 +41,7 @@ describe('diagnostics index store', () => {
     getDb().delete(domains).run()
     ids = insertSeedDomains(3, new Date('2026-10-19T00:00:00.000Z'))
     lookups.count = 0
-    lookups.timeout = false
+    lookups.failing = false
   })
 
   it('lists every domain without a lookup, none checked yet', async () => {
@@ -71,7 +71,7 @@ describe('diagnostics index store', () => {
     expect(rows.at(-1)?.check).toBeNull()
   })
 
-  it('keeps the previous run when a lookup timed out', async () => {
+  it('keeps the previous run when a lookup failed', async () => {
     const [first, second] = ids
     await refreshDiagnosticsOverview([first ?? 0])
     const stored = (await loadDiagnosticsOverview()).find(
@@ -79,7 +79,7 @@ describe('diagnostics index store', () => {
     )
     expect(stored?.check).not.toBeNull()
 
-    lookups.timeout = true
+    lookups.failing = true
     const refreshed = await refreshDiagnosticsOverview([
       first ?? 0,
       second ?? 0,
@@ -92,6 +92,21 @@ describe('diagnostics index store', () => {
       stored?.check,
     )
     expect(rows.find((row) => row.domainId === second)?.check).toBeNull()
+  })
+
+  it('replaces a run too old to keep even when a lookup failed', async () => {
+    const first = ids[0] ?? 0
+    await refreshDiagnosticsOverview([first])
+    getDb()
+      .update(domainDiagnostics)
+      .set({ checkedAt: Math.floor(Date.now() / 1000) - 8 * 24 * 60 * 60 })
+      .run()
+
+    lookups.failing = true
+    const [row] = await refreshDiagnosticsOverview([first])
+    expect(row?.check?.protocols).toContainEqual(
+      expect.objectContaining({ id: 'spf', state: 'No SPF record' }),
+    )
   })
 
   it('leaves out ids that are not domains', async () => {

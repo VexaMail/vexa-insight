@@ -1,7 +1,7 @@
 import dns from 'node:dns/promises'
 import { DNS_TIMEOUT_MS } from './dnsTimeoutMs'
-import { isDnsTimeoutError } from './isDnsTimeoutError'
-import { markDnsTimeout } from './markDnsTimeout'
+import { isDnsLookupFailure } from './isDnsLookupFailure'
+import { markDnsLookupFailure } from './markDnsLookupFailure'
 import { withDiagnosticsCache } from './withDiagnosticsCache'
 import { withTimeout } from './withTimeout'
 
@@ -13,7 +13,7 @@ export async function resolveARecords(domain: string): Promise<string[]> {
       try {
         return await withTimeout(dns.resolve4(domain), DNS_TIMEOUT_MS)
       } catch (err) {
-        if (isDnsTimeoutError(err)) markDnsTimeout()
+        if (isDnsLookupFailure(err)) markDnsLookupFailure(domain)
         return []
       }
     },

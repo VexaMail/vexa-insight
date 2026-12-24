@@ -20,8 +20,11 @@ export function DiagnosticsView(props: Readonly<DiagnosticsViewProps>) {
     <div className="flex flex-col space-y-6">
       <DiagnosticsInPageLinks />
       <DiagnosticsHeader {...props} />
-      {props.dns.nsRecords.length === 0 ? (
-        <UnresolvedDomainNotice domain={props.currentDomainName} />
+      {props.dns.nsRecords.length === 0 || props.failedHosts.length > 0 ? (
+        <UnresolvedDomainNotice
+          domain={props.currentDomainName}
+          failedHosts={props.failedHosts}
+        />
       ) : null}
       <DiagnosticsSummary
         score={props.score}

@@ -1,29 +1,37 @@
 import { dnsSnapshots, getDb } from '@/lib/db'
-import { getDomainDnsRecords } from '@/services/diagnostics'
+import {
+  getDomainDnsRecords,
+  trackDnsLookupFailures,
+} from '@/services/diagnostics'
 import { fireAndForgetDispatch } from '@/services/notifications'
 import type { DnsRecordChange, DnsSnapshotSource } from '@/types/dns-history'
 import {
   diffTrackedDnsRecords,
   flattenTrackedDnsRecords,
+  isTrackedRecordUnknown,
 } from '@/utils/dns-history'
 import { getLatestDnsRecords } from './getLatestDnsRecords'
 
 /**
  * Looks the domain up, stores every record that differs from the last stored
  * value, and announces `dns.record_changed` for each one that had a previous
- * value. The first snapshot of a domain is a baseline and announces nothing.
+ * value. The first snapshot of a domain is a baseline and announces nothing. A
+ * record whose lookup failed keeps its last value: no answer is not a removal.
  */
 export async function recordDnsSnapshot(
   domainName: string,
   source: DnsSnapshotSource,
   nowMs = Date.now(),
 ): Promise<DnsRecordChange[]> {
-  const current = flattenTrackedDnsRecords(
-    await getDomainDnsRecords(domainName),
+  const { value: dns, failedHosts } = await trackDnsLookupFailures(async () =>
+    getDomainDnsRecords(domainName),
   )
   const changes = diffTrackedDnsRecords(
     await getLatestDnsRecords(domainName),
-    current,
+    flattenTrackedDnsRecords(dns),
+  ).filter(
+    ({ recordKind }) =>
+      !isTrackedRecordUnknown(recordKind, domainName, failedHosts),
   )
   if (changes.length === 0) return []
   const observedAt = Math.floor(nowMs / 1000)

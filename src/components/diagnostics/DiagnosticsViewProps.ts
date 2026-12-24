@@ -15,6 +15,8 @@ export type DiagnosticsViewProps = {
   fromDate?: Date | undefined
   toDate?: Date | undefined
   dns: DnsDiagnostics
+  /** Hostnames whose lookup failed, so their records are unknown. */
+  failedHosts: readonly string[]
   score: DomainScore
   findings: readonly DiagnosticsFinding[]
   guides: readonly DiagnosticsAdminGuide[]

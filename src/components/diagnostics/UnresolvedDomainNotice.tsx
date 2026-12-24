@@ -1,9 +1,11 @@
+import { pluralize } from '@/utils/dashboard'
 import { AlertTriangle } from 'lucide-react'
 import type { UnresolvedDomainNoticeProps } from './UnresolvedDomainNoticeProps'
 
-/** Shown when the NS lookup came back empty, so "missing" may mean "no answer". */
+/** Shown when "missing" may mean "no answer": a lookup failed or NS came back empty. */
 export function UnresolvedDomainNotice({
   domain,
+  failedHosts,
 }: Readonly<UnresolvedDomainNoticeProps>) {
   return (
     <div
@@ -14,12 +16,20 @@ export function UnresolvedDomainNotice({
         aria-hidden
         className="text-warning mt-0.5 h-4 w-4 shrink-0"
       />
-      <p>
-        No NS records came back for <span className="font-mono">{domain}</span>.
-        Either the domain does not resolve or the lookups timed out, so a record
-        shown as missing below may simply not have answered. Re-run the checks
-        to confirm.
-      </p>
+      {failedHosts.length > 0 ? (
+        <p>
+          {pluralize(failedHosts.length, 'DNS lookup')} for{' '}
+          <span className="font-mono">{domain}</span> got no answer, so a record
+          shown as missing below may exist and this run was not saved. Re-run
+          the checks to confirm.
+        </p>
+      ) : (
+        <p>
+          No NS records came back for{' '}
+          <span className="font-mono">{domain}</span>, so the domain may not
+          resolve. Re-run the checks to confirm.
+        </p>
+      )}
     </div>
   )
 }

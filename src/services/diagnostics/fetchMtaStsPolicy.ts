@@ -3,7 +3,7 @@ import type { MtaStsPolicyFile } from '@/types/diagnostics'
 import { parseMtaStsPolicyText } from '@/utils/diagnostics'
 import { DNS_TIMEOUT_MS } from './dnsTimeoutMs'
 import { isTemporaryDnsFailure } from './isTemporaryDnsFailure'
-import { markDnsTimeout } from './markDnsTimeout'
+import { markDnsLookupFailure } from './markDnsLookupFailure'
 import { MTA_STS_POLICY_MAX_BYTES } from './mtaStsPolicyMaxBytes'
 
 /**
@@ -19,7 +19,9 @@ export async function fetchMtaStsPolicy(
     method: 'GET',
     timeoutMs: DNS_TIMEOUT_MS,
   })
-  if (isTemporaryDnsFailure(res.error?.message)) markDnsTimeout()
+  if (isTemporaryDnsFailure(res.error?.message)) {
+    markDnsLookupFailure(`mta-sts.${domain}`)
+  }
   if (!res.ok || !res.response || !res.response.ok) {
     return {
       policyFileAccessible: false,
