@@ -82,6 +82,23 @@ describe('job_runs timing', () => {
     expect(row?.ingested).toBe(5)
   })
 
+  it('records a run that threw as failed, with the reason', async () => {
+    const { getDb, jobRuns } = await import('@/lib/db')
+    const { processAccount } =
+      await import('../src/services/job/processAccount')
+    const { runIngestJob } = await import('../src/services/job/runIngestJob')
+    vi.mocked(processAccount).mockRejectedValueOnce(new Error('disk full'))
+
+    await expect(runIngestJob()).rejects.toThrow('disk full')
+
+    const row = getDb().select().from(jobRuns).all().at(-1)
+    expect(row).toMatchObject({
+      success: false,
+      errorCount: 1,
+      errorSummary: 'disk full',
+    })
+  })
+
   it('forgets unreadable mail only on a full rescan', async () => {
     const { getDb, imapAccounts } = await import('@/lib/db')
     const { getUnparsedMessageIds, insertUnparsedMessage } =

@@ -2,11 +2,11 @@ import { getDb } from '@/lib/db'
 import { getConfig } from '@/services/config'
 import { clearUnparsedMessages } from '@/services/processed-messages'
 import { beginPollStatus } from './beginPollStatus'
+import { createIngestJobTotals } from './createIngestJobTotals'
 import { createJobEventBuffer } from './createJobEventBuffer'
 import { createPollStatusCoalescer } from './createPollStatusCoalescer'
 import { finalizeJobRun } from './finalizeJobRun'
 import { finishPollStatus } from './finishPollStatus'
-import type { IngestJobTotals } from './IngestJobTotals'
 import { notifyIngestFailure } from './notifyIngestFailure'
 import { processAllAccounts } from './processAllAccounts'
 import { readKeptMailForRun } from './readKeptMailForRun'
@@ -39,12 +39,7 @@ export async function runIngestJob(options: RunIngestJobOptions = {}): Promise<{
   const eventBuffer =
     jobRunId === undefined ? null : createJobEventBuffer(jobRunId)
   const heartbeatInterval = startHeartbeat()
-  const totals: IngestJobTotals = {
-    processed: 0,
-    ingested: 0,
-    skipped: 0,
-    errors: [],
-  }
+  const totals = createIngestJobTotals()
 
   try {
     await readKeptMailForRun(totals, jobRunId)
@@ -58,6 +53,9 @@ export async function runIngestJob(options: RunIngestJobOptions = {}): Promise<{
       eventBuffer,
       jobRunId,
     })
+  } catch (err) {
+    totals.errors.push(err instanceof Error ? err.message : String(err))
+    throw err
   } finally {
     clearInterval(heartbeatInterval)
     if (eventBuffer) await eventBuffer.flush()
