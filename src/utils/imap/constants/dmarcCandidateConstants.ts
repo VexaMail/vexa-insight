@@ -6,8 +6,11 @@
 export const dmarcCandidateConstants = {
   contentTypes: new Set([
     'application/zip',
+    'application/x-zip',
+    'application/x-zip-compressed',
     'application/gzip',
     'application/x-gzip',
+    'application/x-gzip-compressed',
     'application/octet-stream',
     'text/xml',
     'application/xml',
