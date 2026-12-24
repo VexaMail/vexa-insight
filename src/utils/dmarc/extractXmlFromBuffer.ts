@@ -1,5 +1,6 @@
 import type { InflateBudget } from '@/types/dmarc'
 import { MAX_UNCOMPRESSED_SIZE } from './constants'
+import { detectReportFormat } from './detectReportFormat'
 import { extractXmlFromZip } from './extractXmlFromZip'
 import { gunzipWithinBudget } from './gunzipWithinBudget'
 
@@ -15,13 +16,13 @@ export async function extractXmlFromBuffer(
   budget: InflateBudget = { remaining: MAX_UNCOMPRESSED_SIZE },
 ): Promise<Buffer | null> {
   if (budget.remaining <= 0) return null
-  const lower = filename.toLowerCase()
+  const format = detectReportFormat(fileContent, filename)
   let xml: Buffer | null = null
-  if (lower.endsWith('.zip')) {
+  if (format === 'zip') {
     xml = await extractXmlFromZip(fileContent, budget.remaining)
-  } else if (lower.endsWith('.gz') || lower.endsWith('.gzip')) {
+  } else if (format === 'gzip') {
     xml = gunzipWithinBudget(fileContent, budget)
-  } else if (lower.endsWith('.xml')) {
+  } else if (format === 'xml') {
     xml = fileContent
   }
   budget.remaining -= xml?.length ?? 0

@@ -7,12 +7,14 @@ import type {
 import { assertDmarcReportLimits } from './assertDmarcReportLimits'
 import { assertDmarcXmlSize } from './assertDmarcXmlSize'
 import { assertSafeDmarcXml } from './assertSafeDmarcXml'
+import { decodeReportXml } from './decodeReportXml'
 import { feedbackRecordList } from './feedbackRecordList'
 import { MAX_DMARC_RECORDS } from './maxDmarcRecords'
 import { normalizeReportDomain } from './normalizeReportDomain'
 import { parser } from './parser'
 import { readReportMetadata } from './readReportMetadata'
 import { recordToEvent } from './recordToEvent'
+import { stripRootPrefix } from './stripRootPrefix'
 
 /**
  * Parses DMARC aggregate report XML (RFC 7489) into ParseResult.
@@ -20,10 +22,12 @@ import { recordToEvent } from './recordToEvent'
  * values outside the limits of a plausible report.
  */
 export function parseDmarcXml(xmlBuffer: Buffer): ParseResult {
-  const rawXml = xmlBuffer.toString('utf-8')
-  assertSafeDmarcXml(rawXml)
-  assertDmarcXmlSize(rawXml)
-  const obj = parser.parse(rawXml) as Record<string, unknown>
+  const rawXml = decodeReportXml(xmlBuffer)
+  // The checks read exactly the text that is parsed.
+  const xml = stripRootPrefix(rawXml)
+  assertSafeDmarcXml(xml)
+  assertDmarcXmlSize(xml)
+  const obj = parser.parse(xml) as Record<string, unknown>
   const feedback = obj['feedback'] as Record<string, unknown> | undefined
   if (!feedback) {
     throw new Error('Invalid DMARC XML: missing feedback root')

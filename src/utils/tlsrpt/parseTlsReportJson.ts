@@ -12,7 +12,7 @@ import { readTlsReportPolicy } from './readTlsReportPolicy'
  * session counts no real report carries.
  */
 export function parseTlsReportJson(jsonBuffer: Buffer): TlsReport {
-  const rawJson = jsonBuffer.toString('utf-8')
+  const rawJson = jsonBuffer.toString('utf-8').replace(/^\uFEFF/, '')
   const root: unknown = JSON.parse(rawJson)
   if (!isJsonRecord(root)) throw new TypeError('Invalid TLS-RPT: not an object')
 

@@ -1,5 +1,5 @@
+import { isGzipBuffer } from '@/utils/dmarc'
 import { gunzipSync } from 'node:zlib'
-import { isGzipBuffer } from './isGzipBuffer'
 import { MAX_TLS_REPORT_SIZE } from './maxTlsReportSize'
 import { startsWithJsonObject } from './startsWithJsonObject'
 

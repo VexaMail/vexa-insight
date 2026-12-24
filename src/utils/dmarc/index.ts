@@ -1,6 +1,8 @@
 export * from '../../validators/dmarc/validateDmarcSignature'
 export * from './constants'
+export { detectReportFormat } from './detectReportFormat'
 export * from './extractXmlFromBuffer'
+export { isGzipBuffer } from './isGzipBuffer'
 export { isPlausibleMessageCount } from './isPlausibleMessageCount'
 export { isPlausibleReportPeriod } from './isPlausibleReportPeriod'
 export * from './maxFilesInArchive'
