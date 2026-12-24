@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8148fefa-d404-4fb7-ae19-71066f305ace",
   "title": "GeoIP refresh can reprocess the same 500 unresolved addresses forever",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: refresh.ts selects isNull(countryCode) OR null or old locationLastUpdate, with limit 500 and no orderBy. Unresolvable rows keep countryCode null after the update, so they match again on every call. Once 500 or more of them come first in the plan's row order (rowid scan, or the country-code index first), calls return the same set and other stale rows are never reached through this endpoint. Ingest still re-resolves stale rows that are seen again. The endpoint is admin API only; no UI caller was found.",
     "",
     "Smallest fix: Order by locationLastUpdate ascending (nulls first), and re-select null-country rows only when their last attempt is older than the last database update."
+  ],
+  "closed": "2026-12-24",
+  "result": "GeoIP refresh can reprocess the same 500 unresolved addresses forever",
+  "evidence": [
+    "Fixed on main in 025db4ad (fix(updates): update a checkout pinned to a release and roll back its packages), together with the tests of that commit."
   ]
 }

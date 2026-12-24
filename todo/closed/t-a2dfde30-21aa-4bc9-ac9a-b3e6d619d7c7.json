@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a2dfde30-21aa-4bc9-ac9a-b3e6d619d7c7",
   "title": "The IPs page gives no sign that the SNDS sync is failing",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: getSndsReputationPanel returns only rows and statusRows. SndsReputationCard has no sync status or error, and syncSnds records them only on the connection row used by Settings. The reputation rows do show reportDate (SndsReputationRow.tsx:20), so only the 'Listed by SNDS' list is undated. This is a missing staleness indicator, not wrong data computation.",
     "",
     "Smallest fix: Return lastSyncStatus, lastSyncError and lastSyncAt with the panel and show a stale-data warning on the card when the last sync failed."
+  ],
+  "closed": "2026-12-24",
+  "result": "The IPs page gives no sign that the SNDS sync is failing",
+  "evidence": [
+    "Fixed on main in 025db4ad (fix(updates): update a checkout pinned to a release and roll back its packages), together with the tests of that commit."
   ]
 }

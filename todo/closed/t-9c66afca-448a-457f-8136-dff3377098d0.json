@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9c66afca-448a-457f-8136-dff3377098d0",
   "title": "Self-update panel keeps the restart error after it recovers",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: useSelfUpdate.load() only calls setStatus on success; setError(null) appears only in start(). useSelfUpdatePolling keeps calling load while log.running, so one failed poll during a restart leaves 'Request failed (...)' in SelfUpdatePanel after later polls succeed. A network-level failure sets the fetch error text the same way.",
     "",
     "Smallest fix: Call setError(null) after a successful status fetch in load(), taking care not to erase an error from the apply action."
+  ],
+  "closed": "2026-12-24",
+  "result": "Self-update panel keeps the restart error after it recovers",
+  "evidence": [
+    "Fixed on main in 025db4ad (fix(updates): update a checkout pinned to a release and roll back its packages), together with the tests of that commit."
   ]
 }

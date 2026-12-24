@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-62c5634a-c785-4b0e-9351-84a9db450daf",
   "title": "Settings and the sidebar keep reporting the old version and 'update available' after an upgrade",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: getUpdateStatus.ts:38-47 prefers row.currentVersion over APP_VERSION. checkForUpdates returns early when VEXA_UPDATE_CHECK_ENABLED is false or row.enabled is false, so after an upgrade the stored version stays and 'update available' persists. The GitHub-failure half of the claim is wrong: recordUpdateCheckError.ts writes currentVersion: APP_VERSION, and so does recordNoPublishedRelease. With checks enabled, the startup check corrects the row even when GitHub is unreachable. Only the opt-out path remains.",
     "",
     "Smallest fix: Use APP_VERSION for both currentVersion and the isUpdateAvailable call instead of row.currentVersion."
+  ],
+  "closed": "2026-12-24",
+  "result": "Settings and the sidebar keep reporting the old version and 'update available' after an upgrade",
+  "evidence": [
+    "Fixed on main in 025db4ad (fix(updates): update a checkout pinned to a release and roll back its packages), together with the tests of that commit."
   ]
 }

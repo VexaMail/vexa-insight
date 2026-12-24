@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3be517de-aeac-474c-b0d6-e45e3f035183",
   "title": "Disconnecting SNDS leaves the blocked/flagged IP list on screen as current",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: disconnectSnds.ts only clears connection fields. The sole delete of sndsIpStatus is in replaceSndsStatusRows, reached only from a sync, and syncSnds exits early with no token. getSndsReputationPanel still returns the status rows when sndsIpData rows exist, and SndsStatusList shows them without a date. If no per-IP rows were ever stored, the panel is hidden after disconnect. It needs an explicit admin disconnect.",
     "",
     "Smallest fix: Delete the sndsIpStatus rows in disconnectSnds; they are current-state data, not history."
+  ],
+  "closed": "2026-12-24",
+  "result": "Disconnecting SNDS leaves the blocked/flagged IP list on screen as current",
+  "evidence": [
+    "Fixed on main in 025db4ad (fix(updates): update a checkout pinned to a release and roll back its packages), together with the tests of that commit."
   ]
 }
