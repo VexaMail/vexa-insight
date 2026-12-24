@@ -1,5 +1,9 @@
-/** A complaint rate fraction as a percentage for display. */
-export function formatSndsRate(rate: number | null): string {
+/** A complaint rate fraction as a percentage; "< 0.1%" for an upper bound. */
+export function formatSndsRate(
+  rate: number | null,
+  isUpperBound: boolean,
+): string {
   if (rate === null) return '-'
-  return `${(rate * 100).toFixed(2)}%`
+  const percent = (rate * 100).toFixed(2)
+  return isUpperBound ? `< ${String(Number(percent))}%` : `${percent}%`
 }

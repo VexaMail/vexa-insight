@@ -1,4 +1,7 @@
-import { SNDS_DATA_CSV_COLUMNS } from '@/constants/snds'
+import {
+  SNDS_COMPLAINT_RATE_FIELDS,
+  SNDS_DATA_CSV_COLUMNS,
+} from '@/constants/snds'
 import type { SndsDataRow } from '@/types/snds'
 import { parseSndsComplaintRate } from './parseSndsComplaintRate'
 import { pickSndsField } from './pickSndsField'
@@ -30,7 +33,7 @@ export function parseSndsDataRows(body: unknown): SndsDataRow[] {
         text(['filterresult', 'filterresults', 'filter'])?.toUpperCase() ??
         null,
       complaintRate: parseSndsComplaintRate(
-        pickSndsField(record, ['complaintrate', 'complaintrates']),
+        pickSndsField(record, SNDS_COMPLAINT_RATE_FIELDS),
       ),
       trapPeriodStart: text(['trapmessageperiodstart', 'trapperiodstart']),
       trapPeriodEnd: text(['trapmessageperiodend', 'trapperiodend']),

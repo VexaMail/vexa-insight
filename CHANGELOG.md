@@ -106,6 +106,8 @@ signing secret is entered again.
   run shows an error for it and the message stays in its mailbox; the next
   version, or a full rescan, tries it again (migration `0047`). It also made the
   next poll download the other reports of its run again.
+- The Outlook.com panel shows a complaint rate of "< 0.1%" as such, not as a
+  measured 0.10%.
 - A source's address stays on one line in its page header; a long hostname is
   shortened instead.
 - **A DNS failure is no longer read as a missing record.** SERVFAIL and refused

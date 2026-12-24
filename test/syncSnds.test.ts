@@ -139,6 +139,8 @@ describe('syncSnds', () => {
         ip: '192.0.2.1',
         reportDate: '2026-10-01',
         filterResult: 'GREEN',
+        complaintRate: 0.001,
+        complaintRateIsUpperBound: true,
       }),
     ])
   })

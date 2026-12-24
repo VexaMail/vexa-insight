@@ -1,6 +1,8 @@
 import {
   extractSndsAuthCode,
+  formatSndsRate,
   isSndsAlertRow,
+  isSndsRateUpperBound,
   parseSndsDataRows,
   parseSndsStatusRows,
   toSndsRedirectQuery,
@@ -111,6 +113,18 @@ describe('SNDS report parsing', () => {
       complaintRate: 0.005,
       trapHits: 2,
     })
+  })
+
+  it('tells a rate limit from a measured rate', () => {
+    const shown = (rate: unknown) =>
+      parseSndsDataRows([{ ip: '192.0.2.1', 'Complaint rate': rate }]).map(
+        (row) =>
+          formatSndsRate(row.complaintRate, isSndsRateUpperBound(row.raw)),
+      )
+    expect(shown('< 0.1%')).toEqual(['< 0.1%'])
+    expect(shown('0.1%')).toEqual(['0.10%'])
+    expect(shown(0.5)).toEqual(['0.50%'])
+    expect(shown(null)).toEqual(['-'])
   })
 
   it('returns nothing for an empty or unexpected body', () => {

@@ -29,7 +29,7 @@ export function SndsReputationRow({ row }: SndsReputationRowProps) {
         {row.messageRecipients?.toLocaleString('en-US') ?? '-'}
       </td>
       <td className="px-4 py-2 text-right font-mono tabular-nums">
-        {formatSndsRate(row.complaintRate)}
+        {formatSndsRate(row.complaintRate, row.complaintRateIsUpperBound)}
       </td>
       <td className="px-4 py-2 text-right font-mono tabular-nums">
         {row.trapHits ?? 0}

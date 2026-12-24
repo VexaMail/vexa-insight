@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-ae9eb577-5f02-495c-9faf-a06f448c9f3b",
   "title": "SNDS: keep the \"<\" of \"< 0.1%\" complaint rates",
-  "state": "pending",
+  "state": "in_progress",
   "category": "future-ideas",
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "The SNDS CSV reports",
     "",
