@@ -35,6 +35,8 @@ export async function register(): Promise<void> {
     reportMissingSecretKey()
     const { encryptLegacySecrets } = await import('@/services/settings')
     encryptLegacySecrets()
+    const { mergeIpSpellings } = await import('@/services/geoip')
+    mergeIpSpellings()
   }
 
   const { startScheduler, reportSchedulerStartFailure } =

@@ -1,4 +1,5 @@
 import { getDb, ipAddresses } from '@/lib/db'
+import { normalizeIp } from '@/utils/geoip'
 import { eq } from 'drizzle-orm'
 import { scheduleLookup } from '../ip-hostname/scheduleLookup'
 import { getGeoip } from './getGeoip'
@@ -11,8 +12,7 @@ import { updateIpLocation } from './updateIpLocation'
 export async function upsertIp(ipStr: string): Promise<number> {
   const db = getDb()
   const geoip = await getGeoip()
-  // Basic validation/normalization of IP (e.g. trim whitespace, handle basic IPv6 wrappers)
-  const normalizedIp = ipStr.trim().replace(/^\[|\]$/g, '')
+  const normalizedIp = normalizeIp(ipStr)
   if (!normalizedIp) throw new Error('Invalid IP address')
 
   // Enqueue for background hostname lookup

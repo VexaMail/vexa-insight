@@ -1,3 +1,4 @@
+import { normalizeIp } from '@/utils/geoip'
 import { isIP } from 'node:net'
 
 /**
@@ -11,5 +12,5 @@ export function readSourceIp(value: string | null): string | null {
     .split(/\s+/)[0]
     ?.replace(/^\[|\]$/g, '')
   if (token === undefined || isIP(token) === 0) return null
-  return token
+  return normalizeIp(token)
 }

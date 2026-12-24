@@ -1,6 +1,7 @@
 export { updateGeoIpDb } from './admin'
 export * from './createUpdateDbStream'
 export { getGeoIpAdminSettings } from './getGeoIpAdminSettings'
+export { mergeIpSpellings } from './mergeIpSpellings'
 export { refreshIpAddresses } from './refresh'
 export { setGeoIpMaxmindLicenseKey } from './setGeoIpMaxmindLicenseKey'
 export { upsertIp } from './upsertIp'
