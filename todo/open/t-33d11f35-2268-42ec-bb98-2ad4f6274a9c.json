@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-33d11f35-2268-42ec-bb98-2ad4f6274a9c",
   "title": "Encrypt webhook signing secrets at rest. `webhook_endpoints.secret` is a",
-  "state": "pending",
+  "state": "in_progress",
   "category": "security",
   "type": "security",
   "priority": "high",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    plain `text` column (found 2026-10-19 while building the Webhooks settings",
     "    UI); responses mask it, but a database copy exposes every secret, unlike",

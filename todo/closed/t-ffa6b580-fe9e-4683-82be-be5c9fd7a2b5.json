@@ -2,17 +2,26 @@
   "tadu": 2,
   "id": "t-ffa6b580-fe9e-4683-82be-be5c9fd7a2b5",
   "title": "Apply the five open Dependabot PRs (#93, #94, #99, #102, #103)",
-  "state": "pending",
+  "state": "done",
   "category": "infrastructure",
   "type": "chore",
   "priority": "normal",
   "kind": "task",
   "created": "2026-11-17",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    Dependabot PR, review requested from the owner, checks green. Next: create",
     "    the missing dependabot labels, then merge.",
     "2026-12-08 triage: PR #90 closed unmerged on 2026-11-30; the setup-helm 5.1.0 bump now rides grouped PR #99. Open: #93 eslint-plugin-unicorn 80, #94 jest-dom 8, #99 github-actions group, #102 production group, #103 development group.",
     "2026-12-15 GitHub mail: Dependabot closed #104 (undici) and #107 (@types/react) as superseded; on #108 and #109 it says \"The following labels could not be found: dependencies, npm. Please create them ... or remove invalid values from dependabot.yml\". Notifications trashed.",
     "2026-12-17 GitHub mail: #111 closed as superseded, #112 (development group, 5 updates) opened and #110 (production group) rebased. Open now: #99, #110, #112. Dependabot repeats that the labels 'dependencies' and 'npm' do not exist. Notifications trashed."
+  ],
+  "closed": "2026-12-24",
+  "result": "Apply the five open Dependabot PRs (#93, #94, #99, #102, #103)",
+  "evidence": [
+    "No pull request is open on 2026-12-24; the updates landed on main directly. The missing repository labels are recorded separately."
   ]
 }

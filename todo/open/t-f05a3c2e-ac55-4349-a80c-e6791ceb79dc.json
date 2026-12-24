@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-f05a3c2e-ac55-4349-a80c-e6791ceb79dc",
+  "title": "Create the dependencies and npm labels that dependabot.yml asks for",
+  "state": "pending",
+  "category": "infrastructure",
+  "type": "chore",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-24",
+  "notes": [
+    "Dependabot reports on its pull requests that the labels do not exist. Creating them needs an owner action on the repository; the alternative is to remove them from .github/dependabot.yml."
+  ]
+}

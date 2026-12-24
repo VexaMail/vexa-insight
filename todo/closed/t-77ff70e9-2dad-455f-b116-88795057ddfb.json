@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-77ff70e9-2dad-455f-b116-88795057ddfb",
   "title": "A DNS timeout reads as a missing record (`resolveTxtSafe` returns `[]`),",
-  "state": "in_progress",
+  "state": "done",
   "category": "diagnostics-load-time-2026-10-19",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
     "    run that had any, keeping the previous one.",
     "2026-12-08: design spec docs/specs/2026-12-08-dns-timeout-vs-missing-record.md. Also: recordDnsSnapshot stores a timeout as a removed record and fires dns.record_changed.",
     "2026-12-17, landed 563758e0: a run in which a lookup timed out is neither cached nor stored, including a temporary failure on the MTA-STS policy host. Still open from the design spec: SERVFAIL and refused queries count as missing, and recordDnsSnapshot still stores a timeout as a removed record."
+  ],
+  "closed": "2026-12-24",
+  "result": "A DNS timeout reads as a missing record (`resolveTxtSafe` returns `[]`),",
+  "evidence": [
+    "Fixed in 2b42cc24 and its follow-up commit: only ENODATA, ENOTFOUND and EBADNAME read as absent. Every other lookup error keeps the stored run, stays out of the cache and the DNS history, and is named on the diagnostics page. All parts of check:ci pass (1336 tests)."
   ]
 }

@@ -2,16 +2,25 @@
   "tadu": 2,
   "id": "t-9b5d0e36-ebe8-409e-a123-98a11f2a77e3",
   "title": "Update es-toolkit to 1.53.1 or later for GHSA-mc5p-3gj7-h877",
-  "state": "pending",
+  "state": "done",
   "category": "security",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-22",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "2026-12-22: the Dependency audit job of CI run 51174145416 on main fails with this high advisory (es-toolkit >=1.26.0 <1.53.1). The lockfile has 1.52.0, through recharts (runtime) and commitlint (development). The previous main run, earlier the same day, passed."
   ],
   "done_when": [
     "The Dependency audit job passes on main without a waiver."
+  ],
+  "closed": "2026-12-24",
+  "result": "Update es-toolkit to 1.53.1 or later for GHSA-mc5p-3gj7-h877",
+  "evidence": [
+    "The lockfile resolves es-toolkit 1.54.0 and the Dependency audit job passes on main in CI run 51529105249, with no waiver."
   ]
 }
