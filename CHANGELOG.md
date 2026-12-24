@@ -211,6 +211,8 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- The sending sources page opens in about half the time when there are tens of
+  thousands of them.
 - Checking the "new source" alert rules takes a fraction of a second on a large
   database. With a million records it stopped the instance for over a minute.
 - Exporting a long reports list no longer stops the instance from answering

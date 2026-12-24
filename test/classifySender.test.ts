@@ -59,6 +59,17 @@ describe('classifySender', () => {
     ).toBe('Google Groups')
   })
 
+  it('takes the first entry, not the one with the longest domain', () => {
+    const category = 'hosting'
+    const catalog = [
+      { name: 'First', category, domains: ['example.com'] },
+      { name: 'Second', category, domains: ['mail.example.com'] },
+    ] as const
+    expect(
+      classifySender({ hostname: 'a.Mail.Example.com' }, catalog)?.name,
+    ).toBe('First')
+  })
+
   it('returns null when nothing is known', () => {
     expect(classifySender({})).toBeNull()
   })
