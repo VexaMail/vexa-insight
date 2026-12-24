@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f2d79313-b794-493d-87a0-5e3f97b684a3",
   "title": "Global filters (date range, domain) kept in the URL across navigation, so",
-  "state": "in_progress",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "normal",
@@ -14,5 +14,10 @@
   "notes": [
     "    every cross-link opens with the same context.",
     "An unfinished change for this exists (unattended run, 2026-11-14): branch bot/6f42b8c9-global-filters-date-range-domain, commit 2b89cf6fcf, kept in the owner's 2026-12-16 git archive as mini/vexa-insight.bundle; made before the history rewrite: take only its own commits, with git cherry-pick or git apply -3. Review verdict merge: Reviewed both commits and the changes across all 93 files. The diff stays within filter persistence and related tests/backlog records; it changes no checks, migrations, credentials, deployment code, or external-write behavior. - Filter propagation preserves date groups, destination overrides, domain filters and fragments. Console detours and the Diagnostics domain switch have regression coverage. - Independent verification passed: 23 targeted tests via node node_modules/vitest/vitest.mjs run --configLoader native --config vitest.config.mts --no-cache test/withGlobalFilters.test.ts test/FilterLink.test.ts test/useDiagnosticsView.test.ts; type-checking and git diff --check also passed. - TODO_LOG marks the item complete and discloses domain-scoping limitations, knip failure and absent browser testing. My full-suite rerun was limited by sandbox filesystem permissions; the orchestrator reports a passing full suite."
+  ],
+  "closed": "2026-12-24",
+  "result": "Global filters (date range, domain) kept in the URL across navigation, so",
+  "evidence": [
+    "Every console link, tab, sidebar entry, jump-box target and row click keeps days/from/to of the current address (ConsoleLink and useOpenPage over withGlobalFilters); the domain filter goes along between the reports list and its reports, the only list that reads it, since the domain page already lists the sources of one domain. A lint rule rejects next/link in console components. The presets of both range pickers match, so a carried range is always a choice. Limit: the sources tab of a domain has no custom range and shows all reports for one. Tests: withGlobalFilters, consoleLinks. Full gate passed (1610 tests) and the build."
   ]
 }

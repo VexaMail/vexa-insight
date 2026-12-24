@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-ac9ea1fe-d232-47b8-9d2f-ed4d6b09fb14",
+  "title": "Record generator",
+  "state": "done",
+  "category": "competitive-gaps-2026-09-30-survey",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "Copy-ready DMARC, SPF, `_smtp._tls` and MTA-STS",
+    "",
+    "    records from a form (Mimecast, Cloudflare, parse-dmarc, YADT).",
+    "2026-12-08 triage: merged in the copy-ready DNS examples item: prefill the generator from the inspected domain's real values instead of placeholders."
+  ],
+  "closed": "2026-12-24",
+  "result": "Record generator",
+  "evidence": [
+    "The record generator tab builds DMARC, SPF, MTA-STS and TLS-RPT records from forms prefilled with the inspected domain's published records and MX hosts. Closed the last gaps: no invalid record is offered while a required value is empty, and the setup guides use the domain's own hosts. test/recordGeneratorForms.test.tsx, test/diagnosticsAdminGuidesDns.test.ts; full check:ci and production build pass."
+  ]
+}
