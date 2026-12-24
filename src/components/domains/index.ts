@@ -1,3 +1,4 @@
+export { AuthResultPopover } from './AuthResultPopover'
 export { DnsHistoryPanel } from './DnsHistoryPanel'
 export { default as DomainDetail } from './DomainDetail'
 export { DomainDetailHeader } from './DomainDetailHeader'

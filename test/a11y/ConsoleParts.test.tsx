@@ -1,4 +1,4 @@
-import { DomainRowAction } from '@/components/domains'
+import { AuthResultPopover, DomainRowAction } from '@/components/domains'
 import { IngestHealthPanel } from '@/components/ingest'
 import { FilterCombobox, IpFact } from '@/components/ips'
 import { ReportFact, XmlViewer } from '@/components/reports'
@@ -74,6 +74,15 @@ describe('console parts accessibility', () => {
     expect(screen.getByRole('link', { name: 'Overview' })).toBeVisible()
     expect(
       screen.getByRole('link', { name: 'Detail of example.com' }),
+    ).toBeVisible()
+  })
+
+  it('reads a verdict as it shows it, then its detail', () => {
+    render(
+      <AuthResultPopover detail="SPF: 9 of 9 pass">Pass</AuthResultPopover>,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Pass. SPF: 9 of 9 pass' }),
     ).toBeVisible()
   })
 
