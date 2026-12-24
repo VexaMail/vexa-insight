@@ -12,7 +12,7 @@ export async function rejectForeignDomains(
   if (allowed === null) return null
   if (
     reportDomains.length > 0 &&
-    reportDomains.every((name) => allowed.has(name))
+    reportDomains.every((name) => allowed.has(name.toLowerCase()))
   ) {
     return null
   }

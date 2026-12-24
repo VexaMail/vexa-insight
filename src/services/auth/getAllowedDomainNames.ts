@@ -4,7 +4,8 @@ import { getAllowedDomainIds } from './domainAccess'
 
 /**
  * The names of the domains the caller may see, or null when unrestricted.
- * Same rules as `getAllowedDomainIds`; an empty set denies everything.
+ * Same rules as `getAllowedDomainIds`; an empty set denies everything. Each name
+ * is there as stored and in lower case, which issue keys and verdicts use.
  */
 export async function getAllowedDomainNames(): Promise<Set<string> | null> {
   const allowedIds = await getAllowedDomainIds()
@@ -14,5 +15,5 @@ export async function getAllowedDomainNames(): Promise<Set<string> | null> {
     .select({ name: domains.name })
     .from(domains)
     .where(inArray(domains.id, allowedIds))
-  return new Set(rows.map((row) => row.name))
+  return new Set(rows.flatMap(({ name }) => [name, name.toLowerCase()]))
 }

@@ -1,12 +1,13 @@
 import { domains, getDb } from '@/lib/db'
 import { hasValidApiKey } from '@/services/credentials'
-import { inArray } from 'drizzle-orm'
+import { inArray, sql } from 'drizzle-orm'
 import { getSession } from './getSession'
 
 /**
  * Returns null if the user has access to ALL domains (Admin, or no restriction).
  * Returns an empty array if the session is invalid.
  * Returns an array of domain IDs if the user has specific domain restrictions.
+ * Names match in any case: reports store the domain as the receiver wrote it.
  *
  * A stored allow-list that is present but unusable (unparseable JSON, a
  * non-array, or an empty array) denies everything instead of granting
@@ -30,16 +31,16 @@ export async function getAllowedDomainIds(): Promise<number[] | null> {
   try {
     const parsed: unknown = JSON.parse(user.allowedDomains)
     if (!Array.isArray(parsed) || parsed.length === 0) return []
-    const domainNames = parsed.filter(
-      (name): name is string => typeof name === 'string',
-    )
+    const domainNames = parsed
+      .filter((name): name is string => typeof name === 'string')
+      .map((name) => name.toLowerCase())
     if (domainNames.length === 0) return []
 
     const db = getDb()
     const rows = await db
       .select({ id: domains.id })
       .from(domains)
-      .where(inArray(domains.name, domainNames))
+      .where(inArray(sql`lower(${domains.name})`, domainNames))
 
     return rows.map((r) => r.id)
   } catch {

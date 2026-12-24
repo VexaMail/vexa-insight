@@ -70,6 +70,31 @@ describe('getAllowedDomainIds', () => {
     expect(await getAllowedDomainIds()).toEqual([domainIds[1]])
   })
 
+  it('matches allowed domains in any case', async () => {
+    const { getAllowedDomainIds, getAllowedDomainNames, getSession } =
+      await import('@/services/auth')
+    const { domains, getDb } = await import('@/lib/db')
+    const { rejectForeignDomains } =
+      await import('../app/api/v1/reports/upload/rejectForeignDomains')
+    const [, id] = insertSeedDomains(2, NOW)
+    getDb()
+      .insert(domains)
+      .values({ name: 'Example1.COM', createdAt: NOW, updatedAt: NOW })
+      .run()
+    vi.mocked(getSession).mockResolvedValue(
+      mockSession('user', JSON.stringify(['EXAMPLE1.com'])) as never,
+    )
+
+    const ids = await getAllowedDomainIds()
+    expect(ids).toHaveLength(2)
+    expect(ids).toContain(id)
+    expect(await getAllowedDomainNames()).toEqual(
+      new Set(['example1.com', 'Example1.COM']),
+    )
+    expect(await rejectForeignDomains(['example1.COM'])).toBeNull()
+    expect((await rejectForeignDomains(['Example0.com']))?.status).toBe(403)
+  })
+
   it('leaves admins and unrestricted users unscoped', async () => {
     const { getAllowedDomainIds, getSession } = await import('@/services/auth')
 

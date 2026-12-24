@@ -51,6 +51,18 @@ describe('user input schemas', () => {
     expect(updated.error?.issues[0]?.message).toContain('at least one')
   })
 
+  it('stores allowed domains trimmed and in lower case', () => {
+    for (const schema of [
+      createUserInputSchema.pick({ allowedDomains: true }),
+      updateUserInputSchema,
+    ]) {
+      expect(
+        schema.parse({ allowedDomains: [' Example.COM '] }).allowedDomains,
+      ).toEqual(['example.com'])
+      expect(schema.safeParse({ allowedDomains: [' '] }).success).toBe(false)
+    }
+  })
+
   it('refuses an unknown role and a short password', () => {
     const user = { username: 'someone', password: 'hunter2hunter2' }
     for (const role of ['root', 'toString']) {
