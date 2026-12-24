@@ -1,5 +1,9 @@
 import { SENDER_CATALOG } from '@/constants/senders'
-import type { SenderCatalogEntry, SenderIdentity } from '@/types/senders'
+import type {
+  SenderCatalogEntry,
+  SenderIdentity,
+  SenderSource,
+} from '@/types/senders'
 import { findCatalogEntry } from './findCatalogEntry'
 
 /**
@@ -8,7 +12,7 @@ import { findCatalogEntry } from './findCatalogEntry'
  * DKIM domain is the customer's own, while the PTR belongs to the sender.
  */
 export function classifySender(
-  source: { hostname?: string | null; dkimDomains?: readonly string[] },
+  source: Omit<SenderSource, 'ip'>,
   catalog: readonly SenderCatalogEntry[] = SENDER_CATALOG,
 ): SenderIdentity | null {
   if (source.hostname) {

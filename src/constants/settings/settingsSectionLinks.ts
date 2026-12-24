@@ -11,6 +11,7 @@ import {
   MailCheck,
   PanelsTopLeft,
   Server,
+  ServerCog,
   Sparkles,
   Webhook,
 } from 'lucide-react'
@@ -44,5 +45,11 @@ export const SETTINGS_SECTION_LINKS: readonly SettingsSectionLink[] = [
     label: 'Alert rules',
     icon: BellRing,
     group: 'Notifications',
+  },
+  {
+    id: 'own-servers',
+    label: 'Your servers',
+    icon: ServerCog,
+    group: 'Sources',
   },
 ]

@@ -19,5 +19,7 @@ export function formatSenderCategory(category: SenderCategory): string {
       return 'Hosting'
     case 'mailing-list':
       return 'Mailing list / forwarder'
+    case 'own-server':
+      return 'Your server'
   }
 }

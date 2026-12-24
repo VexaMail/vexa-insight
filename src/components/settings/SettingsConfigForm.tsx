@@ -3,6 +3,7 @@
 import { useActiveSettingsSection } from '@/hooks/settings'
 import type { SettingsConfigFormProps } from '@/types/settings'
 import { useSettingsConfig } from '../../hooks/settings/useSettingsConfig'
+import { OwnSendersSection } from './OwnSendersSection'
 import { SettingsFormSections } from './SettingsFormSections'
 import { SettingsNotificationSections } from './SettingsNotificationSections'
 import { SettingsSaveBar } from './SettingsSaveBar'
@@ -41,6 +42,7 @@ export default function SettingsConfigForm({
           />
         </form>
         <SettingsNotificationSections />
+        <OwnSendersSection />
       </div>
     </div>
   )

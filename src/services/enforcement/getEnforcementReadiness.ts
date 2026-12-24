@@ -1,11 +1,11 @@
 import { ENFORCEMENT_WINDOW_DAYS } from '@/constants/enforcement'
 import { normalizedEvents } from '@/lib/db'
 import { getDomainSourceDkimDomains } from '@/services/reports'
+import { getSenderClassifier } from '@/services/senders'
 import { getSourceVerdicts } from '@/services/source-reviews'
 import type { EnforcementReadiness } from '@/types/enforcement'
 import { getCutoffUnixSecondsFromDays } from '@/utils/dates'
 import { computeEnforcementReadiness } from '@/utils/enforcement'
-import { classifySender } from '@/utils/senders'
 import { and, eq, gte } from 'drizzle-orm'
 import { countReportDays } from './countReportDays'
 import { getEnforcementSources } from './getEnforcementSources'
@@ -26,16 +26,19 @@ export async function getEnforcementReadiness(
       ? undefined
       : gte(normalizedEvents.reportEndDate, cutoff),
   )
-  const [rows, dkimDomainsByIp, reportDays, verdicts] = await Promise.all([
-    getEnforcementSources(where),
-    getDomainSourceDkimDomains(where),
-    countReportDays(where),
-    getSourceVerdicts(domainId),
-  ])
+  const [rows, dkimDomainsByIp, reportDays, verdicts, nameSender] =
+    await Promise.all([
+      getEnforcementSources(where),
+      getDomainSourceDkimDomains(where),
+      countReportDays(where),
+      getSourceVerdicts(domainId),
+      getSenderClassifier(),
+    ])
   const sources = rows.map((row) => ({
     ...row,
     verdict: verdicts.get(row.sourceIp) ?? null,
-    sender: classifySender({
+    sender: nameSender({
+      ip: row.sourceIp,
       hostname: row.hostname,
       dkimDomains: dkimDomainsByIp.get(row.sourceIp) ?? [],
     }),

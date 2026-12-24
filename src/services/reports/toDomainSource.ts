@@ -1,8 +1,8 @@
 import type { DomainSource } from '@/types/reports'
-import { classifySender } from '@/utils/senders'
+import type { SenderIdentity } from '@/types/senders'
 import { regionNames } from './regionNames'
 
-/** Maps one aggregated source row to a DomainSource, naming its sender. */
+/** Maps one aggregated source row to a DomainSource, with the sender it was given. */
 export function toDomainSource(
   row: {
     ip: string
@@ -10,7 +10,7 @@ export function toDomainSource(
     count: number
     hostname: string | null
   },
-  dkimDomains: readonly string[],
+  sender: SenderIdentity | null,
 ): DomainSource {
   let countryName: string | undefined
   if (row.countryCode) {
@@ -26,7 +26,6 @@ export function toDomainSource(
     countryCode: row.countryCode ?? undefined,
     countryName,
     hostname: row.hostname ?? undefined,
-    sender:
-      classifySender({ hostname: row.hostname, dkimDomains }) ?? undefined,
+    sender: sender ?? undefined,
   }
 }

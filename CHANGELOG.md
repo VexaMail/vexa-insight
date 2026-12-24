@@ -70,6 +70,10 @@ signing secret is entered again.
 
 ### Added
 
+- **Name your own servers.** Settings take a name for the IP addresses and
+  ranges you send from. The source lists, the source page and the exports show
+  it, and enforcement readiness counts their failing mail as legitimate
+  (`/api/v1/admin/own-senders`, migration `0050`).
 - **Data retention settings.** Settings can limit how long reports, the
   processed mail log, the audit log and the job log are kept, from 90 days up.
   Older data is deleted every night. Everything is kept by default, except the

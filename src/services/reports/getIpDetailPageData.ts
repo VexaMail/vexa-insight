@@ -1,5 +1,5 @@
+import { getSenderClassifier } from '@/services/senders'
 import type { IpDateRange } from '@/types/filters'
-import { classifySender } from '@/utils/senders'
 import { getIpDetail } from './getIpDetail'
 import { getIpDkimSignatures } from './getIpDkimSignatures'
 import { getIpDomains } from './getIpDomains'
@@ -12,14 +12,21 @@ export async function getIpDetailPageData(
   ip: string,
   dateRange: IpDateRange,
 ): Promise<IpDetailPageData> {
-  const [summaryResult, domainsResult, reportsResult, logsResult, dkimResult] =
-    await Promise.allSettled([
-      getIpDetail(ip, dateRange),
-      getIpDomains({ ip, dateRange }),
-      getIpReports(ip, dateRange),
-      getIpLogs({ ip, dateRange }),
-      getIpDkimSignatures(ip, dateRange),
-    ])
+  const [
+    summaryResult,
+    domainsResult,
+    reportsResult,
+    logsResult,
+    dkimResult,
+    classifierResult,
+  ] = await Promise.allSettled([
+    getIpDetail(ip, dateRange),
+    getIpDomains({ ip, dateRange }),
+    getIpReports(ip, dateRange),
+    getIpLogs({ ip, dateRange }),
+    getIpDkimSignatures(ip, dateRange),
+    getSenderClassifier(),
+  ])
 
   const data = settledOrNull(summaryResult, 'summary')
   const domains = settledOrNull(domainsResult, 'domains')
@@ -27,12 +34,15 @@ export async function getIpDetailPageData(
   const logs = settledOrNull(logsResult, 'logs')
   const dkimSignatures = settledOrNull(dkimResult, 'DKIM signatures') ?? []
 
-  const sender = data
-    ? classifySender({
-        hostname: data.hostname,
-        dkimDomains: dkimSignatures.map((sig) => sig.domain),
-      })
-    : null
+  const nameSender = settledOrNull(classifierResult, 'sender names')
+  const sender =
+    data && nameSender
+      ? nameSender({
+          ip,
+          hostname: data.hostname,
+          dkimDomains: dkimSignatures.map((sig) => sig.domain),
+        })
+      : null
 
   return { data, domains, reports, logs, dkimSignatures, sender }
 }

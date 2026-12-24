@@ -1,3 +1,6 @@
+export type { OwnSender } from './OwnSender'
 export type { SenderCatalogEntry } from './SenderCatalogEntry'
 export type { SenderCategory } from './SenderCategory'
 export type { SenderIdentity } from './SenderIdentity'
+export type { SenderMatch } from './SenderMatch'
+export type { SenderSource } from './SenderSource'

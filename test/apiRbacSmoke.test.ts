@@ -49,6 +49,8 @@ describe('privileged and mutating /api/v1 routes enforce RBAC', () => {
     'app/api/v1/audit-log/route.ts',
     'app/api/v1/users/route.ts',
     'app/api/v1/users/[id]/route.ts',
+    'app/api/v1/admin/own-senders/route.ts',
+    'app/api/v1/admin/own-senders/[id]/route.ts',
     'app/api/v1/admin/webhooks/route.ts',
     'app/api/v1/admin/webhooks/[id]/route.ts',
     'app/api/v1/admin/webhooks/[id]/deliveries/route.ts',

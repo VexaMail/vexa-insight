@@ -5,7 +5,7 @@ import {
 } from '@/constants/ui'
 import { cn } from '@/lib/utils'
 import { sourceClassLabel } from '@/utils/domains'
-import { formatSenderCategory } from '@/utils/format'
+import { formatSenderCategory, formatSenderMatch } from '@/utils/format'
 import type { ClassificationCellProps } from './ClassificationCellProps'
 
 /** The source's reading (dot) and its sender identity or class (label). */
@@ -17,7 +17,7 @@ export function ClassificationCell({ row }: Readonly<ClassificationCellProps>) {
     : SOURCE_KIND_READINGS[row.kind]
   const sender = row.sender
   const identity = sender
-    ? ` ${sender.name}, ${formatSenderCategory(sender.category)}, matched on ${sender.matchedOn === 'hostname' ? 'reverse DNS' : 'DKIM domain'}.`
+    ? ` ${sender.name}, ${formatSenderCategory(sender.category)}, matched on ${formatSenderMatch(sender.matchedOn)}.`
     : ''
   return (
     <span

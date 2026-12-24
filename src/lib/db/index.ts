@@ -23,6 +23,7 @@ export {
   normalizedEventDkimResults,
   normalizedEventPolicyOverrides,
   normalizedEvents,
+  ownSenders,
   pollStatus,
   processedMessages,
   rawReports,

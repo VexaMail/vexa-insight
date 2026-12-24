@@ -8,3 +8,4 @@ export type SenderCategory =
   | 'security-gateway'
   | 'hosting'
   | 'mailing-list'
+  | 'own-server'

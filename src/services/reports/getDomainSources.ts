@@ -4,6 +4,7 @@ import {
   ipHostnameEnrichments,
   normalizedEvents,
 } from '@/lib/db'
+import { getSenderClassifier } from '@/services/senders'
 import type { DomainSource } from '@/types/reports'
 import { getCutoffUnixSecondsFromDays } from '@/utils/dates'
 import { and, eq, gte, sql } from 'drizzle-orm'
@@ -12,7 +13,7 @@ import { toDomainSource } from './toDomainSource'
 
 /**
  * Returns source IPs with message counts for a domain, each named after the
- * sending service when its hostname or DKIM domains are in the catalog.
+ * operator's own server or the sending service it is recognised as.
  * GeoIP data is read from the ip_addresses table (DB-first, no runtime geoip-lite calls).
  * Optionally filter to events within the last `days` days (by report end date).
  */
@@ -47,6 +48,14 @@ export async function getDomainSources(
     .where(whereClause)
     .groupBy(ipAddresses.id, ipHostnameEnrichments.hostname)
 
-  const dkimDomainsByIp = await getDomainSourceDkimDomains(whereClause)
-  return rows.map((r) => toDomainSource(r, dkimDomainsByIp.get(r.ip) ?? []))
+  const [dkimDomainsByIp, nameSender] = await Promise.all([
+    getDomainSourceDkimDomains(whereClause),
+    getSenderClassifier(),
+  ])
+  return rows.map((r) =>
+    toDomainSource(
+      r,
+      nameSender({ ...r, dkimDomains: dkimDomainsByIp.get(r.ip) ?? [] }),
+    ),
+  )
 }

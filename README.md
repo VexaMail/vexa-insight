@@ -232,6 +232,8 @@ parses aggregate, failure (RUF) and TLS-RPT reports.
   Amazon SES, SendGrid, Mailchimp, Brevo, Klaviyo and about fifty more) from
   their reverse DNS or DKIM signing domain, using a catalog in
   `src/constants/senders/senderCatalog.json` that takes one entry per service.
+  Name your own servers by IP address or range in the settings
+  (`/api/v1/admin/own-senders`), and every report shows that name.
 - Enforcement readiness per domain: a simulation of what `p=quarantine` or
   `p=reject` would have stopped over the last 30 days, split into legitimate
   mail that would be lost, forwarded or mailing-list mail, and unknown senders,

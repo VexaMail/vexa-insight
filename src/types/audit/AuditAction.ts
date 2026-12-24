@@ -26,3 +26,6 @@ export type AuditAction =
   | 'alert_rule.updated'
   | 'alert_rule.deleted'
   | 'secret_key.rotated'
+  | 'own_sender.created'
+  | 'own_sender.updated'
+  | 'own_sender.deleted'

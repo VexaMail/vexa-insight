@@ -1,8 +1,8 @@
 import { getAllowedDomainIds } from '@/services/auth'
+import { getSenderClassifier } from '@/services/senders'
 import type { IpDateRange } from '@/types/filters'
 import type { IpSourceRow } from '@/types/ips'
 import { classifySourceCause } from '@/utils/ips'
-import { classifySender } from '@/utils/senders'
 import { getDomainSourceDkimDomains } from './getDomainSourceDkimDomains'
 import { ipsSummaryFilter } from './ipsSummaryFilter'
 import { queryIpsSummaryRows } from './queryIpsSummaryRows'
@@ -18,16 +18,18 @@ export async function getIpSources(
   const allowedIds = await getAllowedDomainIds()
   if (allowedIds !== null && allowedIds.length === 0) return []
 
-  const [rows, dkimDomainsByIp] = await Promise.all([
+  const [rows, dkimDomainsByIp, nameSender] = await Promise.all([
     queryIpsSummaryRows(allowedIds, dateRange),
     getDomainSourceDkimDomains(ipsSummaryFilter(allowedIds, dateRange)),
+    getSenderClassifier(),
   ])
 
   return rows.map((row) => {
     const summary = toIpSummaryData(row)
     return {
       ...summary,
-      sender: classifySender({
+      sender: nameSender({
+        ip: summary.ip,
         hostname: summary.hostname,
         dkimDomains: dkimDomainsByIp.get(summary.ip) ?? [],
       }),
