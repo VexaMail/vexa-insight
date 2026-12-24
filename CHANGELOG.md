@@ -15,6 +15,9 @@ signing secret is entered again.
 
 ### Security
 
+- **The reports list keeps to the caller's domains.** `GET /api/v1/reports` with
+  a `domainId` listed the reports of that domain to users restricted to other
+  domains.
 - **Sessions are stored as digests.** A copy of the database no longer holds
   values that sign anyone in.
 - **Webhook signing secrets are encrypted at rest** with the key derived from

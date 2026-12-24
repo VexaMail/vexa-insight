@@ -1,16 +1,21 @@
 import { getDb, normalizedEvents, rawReports } from '@/lib/db'
+import { getAllowedDomainIds } from '@/services/auth'
 import type { ReportRow } from '@/types/reports'
 import { and, desc, eq, inArray } from 'drizzle-orm'
 import { attachDmarcOutcome } from './mappers/attachDmarcOutcome'
 import { attachRelatedDomains } from './mappers/attachRelatedDomains'
 
 /**
- * Returns raw reports that contain events for the given domain.
+ * Returns raw reports that contain events for the given domain, or none when
+ * the caller may not see that domain.
  */
 export async function getReportsByDomainId(
   domainId: number,
   org?: string,
 ): Promise<ReportRow[]> {
+  const allowedIds = await getAllowedDomainIds()
+  if (allowedIds !== null && !allowedIds.includes(domainId)) return []
+
   const db = getDb()
   const eventRows = await db
     .selectDistinct({ rawReportId: normalizedEvents.rawReportId })
