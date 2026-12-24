@@ -1,5 +1,4 @@
 import { getDb, normalizedEvents, rawReports } from '@/lib/db'
-import { getAllowedDomainIds } from '@/services/auth'
 import type {
   GetReportsInDateRangeParams,
   PaginatedReports,
@@ -11,8 +10,8 @@ import { attachDmarcOutcome } from './mappers/attachDmarcOutcome'
 import { attachRelatedDomains } from './mappers/attachRelatedDomains'
 import { needsEventsJoin } from './needsEventsJoin'
 import { reportListSelection } from './reportListSelection'
+import { reportsListFilter } from './reportsListFilter'
 import { reportsListOrderBy } from './reportsListOrderBy'
-import { resolveReportsDomainId } from './resolveReportsDomainId'
 
 /**
  * Returns one page of the reports list, under a date range when given, with the total
@@ -21,33 +20,15 @@ import { resolveReportsDomainId } from './resolveReportsDomainId'
 export async function getReportsInDateRange({
   page,
   pageSize,
-  from,
-  to,
-  org,
-  domain,
-  domainId: requestedId,
   ...listQuery
 }: GetReportsInDateRangeParams): Promise<PaginatedReports> {
-  const empty = { items: [], total: 0, page, pageSize }
-
-  const allowedIds = await getAllowedDomainIds()
-  if (allowedIds !== null && allowedIds.length === 0) return empty
-
-  const domainId = await resolveReportsDomainId(requestedId, domain)
-  if (domainId === null) return empty
+  const filter = await reportsListFilter(listQuery)
+  if (filter === null) return { items: [], total: 0, page, pageSize }
 
   const db = getDb()
   const countQuery = db.select({ count: countDistinctReports }).from(rawReports)
   const itemsQuery = db.selectDistinct(reportListSelection).from(rawReports)
 
-  const filter = {
-    allowedIds,
-    from,
-    to,
-    org,
-    domainId,
-    search: listQuery.search,
-  }
   if (needsEventsJoin(filter)) {
     const on = eq(rawReports.id, normalizedEvents.rawReportId)
     countQuery.innerJoin(normalizedEvents, on)

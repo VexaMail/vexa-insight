@@ -133,6 +133,13 @@ describe('export routes', () => {
     }
   })
 
+  it('lets other requests run between two batches of reports', async () => {
+    const otherRequest = vi.fn()
+    setImmediate(otherRequest)
+    const reports = await listMatchingReports({}, 1)
+    expect(reports.length).toBeGreaterThan(1)
+    expect(otherRequest).toHaveBeenCalled()
+  })
   it('filters the reports export and keeps it to visible domains', async () => {
     const [first] = getDb().select().from(rawReports).all()
     const orgName = first?.orgName ?? ''
