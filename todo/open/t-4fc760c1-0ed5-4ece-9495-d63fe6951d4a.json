@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
   "title": "The app's private DMARC diagnostics still use the older tag",
-  "state": "pending",
+  "state": "in_progress",
   "category": "public-website-follow-up-2026-10-21",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    interpretation. RFC 9989 (May 2026) changes policy discovery and replaces",
     "    legacy pct with t. The public checker now handles tree-walk inheritance",
