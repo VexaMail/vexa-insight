@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-08dc945a-2be1-43ea-ae13-ac41f234bf28",
   "title": "Keep raw mail and replay",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
@@ -16,5 +16,10 @@
     "",
     "    unparsed mail (pescheckit). Reports cannot be re-requested.",
     "2026-12-08 triage: parsed reports already keep `raw_reports.raw_xml`, so replay of parsed reports needs no new storage; left: a quarantine for mail that never parsed, and a replay command."
+  ],
+  "closed": "2026-12-24",
+  "result": "Keep raw mail and replay",
+  "evidence": [
+    "Unreadable report mail keeps its attachments (2 MB per mail, 100 MB total, migration 0051); each new version reads them again at its first poll, administrators see the list on the Ingestion page with a Try again button and POST /api/v1/admin/unreadable-mail/retry. Full gate: 1,551 tests, lint, types, format and migrations pass; production build passes. Left out: downloading or deleting a kept mail from the page."
   ]
 }
