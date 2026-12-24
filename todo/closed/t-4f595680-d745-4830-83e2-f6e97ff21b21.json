@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4f595680-d745-4830-83e2-f6e97ff21b21",
   "title": "**P2 — SMTP, STARTTLS and certificate health (app; bounded public tool",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "normal",
@@ -19,5 +19,10 @@
     "    transport evidence, separately from delivery claims.",
     "2026-12-08 triage: candidate bot/73e79428 was rejected: an expanded IPv6 loopback passes public-address validation and reaches port 25, and DNS resolution runs before the deadline.",
     "2026-12-16: the SMTP probe from branch bot/73e79428 (a42b2630, kept in ~/Backups/git-archive-2026-12-16/vexa-insight.bundle) was not merged because nothing called it. isPrivateIp now rejects every spelling of a private IPv6 address. Before reuse it needs one deadline covering DNS and connect, a guard for a DNS answer that arrives late, tests for STARTTLS, implicit TLS and certificate expiry, and a route or screen."
+  ],
+  "closed": "2026-12-24",
+  "result": "**P2 — SMTP, STARTTLS and certificate health (app; bounded public tool",
+  "evidence": [
+    "Fixed on main in f6f7cf1b (feat(diagnostics): test the mail servers of a domain), together with the tests of that commit."
   ]
 }
