@@ -52,7 +52,8 @@ describe('a run whose process died', () => {
   it('is closed as failed and never counts as the last success', async () => {
     const good = minutesAgo(60)
     addRun(good, minutesAgo(59))
-    const crashed = leaveRunning(minutesAgo(10), minutesAgo(3))
+    const lastHeartbeat = minutesAgo(3)
+    const crashed = leaveRunning(minutesAgo(10), lastHeartbeat)
 
     const status = await getPollStatusFromDb()
 
@@ -60,7 +61,7 @@ describe('a run whose process died', () => {
     expect(runWithId(crashed)).toMatchObject({
       success: false,
       errorCount: 1,
-      completedAt: minutesAgo(3),
+      completedAt: lastHeartbeat,
       errorSummary: expect.stringContaining('never completed') as string,
     })
     expect(await queryRunHealth(new Date())).toMatchObject({
