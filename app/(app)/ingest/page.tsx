@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
 
 import { IngestActivityChart } from '@/components/charts'
-import { IngestEngineSection, IngestKpiTiles } from '@/components/ingest'
+import {
+  IngestEngineSection,
+  IngestKpiTiles,
+  UnreadableMailPanel,
+} from '@/components/ingest'
 import { PageContainer, PageHeader } from '@/components/shell'
 import { requirePageSession } from '@/services/auth'
 import { getIngestHealth, getIngestPageData } from '@/services/ingest'
+import { listUnreadableMail } from '@/services/processed-messages'
 import type { IngestPageProps } from '@/types/ingest'
 import { adminOnlyApiKey } from '@/utils/ingest'
 
@@ -22,6 +27,8 @@ export default async function IngestPage({ searchParams }: IngestPageProps) {
 
   const data = await getIngestPageData(jobId)
   const health = await getIngestHealth(data.pollStatus.isRunning)
+  const isAdmin = session.user.role === 'admin'
+  const unreadable = isAdmin ? listUnreadableMail() : []
 
   return (
     <PageContainer className="space-y-6">
@@ -44,8 +51,11 @@ export default async function IngestPage({ searchParams }: IngestPageProps) {
           session.user.role,
           data.settings?.apiToken,
         )}
-        canConfigure={session.user.role === 'admin'}
+        canConfigure={isAdmin}
       />
+      {unreadable.length > 0 ? (
+        <UnreadableMailPanel mails={unreadable} />
+      ) : null}
       <IngestActivityChart data={data.activity} />
     </PageContainer>
   )

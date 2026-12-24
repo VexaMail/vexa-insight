@@ -97,9 +97,8 @@ describe('report mail that cannot be read', () => {
   })
 
   beforeEach(async () => {
-    const { clearUnparsedMessages } =
-      await import('@/services/processed-messages')
-    await clearUnparsedMessages()
+    const { getDb, unparsedMessages } = await import('@/lib/db')
+    getDb().delete(unparsedMessages).run()
     bodyStructure = zipStructure
     downloadMany.mockReset()
     downloadMany.mockResolvedValue({ '2': { content: Buffer.from('hello') } })

@@ -35,6 +35,7 @@ export {
   tlsReportFailures,
   tlsReportPolicies,
   tlsReports,
+  unparsedMessageParts,
   unparsedMessages,
   updateState,
   users,

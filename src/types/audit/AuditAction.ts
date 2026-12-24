@@ -29,3 +29,4 @@ export type AuditAction =
   | 'own_sender.created'
   | 'own_sender.updated'
   | 'own_sender.deleted'
+  | 'unreadable_mail.retried'

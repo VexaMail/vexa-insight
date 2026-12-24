@@ -8,6 +8,7 @@ import { pruneOldPollEvents } from './pruneOldPollEvents'
 import { pruneOldProcessedMessages } from './pruneOldProcessedMessages'
 import { pruneOldReports } from './pruneOldReports'
 import { pruneOldTlsReports } from './pruneOldTlsReports'
+import { pruneOldUnparsedMessages } from './pruneOldUnparsedMessages'
 
 /**
  * Removes expired sessions and whatever is past the retention settings.
@@ -30,5 +31,10 @@ export async function pruneTables(
     reports: await pruneOldReports(now, reportDays),
     tlsReports: pruneOldTlsReports(now, reportDays),
     forensicReports: pruneOldForensicReports(now, reportDays),
+    unparsedMessages: pruneOldUnparsedMessages(
+      now,
+      reportDays,
+      settings.ingestionDaysBack,
+    ),
   }
 }

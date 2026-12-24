@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
+import { unreadableMail } from './setup/unreadableMail'
 
 vi.mock('@/services/config', () => ({
   getConfig: () => ({
@@ -88,7 +89,7 @@ describe('job_runs timing', () => {
     const { runIngestJob } = await import('../src/services/job/runIngestJob')
     getDb().insert(imapAccounts).values({ id: 1, label: 'test' }).run()
     const mid = '<unreadable@example.com>'
-    await insertUnparsedMessage(1, mid)
+    insertUnparsedMessage(unreadableMail(1, mid))
 
     await runIngestJob()
     expect((await getUnparsedMessageIds(1, [mid])).size).toBe(1)

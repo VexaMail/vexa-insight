@@ -1,18 +1,21 @@
 import { insertUnparsedMessage } from '@/services/processed-messages'
-import type { CollectForensicReportInput } from '@/types/imap'
+import type { CollectReportInput, DownloadedPartsResult } from '@/types/imap'
 import { reportMessageError } from './reportMessageError'
 
 /**
  * Ends a message that was downloaded but held no readable report: it stays in
- * its mailbox, and later polls skip it.
+ * its mailbox, later polls skip it, and its parts are kept for a later version.
  */
-export async function recordUnparsedMessage({
-  account,
-  options,
-  summary,
-  uidStr,
-}: CollectForensicReportInput): Promise<void> {
-  await insertUnparsedMessage(account.id, summary.messageId)
+export async function recordUnparsedMessage(
+  { account, bodyStructure, options, summary, uidStr }: CollectReportInput,
+  parts: DownloadedPartsResult,
+): Promise<void> {
+  insertUnparsedMessage({
+    imapAccountId: account.id,
+    ...summary,
+    bodyStructure,
+    parts,
+  })
   await reportMessageError({
     accountId: account.id,
     emailDate: summary.emailDate,

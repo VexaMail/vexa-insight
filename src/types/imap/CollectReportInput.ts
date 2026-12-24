@@ -3,14 +3,13 @@ import type { ImapFlow } from 'imapflow'
 import type { EnvelopeSummary } from './EnvelopeSummary'
 import type { FetchAttachmentsOptions } from './FetchAttachmentsOptions'
 
-/** A message whose DMARC candidate parts are known and ready to download. */
-export type CollectMessageAttachmentsInput = {
+/** A message whose envelope and MIME structure are known, before its download. */
+export type CollectReportInput = {
   readonly account: ImapAccountConfig
   readonly client: ImapFlow
   readonly folder: string
   readonly options: FetchAttachmentsOptions
   readonly uidStr: string
-  readonly partIds: string[]
   readonly bodyStructure: unknown
   readonly summary: EnvelopeSummary
 }

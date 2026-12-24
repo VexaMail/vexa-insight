@@ -5,7 +5,7 @@ export const RETENTION_FIELDS: readonly RetentionField[] = [
   {
     key: 'retentionReportsDays',
     label: 'Reports',
-    help: 'Aggregate, TLS and failure reports, and the totals built from them.',
+    help: 'Aggregate, TLS and failure reports, the totals built from them, and mail that could not be read.',
   },
   {
     key: 'retentionProcessedMessagesDays',

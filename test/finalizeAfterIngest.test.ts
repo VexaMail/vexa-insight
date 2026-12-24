@@ -40,6 +40,9 @@ const fakeClient = {
       },
     },
   ],
+  downloadMany: vi.fn(async () =>
+    Promise.resolve({ '2': { content: Buffer.from('zip') } }),
+  ),
   messageMove,
   messageFlagsAdd,
 }
@@ -51,8 +54,8 @@ vi.mock('@/services/reports', async (importOriginal) => ({
 vi.mock('../src/services/imap/createClient', () => ({
   createClient: () => fakeClient,
 }))
-vi.mock('../src/services/imap/downloadDmarcAttachments', () => ({
-  downloadDmarcAttachments: vi.fn(async () =>
+vi.mock('../src/services/imap/parseReportParts', () => ({
+  parseReportParts: vi.fn(async () =>
     Promise.resolve([
       { buffer: Buffer.from('zip'), filename: 'example.com.zip' },
     ]),

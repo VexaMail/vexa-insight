@@ -7,4 +7,5 @@ export type PruneTablesResult = {
   readonly reports: number
   readonly tlsReports: number
   readonly forensicReports: number
+  readonly unparsedMessages: number
 }

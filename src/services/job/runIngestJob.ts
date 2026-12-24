@@ -9,6 +9,7 @@ import { finishPollStatus } from './finishPollStatus'
 import type { IngestJobTotals } from './IngestJobTotals'
 import { notifyIngestFailure } from './notifyIngestFailure'
 import { processAllAccounts } from './processAllAccounts'
+import { readKeptMailForRun } from './readKeptMailForRun'
 import { repairStuckEvents } from './repairStuckEvents'
 import type { RunIngestJobOptions } from './RunIngestJobOptions'
 import { startHeartbeat } from './startHeartbeat'
@@ -29,7 +30,6 @@ export async function runIngestJob(options: RunIngestJobOptions = {}): Promise<{
   const fullRescan = options.fullRescan === true
 
   await repairStuckEvents()
-  if (fullRescan) await clearUnparsedMessages()
 
   const db = getDb()
   const jobRunId = await startJobRun(db)
@@ -47,6 +47,8 @@ export async function runIngestJob(options: RunIngestJobOptions = {}): Promise<{
   }
 
   try {
+    await readKeptMailForRun(totals, jobRunId)
+    if (fullRescan) clearUnparsedMessages()
     await processAllAccounts({
       accounts: config.imapAccounts,
       // getSinceDate() maps 0 to the epoch, i.e. no date filter at all.

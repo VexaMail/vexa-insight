@@ -1,6 +1,7 @@
 import type { ImapAccountUpdate } from '@/types/settings'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
+import { unreadableMail } from './setup/unreadableMail'
 
 const mailbox = (id: number, label: string): ImapAccountUpdate => ({
   id,
@@ -42,7 +43,9 @@ describe('removing a mailbox that has processed mail', () => {
     for (const { id = 0, label } of [KEPT, REMOVED]) {
       db.insert(imapAccounts).values({ id, label }).run()
       await insertProcessedMessage(id, `<${label}@example.com>`, 1)
-      await insertUnparsedMessage(id, `<${label}-unread@example.com>`)
+      insertUnparsedMessage(
+        unreadableMail(id, `<${label}-unread@example.com>`, Buffer.from('x')),
+      )
       db.insert(jobPollEvents)
         .values({
           jobRunId: 1,
@@ -76,8 +79,13 @@ describe('removing a mailbox that has processed mail', () => {
 
     updateSettings({ imapAccounts: [KEPT] })
 
-    const { getDb, imapAccounts, jobPollEvents, unparsedMessages } =
-      await import('@/lib/db')
+    const {
+      getDb,
+      imapAccounts,
+      jobPollEvents,
+      unparsedMessageParts,
+      unparsedMessages,
+    } = await import('@/lib/db')
     const db = getDb()
     expect(
       db
@@ -96,5 +104,6 @@ describe('removing a mailbox that has processed mail', () => {
           .map((row) => row.imapAccountId),
       ).toEqual([1])
     }
+    expect(db.select().from(unparsedMessageParts).all()).toHaveLength(1)
   })
 })

@@ -1,12 +1,12 @@
 import type {
   AttachmentResult,
   CollectedMessage,
-  CollectForensicReportInput,
+  CollectReportInput,
 } from '@/types/imap'
 
 /** Pairs a message's downloaded reports with the bookkeeping deferred to after ingest. */
 export function buildCollectedMessage(
-  input: CollectForensicReportInput,
+  input: CollectReportInput,
   attachments: AttachmentResult[],
 ): CollectedMessage {
   const { account, client, folder, options, summary, uidStr } = input

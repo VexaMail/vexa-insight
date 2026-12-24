@@ -79,6 +79,12 @@ signing secret is entered again.
   Older data is deleted every night. Everything is kept by default, except the
   job log, which stays at 90 days. The database file does not shrink; SQLite
   reuses the freed space.
+- **Mail that could not be read is kept.** The attachments of such a message, up
+  to 2 MB per message and 100 MB in total, are stored in the database, so they
+  outlive the mailbox. Each new version reads them again at its first poll. The
+  Ingestion page lists the messages for administrators, with a **Try again**
+  button (`POST /api/v1/admin/unreadable-mail/retry`, migration `0051`). The
+  retention setting for reports covers them too.
 - **Webhook delivery history.** Settings lists the last 50 deliveries of each
   endpoint with their event, status, error and attempts, and
   `GET /api/v1/admin/webhooks/{id}/deliveries` returns them. Payloads are not

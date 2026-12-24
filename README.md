@@ -242,7 +242,8 @@ parses aggregate, failure (RUF) and TLS-RPT reports.
 - Policy dispositions (`none`, `quarantine`, `reject`) and volume by reporting
   organisation (Google, Microsoft, Yahoo and others).
 - Ingestion health: last poll, per-run results and errors, and a health endpoint
-  that flags a stalled scheduler.
+  that flags a stalled scheduler. Report mail that cannot be read is listed and
+  its attachments are kept, so a later version can still read them.
 - Report coverage: the domains list shows when each domain last got a report and
   flags one that has been silent for more than three days, and a
   `reports.stopped` webhook fires the day it goes silent, so a broken `rua=`

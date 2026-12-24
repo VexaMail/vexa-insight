@@ -1,5 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
+import { unreadableMail } from './setup/unreadableMail'
 
 const NOW = new Date('2026-10-19T12:00:00Z')
 const DAY_MS = 86_400_000
@@ -86,5 +87,22 @@ describe('pruneTables', () => {
       .all()
     expect(left.map((r) => r.uid)).toEqual(['recent'])
     expect(result.pollEvents).toBe(1)
+  })
+
+  it('removes old unreadable mail, never inside the ingestion window', async () => {
+    const { getDb, imapAccounts, unparsedMessages } = await import('@/lib/db')
+    const { insertUnparsedMessage } =
+      await import('@/services/processed-messages')
+    const { pruneOldUnparsedMessages } =
+      await import('../src/services/retention/pruneOldUnparsedMessages')
+    const db = getDb()
+    db.insert(imapAccounts).values({ id: 1, label: 'test' }).run()
+    insertUnparsedMessage(unreadableMail(1, '<old@example.com>'))
+    const seenAt = new Date(NOW.getTime() - 40 * DAY_MS)
+    db.update(unparsedMessages).set({ seenAt }).run()
+
+    expect(pruneOldUnparsedMessages(NOW, 0, 7)).toBe(0)
+    expect(pruneOldUnparsedMessages(NOW, 30, 60)).toBe(0)
+    expect(pruneOldUnparsedMessages(NOW, 30, 7)).toBe(1)
   })
 })

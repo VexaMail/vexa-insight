@@ -1,21 +1,25 @@
-import type { CollectedMessage, CollectForensicReportInput } from '@/types/imap'
+import type { CollectedMessage, CollectReportInput } from '@/types/imap'
 import { isFeedbackReportStructure } from '@/utils/forensic'
-import { getDmarcCandidatePartIds } from '@/utils/imap'
-import { collectForensicReport } from './collectForensicReport'
-import { collectMessageAttachments } from './collectMessageAttachments'
+import {
+  assertPartsDownloaded,
+  buildCollectedMessage,
+  tagAttachmentSourceMessageId,
+} from '@/utils/imap'
+import { getReportPartIds } from './getReportPartIds'
 import { notifyProgress } from './notifyProgress'
+import { parseReportParts } from './parseReportParts'
 import { recordUnparsedMessage } from './recordUnparsedMessage'
 
 /**
- * Collects the reports in one message: the ARF parts when its structure is a
- * failure report, else the candidate attachments (aggregate or TLS reports).
+ * Downloads and reads the reports in one message. The message is not
+ * finalized here: that waits until its reports have ingested.
  */
 export async function collectReportAttachments(
-  input: CollectForensicReportInput,
+  input: CollectReportInput,
 ): Promise<CollectedMessage | null> {
-  const { account, bodyStructure, options, summary, uidStr } = input
+  const { account, bodyStructure, client, options, summary, uidStr } = input
+  const partIds = getReportPartIds(bodyStructure)
   const isFailureReport = isFeedbackReportStructure(bodyStructure)
-  const partIds = isFailureReport ? [] : getDmarcCandidatePartIds(bodyStructure)
   if (!isFailureReport && partIds.length === 0) return null
 
   await notifyProgress(options, {
@@ -26,9 +30,17 @@ export async function collectReportAttachments(
     step: 'downloading',
   })
 
-  const message = isFailureReport
-    ? await collectForensicReport(input)
-    : await collectMessageAttachments({ ...input, partIds })
-  if (message === null) await recordUnparsedMessage(input)
-  return message
+  const parts =
+    partIds.length === 0
+      ? {}
+      : await client.downloadMany(uidStr, partIds, { uid: true })
+  const attachments = await parseReportParts(parts, bodyStructure)
+  if (attachments.length === 0) {
+    assertPartsDownloaded(parts, partIds)
+    await recordUnparsedMessage(input, parts)
+    return null
+  }
+
+  tagAttachmentSourceMessageId(attachments, summary.messageId)
+  return buildCollectedMessage(input, attachments)
 }

@@ -1,6 +1,15 @@
-import { getDb, unparsedMessages } from '@/lib/db'
+import { getDb, unparsedMessageParts, unparsedMessages } from '@/lib/db'
+import { notInArray } from 'drizzle-orm'
 
-/** Forgets every unreadable message, so the next poll downloads them again. */
-export async function clearUnparsedMessages(): Promise<void> {
-  await getDb().delete(unparsedMessages)
+/**
+ * Makes the next poll download every unreadable message again. The ones whose
+ * attachments are kept stay listed: their mail may be gone from the mailbox.
+ */
+export function clearUnparsedMessages(): void {
+  const db = getDb()
+  const kept = db
+    .select({ id: unparsedMessageParts.unparsedMessageId })
+    .from(unparsedMessageParts)
+  db.delete(unparsedMessages).where(notInArray(unparsedMessages.id, kept)).run()
+  db.update(unparsedMessages).set({ appVersion: '' }).run()
 }
