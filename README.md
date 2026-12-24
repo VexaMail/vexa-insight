@@ -450,8 +450,10 @@ set, which is why the container form has to pass it.
 ## Background Jobs
 
 **IMAP polling.** When IMAP settings are configured (via env or Settings UI),
-the in-Node scheduler starts on server startup. It runs every
-`INGESTION_INTERVAL_MINUTES` (default 60), fetching new DMARC reports.
+the in-Node scheduler fetches new DMARC reports. A run starts when
+`INGESTION_INTERVAL_MINUTES` (default 60) have passed since the last one
+started, manual runs included. Mailboxes and intervals saved in Settings apply
+within a minute, without a restart.
 
 **Triggering ingestion**
 

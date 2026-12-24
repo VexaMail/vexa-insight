@@ -1,8 +1,8 @@
 import type { IngestionHealth, IngestionHealthInput } from '@/types/dashboard'
+import { computeNextScheduledRun } from '@/utils/dates'
 import { ingestionState } from './ingestionState'
 import { lastRunFacts } from './lastRunFacts'
 import { latestMs } from './latestMs'
-import { nextScheduledRunMs } from './nextScheduledRunMs'
 import { recentRunErrors } from './recentRunErrors'
 
 /** Folds scheduler config, poll status and the latest job runs into one view. */
@@ -17,7 +17,11 @@ export function buildIngestionHealth(
     previousRunProcessed: input.previousRun?.processed ?? null,
     lastSuccessAtMs: input.lastSuccessAtMs,
     nextRunAtMs: scheduled
-      ? nextScheduledRunMs(input.nowMs, input.intervalMinutes)
+      ? computeNextScheduledRun(
+          new Date(input.nowMs),
+          input.intervalMinutes,
+          input.latestRun?.runAt ?? null,
+        ).getTime()
       : null,
     mailboxFreshAtMs: latestMs(input.lastSuccessAtMs, input.newestIngestedAtMs),
     lastRunDurationMs: input.latestRun?.durationMs ?? null,

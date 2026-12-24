@@ -2,7 +2,7 @@ import { canSeeMailboxActivity } from '@/services/auth'
 import { getConfig } from '@/services/config'
 import { checkIngestFreshness } from '@/services/health'
 import type { IngestHealth } from '@/types/ingest'
-import { computeNextScheduledRun } from '@/utils/ingest'
+import { computeNextScheduledRun } from '@/utils/dates'
 import { queryMailboxHealth } from './queryMailboxHealth'
 import { queryReportFreshness } from './queryReportFreshness'
 import { queryRunHealth } from './queryRunHealth'
@@ -31,7 +31,7 @@ export async function getIngestHealth(
     nextRunAt:
       scheduler === 'idle'
         ? null
-        : computeNextScheduledRun(now, intervalMinutes),
+        : computeNextScheduledRun(now, intervalMinutes, runs.lastRunAt),
     isRunning,
     runs: showErrors ? runs : { ...runs, lastErrorSummary: null },
     mailboxes: showErrors

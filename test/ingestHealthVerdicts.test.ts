@@ -1,5 +1,5 @@
+import { computeNextScheduledRun } from '@/utils/dates'
 import {
-  computeNextScheduledRun,
   freshnessVerdict,
   mailboxesVerdict,
   overallIngestVerdict,
@@ -24,16 +24,24 @@ const runs = {
 }
 
 describe('computeNextScheduledRun', () => {
-  it('lands on the next multiple of the interval within the hour', () => {
-    const next = computeNextScheduledRun(at('2026-10-19T03:07:30'), 15)
-    expect([next.getHours(), next.getMinutes(), next.getSeconds()]).toEqual([
-      3, 15, 0,
-    ])
+  const now = at('2026-10-19T03:07:30')
+
+  it.each([
+    [15, '2026-10-19T03:01:02', '2026-10-19T03:16:00'],
+    [45, '2026-10-19T03:00:59', '2026-10-19T03:45:00'],
+    [1440, '2026-10-19T03:00:10', '2026-10-20T03:00:00'],
+  ])('is %i minutes after the last run started', (interval, last, next) => {
+    expect(computeNextScheduledRun(now, interval, at(last))).toEqual(at(next))
   })
 
-  it('fires at minute 0 for an hourly interval, never at the current minute', () => {
-    const next = computeNextScheduledRun(at('2026-10-19T03:00:10'), 60)
-    expect([next.getHours(), next.getMinutes()]).toEqual([4, 0])
+  it.each([
+    ['without a run yet', null],
+    ['when a run is overdue', at('2026-10-19T01:00:00')],
+    ['when the clock was set back', at('2026-10-20T00:00:00')],
+  ])('is the next minute %s', (_name, last) => {
+    expect(computeNextScheduledRun(now, 60, last)).toEqual(
+      at('2026-10-19T03:08:00'),
+    )
   })
 })
 
