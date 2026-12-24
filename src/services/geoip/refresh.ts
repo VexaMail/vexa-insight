@@ -1,11 +1,19 @@
 import { getDb, ipAddresses } from '@/lib/db'
-import { eq, isNull, lt, or } from 'drizzle-orm'
+import { asc, eq, isNull, lt, or } from 'drizzle-orm'
 import { getGeoip } from './getGeoip'
 import { THIRTY_DAYS_MS } from './thirtyDaysMs'
 
+/**
+ * Looks up again up to `batchSize` addresses without a country or last looked
+ * up over 30 days ago, the ones waiting longest first, so that repeated calls
+ * reach them all. Without a GeoIP database it changes nothing.
+ */
 export async function refreshIpAddresses(batchSize: number = 500) {
   const db = getDb()
   const geoip = await getGeoip()
+  if (geoip.hasNoData) {
+    return { processed: 0, updated: 0, skipped: 0, errors: 0 }
+  }
   const thirtyDaysAgo = new Date(Date.now() - THIRTY_DAYS_MS)
 
   // Select IPs that are missing country code, locationLastUpdate, or are older than 30 days
@@ -19,6 +27,7 @@ export async function refreshIpAddresses(batchSize: number = 500) {
         lt(ipAddresses.locationLastUpdate, thirtyDaysAgo),
       ),
     )
+    .orderBy(asc(ipAddresses.locationLastUpdate), asc(ipAddresses.id))
     .limit(batchSize)
 
   let updated = 0

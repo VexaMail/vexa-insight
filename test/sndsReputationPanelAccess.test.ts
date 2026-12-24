@@ -27,6 +27,7 @@ describe('getSndsReputationPanel', () => {
     getAllowedDomainIds.mockResolvedValue(null)
     expect(await getSndsReputationPanel()).toEqual({
       rows: [ROW],
+      lastSyncFailed: false,
       statusRows: [],
     })
   })

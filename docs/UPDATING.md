@@ -214,7 +214,8 @@ What happens when you click it:
    - snapshots the database to `<database>.backup.<timestamp>` through SQLite,
      and aborts the update if that fails,
    - runs `git fetch --tags --prune` + `git pull --ff-only` (or checks out a
-     specific `X.Y.Z` tag if requested),
+     specific `X.Y.Z` tag if requested, or the latest release tag when the
+     checkout is pinned to a tag instead of following a branch),
    - runs `pnpm install --frozen-lockfile`,
    - runs `pnpm run build`,
    - sends `SIGTERM` to the Node process.
@@ -258,9 +259,9 @@ the "Update available" card.
 - **Build is atomic-ish with auto-rollback on failure**: the previous `.next/`
   build is snapshotted to `.next.pre-update` before the new build runs. If
   `git pull`, `pnpm install`, or `pnpm run build` fail, the script restores the
-  previous `git HEAD` and the previous `.next/` snapshot, and exits non-zero
-  **without** signalling the supervisor — the running process stays on the
-  working build.
+  previous `git HEAD`, its dependencies and the previous `.next/` snapshot, and
+  exits non-zero **without** signalling the supervisor — the running process
+  stays on the working build.
 - **Runs as the same user as the Node process**: no privilege escalation
   required, and no need to give the app `sudo`.
 - **Admin auth required**: `POST /api/v1/admin/apply-update` enforces the same

@@ -12,8 +12,13 @@ import { listSndsStatusRows } from './listSndsStatusRows'
 export async function getSndsReputationPanel(): Promise<SndsReputationPanelData | null> {
   if ((await getAllowedDomainIds()) !== null) return null
   const rows = listSndsLatestByIp()
-  if (rows.length === 0 && !getSndsConnectionRow()?.refreshTokenEncrypted) {
+  const connection = getSndsConnectionRow()
+  if (rows.length === 0 && !connection?.refreshTokenEncrypted) {
     return null
   }
-  return { rows, statusRows: listSndsStatusRows() }
+  return {
+    rows,
+    lastSyncFailed: connection?.lastSyncStatus === 'error',
+    statusRows: listSndsStatusRows(),
+  }
 }

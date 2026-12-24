@@ -4,8 +4,8 @@ import { inArray } from 'drizzle-orm'
 import { getGeoip } from './getGeoip'
 import { insertNewIpRows } from './insertNewIpRows'
 import { insertPendingLookups } from './insertPendingLookups'
-import { isLocationStale } from './isLocationStale'
 import { lookupCountryCode } from './lookupCountryCode'
+import { needsLocationLookup } from './needsLocationLookup'
 import { touchIpsLastSeen } from './touchIpsLastSeen'
 import { updateIpLocation } from './updateIpLocation'
 
@@ -48,7 +48,7 @@ export async function upsertIpsBatch(
   const freshIds: number[] = []
   for (const row of existingRows) {
     result.set(row.ip, row.id)
-    if (!isLocationStale(row.locationLastUpdate, now)) {
+    if (!needsLocationLookup(geoip, row.locationLastUpdate, now)) {
       freshIds.push(row.id)
       continue
     }

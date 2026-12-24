@@ -5,4 +5,7 @@ import type GeoIp from 'geoip-lite'
  * stand in when no database has been downloaded yet.
  */
 export type GeoipLookup = Pick<typeof GeoIp, 'lookup'> &
-  Partial<Pick<typeof GeoIp, 'reloadData'>>
+  Partial<Pick<typeof GeoIp, 'reloadData'>> & {
+    /** Set on the stand-in: its null answers say nothing about an address. */
+    readonly hasNoData?: boolean
+  }

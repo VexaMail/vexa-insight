@@ -11,13 +11,15 @@ export function useSelfUpdate(apiKey: string): UseSelfUpdateReturn {
   const [status, setStatus] = useState<SelfUpdateStatus | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isStarting, setIsStarting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [startError, setStartError] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     try {
       setStatus(await fetchSelfUpdateStatus())
+      setLoadError(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error')
+      setLoadError(err instanceof Error ? err.message : 'Unknown error')
     } finally {
       setIsLoading(false)
     }
@@ -27,11 +29,11 @@ export function useSelfUpdate(apiKey: string): UseSelfUpdateReturn {
 
   const start = useCallback(async () => {
     setIsStarting(true)
-    setError(null)
+    setStartError(null)
     try {
       setStatus(await startSelfUpdate(apiKey))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error')
+      setStartError(err instanceof Error ? err.message : 'Unknown error')
     } finally {
       setIsStarting(false)
     }
@@ -48,5 +50,11 @@ export function useSelfUpdate(apiKey: string): UseSelfUpdateReturn {
     void start()
   }, [apiKey, start])
 
-  return { status, isLoading, isStarting, error, handleApplyClick }
+  return {
+    status,
+    isLoading,
+    isStarting,
+    error: startError ?? loadError,
+    handleApplyClick,
+  }
 }

@@ -2,8 +2,8 @@ import { getDb, ipAddresses } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { scheduleLookup } from '../ip-hostname/scheduleLookup'
 import { getGeoip } from './getGeoip'
-import { isLocationStale } from './isLocationStale'
 import { lookupCountryCode } from './lookupCountryCode'
+import { needsLocationLookup } from './needsLocationLookup'
 import { newIpRow } from './newIpRow'
 import { touchIpsLastSeen } from './touchIpsLastSeen'
 import { updateIpLocation } from './updateIpLocation'
@@ -46,7 +46,7 @@ export async function upsertIp(ipStr: string): Promise<number> {
     return inserted[0].id
   }
 
-  if (isLocationStale(existing.locationLastUpdate, now)) {
+  if (needsLocationLookup(geoip, existing.locationLastUpdate, now)) {
     await updateIpLocation(
       existing.id,
       lookupCountryCode(geoip, normalizedIp),

@@ -11,6 +11,7 @@ import { SndsStatusList } from './SndsStatusList'
 export function SndsReputationCard({
   rows,
   statusRows,
+  lastSyncFailed,
 }: SndsReputationCardProps) {
   return (
     <Panel
@@ -19,6 +20,12 @@ export function SndsReputationCard({
       icon={<ShieldCheck />}
       flush
     >
+      {lastSyncFailed ? (
+        <p role="status" className="text-warning px-4 pt-3 text-xs">
+          The last SNDS sync failed, so this may be out of date. Settings shows
+          why.
+        </p>
+      ) : null}
       {rows.length === 0 ? (
         <p className="text-muted-foreground p-4 text-sm">
           No SNDS data yet. SNDS publishes a day after it ends, and only for IPs

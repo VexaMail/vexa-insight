@@ -6,6 +6,7 @@ import { getUpdateStateRow } from './getUpdateStateRow'
 
 /**
  * Compose the public update status payload for the API and the UI.
+ * The version is the one running, not the one that ran at the last check.
  * Always returns a valid object (synthesizes defaults when no row exists yet).
  */
 export function getUpdateStatus(): UpdateStatusPublic {
@@ -35,17 +36,14 @@ export function getUpdateStatus(): UpdateStatusPublic {
   return {
     enabled: row.enabled,
     channel: row.channel,
-    currentVersion: row.currentVersion ?? APP_VERSION,
+    currentVersion: APP_VERSION,
     latestVersion: row.latestVersion,
     latestUrl: row.latestUrl,
     latestPublishedAt: row.latestPublishedAt
       ? row.latestPublishedAt.toISOString()
       : null,
     latestNotes: row.latestNotes,
-    updateAvailable: isUpdateAvailable(
-      row.currentVersion ?? APP_VERSION,
-      row.latestVersion,
-    ),
+    updateAvailable: isUpdateAvailable(APP_VERSION, row.latestVersion),
     lastCheckedAt: row.lastCheckedAt ? row.lastCheckedAt.toISOString() : null,
     lastError: row.lastError,
     repoSlug,

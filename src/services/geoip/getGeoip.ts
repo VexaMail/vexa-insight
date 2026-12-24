@@ -34,7 +34,7 @@ export const getGeoip = (() => {
           '[geoip] No GeoIP database found; country lookups return null until one is downloaded from Settings > GeoIP.',
         )
       }
-      return { lookup: () => null }
+      return { lookup: () => null, hasNoData: true }
     }
     geoipModule = await import('geoip-lite')
     return geoipModule

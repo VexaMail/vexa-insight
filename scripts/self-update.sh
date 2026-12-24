@@ -7,7 +7,8 @@
 #
 # Run by the dashboard's `POST /api/v1/admin/apply-update` endpoint.
 # Can also be invoked manually:
-#   ./scripts/self-update.sh                   # fast-forward current branch
+#   ./scripts/self-update.sh                   # fast-forward current branch, or
+#                                              # the latest release on a pinned tag
 #   ./scripts/self-update.sh v0.2.0            # check out a specific tag
 #
 # Only one update runs at a time; see data/self-update.lock.
@@ -120,9 +121,15 @@ trap finish EXIT
     cp -a "${APP_DIR}/.next" "$next_backup"
   fi
 
+  install_started=""
   rollback() {
     echo "ROLLBACK: restoring previous git HEAD and .next snapshot"
     git reset --hard "$previous_sha" || true
+    if [ -n "$install_started" ]; then
+      echo "ROLLBACK: reinstalling the previous dependencies"
+      "$PNPM" install --frozen-lockfile ||
+        echo "ERROR: could not reinstall them; run pnpm install before a restart" >&2
+    fi
     if [ -d "$next_backup" ]; then
       rm -rf "${APP_DIR}/.next"
       mv "$next_backup" "${APP_DIR}/.next"
@@ -131,6 +138,12 @@ trap finish EXIT
 
   echo "Fetching tags…"
   git fetch --tags --prune
+
+  # A checkout pinned to a tag has no branch to pull: go to the latest release.
+  if [ -z "$TARGET_REF" ] && ! git symbolic-ref -q HEAD >/dev/null; then
+    TARGET_REF="$(git tag --list 'v*' --sort=-v:refname |
+      grep -m 1 -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)"
+  fi
 
   if [ -n "$TARGET_REF" ]; then
     echo "Checking out $TARGET_REF"
@@ -151,6 +164,7 @@ trap finish EXIT
   echo "HEAD is now $current_sha"
 
   echo "Installing dependencies…"
+  install_started=yes
   if ! "$PNPM" install --frozen-lockfile; then
     echo "ERROR: pnpm install failed" >&2
     rollback
