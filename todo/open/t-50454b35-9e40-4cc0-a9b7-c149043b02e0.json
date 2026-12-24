@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-50454b35-9e40-4cc0-a9b7-c149043b02e0",
   "title": "**P2 — Email header analyzer (app; browser-only public version",
-  "state": "pending",
+  "state": "in_progress",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "    possible).** Reference: dmarcian's tool library. First step: parse pasted",
     "    headers locally where possible, expose Received hops and identity",
