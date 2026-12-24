@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-80472199-64c8-4e21-a88c-97f70baeba56",
   "title": "Re-check `extract-zip`: the advisory names `>=2.0.2` and no such release",
-  "state": "pending",
+  "state": "in_progress",
   "category": "baseline-gate-debt",
   "type": "chore",
   "priority": "low",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud-integrate"
+  ],
   "notes": [
     "    exists. Closed here by overriding `@puppeteer/browsers` to `^3.2.1`, which",
     "    dropped the dependency for `modern-tar`. Drop the override if `@lhci/cli`",
