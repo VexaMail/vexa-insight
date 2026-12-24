@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0d38fd38-7649-4dc3-84a0-730d6fe4f0e4",
   "title": "Retention settings",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
@@ -16,5 +16,10 @@
     "",
     "    pruning (dmarc-srg, DmarcAnalyzerApp); pairs with table pruning.",
     "2026-12-08 triage: only sessions and poll events are pruned today (`src/services/retention/pruneTables.ts`); reports, events and mailbox have no retention."
+  ],
+  "closed": "2026-12-24",
+  "result": "Retention settings",
+  "evidence": [
+    "Settings > Data retention limits reports (aggregate, TLS, failure and the daily totals), processed mail log, audit log and job log; 0 keeps forever and is the default except the job log at 90 days. The nightly prune deletes in batches on UTC-day boundaries so totals and records agree. test/retentionReports, retentionSettings, retentionSection, pruneTables. Full gate passed apart from the formatting of one generated snapshot, fixed and rechecked; production build exit 0."
   ]
 }
