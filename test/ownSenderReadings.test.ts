@@ -68,7 +68,7 @@ describe('own server names in the readings', () => {
     expect(await getIpSources(ALL_TIME)).toMatchObject([
       { ip: IP, sender: OWN },
     ])
-    expect((await getIpDetailPageData(IP, ALL_TIME)).sender).toEqual(OWN)
+    expect((await getIpDetailPageData(IP, ALL_TIME, 'all')).sender).toEqual(OWN)
   })
 
   it('reads its failing mail as legitimate before enforcing', async () => {

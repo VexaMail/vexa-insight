@@ -25,8 +25,12 @@ export function reducer(
       }
     case 'FETCH_START':
       return { ...state, loading: true }
-    case 'FETCH_SUCCESS':
-      return { ...state, data: action.payload }
+    case 'FETCH_RESULT':
+      return {
+        ...state,
+        data: action.payload,
+        hasFailed: action.payload === null,
+      }
     case 'FETCH_END':
       return { ...state, loading: false }
     default:

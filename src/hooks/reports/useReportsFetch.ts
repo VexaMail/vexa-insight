@@ -25,11 +25,14 @@ export function useReportsFetch(
           `/api/v1/reports?${buildReportsQuery(params)}`,
           { signal: ctrl.signal },
         )
+        if (!res.ok) throw new Error(`HTTP ${String(res.status)}`)
         const json = (await res.json()) as { data: PaginatedReports }
         if (ctrl.signal.aborted) return
-        dispatch({ type: 'FETCH_SUCCESS', payload: json.data })
-      } catch (e) {
-        if (!ctrl.signal.aborted) throw e
+        dispatch({ type: 'FETCH_RESULT', payload: json.data })
+      } catch {
+        if (!ctrl.signal.aborted) {
+          dispatch({ type: 'FETCH_RESULT', payload: null })
+        }
       } finally {
         if (!ctrl.signal.aborted) dispatch({ type: 'FETCH_END' })
       }

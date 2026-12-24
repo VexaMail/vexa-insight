@@ -1,9 +1,10 @@
 'use client'
 
 import { useIpRelatedDomains } from '@/hooks/ips'
+import { ipSectionFilterKey } from '@/utils/ips'
 import { IpDetailEmptyState } from './IpDetailEmptyState'
 import { IpDetailSection } from './IpDetailSection'
-import { IpLoadMoreButton } from './IpLoadMoreButton'
+import { IpListFooter } from './IpListFooter'
 import { IpRelatedDomainLink } from './IpRelatedDomainLink'
 import type { IpRelatedDomainsProps } from './IpRelatedDomainsProps'
 import { IpRelatedDomainsToolbar } from './IpRelatedDomainsToolbar'
@@ -17,6 +18,7 @@ export function IpRelatedDomains({
     domains,
     query,
     isLoading,
+    hasFailed,
     hasMore,
     handleQueryChange,
     handleLoadMore,
@@ -26,10 +28,14 @@ export function IpRelatedDomains({
     <IpDetailSection
       title="Related Domains"
       toolbar={
-        <IpRelatedDomainsToolbar query={query} onChange={handleQueryChange} />
+        <IpRelatedDomainsToolbar
+          key={ipSectionFilterKey(ip, dateRange)}
+          query={query}
+          onChange={handleQueryChange}
+        />
       }
     >
-      {domains.length === 0 ? (
+      {domains.length === 0 && !hasFailed ? (
         <IpDetailEmptyState
           message={
             query.search === ''
@@ -45,15 +51,13 @@ export function IpRelatedDomains({
         </div>
       )}
 
-      {hasMore ? (
-        <IpLoadMoreButton
-          isLoading={isLoading}
-          label="Load More Domains"
-          onLoadMore={() => {
-            void handleLoadMore()
-          }}
-        />
-      ) : null}
+      <IpListFooter
+        hasFailed={hasFailed}
+        hasMore={hasMore}
+        isLoading={isLoading}
+        label="Load More Domains"
+        onLoadMore={handleLoadMore}
+      />
     </IpDetailSection>
   )
 }

@@ -1,30 +1,25 @@
 'use client'
 
+import { InlineErrorBlock } from '@/components/ui'
+import { isReportsListEmpty } from '@/utils/reports'
 import { useReportsTable } from '../../hooks/reports/useReportsTable'
-import { ReportsCardList } from './ReportsCardList'
-import { ReportsDataTable } from './ReportsDataTable'
 import { ReportsTableEmpty } from './ReportsTableEmpty'
 import { ReportsTableLoading } from './ReportsTableLoading'
-import { ReportsTablePagination } from './ReportsTablePagination'
 import type { ReportsTableProps } from './ReportsTableProps'
+import { ReportsTableResults } from './ReportsTableResults'
 import { ReportsTableToolbar } from './ReportsTableToolbar'
 
 export default function ReportsTable({
   domainId,
   domainName,
 }: ReportsTableProps = {}) {
-  const { state, dispatch, orgOptions, domainOptions, updateUrlParams } =
-    useReportsTable({ domainId: domainId })
+  const table = useReportsTable({ domainId })
+  const { state, dispatch } = table
+  const { data, loading, hasFailed, search, filterOrg, filterDomain } = state
 
-  const { data, loading, search, filterOrg, filterDomain, sortKey, sortDir } =
-    state
-
-  if (loading && data == null) return <ReportsTableLoading />
-  // Filters that match nothing keep the toolbar, so they can be changed; so
-  // does the reload after one is cleared.
-  const isFiltered = loading || !!(search || filterOrg || filterDomain)
-  if (data == null || (data.items.length === 0 && !isFiltered)) {
-    return <ReportsTableEmpty />
+  if (loading && data == null && !hasFailed) return <ReportsTableLoading />
+  if (isReportsListEmpty(state)) {
+    return <ReportsTableEmpty isDated={table.isDated} />
   }
 
   return (
@@ -33,26 +28,25 @@ export default function ReportsTable({
         search={search}
         filterOrg={filterOrg}
         filterDomain={filterDomain}
-        orgOptions={orgOptions}
-        domainOptions={domainOptions}
+        orgOptions={table.orgOptions}
+        domainOptions={table.domainOptions}
         showDomainFilter={!domainId}
         domainName={domainName}
         dispatch={dispatch}
-        updateUrlParams={updateUrlParams}
+        updateUrlParams={table.updateUrlParams}
       />
-
-      <ReportsDataTable
-        dispatch={dispatch}
-        sortKey={sortKey}
-        sortDir={sortDir}
-        filtered={data.items}
-        domainName={domainName}
-        loading={loading}
-      />
-
-      <ReportsCardList rows={data.items} domainName={domainName} />
-
-      <ReportsTablePagination data={data} dispatch={dispatch} />
+      {data == null ? (
+        <InlineErrorBlock>
+          The reports could not be loaded. Reload the page to try again.
+        </InlineErrorBlock>
+      ) : (
+        <ReportsTableResults
+          data={data}
+          state={state}
+          dispatch={dispatch}
+          domainName={domainName}
+        />
+      )}
     </div>
   )
 }

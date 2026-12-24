@@ -22,6 +22,7 @@ export type BuildIpDetailContextParams = {
   readonly domains: IpRelatedDomainRow[] | null
   readonly reports: IpRelatedReportRow[] | null
   readonly logs: IpLogRow[] | null
+  readonly latestEvents: IpLogRow[] | null
   readonly reviews: readonly SourceReview[]
   readonly daily: readonly IpDailyPoint[]
   readonly rawRecords: readonly IpRawRecord[] | null

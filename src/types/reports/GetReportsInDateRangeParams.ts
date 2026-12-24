@@ -8,4 +8,5 @@ export type GetReportsInDateRangeParams = ReportsListQuery & {
   to?: Date | undefined
   org?: string | undefined
   domain?: string | undefined
+  domainId?: number | undefined
 }

@@ -3,7 +3,7 @@
 import { useIpRelatedReports } from '@/hooks/ips'
 import { IpDetailEmptyState } from './IpDetailEmptyState'
 import { IpDetailSection } from './IpDetailSection'
-import { IpLoadMoreButton } from './IpLoadMoreButton'
+import { IpListFooter } from './IpListFooter'
 import { IpRelatedReportLink } from './IpRelatedReportLink'
 import type { IpRelatedReportsProps } from './IpRelatedReportsProps'
 
@@ -12,11 +12,8 @@ export function IpRelatedReports({
   ip,
   dateRange,
 }: IpRelatedReportsProps) {
-  const { reports, isLoading, hasMore, handleLoadMore } = useIpRelatedReports({
-    initialReports,
-    ip,
-    dateRange,
-  })
+  const { reports, isLoading, hasFailed, hasMore, handleLoadMore } =
+    useIpRelatedReports({ initialReports, ip, dateRange })
 
   if (reports.length === 0) {
     return (
@@ -34,15 +31,13 @@ export function IpRelatedReports({
         ))}
       </div>
 
-      {hasMore ? (
-        <IpLoadMoreButton
-          isLoading={isLoading}
-          label="Load More Reports"
-          onLoadMore={() => {
-            void handleLoadMore()
-          }}
-        />
-      ) : null}
+      <IpListFooter
+        hasFailed={hasFailed}
+        hasMore={hasMore}
+        isLoading={isLoading}
+        label="Load More Reports"
+        onLoadMore={handleLoadMore}
+      />
     </IpDetailSection>
   )
 }

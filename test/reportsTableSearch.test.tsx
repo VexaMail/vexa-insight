@@ -35,7 +35,10 @@ const request = vi.fn(async (input: string) => {
   const items = report.reportId.includes(search) ? [report] : []
   const page = { items, total: items.length, page: 1, pageSize: 25 }
   const data = url.pathname === '/api/v1/reports' ? page : []
-  return Promise.resolve({ json: async () => Promise.resolve({ data }) })
+  return Promise.resolve({
+    ok: true,
+    json: async () => Promise.resolve({ data }),
+  })
 })
 
 beforeEach(() => {

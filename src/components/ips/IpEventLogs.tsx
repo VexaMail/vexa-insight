@@ -1,32 +1,39 @@
 'use client'
 
-import { ipLogsQueryDefaults } from '@/constants/ips'
 import { useIpEventLogs } from '@/hooks/ips'
+import { ipSectionFilterKey, isIpLogsQueryFiltered } from '@/utils/ips'
 import { IpDetailEmptyState } from './IpDetailEmptyState'
 import { IpDetailSection } from './IpDetailSection'
 import type { IpEventLogsProps } from './IpEventLogsProps'
 import { IpEventLogsToolbar } from './IpEventLogsToolbar'
 import { IpEventTimelineItem } from './IpEventTimelineItem'
-import { IpLoadMoreButton } from './IpLoadMoreButton'
+import { IpListFooter } from './IpListFooter'
 
 export function IpEventLogs({ initialLogs, ip, dateRange }: IpEventLogsProps) {
-  const { logs, query, isLoading, hasMore, handleQueryChange, handleLoadMore } =
-    useIpEventLogs({ initialLogs, ip, dateRange })
+  const {
+    logs,
+    query,
+    isLoading,
+    hasFailed,
+    hasMore,
+    handleQueryChange,
+    handleLoadMore,
+  } = useIpEventLogs({ initialLogs, ip, dateRange })
 
-  const isFiltered =
-    query.search !== ipLogsQueryDefaults.search ||
-    query.disposition !== ipLogsQueryDefaults.disposition ||
-    query.spfResult !== ipLogsQueryDefaults.spfResult ||
-    query.dkimResult !== ipLogsQueryDefaults.dkimResult
+  const isFiltered = isIpLogsQueryFiltered(query)
 
   return (
     <IpDetailSection
       title="Event timeline"
       toolbar={
-        <IpEventLogsToolbar query={query} onChange={handleQueryChange} />
+        <IpEventLogsToolbar
+          key={ipSectionFilterKey(ip, dateRange)}
+          query={query}
+          onChange={handleQueryChange}
+        />
       }
     >
-      {logs.length === 0 ? (
+      {logs.length === 0 && !hasFailed ? (
         <IpDetailEmptyState
           message={
             isFiltered
@@ -42,15 +49,13 @@ export function IpEventLogs({ initialLogs, ip, dateRange }: IpEventLogsProps) {
         </ol>
       )}
 
-      {hasMore ? (
-        <IpLoadMoreButton
-          isLoading={isLoading}
-          label="Load older events"
-          onLoadMore={() => {
-            void handleLoadMore()
-          }}
-        />
-      ) : null}
+      <IpListFooter
+        hasFailed={hasFailed}
+        hasMore={hasMore}
+        isLoading={isLoading}
+        label="Load older events"
+        onLoadMore={handleLoadMore}
+      />
     </IpDetailSection>
   )
 }

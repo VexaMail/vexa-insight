@@ -6,6 +6,7 @@ import type {
 } from '@/types/ips'
 import { appendUniqueRows } from '@/utils/ips'
 import { useState } from 'react'
+import { useLatestRequest } from './useLatestRequest'
 
 /**
  * Paging, searching and sorting of one IP detail list. Every query change
@@ -24,6 +25,7 @@ export function useIpSectionList<Row, Query>({
   const [rows, setRows] = useState<Row[]>(initialRows)
   const [query, setQuery] = useState<Query>(defaultQuery)
   const [isLoading, setIsLoading] = useState(false)
+  const [hasFailed, setHasFailed] = useState(false)
   const [hasMore, setHasMore] = useState(initialRows.length === pageSize)
 
   if (prevFilterKey !== filterKey) {
@@ -31,34 +33,39 @@ export function useIpSectionList<Row, Query>({
     setRows(initialRows)
     setQuery(defaultQuery)
     setHasMore(initialRows.length === pageSize)
+    setIsLoading(false)
+    setHasFailed(false)
+  }
+
+  const startRequest = useLatestRequest(filterKey)
+  const load = async (offset: number, by: Query, kept: Row[]) => {
+    const isLatest = startRequest()
+    setIsLoading(true)
+    setHasFailed(false)
+    const page = await fetchPage(offset, by).catch(() => null)
+    if (!isLatest()) return
+    setIsLoading(false)
+    setHasFailed(page === null)
+    setRows(page === null ? kept : appendUniqueRows(kept, page, keyOf))
+    // After a failure, "load more" stays as the way to try again.
+    if (page !== null) setHasMore(page.length === pageSize)
   }
 
   const handleQueryChange = (next: Query): void => {
     setQuery(next)
-    void reload(next)
+    void load(0, next, [])
   }
 
-  async function reload(next: Query): Promise<void> {
-    setIsLoading(true)
-    try {
-      const page = await fetchPage(0, next)
-      setRows(page)
-      setHasMore(page.length === pageSize)
-    } finally {
-      setIsLoading(false)
-    }
-  }
+  const handleLoadMore = async (): Promise<void> =>
+    load(rows.length, query, rows)
 
-  const handleLoadMore = async (): Promise<void> => {
-    setIsLoading(true)
-    try {
-      const more = await fetchPage(rows.length, query)
-      setRows((prev) => appendUniqueRows(prev, more, keyOf))
-      if (more.length < pageSize) setHasMore(false)
-    } finally {
-      setIsLoading(false)
-    }
+  return {
+    rows,
+    query,
+    isLoading,
+    hasFailed,
+    hasMore,
+    handleQueryChange,
+    handleLoadMore,
   }
-
-  return { rows, query, isLoading, hasMore, handleQueryChange, handleLoadMore }
 }

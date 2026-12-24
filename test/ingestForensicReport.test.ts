@@ -15,6 +15,7 @@ vi.mock('@/constants/forensic', async (importOriginal) => ({
 }))
 
 const DOMAIN = 'example.com'
+const SHOP = 'shop.example.com'
 const DAY = Date.parse('2026-09-11T00:00:00Z') / 1000
 
 function report(
@@ -112,5 +113,22 @@ describe('ingestForensicReport', () => {
     const rows = getForensicReportsForDomain('EXAMPLE.COM', 10)
     expect(rows.map((r) => r.arrivalDate)).toEqual([DAY + 20, DAY + 10])
     expect(rows[0]).not.toHaveProperty('sourceMessageId')
+  })
+
+  it('lists the reports of subdomains without a page of their own', () => {
+    const now = new Date()
+    getDb()
+      .insert(domains)
+      .values({ name: SHOP, createdAt: now, updatedAt: now })
+      .run()
+    const names = ['mail.example.com', SHOP, 'a.shop.example.com']
+    names.forEach((name, i) => {
+      ingestForensicReport(report(`<${name}>`, DAY + i * 90_000, name))
+    })
+    const listed = (domain: string) =>
+      getForensicReportsForDomain(domain).map((row) => row.reportedDomain)
+    expect(listed('Example.com')).toEqual(['mail.example.com'])
+    expect(listed(SHOP).sort()).toEqual(['a.shop.example.com', SHOP])
+    expect(listed('_ail.example.com')).toEqual([])
   })
 })

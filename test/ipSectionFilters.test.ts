@@ -95,6 +95,33 @@ describe('IP detail listings can be searched, filtered and sorted', () => {
     expect(passed.every((row) => row.spfResult === 'pass')).toBe(true)
   })
 
+  it('finds the newest failing events behind a page of passing ones', async () => {
+    const { getDb, normalizedEvents } = await import('@/lib/db')
+    const { eq } = await import('drizzle-orm')
+    const { getIpDetailPageData } = await import('@/services/reports')
+    const db = getDb()
+    db.update(normalizedEvents)
+      .set({ spfResult: 'pass', dkimResult: 'pass' })
+      .run()
+    const event = db.select().from(normalizedEvents).get()
+    if (event === undefined) throw new Error('No event was seeded')
+    const { id, ...copy } = event
+    db.update(normalizedEvents)
+      .set({ spfResult: 'fail', dkimResult: 'fail', reportBeginDate: 1 })
+      .where(eq(normalizedEvents.id, id))
+      .run()
+    db.insert(normalizedEvents)
+      .values(Array.from({ length: 60 }, () => copy))
+      .run()
+
+    const latest = async (filter: 'all' | 'fail' | 'pass') =>
+      (await getIpDetailPageData(IP, { hasDateFilter: false }, filter))
+        .latestEvents
+    expect(await latest('fail')).toMatchObject([{ eventId: id }])
+    expect(await latest('pass')).toHaveLength(2)
+    expect(await latest('all')).toHaveLength(2)
+  })
+
   it('filters events by report id search', async () => {
     const { getIpLogs } = await import('@/services/reports')
 

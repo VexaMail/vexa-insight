@@ -9,7 +9,11 @@ import { getIpDetailExtras } from '@/services/ip-detail'
 import { getIpDetailPageData } from '@/services/reports'
 import { getSndsRowsForIp } from '@/services/snds'
 import { buildIpDateRange } from '@/utils/dates'
-import { buildIpDetailContext, parseIpDetailTab } from '@/utils/ips'
+import {
+  buildIpDetailContext,
+  parseIpDetailTab,
+  parseIpEventFilter,
+} from '@/utils/ips'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { PageProps } from './PageProps'
@@ -30,8 +34,8 @@ export default async function IpDetailPage(props: PageProps) {
   const { days, fromDate, toDate } = parseDateRangeParams(searchParams)
   const dateRange = buildIpDateRange(days, fromDate, toDate)
   const tab = parseIpDetailTab(searchParams['tab'])
-
-  const { data, ...loaded } = await getIpDetailPageData(ip, dateRange)
+  const filter = parseIpEventFilter(searchParams['events'])
+  const { data, ...loaded } = await getIpDetailPageData(ip, dateRange, filter)
   if (!data) return notFound()
   const extras = await getIpDetailExtras({
     ip,

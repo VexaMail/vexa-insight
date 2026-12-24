@@ -1,16 +1,21 @@
 import { forensicReports, getDb } from '@/lib/db'
 import type { ForensicReportRow } from '@/types/forensic'
-import { desc, eq } from 'drizzle-orm'
+import { and, desc, not } from 'drizzle-orm'
+import { forensicDomainScope } from './forensicDomainScope'
+import { listMonitoredSubdomains } from './listMonitoredSubdomains'
 
 /**
- * The most recent failure reports for a domain, newest first; all of them
- * without a limit (SQLite reads `limit -1` as none).
+ * The most recent failure reports for a domain and the subdomains that are not
+ * monitored on their own, newest first; all of them without a limit (SQLite
+ * reads `limit -1` as none).
  */
 export function getForensicReportsForDomain(
   domainName: string,
   limit = -1,
 ): ForensicReportRow[] {
   const columns = forensicReports
+  const domain = domainName.toLowerCase()
+  const elsewhere = listMonitoredSubdomains(domain).map(forensicDomainScope)
   return getDb()
     .select({
       id: columns.id,
@@ -31,7 +36,12 @@ export function getForensicReportsForDomain(
       listId: columns.listId,
     })
     .from(forensicReports)
-    .where(eq(forensicReports.reportedDomain, domainName.toLowerCase()))
+    .where(
+      and(
+        forensicDomainScope(domain),
+        ...elsewhere.map((scope) => scope && not(scope)),
+      ),
+    )
     .orderBy(desc(forensicReports.arrivalDate))
     .limit(limit)
     .all()

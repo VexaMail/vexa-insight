@@ -1,9 +1,5 @@
 import { withApiAuth } from '@/services/api'
-import {
-  attachPassRateTrend,
-  getReportsByDomainId,
-  getReportsInDateRange,
-} from '@/services/reports'
+import { attachPassRateTrend, getReportsInDateRange } from '@/services/reports'
 import {
   dateRangeQuerySchema,
   domainIdQuerySchema,
@@ -31,19 +27,6 @@ export const GET = withApiAuth(
       Object.fromEntries(searchParams),
     )
 
-    if (domainId) {
-      const rows = await getReportsByDomainId(domainId, org, listQuery)
-      const start = (page - 1) * pageSize
-      const paginated = rows.slice(start, start + pageSize)
-      const data = {
-        items: paginated,
-        total: rows.length,
-        page,
-        pageSize,
-      }
-      return NextResponse.json({ data: await attachPassRateTrend(data) })
-    }
-
     const { from, to } = dateRangeQuerySchema.parse(
       Object.fromEntries(searchParams),
     )
@@ -54,6 +37,7 @@ export const GET = withApiAuth(
       to,
       org,
       domain,
+      domainId: domainId ?? undefined,
       ...listQuery,
     })
     return NextResponse.json({ data: await attachPassRateTrend(data) })

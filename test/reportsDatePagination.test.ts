@@ -17,6 +17,7 @@ vi.mock('next/navigation', () => ({
 const request = vi.fn(async (input: string) => {
   const url = new URL(input, 'https://example.invalid')
   return Promise.resolve({
+    ok: true,
     json: async () =>
       Promise.resolve({
         data:

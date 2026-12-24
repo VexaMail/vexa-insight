@@ -28,6 +28,8 @@ export type IpDetailContext = {
   readonly domains: IpRelatedDomainRow[] | null
   readonly reports: IpRelatedReportRow[] | null
   readonly logs: IpLogRow[] | null
+  /** The newest events that match `eventFilter`, for the overview. */
+  readonly latestEvents: IpLogRow[] | null
   /** The operator's verdicts on this source, one per reviewed domain. */
   readonly reviews: readonly SourceReview[]
   readonly trend: IpTrendSeries

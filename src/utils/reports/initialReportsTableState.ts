@@ -10,6 +10,7 @@ export function initialReportsTableState(
     pageSize: DEFAULT_PAGE_SIZE,
     data: null,
     loading: true,
+    hasFailed: false,
     search: '',
     filterOrg: searchParams.get('org') ?? '',
     filterDomain: searchParams.get('domain') ?? '',

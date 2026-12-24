@@ -9,5 +9,6 @@ export type ReportsTableAction =
   | { type: 'SET_PAGE_SIZE'; payload: number }
   | { type: 'SET_SORT'; payload: { key: SortKey } }
   | { type: 'FETCH_START' }
-  | { type: 'FETCH_SUCCESS'; payload: PaginatedReports }
+  /** The loaded page, or null when the request failed. */
+  | { type: 'FETCH_RESULT'; payload: PaginatedReports | null }
   | { type: 'FETCH_END' }

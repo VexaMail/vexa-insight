@@ -7,4 +7,6 @@ export type UseReportsTableReturn = {
   orgOptions: string[]
   domainOptions: string[]
   updateUrlParams: (key: string, value: string) => void
+  /** Whether a date range limits the list. */
+  isDated: boolean
 }

@@ -1,5 +1,7 @@
+import { IP_OVERVIEW_TIMELINE_SIZE } from '@/constants/ips'
 import { getSenderClassifier } from '@/services/senders'
 import type { IpDateRange } from '@/types/filters'
+import type { IpEventFilter } from '@/types/ips'
 import { getIpDetail } from './getIpDetail'
 import { getIpDkimSignatures } from './getIpDkimSignatures'
 import { getIpDomains } from './getIpDomains'
@@ -11,12 +13,14 @@ import { settledOrNull } from './settledOrNull'
 export async function getIpDetailPageData(
   ip: string,
   dateRange: IpDateRange,
+  eventFilter: IpEventFilter,
 ): Promise<IpDetailPageData> {
   const [
     summaryResult,
     domainsResult,
     reportsResult,
     logsResult,
+    latestResult,
     dkimResult,
     classifierResult,
   ] = await Promise.allSettled([
@@ -24,6 +28,12 @@ export async function getIpDetailPageData(
     getIpDomains({ ip, dateRange }),
     getIpReports(ip, dateRange),
     getIpLogs({ ip, dateRange }),
+    getIpLogs({
+      ip,
+      dateRange,
+      outcome: eventFilter,
+      limit: IP_OVERVIEW_TIMELINE_SIZE,
+    }),
     getIpDkimSignatures(ip, dateRange),
     getSenderClassifier(),
   ])
@@ -32,6 +42,7 @@ export async function getIpDetailPageData(
   const domains = settledOrNull(domainsResult, 'domains')
   const reports = settledOrNull(reportsResult, 'reports')
   const logs = settledOrNull(logsResult, 'logs')
+  const latestEvents = settledOrNull(latestResult, 'latest events')
   const dkimSignatures = settledOrNull(dkimResult, 'DKIM signatures') ?? []
 
   const nameSender = settledOrNull(classifierResult, 'sender names')
@@ -44,5 +55,5 @@ export async function getIpDetailPageData(
         })
       : null
 
-  return { data, domains, reports, logs, dkimSignatures, sender }
+  return { data, domains, reports, logs, latestEvents, dkimSignatures, sender }
 }

@@ -14,12 +14,14 @@ import { ipEventConditions } from './ipEventConditions'
 import { ipLogSelection } from './ipLogSelection'
 import { ipLogsFilterConditions } from './ipLogsFilterConditions'
 import { ipLogsOrderBy } from './ipLogsOrderBy'
+import { ipLogsOutcomeCondition } from './ipLogsOutcomeCondition'
 
 export async function getIpLogs({
   ip,
   dateRange,
   limit = 50,
   offset = 0,
+  outcome = 'all',
   query = ipLogsQueryDefaults,
 }: GetIpLogsParams): Promise<IpLogRow[]> {
   const db = getDb()
@@ -44,6 +46,7 @@ export async function getIpLogs({
           dateColumn: normalizedEvents.reportEndDate,
         }),
         ipLogsFilterConditions(query),
+        ipLogsOutcomeCondition(outcome),
       ),
     )
     .orderBy(...ipLogsOrderBy(query.sort))

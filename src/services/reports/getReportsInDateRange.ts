@@ -12,7 +12,7 @@ import { attachRelatedDomains } from './mappers/attachRelatedDomains'
 import { needsEventsJoin } from './needsEventsJoin'
 import { reportListSelection } from './reportListSelection'
 import { reportsListOrderBy } from './reportsListOrderBy'
-import { resolveDomainIdByName } from './resolveDomainIdByName'
+import { resolveReportsDomainId } from './resolveReportsDomainId'
 
 /**
  * Returns one page of the reports list, under a date range when given, with the total
@@ -25,6 +25,7 @@ export async function getReportsInDateRange({
   to,
   org,
   domain,
+  domainId: requestedId,
   ...listQuery
 }: GetReportsInDateRangeParams): Promise<PaginatedReports> {
   const empty = { items: [], total: 0, page, pageSize }
@@ -32,7 +33,7 @@ export async function getReportsInDateRange({
   const allowedIds = await getAllowedDomainIds()
   if (allowedIds !== null && allowedIds.length === 0) return empty
 
-  const domainId = domain ? await resolveDomainIdByName(domain) : undefined
+  const domainId = await resolveReportsDomainId(requestedId, domain)
   if (domainId === null) return empty
 
   const db = getDb()

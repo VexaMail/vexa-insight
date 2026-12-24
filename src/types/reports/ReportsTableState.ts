@@ -7,6 +7,8 @@ export type ReportsTableState = {
   pageSize: number
   data: PaginatedReports | null
   loading: boolean
+  /** The last request failed, so there is no list to show. */
+  hasFailed: boolean
   search: string
   filterOrg: string
   filterDomain: string
