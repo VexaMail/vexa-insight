@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-9ab12c52-08b5-4ba1-a3de-99bea7c199e6",
+  "title": "Stopping a run makes the next one download all its messages again",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The repair of stuck messages forgot every message of the stopped run."
+  ],
+  "closed": "2026-12-24",
+  "result": "Stopping a run makes the next one download all its messages again",
+  "evidence": [
+    "commit 4e5c1ca; test/stopIngest.test.ts"
+  ]
+}

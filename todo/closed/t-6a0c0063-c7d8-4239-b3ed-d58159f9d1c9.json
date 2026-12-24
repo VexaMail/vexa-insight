@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-6a0c0063-c7d8-4239-b3ed-d58159f9d1c9",
+  "title": "One folder that cannot be opened stops the whole mailbox",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "high",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "Container folders were opened too, and the failure also dropped the counts of the run."
+  ],
+  "closed": "2026-12-24",
+  "result": "One folder that cannot be opened stops the whole mailbox",
+  "evidence": [
+    "commit 9ae81e5; test/unreadableFolder.test.ts"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-5ae9347a-2670-46ee-9f5b-165ac143faa8",
+  "title": "Poll intervals above 59 minutes still run every hour",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "low",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The interval was a cron minute step: 1440 ran hourly and 45 left gaps of 45 and 15 minutes."
+  ],
+  "closed": "2026-12-24",
+  "result": "Poll intervals above 59 minutes still run every hour",
+  "evidence": [
+    "commit 8ac6afe; test/ingestScheduler.test.ts, test/ingestHealthVerdicts.test.ts"
+  ]
+}

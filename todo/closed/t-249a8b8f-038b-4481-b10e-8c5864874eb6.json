@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-249a8b8f-038b-4481-b10e-8c5864874eb6",
+  "title": "Stop followed by start runs two ingests at once",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The stop route marked the job as not running before it had stopped."
+  ],
+  "closed": "2026-12-24",
+  "result": "Stop followed by start runs two ingests at once",
+  "evidence": [
+    "commit 6367bb4; test/stopIngest.test.ts"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-3ada9eb9-8f1f-4c29-8663-8165f2ac7adc",
+  "title": "A run whose process died counts as the last successful run",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The status was reset without closing the run, which opens as successful."
+  ],
+  "closed": "2026-12-24",
+  "result": "A run whose process died counts as the last successful run",
+  "evidence": [
+    "commit 81bd9a3; test/crashedRun.test.ts"
+  ]
+}

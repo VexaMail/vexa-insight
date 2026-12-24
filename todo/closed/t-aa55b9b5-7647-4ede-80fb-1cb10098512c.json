@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-aa55b9b5-7647-4ede-80fb-1cb10098512c",
+  "title": "A mail with several reports is filed as processed when only some were read",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "high",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "Missing, corrupt or too large attachments were ignored when another one was readable."
+  ],
+  "closed": "2026-12-24",
+  "result": "A mail with several reports is filed as processed when only some were read",
+  "evidence": [
+    "commit 0eb2032; test/partlyReadMail.test.ts"
+  ]
+}

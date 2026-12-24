@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-738c0dcf-2b14-4456-9361-5ce451ff54fe",
+  "title": "Every poll logs several rows for each mail processed before",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "A poll without new mail added three rows per known message to job_poll_events."
+  ],
+  "closed": "2026-12-24",
+  "result": "Every poll logs several rows for each mail processed before",
+  "evidence": [
+    "commit 4a6d414; test/knownMailEvents.test.ts"
+  ]
+}

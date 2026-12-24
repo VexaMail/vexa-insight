@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-db0be0c4-3664-4522-ab94-74da2ed951aa",
+  "title": "A run in which every download failed is recorded as successful",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "normal",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "Failed downloads, envelope fetches and searches never reached the errors of the run."
+  ],
+  "closed": "2026-12-24",
+  "result": "A run in which every download failed is recorded as successful",
+  "evidence": [
+    "commit fa05bb5; test/failedDownload.test.ts"
+  ]
+}

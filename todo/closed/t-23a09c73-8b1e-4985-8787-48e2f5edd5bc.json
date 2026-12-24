@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-23a09c73-8b1e-4985-8787-48e2f5edd5bc",
+  "title": "Mail polling does not follow the settings until the process restarts",
+  "state": "done",
+  "category": "ingestion",
+  "type": "bug",
+  "priority": "high",
+  "created": "2026-12-24",
+  "created_by": "agent:claude",
+  "notes": [
+    "The ingest job was registered once at boot, so a mailbox or interval saved later was ignored."
+  ],
+  "closed": "2026-12-24",
+  "result": "Mail polling does not follow the settings until the process restarts",
+  "evidence": [
+    "commit 8ac6afe; test/ingestScheduler.test.ts"
+  ]
+}
