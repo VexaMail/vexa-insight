@@ -30,8 +30,9 @@ non-destructive migration policy (ADR 0004) both constrain the solution.
 
 - Enable WAL with `synchronous = NORMAL` and a `busy_timeout` on the app
   connection (`src/lib/db/applyConnectionPragmas.ts`). Foreign-key enforcement
-  is intentionally left off; the app never enabled it and turning it on would
-  change delete/insert ordering across the codebase.
+  is left at the driver's default. (Corrected 2026-12-24: that default is on.
+  better-sqlite3 compiles SQLite with foreign keys enabled, unlike SQLite
+  itself, so deletes have to remove referencing rows first.)
 - Coalesce ingest progress: a `poll_status` coalescer flushes at most every ~500
   ms or ~500 events, and `job_poll_events` are buffered and written as multi-row
   inserts. Per-email writes drop from millions to a few thousand.

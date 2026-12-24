@@ -13,9 +13,8 @@ import type Database from 'better-sqlite3'
  * - busy_timeout stops a concurrent reader from failing with SQLITE_BUSY while
  *   the writer holds a lock; it waits instead.
  *
- * Foreign-key enforcement is intentionally left at SQLite's default (off): the
- * app has always run without it, and enabling it would change delete/insert
- * ordering semantics across the codebase, which is out of scope here.
+ * Foreign keys are enforced: better-sqlite3 is compiled with them on, so rows
+ * that reference a row have to be deleted before it, unless they cascade.
  */
 export function applyConnectionPragmas(sqlite: Database.Database): void {
   sqlite.pragma('journal_mode = WAL')

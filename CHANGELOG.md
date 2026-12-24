@@ -99,6 +99,9 @@ signing secret is entered again.
 
 ### Fixed
 
+- **A mailbox that has processed mail can be removed.** Saving the settings
+  failed with a foreign key error. Its message records go with it; the reports
+  stay. A settings change that is refused no longer keeps part of its values.
 - **Report mail that cannot be read is downloaded once**, not on every poll. The
   run shows an error for it and the message stays in its mailbox; the next
   version, or a full rescan, tries it again (migration `0047`). It also made the

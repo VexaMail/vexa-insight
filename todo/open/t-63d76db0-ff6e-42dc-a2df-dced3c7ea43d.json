@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-63d76db0-ff6e-42dc-a2df-dced3c7ea43d",
+  "title": "A mailbox that has processed mail cannot be removed: its rows still reference it",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "better-sqlite3 opens connections with foreign keys on, although applyConnectionPragmas says they are off. deleteRemovedImapAccounts deletes only the imap_accounts row, while processed_messages and job_poll_events reference it without a cascade, so saving settings after removing a used mailbox should fail with a foreign key error. Smallest fix: delete the dependent rows in the same transaction, correct the comment, and check the other deletes (job runs, users, domains) for the same assumption."
+  ]
+}

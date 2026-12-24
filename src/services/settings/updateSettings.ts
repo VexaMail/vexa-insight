@@ -8,7 +8,7 @@ import { buildAppSettingsUpdates } from './buildAppSettingsUpdates'
 import { syncImapAccounts } from './syncImapAccounts'
 
 /**
- * Applies a settings payload.
+ * Applies a settings payload, all of it or nothing.
  *
  * Rotating the encryption root is deliberately not part of this: the key comes
  * from the environment (ADR 0010), which a running instance cannot change for
@@ -17,14 +17,16 @@ import { syncImapAccounts } from './syncImapAccounts'
 function updateSettings(payload: SettingsUpdatePayload): void {
   const db = getDb()
 
-  db.update(appSettings)
-    .set(buildAppSettingsUpdates(payload))
-    .where(eq(appSettings.id, SETTINGS_ID))
-    .run()
+  db.transaction(() => {
+    db.update(appSettings)
+      .set(buildAppSettingsUpdates(payload))
+      .where(eq(appSettings.id, SETTINGS_ID))
+      .run()
 
-  if (payload.imapAccounts !== undefined) {
-    syncImapAccounts(db, payload.imapAccounts, getConfig().secretKey)
-  }
+    if (payload.imapAccounts !== undefined) {
+      syncImapAccounts(db, payload.imapAccounts, getConfig().secretKey)
+    }
+  })
 
   invalidateConfigCache()
 }
