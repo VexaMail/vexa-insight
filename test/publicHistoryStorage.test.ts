@@ -37,6 +37,24 @@ describe('public history storage', () => {
     expect(readPublicHistory()).toEqual([])
     expect(savePublicHistory(make('a.com', 's', 1)).status).toBe('saved')
   })
+  it('drops a stored report whose DKIM key details are malformed', () => {
+    const check = {
+      name: 'DKIM',
+      status: 'unknown',
+      summary: '',
+      recommendation: '',
+      records: [],
+    }
+    const key = { selector: 's1', verdict: 'usable', detail: 'RSA' }
+    const stored = [undefined, [key], [{ ...key, verdict: 'x' }]].map(
+      (dkimKeys, index) => ({
+        ...make(`d${String(index)}.example.com`, 's', index),
+        checks: [{ ...check, dkimKeys }],
+      }),
+    )
+    localStorage.setItem('vexa-public-history', JSON.stringify(stored))
+    expect(readPublicHistory()).toHaveLength(2)
+  })
   it('keeps the latest 10 per domain across selectors', () => {
     for (let i = 0; i < 11; i++)
       savePublicHistory(make('a.com', `s${String(i)}`, i))

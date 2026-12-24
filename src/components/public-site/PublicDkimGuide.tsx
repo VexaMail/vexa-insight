@@ -20,9 +20,9 @@ export function PublicDkimGuide() {
         </h2>
         <p>
           A published record shows that a signing key was announced. It does not
-          show that the key is valid, that a given message was signed with it,
-          that the signature verified, or that the signing domain aligns with
-          the From domain. Use the{' '}
+          show that a given message was signed with it, that the signature
+          verified, or that the signing domain aligns with the From domain. Use
+          the{' '}
           <Link className="text-primary underline" href="/">
             full domain checker
           </Link>{' '}

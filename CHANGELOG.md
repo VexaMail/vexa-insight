@@ -73,6 +73,9 @@ signing secret is entered again.
 - **Check a sender against SPF.** The "Authentication flow" tab of Diagnostics
   shows the SPF result a receiver would reach for one address, why, and each
   term it read.
+- **The public DKIM lookup explains the key**: its size and whether it is
+  usable, short, revoked, duplicated or malformed. It used to say only that a
+  record was there, and said nothing about a revoked one.
 - **Name your own servers.** Settings take a name for the IP addresses and
   ranges you send from. The source lists, the source page and the exports show
   it, and enforcement readiness counts their failing mail as legitimate

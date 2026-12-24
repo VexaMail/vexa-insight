@@ -4,7 +4,9 @@ Private diagnostics, domain DNS views and the DNS API probe both common
 selectors and selectors observed signing the monitored domain in aggregate
 reports. The common list includes Enhance's `hostingcp`. The public checker uses
 common selectors or an explicitly supplied selector; it does not access private
-reports.
+reports. It lists each key it finds with its size and whether it is usable,
+short, revoked, duplicated or malformed, and keeps saying that DNS does not
+prove mail is signed.
 
 DNS discovery cannot enumerate every selector. A missing common selector is
 informational unless the selector was observed in the domain's reports. Key

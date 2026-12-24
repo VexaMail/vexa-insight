@@ -1,4 +1,6 @@
+import { isStoredDkimKeyList } from './isStoredDkimKeyList'
 import { isStoredObject } from './isStoredObject'
+import { isStoredTextList } from './isStoredTextList'
 
 export function isStoredCheck(v: unknown): boolean {
   return (
@@ -8,7 +10,7 @@ export function isStoredCheck(v: unknown): boolean {
     ['pass', 'attention', 'unknown', 'info'].includes(v.status) &&
     typeof v.summary === 'string' &&
     typeof v.recommendation === 'string' &&
-    Array.isArray(v.records) &&
-    v.records.every((r) => typeof r === 'string')
+    isStoredTextList(v.records) &&
+    isStoredDkimKeyList(v.dkimKeys)
   )
 }

@@ -23,7 +23,8 @@ export default function DkimCheckerPage() {
           Enter a domain and the selector your mail provider signs with. The
           lookup reads the TXT records at{' '}
           <code className="font-mono">selector._domainkey.domain</code> and
-          shows the ones that carry a key. It does not validate the key itself.
+          shows whether the key can be used, its size, and whether it was
+          revoked.
         </p>
         <section aria-label="DKIM lookup" className="mt-8">
           <PublicDkimLookup />

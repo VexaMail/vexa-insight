@@ -4,7 +4,7 @@ import { publicSiteUrl } from './publicSiteUrl'
 export const dkimToolMetadata: Metadata = {
   title: { absolute: 'DKIM Lookup by Selector | Vexa Insight' },
   description:
-    'Look up the DKIM records published for one selector and domain. See which ones carry a key, and what a DNS lookup cannot prove about signed mail.',
+    'Look up the DKIM records published for one selector and domain. See whether the key can be used, its size, and what a DNS lookup cannot prove about signed mail.',
   alternates: { canonical: `${publicSiteUrl}/dkim-checker` },
   robots: { index: true, follow: true },
   openGraph: {

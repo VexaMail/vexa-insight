@@ -1,37 +1,41 @@
 import type { Resolver } from 'node:dns/promises'
 import type { PublicCheck } from '../../types/public-check/PublicCheck'
-import { KNOWN_SELECTORS } from '../diagnostics/knownSelectors'
 import { describePublicDkimLookup } from './describePublicDkimLookup'
-import { resolvePublicTxt } from './resolvePublicTxt'
+import { findPublicDkimKeys } from './findPublicDkimKeys'
+import { recommendPublicDkim } from './recommendPublicDkim'
 
+/**
+ * The DKIM keys DNS publishes. A usable key stays "not verified", since DNS
+ * cannot show that mail is signed. A revoked one needs attention only at the
+ * selector that was asked for: old selectors are revoked in a normal rotation.
+ */
 export async function buildPublicDkimCheck(
   resolver: Resolver,
   domain: string,
   selector?: string,
 ): Promise<PublicCheck> {
-  const answers = await Promise.all(
-    (selector ? [selector] : KNOWN_SELECTORS).map(async (selector) => {
-      const records = await resolvePublicTxt(
-        resolver,
-        `${selector}._domainkey.${domain}`,
-      )
-      return records?.map((record) => `${selector}: ${record.join('')}`) ?? null
-    }),
+  const { keys, unavailable } = await findPublicDkimKeys(
+    resolver,
+    domain,
+    selector,
   )
-  const records = answers
-    .flatMap((answer) => answer ?? [])
-    .filter((record) => /(?:^|[;:])\s*p\s*=\s*[^;\s]+/.test(record))
+  const verdicts = new Set(keys.map((key) => key.verdict))
+  const needsAttention =
+    verdicts.has('invalid') ||
+    (selector !== undefined && verdicts.has('revoked'))
   return {
     name: 'DKIM',
-    status: 'unknown',
-    dnsUnavailable: answers.some((answer) => answer === null),
-    summary: describePublicDkimLookup(
-      records.length,
-      selector,
-      answers.some((answer) => answer === null),
+    status: needsAttention ? 'attention' : 'unknown',
+    dnsUnavailable: unavailable,
+    summary: describePublicDkimLookup(keys, selector, unavailable),
+    recommendation: recommendPublicDkim(verdicts),
+    records: keys.flatMap((key) =>
+      key.records.map((record) => `${key.selector}: ${record}`),
     ),
-    recommendation:
-      'DKIM selectors cannot be enumerated. A DNS key does not prove messages are signed. Confirm the selector with your provider and use DMARC reports to check authentication.',
-    records,
+    dkimKeys: keys.map(({ selector, verdict, detail }) => ({
+      selector,
+      verdict,
+      detail,
+    })),
   }
 }

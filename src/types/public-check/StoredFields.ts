@@ -9,7 +9,10 @@ export type StoredFields = Partial<
     | 'selector'
     | 'checks'
     | 'score'
-    | 'recommendation',
+    | 'recommendation'
+    | 'dkimKeys'
+    | 'verdict'
+    | 'detail',
     unknown
   >
 >

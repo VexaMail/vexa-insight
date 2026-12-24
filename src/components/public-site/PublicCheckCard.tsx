@@ -1,6 +1,7 @@
 import type { PublicCheckCardProps } from '../../types/public-check/PublicCheckCardProps'
 import { PublicCheckBadge } from './PublicCheckBadge'
 import { PublicCheckExplanation } from './PublicCheckExplanation'
+import { PublicDkimKeys } from './PublicDkimKeys'
 
 export function PublicCheckCard({ check }: Readonly<PublicCheckCardProps>) {
   return (
@@ -12,6 +13,7 @@ export function PublicCheckCard({ check }: Readonly<PublicCheckCardProps>) {
         <PublicCheckBadge status={check.status} />
       </div>
       <p className="font-medium">{check.summary}</p>
+      {check.dkimKeys?.length ? <PublicDkimKeys keys={check.dkimKeys} /> : null}
       <PublicCheckExplanation check={check} />
       {check.records.length > 0 && (
         <details className="mt-4 text-sm print:details-content:[content-visibility:visible]">
