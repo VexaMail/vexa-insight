@@ -9,10 +9,10 @@ import { assertDmarcXmlSize } from './assertDmarcXmlSize'
 import { assertSafeDmarcXml } from './assertSafeDmarcXml'
 import { feedbackRecordList } from './feedbackRecordList'
 import { MAX_DMARC_RECORDS } from './maxDmarcRecords'
+import { normalizeReportDomain } from './normalizeReportDomain'
 import { parser } from './parser'
 import { readReportMetadata } from './readReportMetadata'
 import { recordToEvent } from './recordToEvent'
-import { str } from './str'
 
 /**
  * Parses DMARC aggregate report XML (RFC 7489) into ParseResult.
@@ -34,7 +34,7 @@ export function parseDmarcXml(xmlBuffer: Buffer): ParseResult {
 
   const policy = feedback['policy_published'] as
     Record<string, unknown> | undefined
-  const domain = str(policy?.['domain'] ?? '')
+  const domain = normalizeReportDomain(policy?.['domain'])
 
   const rawReport: RawReportPayload = {
     reportId,
