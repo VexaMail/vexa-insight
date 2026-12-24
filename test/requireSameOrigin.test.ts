@@ -26,10 +26,15 @@ describe('requireSameOrigin', () => {
     ).toBeNull()
   })
 
-  it('passes POST with Sec-Fetch-Site: same-site', () => {
+  it('rejects POST with Sec-Fetch-Site: same-site (sibling origin)', () => {
     expect(
-      requireSameOrigin(req('POST', { 'sec-fetch-site': 'same-site' })),
-    ).toBeNull()
+      requireSameOrigin(
+        req('POST', {
+          'sec-fetch-site': 'same-site',
+          origin: 'https://blog.example.com',
+        }),
+      )?.status,
+    ).toBe(403)
   })
 
   it('passes POST with Sec-Fetch-Site: none (user-typed URL)', () => {

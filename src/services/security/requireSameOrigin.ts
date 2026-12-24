@@ -3,15 +3,17 @@ import { originMatchesRequest } from './originMatchesRequest'
 import { SAFE_METHODS } from './safeMethods'
 import { sameOriginRejection } from './sameOriginRejection'
 
+/**
+ * A ready 403 for a session-authenticated mutation sent from another origin,
+ * including a sibling subdomain or port, which browsers call same-site.
+ */
 export function requireSameOrigin(
   request: Request,
 ): { status: 403; error: { code: string; message: string } } | null {
   if (SAFE_METHODS.has(request.method.toUpperCase())) return null
   if (hasApiCredentials(request)) return null
   const site = request.headers.get('sec-fetch-site')
-  if (site === 'same-origin' || site === 'same-site' || site === 'none') {
-    return null
-  }
+  if (site === 'same-origin' || site === 'none') return null
   if (site) {
     return sameOriginRejection()
   }
