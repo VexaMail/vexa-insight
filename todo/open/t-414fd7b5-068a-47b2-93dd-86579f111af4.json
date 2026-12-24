@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-414fd7b5-068a-47b2-93dd-86579f111af4",
+  "title": "Show a crashed last run as failed in the ingest facts and health",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "discovered_from": "t-bcd4e702-aa8b-42d4-9e4e-42077583cb17",
+  "notes": [
+    "queryLastRunHealth reads success as stored. A run whose process died stays success with no end, so the page facts, the processing check and GET /api/v1/ingest/health say Success, while the run history says Failed.",
+    "Apply the rule of getJobRunHistory: no end and not the active run means it never completed."
+  ]
+}
