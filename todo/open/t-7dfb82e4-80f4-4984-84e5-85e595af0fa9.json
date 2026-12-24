@@ -4,7 +4,7 @@
   "title": "Check the first release that runs with the narrowed workflow permissions",
   "state": "pending",
   "category": "infrastructure",
-  "type": "untriaged",
+  "type": "refactor",
   "priority": "normal",
   "kind": "later",
   "created": "2026-12-23",
