@@ -1,5 +1,6 @@
 'use client'
 
+import { ALERT_FIRING_SHOWN_MATCHES } from '@/constants/alerts'
 import { ALERT_RULES_API_PATH } from '@/constants/settings'
 import { useAdminCollection } from '@/hooks/settings'
 import type { AlertFiring } from '@/types/alerts'
@@ -37,12 +38,17 @@ export function AlertRuleHistoryList({
           >
             {formatDateTime(new Date(firedAt * 1000))}
           </p>
-          {matches.map((match) => (
+          {matches.slice(0, ALERT_FIRING_SHOWN_MATCHES).map((match) => (
             <AlertMatchLine
               key={`${match.domain} ${'ip' in match ? match.ip : ''}`}
               match={match}
             />
           ))}
+          {matches.length > ALERT_FIRING_SHOWN_MATCHES ? (
+            <p className="text-muted-foreground text-xs">
+              and {matches.length - ALERT_FIRING_SHOWN_MATCHES} more
+            </p>
+          ) : null}
         </li>
       ))}
     </ul>

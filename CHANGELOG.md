@@ -15,6 +15,8 @@ signing secret is entered again.
 
 ### Security
 
+- Users restricted to some domains no longer see alert rules set for other
+  domains.
 - **The reports list keeps to the caller's domains.** `GET /api/v1/reports` with
   a `domainId` listed the reports of that domain to users restricted to other
   domains.

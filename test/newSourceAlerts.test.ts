@@ -1,15 +1,13 @@
 import { getDb, normalizedEvents, runMigrations } from '@/lib/db'
-import {
-  createAlertRule,
-  deleteAlertRule,
-  listAlertFirings,
-  listAlertRules,
-} from '@/services/alerts'
+import { createAlertRule, deleteAlertRule } from '@/services/alerts'
 import { createOwnSender } from '@/services/senders'
 import { setSourceReview } from '@/services/source-reviews'
 import { DAY_SECONDS } from '@/utils/dates'
+import type { AlertRuleInput } from '@/validators/alerts'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { evaluateAlertRules } from '../src/services/alerts/evaluateAlertRules'
+import { listAlertFirings } from '../src/services/alerts/listAlertFirings'
+import { listAlertRules } from '../src/services/alerts/listAlertRules'
 import { insertSeedDomains } from './setup/insertSeedDomains'
 import { insertSeedIp } from './setup/insertSeedIp'
 import { insertSeedReport } from './setup/insertSeedReport'
@@ -67,20 +65,21 @@ describe('new source alert rules', () => {
       })
       .run()
   }
-  const createRule = async (domainName: string | null = null) =>
+  const createRule = async (fields: Partial<AlertRuleInput> = {}) =>
     createAlertRule({
       name: 'New senders',
       kind: 'new_source',
-      domainName,
+      domainName: null,
       threshold: 10,
       windowDays: 7,
       minMessages: 100,
       enabled: true,
+      ...fields,
     })
   const evaluate = async (daysLater = 0) =>
     evaluateAlertRules((NOW + daysLater * DAY_SECONDS) * 1000)
   const firedIps = (ruleId: number) =>
-    (listAlertFirings(ruleId) ?? []).map(({ matches }) =>
+    listAlertFirings(ruleId).map(({ matches }) =>
       matches.map((match) => ('ip' in match ? match.ip : null)),
     )
 
@@ -124,6 +123,7 @@ describe('new source alert rules', () => {
             minMessages: 100,
           },
           sources: [source],
+          sourceCount: 1,
         },
       ],
     ])
@@ -161,9 +161,9 @@ describe('new source alert rules', () => {
     seed(30, NEW_IP, 200, { domainIndex: 1 })
     seed(2, KNOWN_IP, 200, { domainIndex: 1 })
     const all = await createRule()
-    const first = await createRule(DOMAIN)
+    const first = await createRule({ domainName: DOMAIN })
     expect(await evaluate()).toEqual([all])
-    expect(listAlertFirings(all)?.[0]?.matches).toMatchObject([
+    expect(listAlertFirings(all)[0]?.matches).toMatchObject([
       { domain: 'example1.com', ip: KNOWN_IP },
     ])
     expect(listAlertFirings(first)).toEqual([])
@@ -171,10 +171,10 @@ describe('new source alert rules', () => {
 
   it('leaves out reviewed sources and the operator’s own servers', async () => {
     await createRule()
-    seed(2, NEW_IP, 200)
+    seed(2, '192.0.2.200', 200)
     seed(2, '198.51.100.7', 200)
     await setSourceReview({
-      ip: NEW_IP,
+      ip: '192.0.2.200',
       domainName: DOMAIN,
       verdict: 'forwarder',
       note: null,
@@ -184,13 +184,22 @@ describe('new source alert rules', () => {
     expect(await evaluate()).toEqual([])
   })
 
-  it('takes the busiest addresses first and the rest the next time', async () => {
+  it('keeps every address and sends the busiest 50', async () => {
     const id = await createRule()
     for (let i = 0; i < 51; i++) seed(2, `192.0.2.${String(i)}`, 200 + i)
     await evaluate()
-    await evaluate(1)
-    const [second, first] = firedIps(id)
-    expect(first).toHaveLength(50)
-    expect(second).toEqual(['192.0.2.0'])
+    expect(firedIps(id)[0]).toHaveLength(51)
+    const payload = dispatch.mock.lastCall?.[1] as
+      { sources: unknown[]; sourceCount: number } | undefined
+    expect(payload?.sourceCount).toBe(51)
+    expect(payload?.sources).toHaveLength(50)
+    expect(payload?.sources[0]).toMatchObject({ ip: '192.0.2.50' })
+    expect(await evaluate(1)).toEqual([])
+  })
+
+  it('sees a report that arrives a day late with a one-day window', async () => {
+    const id = await createRule({ windowDays: 1 })
+    seed(2, NEW_IP, 200)
+    expect(await evaluate()).toEqual([id])
   })
 })

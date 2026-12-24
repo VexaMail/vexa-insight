@@ -1,4 +1,4 @@
-import { MAX_WEBHOOK_LIST_ITEMS } from '@/constants/notifications'
+import { NEW_SOURCE_MIN_WINDOW_DAYS } from '@/constants/alerts'
 import { getSenderClassifier } from '@/services/senders'
 import { getTrustedSourceIps } from '@/services/source-reviews'
 import { newSourcesSince } from '@/services/timeline'
@@ -10,15 +10,15 @@ import { getNewSources } from './getNewSources'
 
 /**
  * Addresses a new-source rule has not announced yet, without the operator's own
- * servers and the ones marked legitimate or a forwarder. Whoever forges a
- * domain decides how many addresses show up, so one firing takes the busiest
- * and leaves the rest to the next check.
+ * servers and the ones marked legitimate or a forwarder. The list has no limit:
+ * an address left for the next check could be past the window by then.
  */
 export async function findNewSourceMatches(
   rule: AlertRule,
   now: number,
 ): Promise<NewSourceMatch[]> {
-  const since = newSourcesSince(now - rule.windowDays * DAY_SECONDS)
+  const days = Math.max(rule.windowDays, NEW_SOURCE_MIN_WINDOW_DAYS)
+  const since = newSourcesSince(now - days * DAY_SECONDS)
   const rows = await getNewSources(since, rule.minMessages, rule.domainName)
   if (rows.length === 0) return []
   const fired = getFiredSourceKeys(rule.id)
@@ -34,7 +34,6 @@ export async function findNewSourceMatches(
         trusted.get(domain)?.has(ip) !== true &&
         classify({ ip })?.category !== 'own-server',
     )
-    .slice(0, MAX_WEBHOOK_LIST_ITEMS)
     .map((row) => ({
       domain: row.domain,
       ip: row.ip,

@@ -1,4 +1,4 @@
-import { createAlertRule, listAlertRules } from '@/services/alerts'
+import { createAlertRule, listVisibleAlertRules } from '@/services/alerts'
 import { withApiAuth } from '@/services/api'
 import { recordSessionAuditEvent, requirePermission } from '@/services/auth'
 import { alertRuleInputSchema } from '@/validators/alerts'
@@ -8,7 +8,7 @@ import { NextResponse } from 'next/server'
 export const GET = withApiAuth(async (): Promise<NextResponse> => {
   const denied = await requirePermission('settings:read')
   if (denied) return denied
-  return NextResponse.json({ data: await listAlertRules() })
+  return NextResponse.json({ data: await listVisibleAlertRules() })
 })
 
 /** A firing rule sends the event of its kind to the configured webhooks. */

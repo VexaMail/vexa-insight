@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fbb7547f-8489-41a1-b387-8f95c176f935",
   "title": "Alert rules on top of the existing webhooks: the Settings UI manages the",
-  "state": "in_progress",
+  "state": "done",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "normal",
@@ -17,5 +17,10 @@
     "stalled, new RUF, and a per-rule firing history (only the last fired time is",
     "stored).",
     "2026-12-08 triage: the DNS-change trigger exists as the `dns.record_changed` webhook (80b4bcb); alert rules still only know compliance_drop and compliance_below."
+  ],
+  "closed": "2026-12-24",
+  "result": "Alert rules on top of the existing webhooks: the Settings UI manages the",
+  "evidence": [
+    "9323e425 adds the new_source rule kind (event new_source.detected, once per address), the firing history of each rule (alert_firings, migration 0052, last 100) and its route and dialog. 43e1c700 fixed rules losing fields when switched on or off. Not added because other events cover them: stalled ingestion (ingest.failed, reports.stopped, the health endpoint), new failure reports (failure_report.received), DNS changes (dns.record_changed). Full gate: 1,587 tests passed, type check, lint, knip and depcruise clean, production build ok."
   ]
 }

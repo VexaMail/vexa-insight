@@ -1,6 +1,6 @@
 export { createAlertRule } from './createAlertRule'
 export { deleteAlertRule } from './deleteAlertRule'
-export { listAlertFirings } from './listAlertFirings'
-export { listAlertRules } from './listAlertRules'
+export { listVisibleAlertFirings } from './listVisibleAlertFirings'
+export { listVisibleAlertRules } from './listVisibleAlertRules'
 export { runScheduledAlertEvaluation } from './runScheduledAlertEvaluation'
 export { updateAlertRule } from './updateAlertRule'

@@ -1,17 +1,10 @@
-import { alertFirings, alertRules, getDb } from '@/lib/db'
+import { alertFirings, getDb } from '@/lib/db'
 import type { AlertFiring } from '@/types/alerts'
 import { desc, eq } from 'drizzle-orm'
 
-/** The stored firings of a rule, newest first; null when the rule is gone. */
-export function listAlertFirings(ruleId: number): AlertFiring[] | null {
-  const db = getDb()
-  const rule = db
-    .select({ id: alertRules.id })
-    .from(alertRules)
-    .where(eq(alertRules.id, ruleId))
-    .get()
-  if (!rule) return null
-  return db
+/** The stored firings of a rule, newest first. */
+export function listAlertFirings(ruleId: number): AlertFiring[] {
+  return getDb()
     .select({
       id: alertFirings.id,
       firedAt: alertFirings.firedAt,

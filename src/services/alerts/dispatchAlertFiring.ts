@@ -1,4 +1,5 @@
 import { ALERT_RULE_EVENTS } from '@/constants/alerts'
+import { MAX_WEBHOOK_LIST_ITEMS } from '@/constants/notifications'
 import { fireAndForgetDispatch } from '@/services/notifications'
 import type { AlertMatch, AlertRule } from '@/types/alerts'
 
@@ -11,7 +12,11 @@ export function dispatchAlertFiring(
   fireAndForgetDispatch(
     ALERT_RULE_EVENTS[kind],
     kind === 'new_source'
-      ? { rule: { id, name, kind, windowDays, minMessages }, sources: matches }
+      ? {
+          rule: { id, name, kind, windowDays, minMessages },
+          sources: matches.slice(0, MAX_WEBHOOK_LIST_ITEMS),
+          sourceCount: matches.length,
+        }
       : { rule: { id, name, kind, threshold, windowDays }, domains: matches },
   )
 }

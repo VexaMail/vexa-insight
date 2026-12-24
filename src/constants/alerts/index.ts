@@ -1,4 +1,6 @@
 export { ALERT_EVALUATION_CRON } from './alertEvaluationCron'
 export { ALERT_FIRING_HISTORY_LIMIT } from './alertFiringHistoryLimit'
+export { ALERT_FIRING_SHOWN_MATCHES } from './alertFiringShownMatches'
 export { ALERT_RULE_EVENTS } from './alertRuleEvents'
 export { ALERT_RULE_KINDS } from './alertRuleKinds'
+export { NEW_SOURCE_MIN_WINDOW_DAYS } from './newSourceMinWindowDays'
