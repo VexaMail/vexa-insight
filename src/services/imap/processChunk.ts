@@ -37,7 +37,10 @@ export async function* processChunk(
     return done
   }
 
-  const { uidToMidMap, messageIdsToLookup } = buildUidToMidMap(envMessages)
+  const { uidToMidMap, messageIdsToLookup } = buildUidToMidMap(
+    input,
+    envMessages,
+  )
   const seen = await lookupSeenMessageIds(account.id, messageIdsToLookup)
   const uidsToProcessFull = await filterChunkUids({
     client,

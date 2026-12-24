@@ -1,5 +1,5 @@
 import type { CollectedMessage, ProcessOneMessageUidInput } from '@/types/imap'
-import { summarizeEnvelope } from '@/utils/imap'
+import { messageKey, summarizeEnvelope } from '@/utils/imap'
 import { collectReportAttachments } from './collectReportAttachments'
 import { fetchEnvelopeMessage } from './fetchEnvelopeMessage'
 import { getBodyStructure } from './getBodyStructure'
@@ -22,7 +22,10 @@ export async function processOneMessageUid(
     const envMsg = await fetchEnvelopeMessage(client, uidStr, providedEnvMsg)
     if (!envMsg) return null
 
-    const summary = summarizeEnvelope(envMsg, uidStr)
+    const summary = summarizeEnvelope(
+      envMsg,
+      messageKey(client, folder, envMsg),
+    )
     emailDate = summary.emailDate
 
     const bodyStructure = await getBodyStructure(client, uidStr, envMsg)

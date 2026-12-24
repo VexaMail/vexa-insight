@@ -1,8 +1,11 @@
-import type { UidInfo } from '@/types/imap'
-import { envelopeDateToIso } from '@/utils/imap'
+import type { ProcessChunkInput, UidInfo } from '@/types/imap'
+import { envelopeDateToIso, messageKey } from '@/utils/imap'
 import type { FetchMessageObject } from 'imapflow'
 
-export function buildUidToMidMap(envMessages: FetchMessageObject[]): {
+export function buildUidToMidMap(
+  { client, folder }: Pick<ProcessChunkInput, 'client' | 'folder'>,
+  envMessages: FetchMessageObject[],
+): {
   uidToMidMap: Map<number, UidInfo>
   messageIdsToLookup: string[]
 } {
@@ -12,8 +15,7 @@ export function buildUidToMidMap(envMessages: FetchMessageObject[]): {
   for (const msg of envMessages) {
     const msgUid = msg.uid
     const envelope = msg.envelope
-    const messageId = envelope?.messageId ?? null
-    const mid = messageId ?? `uid:${String(msgUid)}`
+    const mid = messageKey(client, folder, msg)
     const date = envelopeDateToIso(envelope?.date)
     const subject = envelope?.subject
 
