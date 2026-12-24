@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-cb69fad8-a9c2-478a-a4df-4acd3a51a1fe",
   "title": "P2 — Full sender-specific SPF evaluation and void-lookup diagnostics",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
@@ -18,5 +18,10 @@
     "    separate from actual SPF pass/fail.",
     "2026-12-08 triage: unreviewed candidate on bot/7c28f9e5 (\"evaluate SPF for a sender identity\").",
     "2026-12-16: POST /api/v1/domains/{id}/dns/spf-evaluation landed on main. It evaluates the live record for one sender (IP, MAIL FROM, HELO) with macros, the ten-lookup and two-void limits counted on every include, redirect, MX, PTR and macro query, and a 20 s budget that also ends a query in progress. Tests: test/spfEvaluation*.test.ts. Remaining: no screen calls it yet."
+  ],
+  "closed": "2026-12-24",
+  "result": "P2 — Full sender-specific SPF evaluation and void-lookup diagnostics",
+  "evidence": [
+    "The Diagnostics Authentication flow tab has a Check a sender panel over the SPF evaluation endpoint: result, meaning, reason, lookups, empty answers and every term in reading order. Tests: SpfSenderCheck, spfEvaluation*. Full gate and production build passed."
   ]
 }
