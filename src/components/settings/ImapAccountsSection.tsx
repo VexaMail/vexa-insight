@@ -40,7 +40,7 @@ export default function ImapAccountsSection({
         {accounts.length === 0 ? <ImapAccountsEmpty /> : null}
         {accounts.map((acc, index) => (
           <ImapAccountRow
-            key={acc.id ? acc.id : `new-${acc.server}-${acc.username}`}
+            key={acc.rowKey ?? acc.id}
             account={acc}
             apiKey={apiKey}
             index={index}

@@ -1,11 +1,14 @@
 import type { ImapAccountFormEntry, SettingsFormState } from '@/types/settings'
 import { newImapAccountEntry } from '@/utils/settings'
 import type { Dispatch, SetStateAction } from 'react'
+import { useRef } from 'react'
 
 /** Add, update and remove handlers for the IMAP account rows of the form. */
 export function useImapAccountsForm(
   setForm: Dispatch<SetStateAction<SettingsFormState>>,
 ) {
+  const addedRows = useRef(0)
+
   function handleImapUpdate(
     index: number,
     updates: Partial<ImapAccountFormEntry>,
@@ -19,9 +22,11 @@ export function useImapAccountsForm(
   }
 
   function handleImapAdd() {
+    addedRows.current += 1
+    const rowKey = `new-${String(addedRows.current)}`
     setForm((prev) => ({
       ...prev,
-      imapAccounts: [...prev.imapAccounts, newImapAccountEntry()],
+      imapAccounts: [...prev.imapAccounts, newImapAccountEntry(rowKey)],
     }))
   }
 
