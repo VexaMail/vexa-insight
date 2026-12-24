@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Ingest run duration, ingest \"+n% vs previous\" and StatTile deltas on the",
   "evidence": [
-    "4350c60 adds the run duration (history column, last run, API) from run_at and completed_at, with no migration, and compares emails processed and reports ingested with the previous 30 days; 3e14756 stops small changes reading 0.0%; the report list deltas shipped before. Covered by test/ingestRunComparison.test.ts and test/countDelta.test.ts."
+    "8ba38599 adds the run duration (history column, last run, API) from run_at and completed_at, with no migration, and compares emails processed and reports ingested with the previous 30 days; 17431faf stops small changes reading 0.0%; the report list deltas shipped before. Covered by test/ingestRunComparison.test.ts and test/countDelta.test.ts."
   ]
 }
