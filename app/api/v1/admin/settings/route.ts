@@ -1,7 +1,11 @@
 import { invalidateConfigCache } from '@/lib/config'
 import { requireAdminAuth } from '@/services/api'
 import { recordSessionAuditEvent } from '@/services/auth'
-import { getSettingsPublic, updateSettings } from '@/services/settings'
+import {
+  getSettingsPublic,
+  ImapPasswordRequiredError,
+  updateSettings,
+} from '@/services/settings'
 import { settingsUpdateSchema } from '@/utils/validation'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -47,7 +51,15 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       { status: 400 },
     )
   }
-  updateSettings(parsed.data)
+  try {
+    updateSettings(parsed.data)
+  } catch (err) {
+    if (!(err instanceof ImapPasswordRequiredError)) throw err
+    return NextResponse.json(
+      { error: { code: 'IMAP_PASSWORD_REQUIRED', message: err.message } },
+      { status: 400 },
+    )
+  }
   await recordSessionAuditEvent({
     action: 'settings.updated',
     targetType: 'settings',
