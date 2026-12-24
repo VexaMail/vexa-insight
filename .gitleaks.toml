@@ -20,6 +20,9 @@ useDefault = true
 # `apiV1Str: env.API_V1_STR ?? row.apiV1Str`, where no literal value appears at
 # all - the value is read from the environment at runtime.
 #
+# `test/webhookSecretEncryption` adds a ninth: a made-up signing secret, plain
+# words followed by sequential digits.
+#
 # Regexes, not paths: allowlisting a whole file would stop the scan finding a
 # real credential added to it later.
 [[rules]]
@@ -30,6 +33,7 @@ regexes = [
   '''YOUR_API_KEY''',
   '''CHANGE_ME''',
   '''this-is-a-32-character-test-key-AA''',
+  '''signing-secret-0123456789''',
   '''env\.API_V1_STR''',
 ]
 
