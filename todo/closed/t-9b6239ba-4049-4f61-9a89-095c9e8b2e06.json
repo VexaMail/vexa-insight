@@ -1,0 +1,24 @@
+{
+  "tadu": 2,
+  "id": "t-9b6239ba-4049-4f61-9a89-095c9e8b2e06",
+  "title": "CSV/JSON export",
+  "state": "done",
+  "category": "competitive-gaps-2026-09-30-survey",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "Domain sources CSV shipped 2026-09-30. Still to do:",
+    "",
+    "reports list, IP list and failure/TLS reports."
+  ],
+  "closed": "2026-12-24",
+  "result": "CSV/JSON export",
+  "evidence": [
+    "CSV/JSON export menus on the reports list, sending sources, TLS reports and failure reports, served by /api/v1/reports/export, /api/v1/sources?format=csv, /domains/{id}/tls-reports and /domains/{id}/failure-reports, scoped to visible domains. test/exportRoutes.test.ts and test/buildExportHrefs.test.ts; full gate and production build exit 0. Not viewed in a browser."
+  ]
+}
