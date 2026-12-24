@@ -6,4 +6,6 @@ export type ComplianceMatch = {
   /** Same for the window before it; null for a floor rule. */
   readonly previousRate: number | null
   readonly messages: number
+  /** The rule's `alertCondition` when it fired; absent in older firings. */
+  readonly condition?: string
 }

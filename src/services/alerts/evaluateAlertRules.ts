@@ -1,3 +1,4 @@
+import { stampAlertCondition } from '@/utils/alerts'
 import { dispatchAlertFiring } from './dispatchAlertFiring'
 import { findComplianceMatches } from './findComplianceMatches'
 import { findNewSourceMatches } from './findNewSourceMatches'
@@ -20,7 +21,7 @@ export async function evaluateAlertRules(
         ? await findNewSourceMatches(rule, now)
         : await findComplianceMatches(rule, now)
     if (matches.length === 0) continue
-    recordAlertFiring(rule.id, matches, now)
+    recordAlertFiring(rule.id, stampAlertCondition(rule, matches), now)
     dispatchAlertFiring(rule, matches)
     fired.push(rule.id)
   }

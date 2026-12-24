@@ -5,7 +5,7 @@ import {
   normalizedEvents,
   runMigrations,
 } from '@/lib/db'
-import { createAlertRule } from '@/services/alerts'
+import { createAlertRule, updateAlertRule } from '@/services/alerts'
 import { DAY_SECONDS } from '@/utils/dates'
 import type { AlertRuleInput } from '@/validators/alerts'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -108,5 +108,38 @@ describe('compliance alert rules', () => {
     seedDay(30, 0, 50)
     await evaluate(30)
     expect(firings(rule).at(-1)).toEqual([30, FIRST])
+  })
+
+  it.each([
+    ['the domain', { domainName: SECOND }, SECOND],
+    ['the threshold', { threshold: 80 }, FIRST],
+    ['the window', { windowDays: 60 }, FIRST],
+    ['the minimum volume', { minMessages: 50 }, FIRST],
+  ])('checks anew after a change of %s', async (_field, patch, domain) => {
+    const rule = await createRule({ domainName: FIRST })
+    seedDay(0, 0, 50)
+    seedDay(0, 1, 50)
+    await evaluate(0)
+    await updateAlertRule(rule, patch)
+    await evaluate(1)
+    await evaluate(2)
+    expect(firings(rule)).toEqual([
+      [0, FIRST],
+      [1, domain],
+    ])
+  })
+
+  it('stays quiet after a rename or an off and on switch', async () => {
+    const rule = await createRule()
+    seedDay(0, 0, 50)
+    await evaluate(0)
+    await updateAlertRule(rule, {
+      name: 'Renamed',
+      threshold: 90,
+      windowDays: 30,
+      enabled: true,
+    })
+    await evaluate(1)
+    expect(firings(rule)).toEqual([[0, FIRST]])
   })
 })
