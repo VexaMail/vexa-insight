@@ -14,6 +14,7 @@ export async function runScheduledIngest(): Promise<void> {
     if ((await getPollStatusFromDb()).isRunning) return
 
     const result = await runIngestJob()
+    if (result === null) return
     log.info(
       `[ingest] run: processed=${String(result.processed)} ingested=${String(result.ingested)} skipped=${String(result.skipped)} errors=${String(result.errorCount)}`,
     )

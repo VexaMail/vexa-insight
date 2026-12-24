@@ -1,6 +1,7 @@
 import { getDb, pollStatus } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { closeCrashedRun } from './closeCrashedRun'
+import { ingestJobGuard } from './ingestJobGuard'
 import type { PollStatusDbRow } from './PollStatusDbRow'
 import { ROW_ID } from './rowId'
 import { STUCK_TIMEOUT_MS } from './stuckTimeoutMs'
@@ -12,6 +13,8 @@ import { STUCK_TIMEOUT_MS } from './stuckTimeoutMs'
  */
 export function repairStaleRunningStatus(row: PollStatusDbRow): boolean {
   if (!row.isRunning || !row.lastCheck) return false
+  // Alive in this process: only its heartbeat is late.
+  if (ingestJobGuard.held) return false
   if (Date.now() - row.lastCheck.getTime() <= STUCK_TIMEOUT_MS) return false
 
   if (row.activeJobRunId !== null) {

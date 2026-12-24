@@ -1,5 +1,9 @@
 import { getCallerRateLimitKey, requireAdminAuth } from '@/services/api'
-import { getPollStatus, runIngestJobDetached } from '@/services/job'
+import {
+  getPollStatus,
+  ingestJobGuard,
+  runIngestJobDetached,
+} from '@/services/job'
 import { checkRateLimit } from '@/utils/rateLimit'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -21,7 +25,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
   const fullRescan = await parseFullRescanFlag(request)
   const status = await getPollStatus()
-  if (status.isRunning) {
+  if (status.isRunning || ingestJobGuard.held) {
     return NextResponse.json(
       {
         error: {
