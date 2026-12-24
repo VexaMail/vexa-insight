@@ -70,6 +70,9 @@ signing secret is entered again.
 - **`reports.reporter_stopped` webhook.** It fires once when a regular receiver
   goes quiet on a domain that others still report on. Existing endpoints get it
   only after it is ticked in Settings.
+- **The path to enforcement names the next change**: which senders to fix, the
+  policy to publish next, or that test mode has to end. It estimates how many
+  messages of the last 30 days each `pct` step would affect.
 
 ### Changed
 
@@ -99,6 +102,7 @@ signing secret is entered again.
   are reported as such.
 - **A wildcard TXT record** no longer makes DMARC, BIMI, MTA-STS and TLS-RPT
   look published but invalid.
+- `p=reject; t=y` is no longer shown as finished on the path to enforcement.
 - The DMARC record generator keeps the `np`, `psd` and `t` tags of the published
   record.
 

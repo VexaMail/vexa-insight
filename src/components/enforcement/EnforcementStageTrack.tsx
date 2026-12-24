@@ -1,11 +1,13 @@
 import { Panel } from '@/components/ui'
 import { Route } from 'lucide-react'
 import type { EnforcementStageTrackProps } from './EnforcementStageTrackProps'
+import { NextStepAdvice } from './NextStepAdvice'
 import { StageStep } from './StageStep'
 
 /** Observe, identify, fix, quarantine, reject: where the domain stands. */
 export function EnforcementStageTrack({
   stages,
+  nextStep,
 }: Readonly<EnforcementStageTrackProps>) {
   const done = stages.every((stage) => stage.state === 'done')
   return (
@@ -23,6 +25,7 @@ export function EnforcementStageTrack({
           <StageStep key={stage.key} stage={stage} index={index} />
         ))}
       </ol>
+      {nextStep ? <NextStepAdvice step={nextStep} /> : null}
     </Panel>
   )
 }

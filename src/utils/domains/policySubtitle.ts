@@ -6,6 +6,7 @@ export function policySubtitle(policy: PublishedDmarcPolicy | null): string {
   if (value === null) return 'No DMARC policy reported yet'
   const pct =
     policy?.pct != null && policy.pct < 100 ? `, pct=${String(policy.pct)}` : ''
+  const test = policy?.testing ? ', test mode' : ''
   const mode = value === 'none' ? 'monitoring' : 'enforcing'
-  return `DMARC ${mode} (p=${value}${pct})`
+  return `DMARC ${mode} (p=${value}${pct}${test})`
 }

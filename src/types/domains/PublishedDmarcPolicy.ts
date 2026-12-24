@@ -9,6 +9,8 @@ export type PublishedDmarcPolicy = {
   readonly subdomainPolicy: string | null
   /** `pct=`, the share of failing mail the policy applies to. */
   readonly pct: number | null
+  /** `t=y`, test mode: receivers are asked to apply one level less. */
+  readonly testing: boolean
   /** `adkim=` and `aspf=`: `r` relaxed or `s` strict alignment. */
   readonly adkim: string | null
   readonly aspf: string | null

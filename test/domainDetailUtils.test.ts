@@ -20,6 +20,7 @@ function policy(
     policy: p,
     subdomainPolicy: null,
     pct,
+    testing: false,
     adkim: null,
     aspf: null,
     reportedAt: 0,
@@ -37,8 +38,23 @@ describe('parsePolicyPublished', () => {
       policy: 'quarantine',
       subdomainPolicy: 'none',
       pct: 50,
+      testing: false,
       adkim: 'r',
       aspf: 's',
+    })
+  })
+
+  it('ignores a pct that is not a number', () => {
+    expect(
+      parsePolicyPublished(POLICY_XML.replace('50', 'half')).pct,
+    ).toBeNull()
+  })
+
+  it('reads the test mode of RFC 9990 reports', () => {
+    const xml = POLICY_XML.replace('<pct>50</pct>', '<testing>y</testing>')
+    expect(parsePolicyPublished(xml)).toMatchObject({
+      testing: true,
+      pct: null,
     })
   })
 
@@ -74,6 +90,11 @@ describe('deriveEnforcementStages', () => {
   it('marks every step done at p=reject with full coverage', () => {
     const stages = deriveEnforcementStages(policy('reject'), 'ready')
     expect(stages.every((s) => s.state === 'done')).toBe(true)
+  })
+
+  it('does not call p=reject in test mode finished', () => {
+    const testing = { ...policy('reject'), testing: true }
+    expect(current(deriveEnforcementStages(testing, 'ready'))).toBe('reject')
   })
 
   it('keeps quarantine current while pct is below 100', () => {

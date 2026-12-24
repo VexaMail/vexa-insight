@@ -6,6 +6,9 @@ export function PolicyTags({ policy }: Readonly<PolicyTagsProps>) {
   const tags = [
     ['sp', policy.subdomainPolicy ?? policy.policy ?? '?', 'Subdomain policy'],
     ['pct', policy.pct === null ? '100' : String(policy.pct), 'Share applied'],
+    ...(policy.testing
+      ? [['t', 'y', 'Test mode, applied one level lower'] as const]
+      : []),
     ['adkim', policy.adkim ?? 'r', alignmentModeLabel(policy.adkim)],
     ['aspf', policy.aspf ?? 'r', alignmentModeLabel(policy.aspf)],
   ] as const

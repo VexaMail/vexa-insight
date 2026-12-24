@@ -1,6 +1,7 @@
 import { ENFORCEMENT_STAGE_DEFS } from '@/constants/domains'
 import type { EnforcementStage, PublishedDmarcPolicy } from '@/types/domains'
 import type { EnforcementVerdict } from '@/types/enforcement'
+import { appliedPolicyPct } from './appliedPolicyPct'
 import { currentStageIndex } from './currentStageIndex'
 
 /**
@@ -13,7 +14,7 @@ export function deriveEnforcementStages(
 ): EnforcementStage[] {
   const current = currentStageIndex(
     policy?.policy ?? null,
-    policy?.pct ?? null,
+    policy ? appliedPolicyPct(policy) : null,
     verdict,
   )
   return ENFORCEMENT_STAGE_DEFS.map((def, index) => {

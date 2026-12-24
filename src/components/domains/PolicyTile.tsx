@@ -23,7 +23,12 @@ export function PolicyTile({ policy, dnsHref }: Readonly<PolicyTileProps>) {
       >
         {value === null ? 'unknown' : `p=${value}`}
       </p>
-      <p className="text-muted-foreground text-sm">{policyEffectNote(value)}</p>
+      <p className="text-muted-foreground text-sm">
+        {policyEffectNote(value)}
+        {policy?.testing && value !== 'none'
+          ? ' Test mode (t=y) asks them to act one level lower.'
+          : null}
+      </p>
       {policy ? <PolicyTags policy={policy} /> : null}
       <TileLinkButton href={dnsHref} className="mt-auto">
         View DNS record

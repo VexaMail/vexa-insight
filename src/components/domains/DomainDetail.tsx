@@ -1,5 +1,5 @@
 import { EnforcementStageTrack } from '@/components/enforcement'
-import { deriveEnforcementStages } from '@/utils/domains'
+import { deriveEnforcementStages, nextEnforcementStep } from '@/utils/domains'
 import { DomainDecisionRow } from './DomainDecisionRow'
 import type { DomainDetailProps } from './DomainDetailProps'
 import { DomainDetailTabs } from './DomainDetailTabs'
@@ -17,10 +17,11 @@ export default function DomainDetail({
   historySlot,
 }: Readonly<DomainDetailProps>) {
   const stages = deriveEnforcementStages(data.policy, data.enforcement.verdict)
+  const nextStep = nextEnforcementStep(data.policy, data.enforcement)
   return (
     <>
       <DomainDecisionRow domainName={domainName} data={data} />
-      <EnforcementStageTrack stages={stages} />
+      <EnforcementStageTrack stages={stages} nextStep={nextStep} />
       <div className="space-y-4">
         <DomainDetailTabs
           domainName={domainName}
