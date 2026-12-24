@@ -21,9 +21,6 @@ vi.mock('../src/services/job/processAccount', () => ({
     })
   }),
 }))
-vi.mock('../src/services/job/repairStuckEvents', () => ({
-  repairStuckEvents: vi.fn(async () => Promise.resolve(undefined)),
-}))
 vi.mock('../src/services/job/setPollStatusInDb', () => ({
   setPollStatusInDb: vi.fn(async () => Promise.resolve(undefined)),
 }))

@@ -35,6 +35,11 @@ beforeAll(() => {
 })
 
 beforeEach(() => {
+  const d = db.getDb()
+  d.delete(db.jobPollEvents).run()
+  d.delete(db.processedMessages).run()
+  d.delete(db.normalizedEvents).run()
+  d.delete(db.rawReports).run()
   server.reset({
     INBOX: {
       mails: [1, 2, 3].map((uid) => ({
@@ -70,6 +75,19 @@ it('stops the running ingest before another one can start', async () => {
   expect((await getPollStatusFromDb()).isRunning).toBe(false)
   expect(await runIngestJob()).toMatchObject({ errorCount: 0 })
   expect(db.getDb().select().from(db.rawReports).all()).toHaveLength(3)
+})
+
+it('resumes a stopped ingest without downloading its messages again', async () => {
+  server.onDownload = async () => {
+    if (server.downloads.length === 2) await stop(request())
+  }
+  await runIngestJob()
+  await runIngestJob()
+
+  expect(server.downloads).toEqual(['INBOX/1', 'INBOX/2', 'INBOX/3'])
+  const steps = db.getDb().select().from(db.jobPollEvents).all()
+  const lastStepOf2 = steps.filter((event) => event.messageUid === '2').at(-1)
+  expect(lastStepOf2?.step).not.toBe('downloading')
 })
 
 it('shows a stop as pending until the ingest has ended', () => {

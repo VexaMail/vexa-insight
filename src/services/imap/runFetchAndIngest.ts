@@ -31,7 +31,6 @@ export async function runFetchAndIngest(
   }
   try {
     for await (const message of fetchAttachments(days, account, options)) {
-      if (hooks.getAbortRequested && (await hooks.getAbortRequested())) break
       result.processed += message.attachments.length
       if (hooks.onProgress) {
         await hooks.onProgress(result.processed)

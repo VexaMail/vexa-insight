@@ -88,6 +88,7 @@ describe('processUnprocessedUids', () => {
     const messages = processUnprocessedUids({
       uids: [1, 2, 3],
       uidToMidMap: new Map(),
+      options: {},
     } as unknown as ProcessUnprocessedUidsInput)
 
     await messages.next()

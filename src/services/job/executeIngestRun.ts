@@ -11,7 +11,6 @@ import type { IngestRunResult } from './IngestRunResult'
 import { notifyIngestFailure } from './notifyIngestFailure'
 import { processAllAccounts } from './processAllAccounts'
 import { readKeptMailForRun } from './readKeptMailForRun'
-import { repairStuckEvents } from './repairStuckEvents'
 import type { RunIngestJobOptions } from './RunIngestJobOptions'
 import { startHeartbeat } from './startHeartbeat'
 import { startJobRun } from './startJobRun'
@@ -27,8 +26,6 @@ export async function executeIngestRun(
 ): Promise<IngestRunResult> {
   const config = getConfig()
   const fullRescan = options.fullRescan === true
-
-  await repairStuckEvents()
 
   const db = getDb()
   const jobRunId = await startJobRun(db)
