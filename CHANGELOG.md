@@ -44,6 +44,9 @@ needs a server that offers STARTTLS; see `VEXA_IMAP_ALLOW_CLEARTEXT` below.
 - User, GeoIP and hostname endpoints no longer return internal error text.
 - Values, periods and message counts in DMARC reports are bounded, and so is the
   size of a fetched MTA-STS policy.
+- **Oversized DMARC reports are refused before parsing.** The markup is counted
+  first, so a small attachment that expands to millions of tags no longer costs
+  seconds of parsing and gigabytes of memory.
 - **Webhooks caused by reports are bounded.** `unauthorizedIps` and `failures`
   carry at most 50 entries, with the total in `unauthorizedIpCount` and
   `failureCount`, and each event is sent at most 20 times per hour and domain. A

@@ -5,6 +5,7 @@ import type {
 } from '@/types/dmarc'
 
 import { assertDmarcReportLimits } from './assertDmarcReportLimits'
+import { assertDmarcXmlSize } from './assertDmarcXmlSize'
 import { assertSafeDmarcXml } from './assertSafeDmarcXml'
 import { feedbackRecordList } from './feedbackRecordList'
 import { MAX_DMARC_RECORDS } from './maxDmarcRecords'
@@ -21,6 +22,7 @@ import { str } from './str'
 export function parseDmarcXml(xmlBuffer: Buffer): ParseResult {
   const rawXml = xmlBuffer.toString('utf-8')
   assertSafeDmarcXml(rawXml)
+  assertDmarcXmlSize(rawXml)
   const obj = parser.parse(rawXml) as Record<string, unknown>
   const feedback = obj['feedback'] as Record<string, unknown> | undefined
   if (!feedback) {

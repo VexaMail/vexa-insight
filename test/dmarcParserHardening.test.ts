@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { MAX_UNCOMPRESSED_SIZE } from '../src/utils/dmarc/constants'
 import { extractXmlFromBuffer } from '../src/utils/dmarc/extractXmlFromBuffer'
+import { MAX_DMARC_MARKUP } from '../src/utils/dmarc/maxDmarcMarkup'
 import { parseDmarcXml } from '../src/utils/dmarc/parseDmarcXml'
+import { parser } from '../src/utils/dmarc/parser'
 import { parseDmarcAttachmentsFromParts } from '../src/utils/imap/parseDmarcAttachmentsFromParts'
 
 function reportXml({
@@ -53,6 +55,25 @@ describe('DMARC parser hardening', () => {
     ['too many records', { records: 50_001 }, /too many records/],
   ])('refuses %s', (_name, input, message) => {
     expect(() => parseDmarcXml(reportXml(input))).toThrow(message)
+  })
+
+  it.each([
+    ['records', reportXml({ records: 50_001 }), /too many records/],
+    [
+      'elements',
+      Buffer.from(`<feedback>${'<a/>'.repeat(MAX_DMARC_MARKUP)}</feedback>`),
+      /too many elements/,
+    ],
+  ])('counts the %s before it parses', (_name, xml, message) => {
+    const parse = vi.spyOn(parser, 'parse')
+    expect(() => parseDmarcXml(xml)).toThrow(message)
+    expect(parse).not.toHaveBeenCalled()
+    parse.mockRestore()
+  })
+
+  it('accepts a report at the record limit', () => {
+    const report = parseDmarcXml(reportXml({ records: 50_000 }))
+    expect(report.events).toHaveLength(50_000)
   })
 
   it('refuses XML with DOCTYPE', () => {
