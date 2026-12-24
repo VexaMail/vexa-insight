@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-43ca1113-393a-4503-9499-5b25d27172f9",
   "title": "Source approval workflow",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
@@ -17,5 +17,10 @@
     "    (Cloudflare, Valimail, MxToolbox) so alerts and dashboards stop repeating",
     "    known senders; dmarcian also buckets forwarders separately.",
     "2026-12-08 triage: verdicts shipped in 874740f (`source_reviews`: legitimate, forwarder, unauthorized) and unauthorized-source alerts skip trusted IPs (`notifyUnauthorizedSources`). Left: the issue queue and dashboards ignore verdicts."
+  ],
+  "closed": "2026-12-24",
+  "result": "Source approval workflow",
+  "evidence": [
+    "Verdicts now override the traffic classification (enforcement check, domain sources table), forwarder/unauthorized sources leave the new-failing-source queue and the top failing sources, and a legitimate sender returns only when it starts failing after its verdict. Tests: sourceVerdictReading, buildActionQueue, getEnforcementReadiness; all check:ci parts and the build passed."
   ]
 }

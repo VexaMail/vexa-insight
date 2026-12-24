@@ -7,6 +7,10 @@
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Domain sources CSV shipped 2026-09-30. Still to do:",
     "",
