@@ -1,26 +1,33 @@
 import { getDb, pollStatus } from '@/lib/db'
 import { eq } from 'drizzle-orm'
+import { closeCrashedRun } from './closeCrashedRun'
 import type { PollStatusDbRow } from './PollStatusDbRow'
-import type { PollStatusRow } from './PollStatusRow'
 import { ROW_ID } from './rowId'
+import { STUCK_TIMEOUT_MS } from './stuckTimeoutMs'
 
 /**
- * Auto-repair: a row still "running" without a heartbeat for over two minutes
- * means the ingest job process died or froze, so the state is reset safely.
+ * Auto-repair: a row still "running" without a heartbeat for too long means
+ * the ingest process died, so its run is closed as failed and the status is
+ * reset. Returns whether it did so.
  */
-export async function repairStaleRunningStatus(
-  row: PollStatusDbRow,
-): Promise<Pick<PollStatusRow, 'isRunning' | 'activeJobRunId'>> {
-  if (row.isRunning && row.lastCheck) {
-    const timeSinceLastCheck = Date.now() - row.lastCheck.getTime()
-    const TWO_MINUTES_MS = 2 * 60 * 1000
-    if (timeSinceLastCheck > TWO_MINUTES_MS) {
-      await getDb()
-        .update(pollStatus)
-        .set({ isRunning: false, activeJobRunId: null, statusText: null })
-        .where(eq(pollStatus.id, ROW_ID))
-      return { isRunning: false, activeJobRunId: null }
-    }
+export function repairStaleRunningStatus(row: PollStatusDbRow): boolean {
+  if (!row.isRunning || !row.lastCheck) return false
+  if (Date.now() - row.lastCheck.getTime() <= STUCK_TIMEOUT_MS) return false
+
+  if (row.activeJobRunId !== null) {
+    closeCrashedRun(row.activeJobRunId, row.lastCheck)
   }
-  return { isRunning: row.isRunning, activeJobRunId: row.activeJobRunId }
+  getDb()
+    .update(pollStatus)
+    .set({
+      isRunning: false,
+      abortRequested: false,
+      processingEmails: 0,
+      etaMs: 0,
+      activeJobRunId: null,
+      statusText: null,
+    })
+    .where(eq(pollStatus.id, ROW_ID))
+    .run()
+  return true
 }

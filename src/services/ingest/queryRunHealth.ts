@@ -1,17 +1,20 @@
 import { HEALTH_WINDOW_MS } from '@/constants/ingest'
 import { getDb, jobRuns } from '@/lib/db'
 import type { IngestRunHealth } from '@/types/ingest'
-import { desc, eq, gte, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, isNotNull, sql } from 'drizzle-orm'
 import { queryLastRunHealth } from './queryLastRunHealth'
 
-/** The latest run, the latest successful run and the last day's failures. */
+/**
+ * The latest run, the latest run that completed successfully and the last
+ * day's failures.
+ */
 export async function queryRunHealth(now: Date): Promise<IngestRunHealth> {
   const db = getDb()
   const last = await queryLastRunHealth()
   const [lastSuccess] = await db
     .select({ runAt: jobRuns.runAt })
     .from(jobRuns)
-    .where(eq(jobRuns.success, true))
+    .where(and(eq(jobRuns.success, true), isNotNull(jobRuns.completedAt)))
     .orderBy(desc(jobRuns.runAt))
     .limit(1)
   const [day] = await db

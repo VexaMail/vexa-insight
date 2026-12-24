@@ -65,7 +65,7 @@ describe('ingest run duration and previous window', () => {
 
   it('does not count the wait for recovery as the time a crash took', async () => {
     const { getDb, pollStatus } = await import('@/lib/db')
-    const { checkAndRecoverStuckJob, getJobRunHistory } =
+    const { getJobRunHistory, getPollStatusFromDb } =
       await import('@/services/job')
     const id = await addRun({ runAt: daysAgo(1) })
     getDb()
@@ -78,7 +78,7 @@ describe('ingest run duration and previous window', () => {
         activeJobRunId: id,
       })
       .run()
-    expect(await checkAndRecoverStuckJob()).toBe(true)
+    expect((await getPollStatusFromDb()).isRunning).toBe(false)
 
     const [run] = await getJobRunHistory()
     expect(run).toMatchObject({ success: false, errorCount: 1 })

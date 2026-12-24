@@ -2,7 +2,6 @@ import { isInstalled } from '@/services/install'
 import { log } from '@/utils/log'
 import { getPollStatusFromDb } from './getPollStatusFromDb'
 import { isScheduledIngestDue } from './isScheduledIngestDue'
-import { checkAndRecoverStuckJob } from './recoverStuckJob'
 import { runIngestJob } from './runIngestJob'
 
 /**
@@ -12,7 +11,6 @@ import { runIngestJob } from './runIngestJob'
 export async function runScheduledIngest(): Promise<void> {
   try {
     if (!(await isScheduledIngestDue(new Date()))) return
-    await checkAndRecoverStuckJob()
     if ((await getPollStatusFromDb()).isRunning) return
 
     const result = await runIngestJob()

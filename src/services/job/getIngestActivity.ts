@@ -15,7 +15,7 @@ export async function getIngestActivity(
       date: sql<string>`strftime('%Y-%m-%d', ${jobRuns.runAt}, 'unixepoch')`.as(
         'day',
       ),
-      successfulRuns: sql<number>`sum(case when ${jobRuns.errorCount} = 0 then 1 else 0 end)`,
+      successfulRuns: sql<number>`sum(case when ${jobRuns.errorCount} = 0 and ${jobRuns.completedAt} is not null then 1 else 0 end)`,
       failedRuns: sql<number>`sum(case when ${jobRuns.errorCount} > 0 then 1 else 0 end)`,
       processed: sql<number>`sum(${jobRuns.processed})`,
       ingested: sql<number>`sum(${jobRuns.ingested})`,

@@ -23,16 +23,18 @@ export async function getPollStatusFromDb(): Promise<PollStatusRow> {
     (await getLastSuccessfulRunAt()) ?? row?.lastCheck ?? null
 
   if (row) {
-    const { isRunning, activeJobRunId } = await repairStaleRunningStatus(row)
+    if (repairStaleRunningStatus(row)) {
+      return { ...EMPTY_POLL_STATUS_ROW, lastCheck: derivedLastCheck }
+    }
     return {
-      isRunning,
+      isRunning: row.isRunning,
       lastCheck: derivedLastCheck,
       currentProcessed: row.currentProcessed,
       totalEmails: row.totalEmails,
       processingEmails: row.processingEmails,
       etaMs: row.etaMs,
       abortRequested: row.abortRequested,
-      activeJobRunId,
+      activeJobRunId: row.activeJobRunId,
       statusText: row.statusText ?? null,
     }
   }
