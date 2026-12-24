@@ -9,9 +9,14 @@ export type DropdownMenuProps = {
   readonly triggerLabel?: string
   /** Set when the trigger has no visible text, e.g. a kebab icon. */
   readonly iconOnly?: boolean
+  /** `trigger` is itself a button element that forwards its ref and props. */
+  readonly triggerAsChild?: boolean
   readonly triggerClassName?: string
   readonly contentClassName?: string
   readonly align?: 'start' | 'center' | 'end'
+  /** Set with `onOpenChange` when the parent decides whether the menu is open. */
+  readonly open?: boolean | undefined
+  readonly onOpenChange?: ((open: boolean) => void) | undefined
   /** `DropdownMenuItem`s. */
   readonly children: ReactNode
 }
