@@ -1,7 +1,7 @@
 import type { HeaderBlock } from '@/types/forensic'
+import { readTagValue } from '@/utils/mail-headers'
 import { firstHeader } from './firstHeader'
 import { firstHeaderLower } from './firstHeaderLower'
-import { readTagValue } from './readTagValue'
 
 /**
  * The DKIM domain and selector: the feedback's `DKIM-Domain` and

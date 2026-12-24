@@ -1,5 +1,5 @@
 import type { HeaderField } from '@/types/message-test'
-import { parseHeaderBlock } from '@/utils/forensic'
+import { parseHeaderBlock } from '@/utils/mail-headers'
 
 /**
  * The header fields of a header section in their original top-to-bottom

@@ -1,4 +1,5 @@
 import type { HeaderBlock } from '@/types/forensic'
+import type { HeaderField } from '@/types/message-test'
 
 /**
  * Parses an RFC 5322 style header block (also the format of an RFC 5965
@@ -8,7 +9,7 @@ import type { HeaderBlock } from '@/types/forensic'
 export function parseHeaderBlock(text: string): HeaderBlock {
   const block: HeaderBlock = new Map()
   const lines = text.replace(/\r\n/g, '\n').split('\n')
-  let current: { name: string; value: string } | null = null
+  let current: HeaderField | null = null
   const flush = (): void => {
     if (current === null) return
     const values = block.get(current.name) ?? []

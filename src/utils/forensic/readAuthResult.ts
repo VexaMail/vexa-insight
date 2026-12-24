@@ -1,4 +1,4 @@
-import { cleanAuthResults } from './cleanAuthResults'
+import { cleanAuthResults } from '@/utils/mail-headers'
 
 /**
  * The result of one method (`spf`, `dkim`, `dmarc`) in an

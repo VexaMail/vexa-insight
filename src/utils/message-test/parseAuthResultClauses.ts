@@ -1,5 +1,5 @@
 import type { AuthResultClause } from '@/types/message-test'
-import { cleanAuthResults } from '@/utils/forensic'
+import { cleanAuthResults } from '@/utils/mail-headers'
 import { parseAuthResultClause } from './parseAuthResultClause'
 
 /** The result clauses of one Authentication-Results value, in order. */

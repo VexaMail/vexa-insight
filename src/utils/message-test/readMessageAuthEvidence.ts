@@ -1,5 +1,5 @@
 import type { MessageAuthEvidence } from '@/types/message-test'
-import { domainOfAddress, parseHeaderBlock } from '@/utils/forensic'
+import { domainOfAddress, parseHeaderBlock } from '@/utils/mail-headers'
 import { countUntrustedAuthResults } from './countUntrustedAuthResults'
 import { isDkimAligned } from './isDkimAligned'
 import { isSpfAligned } from './isSpfAligned'

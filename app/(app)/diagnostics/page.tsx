@@ -1,5 +1,6 @@
 import { PageContainer, PageHeader } from '@/components/shell'
-import { LoadingPanel } from '@/components/ui'
+import { Button, ConsoleLink, LoadingPanel } from '@/components/ui'
+import { MailSearch } from 'lucide-react'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { DiagnosticsOverviewLoader } from './DiagnosticsOverviewLoader'
@@ -20,6 +21,14 @@ export default function DiagnosticsIndexPage() {
     <PageContainer>
       <PageHeader
         title="Diagnostics"
+        actions={
+          <Button asChild variant="outline" className="h-10">
+            <ConsoleLink href="/diagnostics/message-headers">
+              <MailSearch className="mr-2 h-4 w-4" />
+              Message headers
+            </ConsoleLink>
+          </Button>
+        }
         description="DNS checks of DMARC, SPF, DKIM, MTA-STS, TLS-RPT and BIMI for every domain in your reports. Open a domain for its findings and fixes."
       />
       <Suspense

@@ -1,5 +1,5 @@
 import type { AuthResultClause, DkimResultEvidence } from '@/types/message-test'
-import { domainOfAddress } from '@/utils/forensic'
+import { domainOfAddress } from '@/utils/mail-headers'
 
 /** The trusted receiver's verdict for each DKIM signature it evaluated. */
 export function readDkimResults(

@@ -102,6 +102,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Added
 
+- **Message headers**, under `Diagnostics`: paste the headers of a message to
+  see what your mail server verified, which results anyone could have written,
+  and the servers and delays on the way. The text stays in the browser.
 - The history of a domain says when a protocol check got better or worse, with
   what it found before and after, so a fix can be seen to have worked. Runs with
   a failed DNS lookup are not compared.

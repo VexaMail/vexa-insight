@@ -4,7 +4,8 @@ Design for the P1 backlog item: the user sends one message from their real
 sending service to a per-test address, and Vexa Insight reports what the
 receiving server observed. Status: the evidence reader is implemented
 (`src/utils/message-test/readMessageAuthEvidence.ts`); the inbox, storage and UI
-are not.
+are not. The page Diagnostics > Message headers uses the same reader in the
+browser, on headers the user pastes.
 
 ## What the test reports
 

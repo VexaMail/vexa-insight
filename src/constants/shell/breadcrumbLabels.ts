@@ -6,6 +6,7 @@ export const BREADCRUMB_LABELS: Readonly<Record<string, string>> = {
   issues: 'Issues',
   domains: 'Domains',
   diagnostics: 'Diagnostics',
+  'message-headers': 'Message headers',
   reports: 'Reports',
   upload: 'Upload',
   users: 'Users',

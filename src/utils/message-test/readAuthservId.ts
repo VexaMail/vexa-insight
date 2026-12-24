@@ -1,4 +1,4 @@
-import { cleanAuthResults } from '@/utils/forensic'
+import { cleanAuthResults } from '@/utils/mail-headers'
 
 /**
  * The lower-cased authserv-id of an Authentication-Results value (RFC 8601):

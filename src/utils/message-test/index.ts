@@ -1,1 +1,5 @@
+export * from './isDkimAligned'
+export * from './listAuthResultsFields'
+export * from './listReceivedHops'
+export * from './parseHeaderFields'
 export * from './readMessageAuthEvidence'
