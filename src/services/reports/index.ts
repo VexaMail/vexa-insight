@@ -1,3 +1,4 @@
+export * from './attachPassRateTrend'
 export * from './backfillDiagnosticFields'
 export * from './getAggregateStats'
 export * from './getDomainByName'

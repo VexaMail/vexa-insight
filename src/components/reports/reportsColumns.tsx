@@ -10,6 +10,7 @@ import { dmarcStatusColumn } from './columns/dmarcStatusColumn'
 import { failingColumn } from './columns/failingColumn'
 import { messagesColumn } from './columns/messagesColumn'
 import { relatedDomainsColumn } from './columns/relatedDomainsColumn'
+import { trendColumn } from './columns/trendColumn'
 import type { GetReportsColumnsParams } from './GetReportsColumnsParams'
 import type { ReportRow } from './ReportRow'
 
@@ -24,6 +25,7 @@ export function getReportsColumns(
     createDateRangeColumn(params),
     messagesColumn,
     failingColumn,
+    trendColumn,
     createActionsColumn(params),
   ]
 }

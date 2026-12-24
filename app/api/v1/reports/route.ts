@@ -1,5 +1,6 @@
 import { withApiAuth } from '@/services/api'
 import {
+  attachPassRateTrend,
   getReports,
   getReportsByDomainId,
   getReportsInDateRange,
@@ -36,7 +37,7 @@ export const GET = withApiAuth(
         page,
         pageSize,
       }
-      return NextResponse.json({ data })
+      return NextResponse.json({ data: await attachPassRateTrend(data) })
     }
 
     const { from, to } = dateRangeQuerySchema.parse(
@@ -51,10 +52,10 @@ export const GET = withApiAuth(
         org,
         domain,
       })
-      return NextResponse.json({ data })
+      return NextResponse.json({ data: await attachPassRateTrend(data) })
     }
 
     const data = await getReports(page, pageSize, org, domain)
-    return NextResponse.json({ data })
+    return NextResponse.json({ data: await attachPassRateTrend(data) })
   },
 )

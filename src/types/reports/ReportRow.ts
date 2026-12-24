@@ -13,4 +13,9 @@ export type ReportRow = {
   ingestedAt: Date
   relatedDomains?: { domainId: number; domainName: string }[]
   dmarcOutcome?: ReportDmarcOutcome
+  /**
+   * DMARC pass rates of the same receiver's latest reports about the domain,
+   * this one last.
+   */
+  passRateTrend?: number[]
 }

@@ -7,6 +7,7 @@ import { RelatedDomainsCell } from './RelatedDomainsCell'
 import { ReportFailingCell } from './ReportFailingCell'
 import { ReportIdChip } from './ReportIdChip'
 import { ReportOutcomePill } from './ReportOutcomePill'
+import { ReportTrendCell } from './ReportTrendCell'
 
 /** One report as a phone row: outcome, domain, reporter, volume, open. */
 export function ReportCard({
@@ -17,7 +18,10 @@ export function ReportCard({
   return (
     <li className="space-y-2.5 px-4 py-3">
       <div className="flex items-center justify-between gap-3">
-        <ReportOutcomePill outcome={row.dmarcOutcome} />
+        <span className="flex min-w-0 items-center gap-3">
+          <ReportOutcomePill outcome={row.dmarcOutcome} />
+          <ReportTrendCell row={row} className="h-5 w-14" />
+        </span>
         <OpenReportLink
           reportId={row.id}
           domainName={domainName}
