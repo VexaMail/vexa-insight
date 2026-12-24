@@ -21,7 +21,6 @@ function source(counts: {
     hostname: 'mail.example.com',
     hostnameLastLookupAt: null,
     totalMessages: counts.total,
-    emailsSentCount: 0,
     firstSeen: null,
     lastSeen: null,
     spfPassCount: counts.spfAligned,

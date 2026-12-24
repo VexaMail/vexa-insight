@@ -4,7 +4,6 @@ export type IpDetailRow = {
   countryCode: string | null
   hostname: string | null
   hostnameLastLookupAt: Date | null
-  emailsSentCount: number
   totalMessages: number | null
   firstSeen: number
   lastSeen: number

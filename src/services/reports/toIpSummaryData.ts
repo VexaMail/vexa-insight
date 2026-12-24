@@ -13,7 +13,6 @@ export function toIpSummaryData(row: IpDetailRow): IpSummaryData {
       ? Math.floor(row.hostnameLastLookupAt.getTime() / 1000)
       : null,
     totalMessages,
-    emailsSentCount: row.emailsSentCount,
     firstSeen: row.firstSeen ? row.firstSeen : null,
     lastSeen: row.lastSeen ? row.lastSeen : null,
     spfPassCount: row.spfPassCount,

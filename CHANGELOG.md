@@ -118,6 +118,8 @@ signing secret is entered again.
 - "Coverage by receiver" allows a receiver twice its usual gap between reports,
   and at least three days, before calling it silent. One that reports every four
   days is no longer flagged after three.
+- `GET /api/v1/stats/top-ips` and the source data of the API no longer carry
+  `emailsSentCount`, which was always zero; `totalMessages` is the count.
 
 ### Fixed
 

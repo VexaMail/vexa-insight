@@ -9,7 +9,6 @@ export const ipDetailSelection = {
   countryCode: ipAddresses.countryCode,
   hostname: ipHostnameEnrichments.hostname,
   hostnameLastLookupAt: ipHostnameEnrichments.lastLookupAt,
-  emailsSentCount: ipAddresses.emailsSentCount,
   // LEFT JOIN: sum() is NULL, not 0, when the IP has no matching events.
   totalMessages: sql<number | null>`sum(${normalizedEvents.count})`.as(
     'total_messages',

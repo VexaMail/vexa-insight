@@ -16,7 +16,6 @@ export function ensureDemoIp(ip: string, now: Date): number {
     .values({
       ip,
       countryCode: pickRandom(COUNTRY_CODES),
-      emailsSentCount: 0,
       firstSeenAt: now,
       lastSeenAt: now,
       createdAt: now,

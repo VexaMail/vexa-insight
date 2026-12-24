@@ -37,7 +37,6 @@ export function seedReportSourcesFixture(now: Date): SeedReportSourcesResult {
         .insert(ipAddresses)
         .values({
           ip,
-          emailsSentCount: 0,
           firstSeenAt: now,
           lastSeenAt: now,
           createdAt: now,

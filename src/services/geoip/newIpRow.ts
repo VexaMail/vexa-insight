@@ -9,7 +9,6 @@ export function newIpRow(
   return {
     ip,
     countryCode,
-    emailsSentCount: 0,
     firstSeenAt: now,
     lastSeenAt: now,
     locationLastUpdate: now,

@@ -6,6 +6,7 @@ export const ipAddresses = sqliteTable(
     id: integer('id').primaryKey({ autoIncrement: true }),
     ip: text('ip').notNull().unique(),
     countryCode: text('country_code', { length: 2 }),
+    /** Never filled. Message totals come from `normalized_events`. */
     emailsSentCount: integer('emails_sent_count').notNull().default(0),
     firstSeenAt: integer('first_seen_at', { mode: 'timestamp' }).notNull(),
     lastSeenAt: integer('last_seen_at', { mode: 'timestamp' }).notNull(),

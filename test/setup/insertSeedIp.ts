@@ -10,7 +10,6 @@ export function insertSeedIp(now: Date, ip: string = '203.0.113.1'): number {
     .insert(ipAddresses)
     .values({
       ip,
-      emailsSentCount: 0,
       firstSeenAt: now,
       lastSeenAt: now,
       createdAt: now,

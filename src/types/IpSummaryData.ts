@@ -4,7 +4,6 @@ export type IpSummaryData = {
   hostname: string | null
   hostnameLastLookupAt: number | null
   totalMessages: number
-  emailsSentCount: number
   firstSeen: number | null
   lastSeen: number | null
   /** SPF passed aligned with From (policy_evaluated). */

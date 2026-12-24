@@ -20,7 +20,6 @@ describe('main-domain table filtering', () => {
     hostname,
     hostnameLastLookupAt: null,
     totalMessages: 0,
-    emailsSentCount: 0,
     firstSeen: null,
     lastSeen: null,
     spfPassCount: 0,

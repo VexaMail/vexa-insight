@@ -23,7 +23,6 @@ export async function getTopIpSenders(limit = 10): Promise<TopIpSender[]> {
     .select({
       ip: ipAddresses.ip,
       countryCode: ipAddresses.countryCode,
-      emailsSentCount: ipAddresses.emailsSentCount,
       totalMessages: sql<number>`sum(${normalizedEvents.count})`.as(
         'total_messages',
       ),
@@ -47,7 +46,6 @@ export async function getTopIpSenders(limit = 10): Promise<TopIpSender[]> {
   return rows.map((r) => ({
     ip: r.ip,
     countryCode: r.countryCode,
-    emailsSentCount: r.emailsSentCount,
     totalMessages: r.totalMessages,
     hostname: r.hostname,
   }))
