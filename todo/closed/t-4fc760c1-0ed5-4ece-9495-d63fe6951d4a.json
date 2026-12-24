@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
   "title": "The app's private DMARC diagnostics still use the older tag",
-  "state": "in_progress",
+  "state": "done",
   "category": "public-website-follow-up-2026-10-21",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
     "    semantics.",
     "2026-12-08 triage: unmerged audit docs on bot/d42b7827 (and its -revision) describe the RFC 9989 gap; read them before starting.",
     "2026-12-08: design spec docs/specs/2026-12-08-private-diagnostics-dmarc-tags.md; VALID_DMARC_TAGS lacks t/np/psd and the p= regex matches inside sp=."
+  ],
+  "closed": "2026-12-24",
+  "result": "The app's private DMARC diagnostics still use the older tag",
+  "evidence": [
+    "Fixed in 4e4a68c9: np, psd, t and unknown tags accepted, t=y applied one level lower, sp/np no longer read as p. test/dmarcTagSemantics.test.ts (24 tests); all parts of check:ci passed. Table and known differences in docs/dmarc-compatibility.md."
   ]
 }
