@@ -1,9 +1,10 @@
 import { StatusPill } from '@/components/ui'
 import type { IngestLastRunValueProps } from '@/types/ingest'
+import { formatDuration } from '@/utils/dashboard'
 import { formatUtcTime } from '@/utils/format'
 import { Check, X } from 'lucide-react'
 
-/** When the latest run started and whether it succeeded. */
+/** When the latest run started, whether it succeeded and how long it took. */
 export function IngestLastRunValue({
   runs,
 }: Readonly<IngestLastRunValueProps>) {
@@ -19,6 +20,11 @@ export function IngestLastRunValue({
         <StatusPill variant="solid" tone="danger" icon={<X />}>
           Failed
         </StatusPill>
+      )}
+      {runs.lastDurationMs === null ? null : (
+        <span className="text-muted-foreground text-xs tabular-nums">
+          took {formatDuration(runs.lastDurationMs)}
+        </span>
       )}
     </span>
   )

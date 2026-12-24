@@ -1,7 +1,6 @@
-import type { IngestActivityPoint } from './IngestActivityPoint'
 import type { IngestHealth } from './IngestHealth'
+import type { IngestTotalTilesProps } from './IngestTotalTilesProps'
 
-export type IngestKpiTilesProps = {
+export type IngestKpiTilesProps = IngestTotalTilesProps & {
   readonly health: IngestHealth
-  readonly activity: readonly IngestActivityPoint[]
 }

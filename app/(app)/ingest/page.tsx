@@ -36,7 +36,11 @@ export default async function IngestPage({ searchParams }: IngestPageProps) {
         title="Ingestion"
         description="Whether reports are still arriving: the scheduler, each mailbox, every run and the age of the newest data."
       />
-      <IngestKpiTiles health={health} activity={data.activity} />
+      <IngestKpiTiles
+        health={health}
+        activity={data.activity}
+        previousTotals={data.previousTotals}
+      />
       <IngestEngineSection
         health={health}
         activity={data.activity}

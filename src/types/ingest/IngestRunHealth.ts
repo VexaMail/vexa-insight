@@ -6,6 +6,8 @@ export type IngestRunHealth = {
   readonly lastIngested: number
   readonly lastErrorCount: number
   readonly lastErrorSummary: string | null
+  /** How long the last run took; null while it runs or when it crashed. */
+  readonly lastDurationMs: number | null
   readonly lastSuccessAt: Date | null
   /** Runs in the last 24 hours that ended unsuccessfully. */
   readonly failedRuns24h: number

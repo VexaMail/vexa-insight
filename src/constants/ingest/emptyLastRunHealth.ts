@@ -8,4 +8,5 @@ export const EMPTY_LAST_RUN_HEALTH: LastRunHealth = {
   lastIngested: 0,
   lastErrorCount: 0,
   lastErrorSummary: null,
+  lastDurationMs: null,
 }

@@ -9,4 +9,5 @@ export type LastRunHealth = Pick<
   | 'lastIngested'
   | 'lastErrorCount'
   | 'lastErrorSummary'
+  | 'lastDurationMs'
 >

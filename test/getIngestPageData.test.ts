@@ -3,12 +3,14 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 const getPollStatus = vi.fn()
 const getJobRunHistory = vi.fn()
 const getIngestActivity = vi.fn()
+const getPreviousIngestTotals = vi.fn()
 const getProcessedMessages = vi.fn()
 
 vi.mock('@/services/job', () => ({
   getPollStatus,
   getJobRunHistory,
   getIngestActivity,
+  getPreviousIngestTotals,
 }))
 
 const canSeeMailboxActivity = vi.fn()
@@ -55,6 +57,7 @@ describe('getIngestPageData', () => {
     getPollStatus.mockResolvedValue(idleStatus)
     getJobRunHistory.mockResolvedValue([lastRun])
     getIngestActivity.mockResolvedValue([])
+    getPreviousIngestTotals.mockResolvedValue(null)
     getProcessedMessages.mockResolvedValue([])
   })
 
@@ -123,7 +126,11 @@ describe('getIngestPageData', () => {
 
     const data = await getIngestPageData()
 
-    expect(getIngestActivity).toHaveBeenCalledWith(30)
+    expect(getIngestActivity).toHaveBeenCalledWith(30, expect.any(Date))
+    // Both windows must meet at the same instant.
+    expect(getPreviousIngestTotals.mock.calls[0]).toEqual(
+      getIngestActivity.mock.calls[0],
+    )
     expect(data.activity[0]?.ingested).toBe(7)
   })
 })

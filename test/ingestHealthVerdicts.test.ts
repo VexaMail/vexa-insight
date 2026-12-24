@@ -17,6 +17,7 @@ const runs = {
   lastIngested: 3,
   lastErrorCount: 0,
   lastErrorSummary: null,
+  lastDurationMs: 4000,
   lastSuccessAt: at('2026-10-19T03:00:00'),
   failedRuns24h: 0,
   runs24h: 24,

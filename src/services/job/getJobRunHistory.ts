@@ -1,5 +1,7 @@
+import { RUN_NEVER_COMPLETED_SUMMARY } from '@/constants/ingest'
 import { getDb, jobRuns } from '@/lib/db'
 import type { JobRunRow } from '@/types/jobs'
+import { jobRunDurationMs } from '@/utils/ingest'
 import { desc } from 'drizzle-orm'
 
 import { DEFAULT_LIMIT } from './defaultLimit'
@@ -29,9 +31,8 @@ export async function getJobRunHistory(
       processed: r.processed,
       ingested: r.ingested,
       errorCount: isStalled ? r.errorCount + 1 : r.errorCount,
-      errorSummary: isStalled
-        ? 'The run never completed: the process stopped or crashed mid-run.'
-        : r.errorSummary,
+      errorSummary: isStalled ? RUN_NEVER_COMPLETED_SUMMARY : r.errorSummary,
+      durationMs: jobRunDurationMs(r),
     }
   })
 }

@@ -1,4 +1,5 @@
-import { getIngestActivity } from '@/services/job'
+import { INGEST_ACTIVITY_DAYS } from '@/constants/ingest'
+import { getIngestActivity, getPreviousIngestTotals } from '@/services/job'
 import { getProcessedMessages } from '@/services/processed-messages'
 import { getSettingsForAdmin } from '@/services/settings'
 import { getVisibleJobRunHistory } from './getVisibleJobRunHistory'
@@ -13,12 +14,15 @@ import { serializeProcessedEmails } from './serializeProcessedEmails'
  * usually empty because a poll that found no new mail still creates a run.
  */
 export async function getIngestPageData(jobId?: number) {
-  const [pollStatus, jobRuns, activity, settings] = await Promise.all([
-    getVisiblePollStatus(),
-    getVisibleJobRunHistory(50),
-    getIngestActivity(30),
-    Promise.resolve(getSettingsForAdmin()),
-  ])
+  const now = new Date()
+  const [pollStatus, jobRuns, activity, previousTotals, settings] =
+    await Promise.all([
+      getVisiblePollStatus(),
+      getVisibleJobRunHistory(50),
+      getIngestActivity(INGEST_ACTIVITY_DAYS, now),
+      getPreviousIngestTotals(INGEST_ACTIVITY_DAYS, now),
+      Promise.resolve(getSettingsForAdmin()),
+    ])
 
   const selectedJobId = jobId ?? pollStatus.activeJobRunId ?? undefined
   const selectedRun = jobRuns.find((run) => run.id === selectedJobId) ?? null
@@ -39,6 +43,7 @@ export async function getIngestPageData(jobId?: number) {
     displayPollStatus,
     jobRuns,
     activity,
+    previousTotals,
     settings,
     serializedEmails,
     selectedRun,

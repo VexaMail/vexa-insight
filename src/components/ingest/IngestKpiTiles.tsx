@@ -1,39 +1,22 @@
 import { StatTile } from '@/components/ui'
 import type { IngestKpiTilesProps } from '@/types/ingest'
 import { summarizeIngestActivity } from '@/utils/ingest'
-import { FileText, Mail, TriangleAlert } from 'lucide-react'
+import { TriangleAlert } from 'lucide-react'
 import { IngestFreshnessTile } from './IngestFreshnessTile'
+import { IngestTotalTiles } from './IngestTotalTiles'
 
 /** Mail fetched, reports stored, failed runs and the age of the newest data. */
 export function IngestKpiTiles({
   health,
   activity,
+  previousTotals,
 }: Readonly<IngestKpiTilesProps>) {
   const summary = summarizeIngestActivity(activity)
   const days = String(summary.days)
-  const span = `Last ${days} days`
   const { runs } = health
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <StatTile
-        variant="feature"
-        label="Emails processed"
-        value={summary.processed.toLocaleString('en-US')}
-        hint={`${span} · fetched from the mailboxes`}
-        accent="info"
-        icon={<Mail />}
-        trend={summary.processedTrend}
-        trendKind="bars"
-      />
-      <StatTile
-        variant="feature"
-        label="Reports ingested"
-        value={summary.ingested.toLocaleString('en-US')}
-        hint={`${span} · stored as new reports`}
-        accent="info"
-        icon={<FileText />}
-        trend={summary.ingestedTrend}
-      />
+      <IngestTotalTiles activity={activity} previousTotals={previousTotals} />
       <StatTile
         variant="feature"
         label="Failed runs, 24 h"

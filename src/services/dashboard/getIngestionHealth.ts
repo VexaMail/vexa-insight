@@ -6,7 +6,6 @@ import type { IngestionHealth } from '@/types/dashboard'
 import { buildIngestionHealth } from '@/utils/dashboard'
 import { hasConfiguredImapAccount } from '@/utils/imap'
 import { queryNewestIngestedAtMs } from './queryNewestIngestedAtMs'
-import { queryRunCompletedAtMs } from './queryRunCompletedAtMs'
 
 /** Scheduler, latest runs, last success and freshness, from existing tables. */
 export async function getIngestionHealth(
@@ -26,7 +25,6 @@ export async function getIngestionHealth(
     latestRun,
     previousRun: runs[1] ?? null,
     recentRuns: runs,
-    lastRunCompletedAtMs: await queryRunCompletedAtMs(latestRun?.id ?? null),
     mailboxCount: config.imapAccounts.filter((a) => a.server && a.username)
       .length,
     newestIngestedAtMs: await queryNewestIngestedAtMs(),

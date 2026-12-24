@@ -5,9 +5,10 @@ import { gte, sql } from 'drizzle-orm'
 /** Daily ingestion totals of the last `days` days, oldest first. */
 export async function getIngestActivity(
   days: number = 30,
+  now: Date = new Date(),
 ): Promise<IngestActivityPoint[]> {
   const db = getDb()
-  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000)
+  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000)
 
   return db
     .select({

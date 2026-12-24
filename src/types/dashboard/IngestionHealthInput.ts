@@ -9,7 +9,6 @@ export type IngestionHealthInput = {
   previousRun: JobRunRow | null
   /** Runs of the last `RECENT_ERROR_DAYS` days, newest first. */
   recentRuns: readonly JobRunRow[]
-  lastRunCompletedAtMs: number | null
   mailboxCount: number
   newestIngestedAtMs: number | null
   lastSuccessAtMs: number | null

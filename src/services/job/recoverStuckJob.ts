@@ -1,3 +1,4 @@
+import { RUN_NEVER_COMPLETED_SUMMARY } from '@/constants/ingest'
 import { getDb, jobRuns, pollStatus } from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { ROW_ID } from './rowId'
@@ -35,7 +36,9 @@ export async function checkAndRecoverStuckJob(): Promise<boolean> {
         .set({
           success: false,
           errorCount: 1,
-          completedAt: new Date(),
+          errorSummary: RUN_NEVER_COMPLETED_SUMMARY,
+          // When the process died is unknown, so the run gets no end.
+          completedAt: null,
         })
         .where(eq(jobRuns.id, row.activeJobRunId))
     }

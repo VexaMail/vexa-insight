@@ -6,4 +6,6 @@ export type JobRunRow = {
   ingested: number
   errorCount: number
   errorSummary: string | null
+  /** How long the run took; null while it runs or when it crashed. */
+  durationMs: number | null
 }

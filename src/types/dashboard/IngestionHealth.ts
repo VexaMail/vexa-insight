@@ -19,7 +19,7 @@ export type IngestionHealth = {
    * or the newest stored report, whichever is later.
    */
   mailboxFreshAtMs: number | null
-  /** How long the latest run took, in ms; null while running or unknown. */
+  /** How long the latest run took, in ms; null while it runs or when it crashed. */
   lastRunDurationMs: number | null
   /** Mailboxes configured for polling. */
   mailboxCount: number
