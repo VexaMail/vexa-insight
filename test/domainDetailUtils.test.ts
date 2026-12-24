@@ -29,7 +29,14 @@ function policy(
 }
 
 function row(failing: number, kind: DomainSourceRow['kind']): DomainSourceRow {
-  return { sourceIp: '192.0.2.1', count: 10, auth: null, failing, kind }
+  return {
+    sourceIp: '192.0.2.1',
+    count: 10,
+    auth: null,
+    verdict: null,
+    failing,
+    kind,
+  }
 }
 
 describe('parsePolicyPublished', () => {

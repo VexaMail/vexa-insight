@@ -76,6 +76,11 @@ signing secret is entered again.
 
 ### Changed
 
+- **Source verdicts count everywhere.** A source marked forwarder or
+  unauthorized no longer appears as a new failing source or in the top failing
+  sources, and the enforcement check reads each source the way it was marked. A
+  sender marked legitimate comes back to the queue only if it starts failing
+  after that.
 - "Coverage by receiver" allows a receiver twice its usual gap between reports,
   and at least three days, before calling it silent. One that reports every four
   days is no longer flagged after three.

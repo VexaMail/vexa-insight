@@ -1,6 +1,11 @@
 import { domains, getDb, runMigrations } from '@/lib/db'
 import { getEnforcementReadiness } from '@/services/enforcement'
 import { ingestParsedReport } from '@/services/reports'
+import {
+  clearSourceReview,
+  getSourceVerdicts,
+  setSourceReview,
+} from '@/services/source-reviews'
 import { parseDmarcXml } from '@/utils/dmarc'
 import { eq } from 'drizzle-orm'
 import { readFileSync } from 'node:fs'
@@ -38,5 +43,14 @@ describe('getEnforcementReadiness', () => {
     expect(readiness.totalMessages).toBe(expectedTotal)
     expect(readiness.passingMessages).toBe(expectedPassing)
     expect(readiness.reportDays).toBe(1)
+
+    const ip = parsed.events[0]?.sourceIp ?? ''
+    const review = { ip, domainName: parsed.domain, actor: null }
+    await setSourceReview({ ...review, verdict: 'forwarder' })
+    expect(await getSourceVerdicts(domain.id)).toEqual(
+      new Map([[ip, 'forwarder']]),
+    )
+    expect(await getSourceVerdicts(domain.id + 1)).toEqual(new Map())
+    await clearSourceReview(ip, parsed.domain)
   })
 })

@@ -19,12 +19,12 @@ export function FailingSourcesPanel({
       flush
       icon={<Waypoints />}
       title="Top failing sending sources"
-      description={`Sources with the most DMARC-failing messages, ${window.label}.`}
+      description={`Sources with the most DMARC-failing messages, ${window.label}. Sources marked forwarder or unauthorized are left out.`}
       actions={<ViewAllLink href="/ips" label="View all sources" />}
     >
       {sources.length === 0 ? (
         <p className="text-muted-foreground p-4 text-sm">
-          No source failed DMARC in this period.
+          No source left to review failed DMARC in this period.
         </p>
       ) : (
         <>

@@ -14,7 +14,10 @@ export function newFailingSourceActions(
     id: `source:${row.domainName}:${row.ip}`,
     severity: 'warning',
     subject: row.ip,
-    issue: 'New failing source',
+    issue:
+      row.verdict === 'legitimate'
+        ? 'Approved sender started failing'
+        : 'New failing source',
     detail: `${formatCount(row.currentFailed)} of ${formatCount(row.currentTotal)} messages for ${row.domainName} fail DMARC`,
     impactMessages: row.currentFailed,
     impactRate: (row.currentFailed / row.currentTotal) * 100,

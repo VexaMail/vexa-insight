@@ -1,6 +1,7 @@
 import { ENFORCEMENT_WINDOW_DAYS } from '@/constants/enforcement'
 import { normalizedEvents } from '@/lib/db'
 import { getDomainSourceDkimDomains } from '@/services/reports'
+import { getSourceVerdicts } from '@/services/source-reviews'
 import type { EnforcementReadiness } from '@/types/enforcement'
 import { getCutoffUnixSecondsFromDays } from '@/utils/dates'
 import { computeEnforcementReadiness } from '@/utils/enforcement'
@@ -25,13 +26,15 @@ export async function getEnforcementReadiness(
       ? undefined
       : gte(normalizedEvents.reportEndDate, cutoff),
   )
-  const [rows, dkimDomainsByIp, reportDays] = await Promise.all([
+  const [rows, dkimDomainsByIp, reportDays, verdicts] = await Promise.all([
     getEnforcementSources(where),
     getDomainSourceDkimDomains(where),
     countReportDays(where),
+    getSourceVerdicts(domainId),
   ])
   const sources = rows.map((row) => ({
     ...row,
+    verdict: verdicts.get(row.sourceIp) ?? null,
     sender: classifySender({
       hostname: row.hostname,
       dkimDomains: dkimDomainsByIp.get(row.sourceIp) ?? [],

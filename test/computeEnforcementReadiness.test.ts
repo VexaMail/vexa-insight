@@ -10,7 +10,14 @@ function source(
   passingMessages: number,
   sender: EnforcementSourceInput['sender'] = null,
 ): EnforcementSourceInput {
-  return { sourceIp, hostname: null, sender, messages, passingMessages }
+  return {
+    sourceIp,
+    hostname: null,
+    sender,
+    verdict: null,
+    messages,
+    passingMessages,
+  }
 }
 
 const GOOGLE_GROUPS = {

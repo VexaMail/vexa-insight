@@ -1,6 +1,6 @@
 import { SortableHeaderButton } from '@/components/ui'
-import { SOURCE_KIND_LABELS } from '@/constants/domains'
 import type { dataTableFeatures } from '@/lib/dataTableFeatures'
+import { sourceClassLabel } from '@/utils/domains'
 import type { ColumnDef } from '@tanstack/react-table'
 import { ClassificationCell } from '../ClassificationCell'
 import type { SourceRow } from '../SourceRow'
@@ -11,7 +11,7 @@ export const classificationColumn: ColumnDef<
   SourceRow
 > = {
   id: 'classification',
-  accessorFn: (row) => row.sender?.name ?? SOURCE_KIND_LABELS[row.kind],
+  accessorFn: (row) => sourceClassLabel(row),
   header: ({ column }) => (
     <SortableHeaderButton column={column} label="Classification" />
   ),

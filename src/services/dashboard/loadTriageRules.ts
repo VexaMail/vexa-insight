@@ -1,6 +1,7 @@
 import { getAllowedDomainIds } from '@/services/auth'
 import type { TriageRuleLoad, TriageWindowInput } from '@/types/dashboard'
 import { resolveTriageWindow, unixDay } from '@/utils/dashboard'
+import { attachSourceReviews } from './attachSourceReviews'
 import { getIngestionHealth } from './getIngestionHealth'
 import { loadDomainPeriodTotals } from './loadDomainPeriodTotals'
 import { newestReportDay } from './newestReportDay'
@@ -14,7 +15,7 @@ export async function loadTriageRules(
   const allowedIds = await getAllowedDomainIds()
   const [domains, sources] = await Promise.all([
     loadDomainPeriodTotals(window, allowedIds),
-    querySourcePeriodRows(window, allowedIds),
+    querySourcePeriodRows(window, allowedIds).then(attachSourceReviews),
   ])
   const ingestion = await getIngestionHealth(
     newestReportDay(domains),

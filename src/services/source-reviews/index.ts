@@ -1,4 +1,5 @@
 export { clearSourceReview } from './clearSourceReview'
+export { getSourceVerdicts } from './getSourceVerdicts'
 export { getTrustedSourceIps } from './getTrustedSourceIps'
 export { listSourceReviews } from './listSourceReviews'
 export { setSourceReview } from './setSourceReview'

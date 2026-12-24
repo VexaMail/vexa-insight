@@ -1,5 +1,5 @@
 import { domains, getDb, ipAddresses, normalizedEvents } from '@/lib/db'
-import type { SourcePeriodRow, TriageWindow } from '@/types/dashboard'
+import type { SourcePeriodTotals, TriageWindow } from '@/types/dashboard'
 import { dayToUnixSeconds } from '@/utils/dashboard'
 import { and, eq, gte, lt, sql } from 'drizzle-orm'
 import { DMARC_FAILING_SQL } from './dmarcFailingSql'
@@ -13,7 +13,7 @@ import { domainScope } from './domainScope'
 export async function querySourcePeriodRows(
   window: TriageWindow,
   allowedIds: number[] | null,
-): Promise<SourcePeriodRow[]> {
+): Promise<SourcePeriodTotals[]> {
   const e = normalizedEvents
   const start = dayToUnixSeconds(
     window.previous?.fromDay ?? window.current.fromDay,
@@ -29,6 +29,9 @@ export async function querySourcePeriodRows(
       currentTotal: sql<number>`coalesce(sum(case when ${inCurrent} then ${e.count} end), 0)`,
       currentFailed: sql<number>`coalesce(sum(case when ${inCurrent} and ${DMARC_FAILING_SQL} then ${e.count} end), 0)`,
       previousFailed: sql<number>`coalesce(sum(case when not ${inCurrent} and ${DMARC_FAILING_SQL} then ${e.count} end), 0)`,
+      firstFailedAt: sql<
+        number | null
+      >`min(case when ${inCurrent} and ${DMARC_FAILING_SQL} then ${e.reportEndDate} end)`,
       lastFailedAt: sql<
         number | null
       >`max(case when ${inCurrent} and ${DMARC_FAILING_SQL} then ${e.reportEndDate} end)`,

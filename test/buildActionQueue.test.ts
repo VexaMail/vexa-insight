@@ -7,6 +7,7 @@ import {
   buildActionQueue,
   buildChangeList,
   resolveTriageWindow,
+  summarizeFailingSources,
   unixDay,
 } from '@/utils/dashboard'
 import { describe, expect, it } from 'vitest'
@@ -57,7 +58,10 @@ const source: SourcePeriodRow = {
   currentTotal: 40,
   currentFailed: 40,
   previousFailed: 0,
-  lastFailedAt: 1,
+  firstFailedAt: 1_000,
+  lastFailedAt: 2_000,
+  verdict: null,
+  reviewedAt: null,
 }
 
 function run(domains: DomainPeriodTotals[], sources: SourcePeriodRow[] = []) {
@@ -112,6 +116,24 @@ describe('buildActionQueue', () => {
     expect(changes.map((c) => c.id)).toContain('new-failing-sources')
   })
 
+  it.each([
+    ['forwarder', 1],
+    ['unauthorized', 1],
+    ['legitimate', 1_500],
+  ] as const)('leaves out a failure answered as %s', (verdict, reviewedAt) => {
+    const { queue, changes } = run([], [{ ...source, verdict, reviewedAt }])
+    expect(queue).toEqual([])
+    expect(changes).toEqual([])
+  })
+
+  it('still queues an approved sender that breaks later', () => {
+    const { queue } = run(
+      [],
+      [{ ...source, verdict: 'legitimate', reviewedAt: 999 }],
+    )
+    expect(queue[0]?.issue).toBe('Approved sender started failing')
+  })
+
   it('puts failed ingestion first', () => {
     const input = {
       window,
@@ -121,6 +143,19 @@ describe('buildActionQueue', () => {
       todayDay: today,
     }
     expect(buildActionQueue(input)[0]?.issue).toBe('Last ingestion run failed')
+  })
+})
+
+describe('summarizeFailingSources', () => {
+  it('leaves out the domains where the source is expected to fail', () => {
+    const rows = [
+      { ...source, verdict: 'forwarder' as const, reviewedAt: 1 },
+      { ...source, domainName: 'b.example.com', currentFailed: 5 },
+    ]
+    expect(summarizeFailingSources(rows)).toMatchObject([
+      { exampleDomain: 'b.example.com', domainCount: 1, failed: 5 },
+    ])
+    expect(summarizeFailingSources(rows.slice(0, 1))).toEqual([])
   })
 })
 
