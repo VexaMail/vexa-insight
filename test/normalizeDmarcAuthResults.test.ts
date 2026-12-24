@@ -4,6 +4,8 @@ import { normalizeDkimResults } from '../src/utils/dmarc/normalizeDkimResults'
 import { normalizePolicyOverrides } from '../src/utils/dmarc/normalizePolicyOverrides'
 import { normalizePolicyOverrideType } from '../src/utils/dmarc/normalizePolicyOverrideType'
 import { normalizeSpfAuthResult } from '../src/utils/dmarc/normalizeSpfAuthResult'
+import { parser } from '../src/utils/dmarc/parser'
+import { readAuthResults } from '../src/utils/dmarc/readAuthResults'
 
 const HEADER_FROM = 'example.com'
 
@@ -100,5 +102,25 @@ describe('normalizePolicyOverrides', () => {
       'local_policy',
       'other',
     ])
+  })
+})
+
+describe('readAuthResults with several spf elements', () => {
+  const spf = (scope: string, result: string) =>
+    `<spf><scope>${scope}</scope><result>${result}</result></spf>`
+
+  it.each([
+    ['the mfrom result', spf('helo', 'none') + spf('mfrom', 'pass'), 'pass'],
+    ['mfrom over helo', spf('helo', 'pass') + spf('mfrom', 'fail'), 'fail'],
+    ['a pass without mfrom', spf('', 'none') + spf('helo', 'pass'), 'pass'],
+    ['the first otherwise', spf('', 'softfail') + spf('', 'none'), 'softfail'],
+    ['past an empty element', `<spf/>${spf('mfrom', 'pass')}`, 'pass'],
+    ['a single element', spf('helo', 'neutral'), 'neutral'],
+    ['none without an element', '', 'none'],
+  ])('reads %s', (_name, elements, expected) => {
+    const record = parser.parse(
+      `<auth_results>${elements}</auth_results>`,
+    ) as Record<string, unknown>
+    expect(readAuthResults(record, HEADER_FROM).spfAuthResult).toBe(expected)
   })
 })
