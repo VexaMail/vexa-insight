@@ -574,9 +574,11 @@ JSON envelope (`event`, `timestamp`, `source`, `data`) by `POST`, optionally
 signed with an HMAC-SHA256 `x-vexa-signature` header when the endpoint has a
 secret. Each request has a 5s timeout; network errors, timeouts, HTTP 429 and
 5xx are retried up to three times after 1, 4 and 16 seconds, while other 4xx
-responses and URLs rejected by the SSRF guard are not. The event, status, error
-and attempt count of the last 50 deliveries are stored per endpoint, without the
-payload, and shown under History in Settings and by
+responses and URLs rejected by the SSRF guard are not. A 307 or 308 redirect is
+followed; a 301, 302 or 303 is recorded as `REDIRECT_DROPS_BODY`, because
+following it would drop the event, so enter the final URL. The event, status,
+error and attempt count of the last 50 deliveries are stored per endpoint,
+without the payload, and shown under History in Settings and by
 `GET /api/v1/admin/webhooks/<id>/deliveries`. Slack and Microsoft Teams expect
 their own payload shapes, so they need a small receiver or relay in front of
 this envelope, and native adapters are Phase 2 on the roadmap.

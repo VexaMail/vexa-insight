@@ -19,7 +19,8 @@ import type { SafeFetchResult } from './SafeFetchResult'
  *      current URL, run steps 1-2 on the target, and re-dispatch; a rejected
  *      target fails with REDIRECT_BLOCKED and more than MAX_REDIRECT_HOPS
  *      redirects fail with TOO_MANY_REDIRECTS. A 303, or a 301/302 answering
- *      a POST, is re-dispatched as a body-less GET, as browsers do.
+ *      a POST, is re-dispatched as a body-less GET, as browsers do, unless
+ *      `keepMethod` is set: then it fails with REDIRECT_DROPS_BODY.
  *
  * When `allowDispatch: false`, validation runs but no network request is sent.
  * That mode is intended for unit tests and for callers that only need to
@@ -36,7 +37,12 @@ export async function safeFetch(
   const validated = await checkSafeFetchTarget(rawUrl)
   if (!validated.ok) return validated.failure
 
-  const { timeoutMs = 10_000, allowDispatch = true, ...init } = options
+  const {
+    timeoutMs = 10_000,
+    allowDispatch = true,
+    keepMethod = false,
+    ...init
+  } = options
   if (!allowDispatch) {
     return {
       ok: true,
@@ -57,6 +63,7 @@ export async function safeFetch(
       addresses: validated.addresses,
       init,
       signal: controller.signal,
+      keepMethod,
       hop: 0,
     })
   } catch (err) {

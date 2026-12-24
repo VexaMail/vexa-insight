@@ -26,7 +26,7 @@ import type { SafeFetchResult } from './SafeFetchResult'
 export async function followSafeRedirects(
   input: FollowSafeRedirectsInput,
 ): Promise<SafeFetchResult> {
-  const { url, addresses, init, signal, hop } = input
+  const { url, addresses, init, signal, keepMethod, hop } = input
   const response = (await fetch(url, {
     ...init,
     redirect: 'manual',
@@ -49,14 +49,22 @@ export async function followSafeRedirects(
       `Stopped after ${String(MAX_REDIRECT_HOPS)} redirects at ${url}`,
     )
   }
+  const nextInit = redirectRequestInit(init, response.status)
+  if (keepMethod && nextInit !== init) {
+    return safeFetchErrorResult(
+      'REDIRECT_DROPS_BODY',
+      `HTTP ${String(response.status)} from ${url} to ${target} would drop the request body`,
+    )
+  }
   const validated = await checkSafeFetchTarget(target)
   if (!validated.ok) return blockedRedirectResult(target, validated.failure)
   await response.body?.cancel()
   return followSafeRedirects({
     url: target,
     addresses: validated.addresses,
-    init: redirectRequestInit(init, response.status),
+    init: nextInit,
     signal,
+    keepMethod,
     hop: hop + 1,
   })
 }

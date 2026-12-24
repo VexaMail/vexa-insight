@@ -22,6 +22,8 @@ export async function deliverWebhook(
     headers,
     body,
     timeoutMs: DISPATCH_TIMEOUT_MS,
+    // Followed as a GET, a redirect would lose the event and still answer 200.
+    keepMethod: true,
   })
   if (!res.ok) {
     // The message can name the private address a host resolved to; the stored

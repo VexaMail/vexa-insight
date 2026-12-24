@@ -72,6 +72,25 @@ describe('webhook delivery over a real connection', () => {
     ])
   })
 
+  it.each([301, 302, 303])(
+    'fails without a retry on a %i, which would lose the event',
+    async (status) => {
+      const url = `${origin}/redirect/${String(status)}`
+      expect(await deliverWebhook(url, '{}', null)).toEqual({
+        status: null,
+        error: 'REDIRECT_DROPS_BODY',
+        retryable: false,
+      })
+      expect(received).toHaveLength(1)
+    },
+  )
+
+  it.each([307, 308])('follows a %i with the same body', async (status) => {
+    const url = `${origin}/redirect/${String(status)}`
+    expect(await deliverWebhook(url, '{}', null)).toMatchObject({ status: 200 })
+    expect(received.at(-1)).toEqual({ method: 'POST', url: '/new', body: '{}' })
+  })
+
   it('logs why a connection failed and stores only the code', async () => {
     const warn = vi.spyOn(log, 'warn').mockImplementation(() => undefined)
     const closed = createServer()
