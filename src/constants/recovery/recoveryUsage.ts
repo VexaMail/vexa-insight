@@ -9,4 +9,5 @@ export const RECOVERY_USAGE = `Usage:
   recovery.ts promote-user <username>
   recovery.ts disable-2fa <username>
   recovery.ts rotate-key <new-secret-key>
+  recovery.ts backup [destination]
   recovery.ts hard-reset --confirm`

@@ -91,6 +91,12 @@ securityContext:
       - ALL
 
 probes:
+  # Migrations run before the app listens; allow a large database 15 minutes
+  # before the pod is restarted.
+  startup:
+    path: /api/v1/health
+    periodSeconds: 10
+    failureThreshold: 90
   readiness:
     path: /api/v1/health
     initialDelaySeconds: 5

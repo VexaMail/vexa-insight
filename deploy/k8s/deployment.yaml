@@ -45,6 +45,14 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /app/data
+          # Migrations run before the app listens; allow a large database 15
+          # minutes before the pod is restarted.
+          startupProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 90
           readinessProbe:
             httpGet:
               path: /api/v1/health

@@ -427,6 +427,9 @@ npx tsx scripts/recovery.ts promote-user someuser@example.com
 # remove two-factor authentication from an account that lost its phone and codes
 npx tsx scripts/recovery.ts disable-2fa someuser@example.com
 
+# write a consistent copy of the database beside it, also while the app runs
+npx tsx scripts/recovery.ts backup
+
 # hard reset (deletes all users; unlocks /install) — destructive
 npx tsx scripts/recovery.ts hard-reset --confirm
 ```

@@ -1,3 +1,7 @@
+import Database from 'better-sqlite3'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { setupTestDb } from './setup/setupTestDb'
 
@@ -136,5 +140,23 @@ describe('recovery commands', () => {
 
     expect(await deleteEveryUser()).toBe(2)
     expect(await getDb().select().from(users)).toEqual([])
+  })
+
+  it('copies the database to the given path, readable by its owner', async () => {
+    const { createAdminAccount, runRecoveryCommand } =
+      await import('@/services/recovery')
+    await createAdminAccount(USERNAME, PASSWORD)
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'recovery-backup-'))
+    const copy = path.join(folder, 'copy.db')
+    try {
+      expect(await runRecoveryCommand(['backup', copy])).toContain(copy)
+      const db = new Database(copy, { readonly: true })
+      const names = db.prepare('SELECT username FROM users').pluck().all()
+      db.close()
+      expect(names).toEqual([USERNAME])
+      expect(fs.statSync(copy).mode & 0o777).toBe(0o600)
+    } finally {
+      fs.rmSync(folder, { recursive: true, force: true })
+    }
   })
 })

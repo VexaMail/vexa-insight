@@ -1,3 +1,4 @@
+import { createDatabaseSnapshot, defaultSnapshotPath } from '@/services/backup'
 import { createAdminAccount } from './createAdminAccount'
 import { deleteEveryUser } from './deleteEveryUser'
 import { disableTwoFactor } from './disableTwoFactor'
@@ -55,6 +56,10 @@ export const recoveryCommands: Record<
       'until then the credentials cannot be read.'
     )
   },
+  backup: async (args) =>
+    Promise.resolve(
+      `Database copied to ${createDatabaseSnapshot(args[0] ?? defaultSnapshotPath())}`,
+    ),
   'hard-reset': async (args) => {
     if (!args.includes('--confirm')) {
       throw new Error('hard-reset deletes every account; pass --confirm.')

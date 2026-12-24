@@ -98,8 +98,8 @@ dmarc.example.com {
   encode zstd gzip
   reverse_proxy 127.0.0.1:3000 {
     header_up Host                {host}
-    header_up X-Real-IP           {remote}
-    header_up X-Forwarded-For     {remote}
+    header_up X-Real-IP           {remote_host}
+    header_up X-Forwarded-For     {remote_host}
     header_up X-Forwarded-Proto   {scheme}
     header_up X-Forwarded-Host    {host}
   }
@@ -161,20 +161,28 @@ reference it in the systemd unit as `/usr/bin/cloudflared`, never
 `/usr/local/bin` path, and an upgrade removes that symlink, which leaves the
 unit failing with `status=203/EXEC` until someone notices.
 
+Migrations run before the app listens, and on a large database one can take
+minutes. Give Kubernetes a `startupProbe`, so the liveness probe does not
+restart the pod in the middle of it.
+
 Example k8s probe:
 
 ```yaml
+startupProbe:
+  httpGet:
+    path: /api/v1/health
+    port: 3000
+  periodSeconds: 10
+  failureThreshold: 90
 livenessProbe:
   httpGet:
     path: /api/v1/health
     port: 3000
-  initialDelaySeconds: 30
   periodSeconds: 30
 readinessProbe:
   httpGet:
     path: /api/v1/health
     port: 3000
-  initialDelaySeconds: 5
   periodSeconds: 10
 ```
 

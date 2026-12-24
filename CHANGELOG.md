@@ -22,6 +22,10 @@ to 0.6.0 its database could be inside the folder that a build deletes.
 
 ### Security
 
+- **Limits per client work behind Caddy.** The example in
+  `docs/DEPLOY-BEHIND-PROXY.md` sent the port of the connection with the client
+  address, so each connection counted as another client. The port is now
+  ignored, and the example no longer sends it.
 - Users restricted to some domains no longer see alert rules set for other
   domains.
 - **The reports list keeps to the caller's domains.** `GET /api/v1/reports` with
@@ -108,6 +112,8 @@ to 0.6.0 its database could be inside the folder that a build deletes.
 
 ### Added
 
+- `backup` in the recovery command writes a consistent copy of the database,
+  also inside the container and while the app runs.
 - The API reference at `/docs` covers the sources of a domain and the upload of
   a report file.
 - **Mail servers**, under `TLS and reporting` in a domain's diagnostics: tests
@@ -221,6 +227,8 @@ to 0.6.0 its database could be inside the folder that a build deletes.
 
 ### Fixed
 
+- Kubernetes gives the app 15 minutes to start, so a long migration is not
+  interrupted by the liveness probe.
 - The database of a source install that runs `node .next/standalone/server.js`
   is kept in `data/`, not in the build folder, where the next build deleted it.
   The build also puts the static files next to that server, and Settings can now

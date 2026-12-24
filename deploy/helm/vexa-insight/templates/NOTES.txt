@@ -16,7 +16,8 @@ Vexa Insight Dashboard {{ .Chart.AppVersion }} installed as {{ .Release.Name }}.
 {{- end }}
 
 4. Backups: the SQLite database lives at /app/data/vexa.db on the
-   {{ include "vexa.fullname" . }}-data PVC. Snapshot the volume or copy
-   the file out with `kubectl cp` on a regular schedule.
+   {{ include "vexa.fullname" . }}-data PVC. Copying that file while the app
+   runs can miss recent rows; write a snapshot beside it and copy that:
+   kubectl --namespace {{ .Release.Namespace }} exec deploy/{{ include "vexa.fullname" . }} -- node dist/recovery.cjs backup
 
 5. SSO/OIDC is experimental — see docs/SSO.md before enabling.

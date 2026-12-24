@@ -100,9 +100,14 @@ If you don't want a watcher process, pull the new image manually whenever the
 dashboard surfaces an "Update available" badge:
 
 ```bash
+docker compose exec web node dist/recovery.cjs backup   # prints where the copy is
 docker compose pull
 docker compose up -d
 ```
+
+The copy stays in the volume, beside the database. Take it out of the host as
+well: `docker compose cp web:<path> .` The `backup` command is new after 0.6.0;
+on an older image, stop the container and copy the volume.
 
 The container's entrypoint runs migrations before the server starts. The SQLite
 database is in the `vexa-data` volume, so it survives the restart.
@@ -143,6 +148,10 @@ sudo systemctl start vexa
 
 If `data/` already has a `vexa.db`, do not mix the files of the two. Move the
 whole `data` folder aside first, and keep the one your reports are in.
+
+Going back to 0.6.0 or earlier puts the database in the build folder again. Set
+an absolute one, such as `DATABASE_URL=file:/opt/vexa-insight/data/vexa.db`, and
+every version uses the same file.
 
 An absolute `DATABASE_URL` was never affected, nor were Docker, Helm and
 `pnpm start`.

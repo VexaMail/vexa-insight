@@ -10,14 +10,10 @@
  * `<database>.backup.<UTC timestamp>`. Prints the path it wrote, which is what
  * `self-update.sh` reads.
  */
-import { getDatabaseUrl } from '@/lib/config'
-import { resolveDbFilePath } from '@/lib/db'
-import { createDatabaseSnapshot } from '@/services/backup'
+import { createDatabaseSnapshot, defaultSnapshotPath } from '@/services/backup'
 
 export function main(argv: string[]): void {
-  const stamp = new Date().toISOString().replaceAll(/[:-]|\.\d+/g, '')
-  const fallback = `${resolveDbFilePath(getDatabaseUrl())}.backup.${stamp}`
-  console.log(createDatabaseSnapshot(argv[0] ?? fallback))
+  console.log(createDatabaseSnapshot(argv[0] ?? defaultSnapshotPath()))
 }
 
 try {

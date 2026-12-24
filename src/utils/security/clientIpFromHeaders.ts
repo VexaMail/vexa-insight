@@ -1,4 +1,5 @@
 import { getTrustedProxyHopsFromEnv } from './getTrustedProxyHopsFromEnv'
+import { withoutPort } from './withoutPort'
 
 /**
  * The client address as recorded by your own proxies.
@@ -13,11 +14,11 @@ import { getTrustedProxyHopsFromEnv } from './getTrustedProxyHopsFromEnv'
 export function clientIpFromHeaders(headers: Headers): string | null {
   const entries = (headers.get('x-forwarded-for') ?? '')
     .split(',')
-    .map((entry) => entry.trim())
+    .map((entry) => withoutPort(entry.trim()))
     .filter(Boolean)
   if (entries.length > 0) {
     const index = Math.max(0, entries.length - getTrustedProxyHopsFromEnv())
     return entries[index] ?? null
   }
-  return headers.get('x-real-ip')?.trim() || null
+  return withoutPort(headers.get('x-real-ip')?.trim() ?? '') || null
 }

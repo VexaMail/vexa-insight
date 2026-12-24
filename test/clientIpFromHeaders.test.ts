@@ -23,6 +23,18 @@ describe('clientIpFromHeaders', () => {
     )
   })
 
+  it.each([
+    [`${CLIENT}:51234`, CLIENT],
+    ['[2001:db8::7]:51234', '2001:db8::7'],
+    ['2001:db8::7', '2001:db8::7'],
+    ['2001:db8::1:443', '2001:db8::1:443'],
+  ])('reads %s without the port of the connection', (entry, address) => {
+    expect(clientIpFromHeaders(headers({ 'x-forwarded-for': entry }))).toBe(
+      address,
+    )
+    expect(clientIpFromHeaders(headers({ 'x-real-ip': entry }))).toBe(address)
+  })
+
   it('skips one entry per trusted proxy hop', () => {
     vi.stubEnv('VEXA_TRUSTED_PROXY_HOPS', '2')
     const chain = headers({

@@ -8,6 +8,7 @@
  *   npx tsx scripts/recovery.ts promote-user <username>
  *   npx tsx scripts/recovery.ts disable-2fa <username>
  *   npx tsx scripts/recovery.ts rotate-key <new-secret-key>
+ *   npx tsx scripts/recovery.ts backup [destination]
  *   npx tsx scripts/recovery.ts hard-reset --confirm
  *
  * A self-hosted deployment usually has no SMTP, so there is no "email me a
@@ -27,8 +28,9 @@ import { runRecoveryCommand } from '@/services/recovery'
 export async function main(argv: string[]): Promise<void> {
   try {
     // The app migrates on boot, but recovery is exactly the situation where
-    // the app may never have started successfully.
-    runMigrations()
+    // the app may never have started successfully. A backup is the state
+    // before any of that.
+    if (argv[0] !== 'backup') runMigrations()
     console.log(`[recovery] ${await runRecoveryCommand(argv)}`)
   } catch (error: unknown) {
     console.error(
