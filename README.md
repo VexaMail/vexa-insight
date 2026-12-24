@@ -71,7 +71,8 @@ docker logs vexa 2>&1 | grep -A1 'install token'
 ```
 
 Then open <http://127.0.0.1:3000>, paste the install token into the web
-installer, and connect your DMARC mailbox.
+installer, create the administrator, and connect your DMARC mailbox under
+**Settings**.
 
 **No DMARC mailbox yet?** Bring up a throwaway container and fill it with
 synthetic data — no mailbox, no credentials, no real domains:

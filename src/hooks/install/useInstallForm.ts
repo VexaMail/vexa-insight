@@ -28,7 +28,9 @@ export function useInstallForm(
 
     dispatch({ type: 'SET_SUBMIT_STATUS', status: 'loading', message: '' })
     try {
-      const result = await postInstall(buildInstallRequestBody(state, accounts))
+      const result = await postInstall(
+        buildInstallRequestBody(state, accounts, isPartial === true),
+      )
       if (!result.ok) {
         dispatch(installErrorAction(result.message))
         return

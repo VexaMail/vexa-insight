@@ -2,10 +2,13 @@
 
 import { Search, X } from 'lucide-react'
 import type { ModelComboboxSearchProps } from './ModelComboboxSearchProps'
+import { MODEL_LISTBOX_ID } from './modelListboxId'
+import { modelOptionId } from './modelOptionId'
 
 export function ModelComboboxSearch({
   inputRef,
   query,
+  highlightIndex,
   onQueryChange,
   onKeyDown,
 }: ModelComboboxSearchProps) {
@@ -15,6 +18,14 @@ export function ModelComboboxSearch({
       <input
         ref={inputRef}
         type="text"
+        role="combobox"
+        aria-label="Search models"
+        aria-expanded
+        aria-controls={MODEL_LISTBOX_ID}
+        aria-autocomplete="list"
+        aria-activedescendant={
+          highlightIndex >= 0 ? modelOptionId(highlightIndex) : undefined
+        }
         className="placeholder:text-muted-foreground h-8 w-full bg-transparent text-base outline-none sm:text-sm"
         placeholder="Search models…"
         value={query}
@@ -26,6 +37,7 @@ export function ModelComboboxSearch({
       {query !== '' && (
         <button
           type="button"
+          aria-label="Clear search"
           onClick={() => {
             onQueryChange('')
           }}

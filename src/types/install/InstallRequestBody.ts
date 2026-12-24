@@ -5,7 +5,7 @@ export type InstallRequestBody = {
   readonly installToken: string
   readonly adminEmail: string
   readonly adminPassword: string
-  readonly imapAccounts: ImapAccountInstall[]
-  readonly ingestionIntervalMinutes: number
-  readonly ingestionDaysBack: number
+  readonly imapAccounts?: ImapAccountInstall[]
+  readonly ingestionIntervalMinutes?: number
+  readonly ingestionDaysBack?: number
 }

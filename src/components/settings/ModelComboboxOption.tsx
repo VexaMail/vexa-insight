@@ -6,6 +6,7 @@ import type { ModelComboboxOptionProps } from './ModelComboboxOptionProps'
 
 /** One listbox row: the check mark plus whatever the caller renders. */
 export function ModelComboboxOption({
+  id,
   selected,
   highlighted,
   onSelect,
@@ -13,7 +14,9 @@ export function ModelComboboxOption({
 }: ModelComboboxOptionProps) {
   return (
     <button
+      id={id}
       type="button"
+      tabIndex={-1}
       role="option"
       aria-selected={selected}
       className={cn(

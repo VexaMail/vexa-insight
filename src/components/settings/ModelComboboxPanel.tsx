@@ -24,6 +24,7 @@ export function ModelComboboxPanel({
       <ModelComboboxSearch
         inputRef={combobox.inputRef}
         query={combobox.query}
+        highlightIndex={combobox.highlightIndex}
         onQueryChange={combobox.setQuery}
         onKeyDown={combobox.handleKeyDown}
       />

@@ -3,6 +3,7 @@
 import type { ModelComboboxListProps } from './ModelComboboxListProps'
 import { ModelComboboxModelLabel } from './ModelComboboxModelLabel'
 import { ModelComboboxOption } from './ModelComboboxOption'
+import { modelOptionId } from './modelOptionId'
 
 /** The default entry, the no-match notice, and one row per matching model. */
 export function ModelComboboxList({
@@ -20,11 +21,13 @@ export function ModelComboboxList({
       ref={listRef}
       id={listboxId}
       role="listbox"
+      aria-label="Models"
       className="max-h-64 overflow-y-auto p-1"
     >
       <ModelComboboxOption
+        id={modelOptionId(0)}
         selected={!value}
-        highlighted={false}
+        highlighted={highlightIndex === 0}
         onSelect={onClear}
       >
         <span className="text-muted-foreground">Default (auto)</span>
@@ -39,8 +42,9 @@ export function ModelComboboxList({
       {models.map((m, i) => (
         <ModelComboboxOption
           key={m.id}
+          id={modelOptionId(i + 1)}
           selected={m.id === value}
-          highlighted={i === highlightIndex}
+          highlighted={i + 1 === highlightIndex}
           onSelect={() => {
             onSelect(m.id)
           }}
