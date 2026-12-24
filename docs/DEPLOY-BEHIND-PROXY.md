@@ -7,17 +7,17 @@ non-loopback hostname.
 
 ## Required app config
 
-Two env vars are required when the public hostname differs from
-`http://localhost:3000`:
+Set this when the proxy does not forward the public hostname:
 
 ```bash
-VEXA_ALLOW_REMOTE_INSTALL=1
 VEXA_ALLOWED_ORIGINS=https://dmarc.example.com
 ```
 
-- `VEXA_ALLOW_REMOTE_INSTALL=1` — the first-run installer rejects non-loopback
-  requests by default. Set this to `1` when the install wizard is reached
-  through the proxy.
+- `VEXA_ALLOW_REMOTE_INSTALL` — not needed for the official image or for an app
+  bound to `127.0.0.1`: the install wizard works through the proxy as is. Set it
+  to `1` only when `HOSTNAME` is one specific non-loopback address. It does not
+  filter clients; the one-time install token from the server log guards the
+  installer, so finish the installation before opening the proxy to the public.
 - `VEXA_ALLOWED_ORIGINS` — comma-separated list of origins allowed to invoke
   Server Actions, read at request time (`proxy.ts`), so it works on a published
   image without rebuilding. Entries may be bare hosts (`dmarc.example.com`) or

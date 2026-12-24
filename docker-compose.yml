@@ -37,9 +37,10 @@ services:
       - VEXA_IMAP_DEBUG=${VEXA_IMAP_DEBUG:-false}
       - VEXA_UPDATE_CHECK_ENABLED=${VEXA_UPDATE_CHECK_ENABLED:-true}
       - VEXA_UPDATE_REPO=${VEXA_UPDATE_REPO:-}
-      # First-run installer is loopback-only unless this is set; behind a proxy
-      # you also need the public origin(s) allow-listed for Server Actions.
+      # Only needed if HOSTNAME is set to one specific non-loopback address.
+      # The one-time install token in the logs guards the first-run installer.
       - VEXA_ALLOW_REMOTE_INSTALL=${VEXA_ALLOW_REMOTE_INSTALL:-0}
+      # Public origin(s), if the proxy does not forward the public hostname.
       - VEXA_ALLOWED_ORIGINS=${VEXA_ALLOWED_ORIGINS:-}
     volumes:
       - vexa-data:/app/data

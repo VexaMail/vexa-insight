@@ -1,2 +1,2 @@
 export const remoteInstallForbiddenMessage =
-  'Install is restricted to loopback. Set VEXA_ALLOW_REMOTE_INSTALL=1 to allow remote install, or reach the installer via 127.0.0.1.'
+  'The server is bound to a specific non-loopback address (HOSTNAME). Set VEXA_ALLOW_REMOTE_INSTALL=1 to allow installing on it, or bind it to 127.0.0.1.'

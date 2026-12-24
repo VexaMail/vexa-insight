@@ -11,6 +11,6 @@ session. The GET response carries no secrets, but it is not public:
 `requireAdminAuth` runs before it. The same API key is used for cron-triggered
 ingest and for saving configuration. POST `/api/install` completes first-time
 setup and is guarded by the one-time install token, which is logged on every
-boot until installation finishes and is accepted only from the loopback
-interface unless `VEXA_ALLOW_REMOTE_INSTALL=1` is set; after installation it
+boot until installation finishes. A server bound to a specific non-loopback
+address also needs `VEXA_ALLOW_REMOTE_INSTALL=1`. After installation it
 returns 403.

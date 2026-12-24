@@ -21,7 +21,8 @@ import { remoteInstallForbiddenMessage } from './remoteInstallForbiddenMessage'
 
 /**
  * POST /api/install — complete initial setup. No session auth, but gated by:
- *   1. Loopback-only origin (override with VEXA_ALLOW_REMOTE_INSTALL=1).
+ *   1. A server bound to loopback or to all interfaces, as the container image
+ *      is (override with VEXA_ALLOW_REMOTE_INSTALL=1).
  *   2. One-time install token printed to server stdout on boot (header
  *      `x-install-token` or body field `installToken`).
  *   3. A usable `SECRET_KEY` in the environment: it is the only place the

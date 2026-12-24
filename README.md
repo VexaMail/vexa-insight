@@ -103,9 +103,10 @@ the one being reported on, that domain must also publish an
 a pile of report files? Drop them on the **Upload** page (`.xml`, `.gz`,
 `.zip`).
 
-**Exposing beyond localhost?** Bind to all interfaces (`-p 3000:3000`), set
-`-e VEXA_ALLOW_REMOTE_INSTALL=1`, and put it behind a reverse proxy with TLS —
-see [`docs/UPDATING.md`](docs/UPDATING.md) and the env-var table below.
+**Exposing beyond localhost?** Finish the installation first: the one-time token
+is what guards the installer. Then put a reverse proxy with TLS in front of the
+loopback port — see [`docs/DEPLOY-BEHIND-PROXY.md`](docs/DEPLOY-BEHIND-PROXY.md)
+and the env-var table below.
 
 Prefer Compose? [`docker-compose.yml`](docker-compose.yml) bundles persistence,
 the loopback bind, and an opt-in Watchtower auto-update layer.
@@ -387,7 +388,7 @@ The chart source is in [`deploy/helm/vexa-insight`](deploy/helm/vexa-insight);
 | `VEXA_IMAP_DEBUG`            | No           | Default `false`. Set to `true` to log the IMAP protocol trace (contains subjects and addresses).                                                                                                                                                     |
 | `VEXA_UPDATE_CHECK_ENABLED`  | No           | Default `true`. Set to `false`/`0`/`off` for airgapped deploys.                                                                                                                                                                                      |
 | `VEXA_UPDATE_REPO`           | No           | Override upstream repo (`owner/repo`) when running a fork.                                                                                                                                                                                           |
-| `VEXA_ALLOW_REMOTE_INSTALL`  | No           | Default `0`. The web installer rejects non-loopback requests unless this is `1`. Required when the installer is reached via a reverse proxy / public hostname.                                                                                       |
+| `VEXA_ALLOW_REMOTE_INSTALL`  | No           | Default `0`. Set to `1` to install on a server whose `HOSTNAME` is one specific non-loopback address. Not needed in the official image. The install token guards the installer.                                                                      |
 | `VEXA_ALLOWED_ORIGINS`       | No           | Comma-separated origins (e.g. `https://dmarc.example.com`) allowed to invoke Next.js Server Actions. Required when the public hostname differs from the upstream origin.                                                                             |
 | `VEXA_TRUSTED_PROXY_HOPS`    | No           | Default `1`. How many reverse proxies in front of the app append to `X-Forwarded-For`; the client address for rate limits and audit logs is read that many entries from the right. See [`docs/DEPLOY-BEHIND-PROXY.md`](docs/DEPLOY-BEHIND-PROXY.md). |
 

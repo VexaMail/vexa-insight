@@ -50,10 +50,14 @@ When evaluating reports, these are the components most likely to be impactful:
 - **`/install`** route — first-time setup. Locked once the first user exists. On
   first boot the server prints a one-time install token to stdout (re-displayed
   every boot until installation completes). `POST /api/install` requires the
-  token via the `x-install-token` header or the `installToken` body field and
-  refuses non-loopback requests by default; the token is wiped from memory after
-  a successful install. Set `VEXA_ALLOW_REMOTE_INSTALL=1` to relax the loopback
-  restriction — the token remains mandatory.
+  token via the `x-install-token` header or the `installToken` body field; the
+  token is wiped from memory after a successful install. The token is what
+  guards the installer: the app does not filter by client address. A server
+  bound to one specific non-loopback address (`HOSTNAME`) also refuses to
+  install unless `VEXA_ALLOW_REMOTE_INSTALL=1` is set; the official image binds
+  to `0.0.0.0`, where that check does not apply. Publish the port on
+  `127.0.0.1`, as the README and `docker-compose.yml` do, until the installation
+  is complete.
 - **Login** — rate-limited to 5 attempts per minute per IP, scrypt +
   `crypto.timingSafeEqual` for password verification.
 - **IMAP credentials** — stored encrypted at rest in the database using
