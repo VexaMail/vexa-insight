@@ -26,6 +26,7 @@ export class FakeImapServer {
     const mail = (uid: string): FakeMail | undefined =>
       folder().mails.find((m) => String(m.uid) === uid)
     return {
+      usable: true,
       get mailbox() {
         return path === ''
           ? false

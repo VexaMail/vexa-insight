@@ -16,6 +16,8 @@ export type FetchAttachmentsOptions = {
       ) => Promise<void> | void)
     | undefined
   onStatus?: ((statusText: string) => Promise<void> | void) | undefined
+  /** Takes one line per failure that left mail unread but did not end the poll. */
+  onError?: ((line: string) => void) | undefined
   postProcessAction: string
   postProcessFolder: string | null | undefined
   fetchIncludeTrash: boolean

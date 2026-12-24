@@ -1,15 +1,18 @@
 import type { FetchAttachmentsOptions, MailboxListItem } from '@/types/imap'
+import { hasNoMessages } from './hasNoMessages'
 import { hasTrashUse } from './hasTrashUse'
 
 /**
- * Builds the ordered list of folder paths to process for ingestion (INBOX, optional Trash, optional all).
+ * Builds the ordered list of folder paths to process for ingestion (INBOX,
+ * optional Trash, optional all). Folders that cannot hold mail are left out.
  */
 export function buildIngestionFolderList(
   mailboxes: MailboxListItem[],
   options: FetchAttachmentsOptions,
 ): string[] {
-  const paths = mailboxes.map((m) => m.path)
-  const trashPath = mailboxes.find(hasTrashUse)?.path
+  const readable = mailboxes.filter((m) => !hasNoMessages(m))
+  const paths = readable.map((m) => m.path)
+  const trashPath = readable.find(hasTrashUse)?.path
   const folders: string[] = ['INBOX']
   if (options.fetchIncludeTrash && trashPath) {
     folders.push(trashPath)

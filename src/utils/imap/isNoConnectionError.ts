@@ -7,6 +7,8 @@ export function isNoConnectionError(err: unknown): boolean {
   const code = (err as Error & { code?: string }).code
   return (
     code === 'NoConnection' ||
+    code === 'EConnectionClosed' ||
+    code === 'StateLogout' ||
     err.message.includes('Connection not available') ||
     err.message.includes('Connection closed')
   )

@@ -9,7 +9,8 @@ import { ingestCollectedMessage } from './ingestCollectedMessage'
  * while its folder is still open, recording and post-processing a message
  * only after its reports ingested. A message whose ingest failed stays
  * unrecorded in its mailbox, so the next poll retries it; each such failure
- * is one entry of `errors`.
+ * is one entry of `errors`, as is a folder that could not be read. A failure
+ * that ends the poll of the account keeps what was counted until then.
  */
 export async function runFetchAndIngest(
   days: number,
@@ -22,17 +23,28 @@ export async function runFetchAndIngest(
     processed: 0,
     skipped: 0,
   }
-  const options = buildFetchAttachmentsOptionsFromHooks(hooks)
-  for await (const message of fetchAttachments(days, account, options)) {
-    if (hooks.getAbortRequested && (await hooks.getAbortRequested())) break
-    result.processed += message.attachments.length
-    if (hooks.onProgress) {
-      await hooks.onProgress(result.processed)
+  const options = {
+    ...buildFetchAttachmentsOptionsFromHooks(hooks),
+    onError: (line: string) => {
+      result.errors.push(line)
+    },
+  }
+  try {
+    for await (const message of fetchAttachments(days, account, options)) {
+      if (hooks.getAbortRequested && (await hooks.getAbortRequested())) break
+      result.processed += message.attachments.length
+      if (hooks.onProgress) {
+        await hooks.onProgress(result.processed)
+      }
+      const outcome = await ingestCollectedMessage(message)
+      result.ingested += outcome.ingested
+      result.skipped += outcome.skipped
+      result.errors.push(...outcome.errors)
     }
-    const outcome = await ingestCollectedMessage(message)
-    result.ingested += outcome.ingested
-    result.skipped += outcome.skipped
-    result.errors.push(...outcome.errors)
+  } catch (err: unknown) {
+    const reason = err instanceof Error ? err.message : String(err)
+    console.error('[ingest] job failed for account:', account.server, reason)
+    result.errors.push(reason)
   }
   return result
 }

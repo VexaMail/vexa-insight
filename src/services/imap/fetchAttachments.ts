@@ -6,8 +6,8 @@ import type {
 } from '@/types/imap'
 import { buildFetchAttachmentsContext, getTrashPath } from '@/utils/imap'
 import { createClient } from './createClient'
-import { lockFolderWithReconnect } from './lockFolderWithReconnect'
-import { processFolder } from './processFolder'
+import { openFolder } from './openFolder'
+import { scanFolder } from './scanFolder'
 
 /**
  * Fetches emails from configured folders (INBOX + optional Trash + optional all).
@@ -15,6 +15,7 @@ import { processFolder } from './processFolder'
  * Yields each report message with its attachments while the folder lock is
  * held: the consumer ingests them and only then finalizes the message
  * (processed_messages row, mark read / move), on the still-open connection.
+ * A folder that fails is reported through `onError` and the next one is read.
  * Reconnects once per folder if the server closes the connection (e.g. after MOVE to Trash).
  */
 export async function* fetchAttachments(
@@ -47,10 +48,11 @@ export async function* fetchAttachments(
         )
       }
 
-      const held = await lockFolderWithReconnect(client, account, folder)
+      const held = await openFolder(client, account, folder, options)
+      if (held === null) continue
       client = held.client
       try {
-        yield* processFolder({
+        yield* scanFolder({
           client,
           account,
           folder,
