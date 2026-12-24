@@ -11,5 +11,6 @@ export type AnthropicMessagesRequest = {
   messages: { role: 'user'; content: string }[]
   /** Rejected by the Claude 5 models, which deprecated it. */
   temperature?: number
-  thinking?: { type: 'disabled' }
+  /** Only sent to the Claude 5 models; some older ones reject it. */
+  output_config?: { effort: 'low' }
 }

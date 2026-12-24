@@ -22,6 +22,7 @@ export function createOpenAiAdapter(
 
   return {
     providerId: 'openai',
+    model: resolvedModel,
 
     async complete(
       systemPrompt: string,

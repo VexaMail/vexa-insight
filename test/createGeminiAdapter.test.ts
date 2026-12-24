@@ -55,6 +55,6 @@ describe('createGeminiAdapter', () => {
       generationConfig: Record<string, unknown>
     }
     expect('temperature' in request.generationConfig).toBe(false)
-    expect(request.generationConfig['maxOutputTokens']).toBe(256)
+    expect(request.generationConfig['maxOutputTokens']).toBe(256 + 8192)
   })
 })

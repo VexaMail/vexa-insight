@@ -21,7 +21,7 @@ export function useAiReportInsightsPanel(
   useAiAutoTrigger(reportId, hasEvents, fetchInsights)
 
   const handleAnalyze = useCallback(() => {
-    void fetchInsights()
+    void fetchInsights(true)
   }, [fetchInsights])
 
   return { state, handleAnalyze }

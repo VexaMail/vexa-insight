@@ -10,7 +10,7 @@ import { checkAiRateLimit } from '../checkAiRateLimit'
 /**
  * POST /api/v1/ai/report-insights
  * Generates AI-powered insights for a DMARC report.
- * Body: { reportId: number }
+ * Body: { reportId: number, fresh?: boolean }
  */
 export const POST = withApiAuth(
   async (request: NextRequest): Promise<NextResponse> => {
@@ -38,6 +38,7 @@ export const POST = withApiAuth(
 
       const result = await generateReportInsights({
         reportId: parsed.data.reportId,
+        fresh: parsed.data.fresh,
       })
       return NextResponse.json({ data: result })
     } catch (err: unknown) {

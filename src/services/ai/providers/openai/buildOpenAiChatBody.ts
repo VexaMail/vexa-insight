@@ -1,3 +1,4 @@
+import { AI_THINKING_TOKEN_RESERVE } from '@/constants/ai'
 import { usesLegacyOpenAiChatParams } from '@/utils/ai'
 import type { ProviderRequestOptions } from '../../contracts'
 import { buildChatMessages } from '../shared/buildChatMessages'
@@ -28,6 +29,8 @@ export function buildOpenAiChatBody(
           temperature: options.temperature,
           response_format: { type: 'json_object' },
         }
-      : { max_completion_tokens: options.maxTokens }),
+      : {
+          max_completion_tokens: options.maxTokens + AI_THINKING_TOKEN_RESERVE,
+        }),
   }
 }

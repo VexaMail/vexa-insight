@@ -10,6 +10,7 @@ export const reportInsightsRequestSchema = z.object(
       .number({ error: REPORT_ID_REQUIRED_MESSAGE })
       .int({ error: REPORT_ID_REQUIRED_MESSAGE })
       .min(1, { error: REPORT_ID_REQUIRED_MESSAGE }),
+    fresh: z.boolean().optional(),
   },
   { error: REPORT_ID_REQUIRED_MESSAGE },
 )

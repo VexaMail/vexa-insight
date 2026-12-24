@@ -4,6 +4,8 @@ import type { ProviderRequestOptions } from './ProviderRequestOptions'
 
 export type AIProviderAdapter = {
   readonly providerId: AIProviderId
+  /** The model the calls go to. */
+  readonly model: string
 
   complete(
     systemPrompt: string,

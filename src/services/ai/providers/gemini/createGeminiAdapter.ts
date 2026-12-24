@@ -21,6 +21,7 @@ export function createGeminiAdapter(
 
   return {
     providerId: 'gemini',
+    model: resolvedModel,
 
     async complete(
       systemPrompt: string,

@@ -1,3 +1,4 @@
+import { AI_THINKING_TOKEN_RESERVE } from '@/constants/ai'
 import { supportsGeminiTemperature } from '@/utils/ai'
 import type { ProviderRequestOptions } from '../../contracts'
 
@@ -16,7 +17,10 @@ export function buildGeminiGenerateContentBody(
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents: [{ parts: [{ text: userPrompt }] }],
     generationConfig: {
-      maxOutputTokens: options.maxTokens,
+      // Gemini reasons by default from 2.5 on.
+      maxOutputTokens: /^gemini-(?:2\.5|[3-9])/.test(model)
+        ? options.maxTokens + AI_THINKING_TOKEN_RESERVE
+        : options.maxTokens,
       ...(supportsGeminiTemperature(model)
         ? { temperature: options.temperature }
         : {}),

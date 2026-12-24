@@ -13,39 +13,42 @@ import { useCallback, useState } from 'react'
 export function useReportInsights(reportId: number) {
   const [state, setState] = useState<AiInsightsState>({ status: 'idle' })
 
-  const fetchInsights = useCallback(async () => {
-    setState({ status: 'loading' })
-    try {
-      const response = await fetch('/api/v1/ai/report-insights', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reportId }),
-      })
+  const fetchInsights = useCallback(
+    async (fresh = false) => {
+      setState({ status: 'loading' })
+      try {
+        const response = await fetch('/api/v1/ai/report-insights', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reportId, fresh }),
+        })
 
-      if (!response.ok) {
-        const body = (await response.json()) as { error?: AIServiceError }
+        if (!response.ok) {
+          const body = (await response.json()) as { error?: AIServiceError }
+          setState({
+            status: 'error',
+            error: body.error ?? {
+              code: 'UNKNOWN',
+              message: 'An unexpected error occurred.',
+            },
+          })
+          return
+        }
+
+        const body = (await response.json()) as { data: ReportAnalysisResult }
+        setState({ status: 'success', data: body.data })
+      } catch {
         setState({
           status: 'error',
-          error: body.error ?? {
-            code: 'UNKNOWN',
-            message: 'An unexpected error occurred.',
+          error: {
+            code: 'PROVIDER_UNAVAILABLE',
+            message: 'Unable to reach the server. Check your connection.',
           },
         })
-        return
       }
-
-      const body = (await response.json()) as { data: ReportAnalysisResult }
-      setState({ status: 'success', data: body.data })
-    } catch {
-      setState({
-        status: 'error',
-        error: {
-          code: 'PROVIDER_UNAVAILABLE',
-          message: 'Unable to reach the server. Check your connection.',
-        },
-      })
-    }
-  }, [reportId])
+    },
+    [reportId],
+  )
 
   return { state, fetchInsights }
 }

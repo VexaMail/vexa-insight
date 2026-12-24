@@ -20,6 +20,7 @@ export function createAnthropicAdapter(
 
   return {
     providerId: 'anthropic',
+    model: resolvedModel,
 
     async complete(
       systemPrompt: string,

@@ -8,13 +8,16 @@ import { resolveProvider } from '../core/resolveProvider'
 import { buildReportAnalysisPrompt } from '../prompts/buildReportAnalysisPrompt'
 import { emptyReportAnalysisResult } from './emptyReportAnalysisResult'
 import { parseInsightsFromContent } from './parseInsightsFromContent'
+import { rememberReportInsights } from './rememberReportInsights'
+import { reportInsightsCache } from './reportInsightsCache'
 import { requestCompletion } from './requestCompletion'
 import { resolveRequestOptions } from './resolveRequestOptions'
 import { toReportAnalysisInput } from './toReportAnalysisInput'
 
 /**
  * Main orchestrator: fetches report data, builds prompt, calls the AI
- * provider, parses the response, and returns normalized insights.
+ * provider, parses the response, and returns normalized insights. An earlier
+ * analysis of the same report is reused unless a fresh one is asked for.
  */
 export async function generateReportInsights(
   options: GenerateReportInsightsOptions,
@@ -25,10 +28,14 @@ export async function generateReportInsights(
   }
   if (!report.rawXml) return emptyReportAnalysisResult()
 
+  const adapter = resolveProvider()
+  const cacheKey = [report.id, adapter.providerId, adapter.model].join('|')
+  const known = reportInsightsCache.get(cacheKey)
+  if (known && !options.fresh) return known
+
   const { systemPrompt, userPrompt } = buildReportAnalysisPrompt(
     toReportAnalysisInput(report, report.rawXml),
   )
-  const adapter = resolveProvider()
   const rawResponse = await requestCompletion(
     adapter,
     systemPrompt,
@@ -56,14 +63,13 @@ export async function generateReportInsights(
   )
 
   const { model, durationMs } = rawResponse
-  const generatedAt = new Date().toISOString()
-  return {
+  return rememberReportInsights(cacheKey, {
     insights,
     metadata: {
       providerId: adapter.providerId,
       model,
       durationMs,
-      generatedAt,
+      generatedAt: new Date().toISOString(),
     },
-  }
+  })
 }

@@ -55,7 +55,8 @@ describe('createOpenAiAdapter', () => {
 
     const [, init] = fetchMock.mock.calls[0] as [string, { body: string }]
     const request = JSON.parse(init.body) as Record<string, unknown>
-    expect(request['max_completion_tokens']).toBe(256)
+    // The answer's 256 plus room for the reasoning that counts with it.
+    expect(request['max_completion_tokens']).toBe(256 + 8192)
     expect('max_tokens' in request).toBe(false)
     expect('temperature' in request).toBe(false)
     expect('response_format' in request).toBe(false)

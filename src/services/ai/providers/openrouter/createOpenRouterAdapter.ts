@@ -21,6 +21,7 @@ export function createOpenRouterAdapter(
 
   return {
     providerId: 'openrouter',
+    model: resolvedModel,
 
     async complete(
       systemPrompt: string,

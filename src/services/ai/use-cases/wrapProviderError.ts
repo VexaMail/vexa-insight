@@ -1,4 +1,3 @@
-import type { AIServiceError } from '../contracts'
 import { AIServiceErrorException } from '../core/AiServiceErrorException'
 
 /**
@@ -7,14 +6,6 @@ import { AIServiceErrorException } from '../core/AiServiceErrorException'
 export function wrapProviderError(err: unknown): AIServiceErrorException {
   if (err instanceof AIServiceErrorException) {
     return err
-  }
-  if (err && typeof err === 'object' && 'code' in err) {
-    const aiError = err as AIServiceError
-    return new AIServiceErrorException(
-      aiError.code,
-      aiError.message,
-      aiError.providerMessage,
-    )
   }
   if (err instanceof Error && err.name === 'TimeoutError') {
     return new AIServiceErrorException(

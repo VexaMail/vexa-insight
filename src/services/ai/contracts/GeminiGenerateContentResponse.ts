@@ -1,6 +1,12 @@
 /** The fields of a Gemini `generateContent` reply the adapter reads. */
 export type GeminiGenerateContentResponse = {
-  candidates: { content: { parts: { text: string }[] } }[]
+  /** Absent when the prompt was blocked. */
+  candidates?: {
+    /** Without parts when the answer was stopped before any text. */
+    content?: { parts?: { text?: string }[] }
+    finishReason?: string
+  }[]
+  promptFeedback?: { blockReason?: string }
   modelVersion?: string
   usageMetadata?: {
     promptTokenCount: number

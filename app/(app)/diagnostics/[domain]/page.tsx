@@ -55,6 +55,8 @@ export default async function DomainDiagnosticsPage({
         query={buildDiagnosticsQuery(sp)}
         runbook={
           <AiDiagnosticsInsightsPanel
+            // An analysis belongs to its window: a new one starts afresh.
+            key={[domainRow.id, days, fromDate, toDate].join('|')}
             domainName={domainName}
             domainId={domainRow.id}
             isAiConfigured={isAiConfigured()}
