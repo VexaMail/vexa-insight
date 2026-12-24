@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-97cd7d83-7eed-429a-b1a6-42c5afb8caab",
   "title": "IPv6 source addresses are stored as written, so one server can appear as several sources",
-  "state": "pending",
+  "state": "done",
   "category": "ingestion",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: normalizeIp only trims and strips brackets. isUsableSourceIp accepts any isIP form. upsertIpsBatch stores and matches that exact string, with no canonicalisation elsewhere on the path. Two spellings of one IPv6 address become two ip_addresses rows, and string-keyed tables (source reviews, hostname enrichment) do not match across them. This needs reporters that write non-canonical forms.",
     "",
     "Smallest fix: Canonicalise IPv6 (lowercase, compressed form) in normalizeIp and use it wherever stored IPs are compared. Existing rows need merging."
+  ],
+  "closed": "2026-12-24",
+  "result": "IPv6 source addresses are stored as written, so one server can appear as several sources",
+  "evidence": [
+    "Fixed on main in 4db5ed68 (fix(ingest): treat every spelling of an IPv6 address as one source), together with the tests of that commit."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f762dc31-d1c5-4cf5-9b0e-c8490e37495e",
   "title": "Every fresh install is treated as partially installed, so the mailbox step is hidden and its fields are discarded",
-  "state": "pending",
+  "state": "done",
   "category": "public-domain-checker",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: Migration 0003 inserts the app_settings row. hasInitializedSettings returns true when installedAt is null and SECRET_KEY is usable. Both the install page (InstallSecretKeyNotice otherwise) and POST /api/install require that key, so with no users isPartiallyInstalled is always true. InstallForm then hides InstallFullSetupFields, validateInstallBody skips imapAccounts and ingestion fields, and completeInstall returns after markInstalled without calling updateSettings, so the POST reports success and drops them. README says to connect the DMARC mailbox in the web installer, which is not possible. The behaviour is deliberate in code (the doc comment and test/installStateMarker.test.ts), so the defect is the unreachable full-setup branch, the docs and the silent discard. The mailbox can still be added under Settings.",
     "",
     "Smallest fix: Decide which is intended. Either drop the unreachable full-setup branch and its API fields and update README to say the mailbox is added under Settings, or treat an instance with installedAt null and no configured mailbox as a fresh install."
+  ],
+  "closed": "2026-12-24",
+  "result": "Every fresh install is treated as partially installed, so the mailbox step is hidden and its fields are discarded",
+  "evidence": [
+    "Fixed on main in 16d092ac (fix(ui): make the model picker usable from the keyboard and the installer say what it stores), together with the tests of that commit."
   ]
 }

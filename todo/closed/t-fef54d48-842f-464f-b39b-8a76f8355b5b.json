@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fef54d48-842f-464f-b39b-8a76f8355b5b",
   "title": "Model picker keyboard and screen reader support is broken",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -16,5 +16,10 @@
     "Evidence: ModelComboboxList renders the 'Default (auto)' option as the first child (plus a no-match div only when the list is empty), so listRef.children[highlightIndex] is the row before the highlighted one; arrowing down leaves the highlight just out of view. No aria-activedescendant or option ids exist. Arrow keys index only the filtered models, so Default is reachable by Tab but not by arrows. The X button in ModelComboboxSearch has only an icon and no label.",
     "",
     "Smallest fix: Scroll children[highlightIndex + 1] (or query the highlighted element), set ids on options with aria-activedescendant, and add aria-label to the X button."
+  ],
+  "closed": "2026-12-24",
+  "result": "Model picker keyboard and screen reader support is broken",
+  "evidence": [
+    "Fixed on main in 16d092ac (fix(ui): make the model picker usable from the keyboard and the installer say what it stores), together with the tests of that commit."
   ]
 }
