@@ -7,13 +7,16 @@ import {
   generatePkcePair,
   generateState,
 } from '@/services/auth'
+import type { OidcDiscovery } from '@/types/auth'
 import { isOidcEnabled } from '@/utils/auth'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { oidcUnavailableResponse } from './oidcUnavailableResponse'
 
 /**
  * GET /api/auth/oidc/start — kicks off the SSO flow. Returns 404 when
- * OIDC is not configured so the endpoint is invisible by default.
+ * OIDC is not configured so the endpoint is invisible by default, and 502 when
+ * the identity provider's discovery document cannot be read.
  */
 export async function GET(): Promise<NextResponse> {
   if (!isOidcEnabled()) {
@@ -30,7 +33,13 @@ export async function GET(): Promise<NextResponse> {
     )
   }
 
-  const discovery = await discoverIssuer(issuer)
+  let discovery: OidcDiscovery
+  try {
+    discovery = await discoverIssuer(issuer)
+  } catch (error) {
+    console.error('[oidc] discovery failed:', error)
+    return oidcUnavailableResponse()
+  }
   const state = generateState()
   const { verifier, challenge } = generatePkcePair()
   const url = buildAuthorizationUrl({
