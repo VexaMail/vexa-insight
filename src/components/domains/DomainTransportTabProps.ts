@@ -1,7 +1,7 @@
 import type { DomainDetailData } from '@/types/domains'
 
 export type DomainTransportTabProps = {
+  readonly domainId: number
   readonly domainName: string
-  readonly tls: DomainDetailData['tls']
-  readonly forensic: DomainDetailData['forensic']
+  readonly data: Pick<DomainDetailData, 'tls' | 'forensic'>
 }

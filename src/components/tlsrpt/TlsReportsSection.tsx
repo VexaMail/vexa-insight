@@ -1,4 +1,5 @@
-import { Panel } from '@/components/ui'
+import { ExportMenu, Panel } from '@/components/ui'
+import { buildExportHrefs } from '@/utils/csv'
 import { Lock } from 'lucide-react'
 import { TlsFailuresTable } from './TlsFailuresTable'
 import type { TlsReportsSectionProps } from './TlsReportsSectionProps'
@@ -9,6 +10,7 @@ import { TlsSummaryTable } from './TlsSummaryTable'
  * each sender managed over TLS, and why the failed ones failed.
  */
 export function TlsReportsSection({
+  domainId,
   domainName,
   summary,
   failures,
@@ -18,6 +20,16 @@ export function TlsReportsSection({
       icon={<Lock />}
       title="TLS reports (inbound mail)"
       description="Sessions other servers opened to your MX over TLS, as they reported them."
+      actions={
+        summary.length > 0 && (
+          <ExportMenu
+            label="Export TLS reports"
+            hrefs={buildExportHrefs(
+              `/api/v1/domains/${String(domainId)}/tls-reports`,
+            )}
+          />
+        )
+      }
     >
       {summary.length === 0 ? (
         <p className="text-muted-foreground text-sm">

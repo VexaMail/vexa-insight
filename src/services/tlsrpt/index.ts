@@ -1,4 +1,5 @@
 export { getTlsDomainFailures } from './getTlsDomainFailures'
 export { getTlsDomainSummary } from './getTlsDomainSummary'
+export { getTlsReportRows } from './getTlsReportRows'
 export { hasKnownPolicyDomain } from './hasKnownPolicyDomain'
 export { ingestTlsReport } from './ingestTlsReport'

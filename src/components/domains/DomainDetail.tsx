@@ -48,9 +48,9 @@ export default function DomainDetail({
         ) : null}
         {tab === 'transport' ? (
           <DomainTransportTab
+            domainId={domainId}
             domainName={domainName}
-            tls={data.tls}
-            forensic={data.forensic}
+            data={data}
           />
         ) : null}
       </div>

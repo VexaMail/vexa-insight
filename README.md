@@ -529,6 +529,12 @@ The following endpoints are stable and meant for automation:
   trigger the self-update flow (source installs with supervisor).
 - `GET /api/v1/domains/{id}/sources` — a domain's source IPs with counts,
   hostname, country and named sender; `?format=csv` returns them as CSV.
+- `GET /api/v1/sources`, `GET /api/v1/reports/export`,
+  `GET /api/v1/domains/{id}/tls-reports` and
+  `GET /api/v1/domains/{id}/failure-reports` — complete lists of sending
+  sources, aggregate reports, TLS reports and DMARC failure reports, as JSON or
+  with `?format=csv` as CSV. The first two take `days`, `from` and `to`; sources
+  also take `cause`, and reports `org` and `domain`.
 - `GET /api/v1/ips/{ip}/network` — live forward-confirmed reverse DNS and the
   announcing ASN of a source address, looked up over public DNS (the IP-to-ASN
   zones at `asn.cymru.com`) when asked; nothing is stored.

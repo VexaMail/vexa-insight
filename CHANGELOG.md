@@ -76,6 +76,11 @@ signing secret is entered again.
 - **The path to enforcement names the next change**: which senders to fix, the
   policy to publish next, or that test mode has to end. It estimates how many
   messages of the last 30 days each `pct` step would affect.
+- **CSV and JSON export** of the reports list, the sending sources list, and a
+  domain's TLS and failure reports. The export covers every row the filters
+  match, not only the page on screen; `GET /api/v1/reports/export`,
+  `GET /api/v1/domains/{id}/tls-reports` and
+  `GET /api/v1/domains/{id}/failure-reports` serve it to scripts.
 
 ### Changed
 

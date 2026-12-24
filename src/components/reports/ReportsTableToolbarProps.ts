@@ -7,6 +7,7 @@ export type ReportsTableToolbarProps = {
   readonly orgOptions: string[]
   readonly domainOptions: string[]
   readonly showDomainFilter: boolean
+  readonly domainName: string | undefined
   readonly dispatch: React.Dispatch<ReportsTableAction>
   readonly updateUrlParams: (key: string, value: string) => void
 }

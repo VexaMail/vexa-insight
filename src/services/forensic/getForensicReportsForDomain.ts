@@ -2,10 +2,13 @@ import { forensicReports, getDb } from '@/lib/db'
 import type { ForensicReportRow } from '@/types/forensic'
 import { desc, eq } from 'drizzle-orm'
 
-/** The most recent failure reports for a domain, newest first. */
+/**
+ * The most recent failure reports for a domain, newest first; all of them
+ * without a limit (SQLite reads `limit -1` as none).
+ */
 export function getForensicReportsForDomain(
   domainName: string,
-  limit: number,
+  limit = -1,
 ): ForensicReportRow[] {
   const columns = forensicReports
   return getDb()

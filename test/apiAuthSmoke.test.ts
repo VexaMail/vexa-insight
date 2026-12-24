@@ -29,6 +29,13 @@ describe('every /api/v1/** route handler enforces auth', () => {
     'app/api/v1/admin/geoip/update-db-stream/route.ts',
   ])
   const root = path.resolve(__dirname, '..')
+  it('withVisibleDomain goes through withApiAuth', () => {
+    const src = readFileSync(
+      path.join(root, 'src/services/api/withVisibleDomain.ts'),
+      'utf8',
+    )
+    expect(src).toContain('return withApiAuth(')
+  })
   const routes = walk(path.resolve(root, 'app/api/v1'))
   for (const file of routes) {
     const rel = path.relative(root, file)
@@ -45,12 +52,14 @@ describe('every /api/v1/** route handler enforces auth', () => {
     }
     it(rel, () => {
       const src = readFileSync(file, 'utf8')
-      const usesWithApiAuth = src.includes('withApiAuth(')
+      const usesWithApiAuth =
+        src.includes('withApiAuth(') || src.includes('withVisibleDomain(')
       const usesRequireAdminAuth = src.includes('requireAdminAuth(')
       const usesRequireAdminAccess = src.includes('requireAdminAccess(')
       const usesRequireSameOrigin = src.includes('requireSameOrigin')
       // A route is acceptable if it either:
-      //   * goes through `withApiAuth` (CSRF + auth wrapper),
+      //   * goes through `withApiAuth` (CSRF + auth wrapper), or through
+      //     `withVisibleDomain`, which wraps it (checked above),
       //   * uses `requireAdminAuth` (token-only, exempt from CSRF), or
       //   * uses `requireAdminAccess` AND also wires CSRF via
       //     `requireSameOrigin`. Using `requireAdminAccess` alone is not

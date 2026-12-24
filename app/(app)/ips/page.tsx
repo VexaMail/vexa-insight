@@ -1,5 +1,6 @@
 import { DateRangeFilter } from '@/components/filters'
 import {
+  IpsExportMenu,
   IpsSummaryKpis,
   IpsTable,
   SndsReputationPanel,
@@ -57,6 +58,7 @@ export default async function IpsPage(props: PageProps) {
             />
           </Suspense>
         }
+        actions={<IpsExportMenu searchParams={searchParams} cause={cause} />}
       />
       <IpsSummaryKpis
         kpis={computeIpsKpis(sources)}

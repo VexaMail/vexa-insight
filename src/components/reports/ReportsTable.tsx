@@ -37,6 +37,7 @@ export default function ReportsTable({
         orgOptions={orgOptions}
         domainOptions={domainOptions}
         showDomainFilter={!domainId}
+        domainName={domainName}
         dispatch={dispatch}
         updateUrlParams={updateUrlParams}
       />

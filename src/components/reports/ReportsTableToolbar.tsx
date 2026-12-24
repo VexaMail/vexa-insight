@@ -1,4 +1,6 @@
 import { m as motion } from 'framer-motion'
+import { ReportsDomainFilter } from './ReportsDomainFilter'
+import { ReportsExportMenu } from './ReportsExportMenu'
 import { ReportsFilterSelect } from './ReportsFilterSelect'
 import { ReportsSearchInput } from './ReportsSearchInput'
 import type { ReportsTableToolbarProps } from './ReportsTableToolbarProps'
@@ -11,6 +13,7 @@ export function ReportsTableToolbar({
   orgOptions,
   domainOptions,
   showDomainFilter,
+  domainName,
   dispatch,
   updateUrlParams,
 }: ReportsTableToolbarProps) {
@@ -37,16 +40,18 @@ export function ReportsTableToolbar({
         }}
       />
       {showDomainFilter ? (
-        <ReportsFilterSelect
-          label="All Domains"
+        <ReportsDomainFilter
           value={filterDomain}
           options={domainOptions}
-          onChange={(value) => {
-            dispatch({ type: 'SET_FILTER_DOMAIN', payload: value })
-            updateUrlParams('domain', value)
-          }}
+          dispatch={dispatch}
+          updateUrlParams={updateUrlParams}
         />
       ) : null}
+      <ReportsExportMenu
+        org={filterOrg}
+        domain={filterDomain}
+        domainName={domainName}
+      />
     </motion.div>
   )
 }

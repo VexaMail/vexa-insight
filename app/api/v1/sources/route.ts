@@ -1,16 +1,21 @@
 import { parseDateRangeParams } from '@/lib/utils'
 import { withApiAuth } from '@/services/api'
 import { getIpSources } from '@/services/reports'
+import { tableResponse } from '@/utils/api'
+import { ipSourcesCsv } from '@/utils/csv'
 import { buildIpDateRange } from '@/utils/dates'
-import type { NextRequest } from 'next/server'
-import { NextResponse } from 'next/server'
+import { filterSourcesByCause, parseSourceCause } from '@/utils/ips'
+import type { NextRequest, NextResponse } from 'next/server'
 
 export const GET = withApiAuth(
   async (request: NextRequest): Promise<NextResponse> => {
-    const { days, fromDate, toDate } = parseDateRangeParams(
-      Object.fromEntries(new URL(request.url).searchParams),
+    const params = Object.fromEntries(new URL(request.url).searchParams)
+    const { days, fromDate, toDate } = parseDateRangeParams(params)
+    const sources = await getIpSources(buildIpDateRange(days, fromDate, toDate))
+    const matching = filterSourcesByCause(
+      sources,
+      parseSourceCause(params['cause']),
     )
-    const data = await getIpSources(buildIpDateRange(days, fromDate, toDate))
-    return NextResponse.json({ data })
+    return tableResponse(request, matching, ipSourcesCsv, 'sending-sources')
   },
 )

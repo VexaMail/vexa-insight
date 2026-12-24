@@ -25,8 +25,12 @@ Access" and the per-user API-key item).
 | Which sources fail, and why (forwarding, unaligned SPF, failing)? | `GET /api/v1/sources?days=7`                 |
 | What does my own mail server send, and does it align?             | `GET /api/v1/sources?days=7`, filter by `ip` |
 | Which IPs sent a domain's mail?                                   | `GET /api/v1/domains/{id}/sources?days=30`   |
+| Which aggregate reports arrived?                                  | `GET /api/v1/reports/export?days=30`         |
+| Why did TLS sessions to a domain fail, report by report?          | `GET /api/v1/domains/{id}/tls-reports`       |
+| Which messages did receivers report as failing?                   | `GET /api/v1/domains/{id}/failure-reports`   |
 
-`days` counts back from now; `from` and `to` take ISO dates instead.
+`days` counts back from now; `from` and `to` take ISO dates instead. The source
+lists and the three report lists also return CSV with `format=csv`.
 `/api/v1/health` stays unauthenticated and only says whether the database
 answers and whether scheduled ingestion is `ok`, `stale` or `idle`.
 

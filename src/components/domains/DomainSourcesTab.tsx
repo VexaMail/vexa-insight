@@ -1,7 +1,8 @@
+import { ExportMenu } from '@/components/ui'
+import { buildExportHrefs } from '@/utils/csv'
 import DomainSourcesTable from './DomainSourcesTable'
 import type { DomainSourcesTabProps } from './DomainSourcesTabProps'
 import { EnforcementBlockers } from './EnforcementBlockers'
-import { SourcesExportMenu } from './SourcesExportMenu'
 
 /** Every sending source with its results, then what blocks enforcement. */
 export function DomainSourcesTab({
@@ -27,7 +28,13 @@ export function DomainSourcesTab({
               or tap a badge for the authentication result.
             </p>
           </div>
-          <SourcesExportMenu domainId={domainId} days={data.sourceDays} />
+          <ExportMenu
+            label="Export sending sources"
+            hrefs={buildExportHrefs(
+              `/api/v1/domains/${String(domainId)}/sources`,
+              { days: data.sourceDays },
+            )}
+          />
         </header>
         <DomainSourcesTable sources={data.sources} days={data.sourceDays} />
       </section>
