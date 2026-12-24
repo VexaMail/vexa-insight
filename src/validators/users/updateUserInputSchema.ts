@@ -10,7 +10,7 @@ export const updateUserInputSchema = z.object({
   // An empty string keeps the current password, as the service reads it.
   password: z
     .string()
-    .min(MIN_PASSWORD_LENGTH, { message: PASSWORD_TOO_SHORT_MESSAGE })
+    .min(MIN_PASSWORD_LENGTH, { error: PASSWORD_TOO_SHORT_MESSAGE })
     .or(z.literal(''))
     .optional(),
   role: roleInputSchema.optional(),
@@ -20,7 +20,7 @@ export const updateUserInputSchema = z.object({
   allowedDomains: z
     .array(z.string())
     .min(1, {
-      message:
+      error:
         'Specify at least one allowed domain, or omit the field for all domains',
     })
     .optional(),

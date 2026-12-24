@@ -16,7 +16,7 @@ describe('processZipEntry', () => {
       entry: {
         fileName: 'report.xml',
         uncompressedSize: MAX_UNCOMPRESSED_SIZE + over,
-      } as yauzl.Entry,
+      } as unknown as yauzl.Entry,
       entries: earlier.map((uncompressedSize) => ({ uncompressedSize })),
       maxUncompressedSize: MAX_UNCOMPRESSED_SIZE,
       currentXmlBuffer: null,
