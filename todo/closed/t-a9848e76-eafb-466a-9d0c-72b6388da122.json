@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a9848e76-eafb-466a-9d0c-72b6388da122",
   "title": "ip_addresses.emails_sent_count is never updated, so its readers return zero",
-  "state": "in_progress",
+  "state": "done",
   "category": "bug",
   "type": "bug",
   "priority": "low",
@@ -14,5 +14,10 @@
   ],
   "notes": [
     "The column is only inserted as 0 (newIpRow.ts, ensureDemoIp.ts) and nothing increments it. getTopIpSenders, ipDetailSelection and toIpSummaryData read it, so callers get 0 where they expect a message count. Smallest step: compute the count from the events, or remove the field from those readers."
+  ],
+  "closed": "2026-12-24",
+  "result": "ip_addresses.emails_sent_count is never updated, so its readers return zero",
+  "evidence": [
+    "Removed emailsSentCount from the source readers, types and API answers; totalMessages carries the real count. Full gate passed."
   ]
 }
