@@ -1,5 +1,10 @@
 import { PLACEHOLDER_SECRET } from '@/constants/auth'
-import { appSettings, getDb, rewriteDatabaseFile } from '@/lib/db'
+import {
+  appSettings,
+  finishDatabaseRewrite,
+  getDb,
+  requestDatabaseRewrite,
+} from '@/lib/db'
 import { eq } from 'drizzle-orm'
 import { getEnvSecretKey } from './getEnvSecretKey'
 import { getSettingsRow } from './getSettingsRow'
@@ -12,7 +17,8 @@ import { SETTINGS_ID } from './settingsId'
  * which left the encryption key inside the very file it protects. Blanking the
  * column is not enough on its own: SQLite runs with `secure_delete` off, so the
  * freed cell keeps its old bytes and a raw copy of the file can still yield the
- * key. `VACUUM` rewrites the file, which is what actually drops them.
+ * key. `VACUUM` rewrites the file, which is what actually drops them. A rewrite
+ * that fails is done at the next start.
  *
  * The purge happens only when the environment carries the same value, so an
  * instance whose key exists nowhere else is never stripped of it. A column that
@@ -35,17 +41,16 @@ export function purgeStoredSecretKey(): void {
     return
   }
 
-  const db = getDb()
-  db.update(appSettings)
-    .set({ secretKey: PLACEHOLDER_SECRET, updatedAt: new Date() })
-    .where(eq(appSettings.id, SETTINGS_ID))
-    .run()
-  // Not cosmetic: without this the old key stays readable in the file's free
-  // space.
-  rewriteDatabaseFile()
+  getDb().transaction((tx) => {
+    tx.update(appSettings)
+      .set({ secretKey: PLACEHOLDER_SECRET, updatedAt: new Date() })
+      .where(eq(appSettings.id, SETTINGS_ID))
+      .run()
+    requestDatabaseRewrite()
+  })
+  finishDatabaseRewrite()
   console.warn(
-    '[secret] removed the stored copy of SECRET_KEY from the database and ' +
-      'rewrote the file. Any backup taken before now still contains it: treat ' +
-      'that key as exposed and rotate it.',
+    '[secret] removed the stored copy of SECRET_KEY from the database. Any ' +
+      'backup taken before now still contains it: treat that key as exposed and rotate it.',
   )
 }

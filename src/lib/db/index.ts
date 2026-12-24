@@ -1,8 +1,9 @@
 export { applySqlFile } from './applySqlFile'
 export { getDb } from './client'
+export { finishDatabaseRewrite } from './finishDatabaseRewrite'
 export { MIGRATIONS_TABLE } from './migrationsTable'
+export { requestDatabaseRewrite } from './requestDatabaseRewrite'
 export { resolveDbFilePath } from './resolveDbFilePath'
-export { rewriteDatabaseFile } from './rewriteDatabaseFile'
 export { runMigrations } from './runMigrations'
 export {
   alertFirings,

@@ -8,7 +8,6 @@ import {
   updateWebhookEndpoint,
 } from '@/services/notifications'
 import crypto from 'node:crypto'
-import fs from 'node:fs'
 import {
   afterEach,
   beforeAll,
@@ -18,6 +17,7 @@ import {
   it,
   vi,
 } from 'vitest'
+import { readDatabaseFiles } from './setup/readDatabaseFiles'
 import { setupTestDb } from './setup/setupTestDb'
 
 type Delivery = { url: string; body: string; signature: string | null }
@@ -50,11 +50,7 @@ describe('webhook signing secrets at rest', () => {
     getDb().update(webhookEndpoints).set({ secret }).run()
   }
   const stored = () => listWebhookEndpoints()[0]?.secret ?? null
-  const filesOnDisk = () =>
-    [dbPath, `${dbPath}-wal`]
-      .filter((file) => fs.existsSync(file))
-      .map((file) => fs.readFileSync(file, 'latin1'))
-      .join('')
+  const filesOnDisk = () => readDatabaseFiles(dbPath)
 
   beforeAll(() => {
     dbPath = setupTestDb()

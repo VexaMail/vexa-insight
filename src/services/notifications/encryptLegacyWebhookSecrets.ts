@@ -1,4 +1,9 @@
-import { getDb, rewriteDatabaseFile, webhookEndpoints } from '@/lib/db'
+import {
+  finishDatabaseRewrite,
+  getDb,
+  requestDatabaseRewrite,
+  webhookEndpoints,
+} from '@/lib/db'
 import { encryptSecret, isEncrypted } from '@/services/crypto'
 import { resolveSecretKey } from '@/services/settings-store'
 import { eq } from 'drizzle-orm'
@@ -22,8 +27,9 @@ export function encryptLegacyWebhookSecrets(): number {
         .run()
       count += 1
     }
+    if (count > 0) requestDatabaseRewrite()
     return count
   })
-  if (migrated > 0) rewriteDatabaseFile()
+  if (migrated > 0) finishDatabaseRewrite()
   return migrated
 }

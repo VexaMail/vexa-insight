@@ -1,4 +1,4 @@
-import { getDb, rewriteDatabaseFile } from '@/lib/db'
+import { finishDatabaseRewrite, getDb, requestDatabaseRewrite } from '@/lib/db'
 import { reencryptWebhookSecrets } from '@/services/notifications'
 import { reencryptSndsSecrets } from '@/services/snds'
 import { reencryptAiApiKey } from './reencryptAiApiKey'
@@ -17,7 +17,8 @@ import { reencryptImapPasswords } from './reencryptImapPasswords'
  *
  * All of them move or none does: one unreadable secret must not leave the
  * instance split between two keys. The database file is then rewritten, so the
- * values the old key opens do not stay in its free space.
+ * values the old key opens do not stay in its free space; when that fails, the
+ * next start of the instance does it.
  *
  * Returns how many secrets moved to the new key, and is a no-op when the two
  * keys are the same.
@@ -28,13 +29,15 @@ export function reencryptStoredSecrets(
 ): number {
   if (!oldSecretKey || !newSecretKey || oldSecretKey === newSecretKey) return 0
   // The helpers use the same connection, so they run inside this transaction.
-  const moved = getDb().transaction(
-    () =>
+  const moved = getDb().transaction(() => {
+    const count =
       reencryptImapPasswords(oldSecretKey, newSecretKey) +
       reencryptAiApiKey(oldSecretKey, newSecretKey) +
       reencryptSndsSecrets(oldSecretKey, newSecretKey) +
-      reencryptWebhookSecrets(oldSecretKey, newSecretKey),
-  )
-  if (moved > 0) rewriteDatabaseFile()
+      reencryptWebhookSecrets(oldSecretKey, newSecretKey)
+    if (count > 0) requestDatabaseRewrite()
+    return count
+  })
+  if (moved > 0) finishDatabaseRewrite()
   return moved
 }

@@ -1,9 +1,12 @@
+import { finishDatabaseRewrite } from '@/lib/db'
 import { encryptLegacyWebhookSecrets } from '@/services/notifications'
 import { encryptLegacyImapPasswords } from './encryptLegacyImapPasswords'
 
 /**
  * Boot step that encrypts the credentials earlier releases stored in clear.
  * A failure in one kind is logged and never stops the other or the startup.
+ * The database file is then rewritten when an earlier rewrite failed, or once
+ * for a database that comes from a release that did not keep track of it.
  */
 export function encryptLegacySecrets(): void {
   const upgrades = [
@@ -20,4 +23,5 @@ export function encryptLegacySecrets(): void {
       console.warn(`[crypto] failed to encrypt legacy ${label}`, err)
     }
   }
+  finishDatabaseRewrite()
 }
