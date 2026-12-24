@@ -1,6 +1,6 @@
 import type { ReportsGroupItemProps } from '@/types/reports'
 import { formatPercent } from '@/utils/format'
-import { percentOf } from '@/utils/reports'
+import { partialPercentOf } from '@/utils/reports'
 import { ReportsGroupLabel } from './ReportsGroupLabel'
 
 /** One group of a grouped reports view, one table row. */
@@ -22,7 +22,7 @@ export function ReportsGroupTableRow({
         {formatPercent(share)}
       </td>
       <td className={`text-foreground ${number}`}>
-        {formatPercent(percentOf(row.passingMessages, row.messages))}
+        {formatPercent(partialPercentOf(row.passingMessages, row.messages))}
       </td>
       <td className={`text-muted-foreground ${number}`}>
         {row.sources.toLocaleString('en-US')}

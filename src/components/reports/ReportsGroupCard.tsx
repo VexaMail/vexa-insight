@@ -1,6 +1,6 @@
 import type { ReportsGroupItemProps } from '@/types/reports'
 import { formatPercent } from '@/utils/format'
-import { percentOf } from '@/utils/reports'
+import { partialPercentOf } from '@/utils/reports'
 import { ReportsGroupLabel } from './ReportsGroupLabel'
 
 /** Phone summary of one group: the same facts as a table row. */
@@ -9,7 +9,9 @@ export function ReportsGroupCard({
   share,
   href,
 }: Readonly<ReportsGroupItemProps>) {
-  const passing = formatPercent(percentOf(row.passingMessages, row.messages))
+  const passing = formatPercent(
+    partialPercentOf(row.passingMessages, row.messages),
+  )
   return (
     <li className="space-y-1.5 px-4 py-3 text-sm">
       <div className="flex items-start justify-between gap-3">

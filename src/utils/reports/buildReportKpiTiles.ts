@@ -34,7 +34,7 @@ export function buildReportKpiTiles(
       hint: describeOutOf(stats.spfAlignedCount, total, 'message'),
       tone: 'neutral',
       trend: trends.spfAligned,
-      ...rateCheck(stats.spfAlignedRate, total),
+      ...rateCheck(stats.spfAlignedCount, total),
     },
     {
       id: 'dkim',
@@ -42,7 +42,7 @@ export function buildReportKpiTiles(
       hint: describeOutOf(stats.dkimAlignedCount, total, 'message'),
       tone: 'neutral',
       trend: trends.dkimAligned,
-      ...rateCheck(stats.dkimAlignedRate, total),
+      ...rateCheck(stats.dkimAlignedCount, total),
     },
     {
       id: 'dmarc',
@@ -50,7 +50,7 @@ export function buildReportKpiTiles(
       hint: `${describeOutOf(stats.dmarcPassCount, total, 'message')}, aligned on SPF or DKIM`,
       tone: 'neutral',
       trend: trends.dmarcPass,
-      ...rateCheck(stats.complianceRate, total),
+      ...rateCheck(stats.dmarcPassCount, total),
       accent: complianceTone(stats.complianceRate, total),
     },
   ]
