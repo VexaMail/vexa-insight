@@ -12,6 +12,7 @@ export type IngestionHealthInput = {
   mailboxCount: number
   newestIngestedAtMs: number | null
   lastSuccessAtMs: number | null
+  lastSuccessfulRunAtMs: number | null
   newestReportDay: number | null
   nowMs: number
 }

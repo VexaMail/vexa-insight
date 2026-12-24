@@ -15,6 +15,11 @@ export type ActionItem = {
   impactRate: number | null
   /** Unix seconds of the newest evidence; null when there is none. */
   lastSeenAt: number | null
+  /**
+   * Unix seconds before which this occurrence cannot have been acknowledged;
+   * null when the data does not tell when it started.
+   */
+  startedAt: number | null
   /** True when it appeared or got worse in the current period. */
   isNew: boolean
   /** Page that explains the item. */

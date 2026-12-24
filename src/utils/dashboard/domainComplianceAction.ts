@@ -37,6 +37,7 @@ export function domainComplianceAction(
     impactMessages: domain.current.total - domain.current.passed,
     impactRate: 100 - rate,
     lastSeenAt: lastReportSeconds(domain),
+    startedAt: null,
     isNew: dropped || (hasPrevious && previousRate === null),
     href: domainHref(domain.domainName),
   }

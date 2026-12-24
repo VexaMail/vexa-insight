@@ -13,6 +13,7 @@ const item: ActionItem = {
   impactMessages: 10,
   impactRate: 100,
   lastSeenAt: 1,
+  startedAt: null,
   isNew: true,
   href: '/ips/2001:db8::1',
 }

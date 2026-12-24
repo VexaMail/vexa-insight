@@ -27,6 +27,7 @@ const healthy: IngestionHealth = {
   lastRunError: null,
   previousRunProcessed: null,
   lastSuccessAtMs: now.getTime(),
+  lastSuccessfulRunAtMs: now.getTime(),
   nextRunAtMs: now.getTime(),
   mailboxFreshAtMs: now.getTime(),
   lastRunDurationMs: 1000,

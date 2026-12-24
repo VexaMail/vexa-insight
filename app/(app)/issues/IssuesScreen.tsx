@@ -1,6 +1,7 @@
 import { DashboardDateRangeFilter } from '@/components/dashboard'
 import { PageHeader } from '@/components/shell'
 import { PageSkeleton } from '@/components/ui'
+import { ACKNOWLEDGEMENT_MAX_DAYS } from '@/constants/dashboard'
 import { parseDateRangeParams } from '@/lib/utils'
 import { requirePageSession } from '@/services/auth'
 import type { TriageOverviewScreenProps } from '@/types/dashboard'
@@ -24,7 +25,7 @@ export async function IssuesScreen({
     <div className="max-w-console mx-auto w-full space-y-6">
       <PageHeader
         title="Issues"
-        description="Every problem derived from report data and ingestion runs. Acknowledge what you are handling, snooze what can wait, and open the evidence behind each row."
+        description={`Every problem derived from report data and ingestion runs. Acknowledge what you are handling, snooze what can wait, and open the evidence behind each row. An acknowledged ingestion problem or silent domain returns when it happens again, any other issue after ${String(ACKNOWLEDGEMENT_MAX_DAYS)} days.`}
         period={
           <DashboardDateRangeFilter
             currentDays={days}

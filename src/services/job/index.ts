@@ -1,6 +1,7 @@
 export * from './applyEmailProgressToItem'
 export * from './getIngestActivity'
 export * from './getJobRunHistory'
+export { getLastSuccessfulRunAt } from './getLastSuccessfulRunAt'
 export * from './getPollStatus'
 export * from './getPollStatusFromDb'
 export * from './getPollStatusSafe'

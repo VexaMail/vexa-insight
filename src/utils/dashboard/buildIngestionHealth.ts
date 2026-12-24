@@ -16,6 +16,7 @@ export function buildIngestionHealth(
     intervalMinutes: scheduled ? input.intervalMinutes : null,
     previousRunProcessed: input.previousRun?.processed ?? null,
     lastSuccessAtMs: input.lastSuccessAtMs,
+    lastSuccessfulRunAtMs: input.lastSuccessfulRunAtMs,
     nextRunAtMs: scheduled
       ? computeNextScheduledRun(
           new Date(input.nowMs),

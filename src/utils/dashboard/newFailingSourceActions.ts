@@ -22,6 +22,7 @@ export function newFailingSourceActions(
     impactMessages: row.currentFailed,
     impactRate: (row.currentFailed / row.currentTotal) * 100,
     lastSeenAt: row.lastFailedAt,
+    startedAt: null,
     isNew: true,
     href: sourceHref(row.ip),
   }))

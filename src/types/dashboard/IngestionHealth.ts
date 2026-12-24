@@ -13,6 +13,8 @@ export type IngestionHealth = {
   /** Emails the run before the latest one processed; null without one. */
   previousRunProcessed: number | null
   lastSuccessAtMs: number | null
+  /** Start of the latest successful run; null when no run ever succeeded. */
+  lastSuccessfulRunAtMs: number | null
   nextRunAtMs: number | null
   /**
    * Newest sign of mail arriving, unix ms: the last successful mailbox poll

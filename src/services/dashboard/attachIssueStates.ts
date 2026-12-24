@@ -1,6 +1,6 @@
 import { getIssueStates } from '@/services/issues'
 import type { ActionItem, QueuedIssue } from '@/types/dashboard'
-import { toQueuedIssue } from '@/utils/dashboard'
+import { endAcknowledgement, toQueuedIssue } from '@/utils/dashboard'
 import { getIssueActionAccess } from './getIssueActionAccess'
 
 /** Joins each derived issue with the acknowledge/snooze state on its key. */
@@ -15,5 +15,12 @@ export async function attachIssueStates(
     ),
     getIssueActionAccess(),
   ])
-  return items.map((item) => toQueuedIssue(item, states.get(item.id), access))
+  const nowSeconds = Math.floor(nowMs / 1000)
+  return items.map((item) =>
+    toQueuedIssue(
+      item,
+      endAcknowledgement(item, states.get(item.id), nowSeconds),
+      access,
+    ),
+  )
 }

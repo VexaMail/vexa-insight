@@ -1,7 +1,7 @@
 import { RECENT_RUN_LIMIT } from '@/constants/dashboard'
 import { getConfig } from '@/services/config'
 import { getVisibleJobRunHistory } from '@/services/ingest'
-import { getPollStatusSafe } from '@/services/job'
+import { getLastSuccessfulRunAt, getPollStatusSafe } from '@/services/job'
 import type { IngestionHealth } from '@/types/dashboard'
 import { buildIngestionHealth } from '@/utils/dashboard'
 import { hasConfiguredImapAccount } from '@/utils/imap'
@@ -31,6 +31,7 @@ export async function getIngestionHealth(
     lastSuccessAtMs: status.lastCheck
       ? new Date(status.lastCheck).getTime()
       : null,
+    lastSuccessfulRunAtMs: (await getLastSuccessfulRunAt())?.getTime() ?? null,
     newestReportDay,
     nowMs,
   })

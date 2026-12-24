@@ -5,6 +5,7 @@ import type {
   DomainPeriodTotals,
   TriageWindow,
 } from '@/types/dashboard'
+import { dayToUnixSeconds } from './dayToUnixSeconds'
 import { domainHref } from './domainHref'
 import { lastReportSeconds } from './lastReportSeconds'
 import { silentLookbackDays } from './silentLookbackDays'
@@ -34,6 +35,7 @@ export function silentDomainAction(
     impactMessages: reported,
     impactRate: null,
     lastSeenAt: lastReportSeconds(domain),
+    startedAt: dayToUnixSeconds(domain.lastReportDay + REPORT_STALE_DAYS + 1),
     isNew: silentDays <= window.lengthDays,
     href: domainHref(domain.domainName),
   }
