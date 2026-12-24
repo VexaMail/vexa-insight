@@ -41,7 +41,7 @@ export async function getIpLogs({
           ip,
           allowedIds,
           dateRange,
-          dateColumn: normalizedEvents.reportBeginDate,
+          dateColumn: normalizedEvents.reportEndDate,
         }),
         ipLogsFilterConditions(query),
       ),

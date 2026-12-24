@@ -6,7 +6,5 @@ export type IpEventConditionsInput = {
   readonly allowedIds: number[] | null
   readonly dateRange: IpDateRange | undefined
   /** The event timestamp the date range is applied to. */
-  readonly dateColumn:
-    | typeof normalizedEvents.reportBeginDate
-    | typeof normalizedEvents.reportEndDate
+  readonly dateColumn: typeof normalizedEvents.reportEndDate
 }
