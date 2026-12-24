@@ -1,11 +1,12 @@
 'use client'
 
 import { Button } from '@/components/ui'
-import { Trash2 } from 'lucide-react'
 import type { AiSettingsActionsProps } from './AiSettingsActionsProps'
+import { AiSettingsClearButton } from './AiSettingsClearButton'
 import { getAiSaveButtonLabel } from './getAiSaveButtonLabel'
 
 export function AiSettingsActions({
+  providerLabel,
   saveStatus,
   isSaving,
   isConfigured,
@@ -20,15 +21,11 @@ export function AiSettingsActions({
       </Button>
 
       {isConfigured ? (
-        <Button
-          type="button"
-          variant="outline"
+        <AiSettingsClearButton
+          providerLabel={providerLabel}
           disabled={isSaving}
-          onClick={onClear}
-        >
-          <Trash2 className="mr-2 h-4 w-4" />
-          Clear
-        </Button>
+          onClear={onClear}
+        />
       ) : null}
     </div>
   )

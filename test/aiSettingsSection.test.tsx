@@ -9,6 +9,7 @@ import {
 } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+const SETTINGS_PATH = 'ai-settings'
 const STORED = {
   providerId: 'openai',
   apiKeyMasked: '••••••••',
@@ -64,7 +65,7 @@ describe('AiSettingsSection', () => {
     typeKey('other-key')
     fireEvent.click(saveButton())
     await waitFor(() => {
-      expect(sent('ai-settings', 'PUT')).toEqual([
+      expect(sent(SETTINGS_PATH, 'PUT')).toEqual([
         { providerId: 'openrouter', apiKey: 'other-key', model: null },
       ])
     })
@@ -82,9 +83,28 @@ describe('AiSettingsSection', () => {
     expect(screen.queryByText('Configured')).not.toBeNull()
     fireEvent.click(saveButton())
     await waitFor(() => {
-      expect(sent('ai-settings', 'PUT')).toEqual([
+      expect(sent(SETTINGS_PATH, 'PUT')).toEqual([
         { providerId: 'openai', model: 'model-a' },
       ])
+    })
+  })
+
+  it('asks before it clears the saved configuration', async () => {
+    const sent = await open()
+    const clear = () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    }
+
+    clear()
+    expect(screen.getByRole('dialog').textContent).toContain('OpenAI')
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(sent(SETTINGS_PATH, 'PUT')).toEqual([])
+
+    clear()
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+    await waitFor(() => {
+      expect(sent(SETTINGS_PATH, 'PUT')).toEqual([{ providerId: null }])
     })
   })
 })

@@ -22,15 +22,14 @@ export function AiSettingsProviderFields({
   onClear,
 }: AiSettingsProviderFieldsProps) {
   const isSaving = saveStatus === 'loading' || saveStatus === 'validating'
+  const provider = AI_PROVIDERS.find((p) => p.id === form.providerId)
 
   return (
     <>
       <AiApiKeyField
         value={form.apiKey}
         apiKeyMasked={apiKeyMasked}
-        providerPlaceholder={
-          AI_PROVIDERS.find((p) => p.id === form.providerId)?.placeholder
-        }
+        providerPlaceholder={provider?.placeholder}
         onChange={onApiKeyChange}
       />
       <ModelCombobox
@@ -42,6 +41,7 @@ export function AiSettingsProviderFields({
         onChange={onModelChange}
       />
       <AiSettingsActions
+        providerLabel={provider?.label ?? ''}
         saveStatus={saveStatus}
         isSaving={isSaving}
         isConfigured={isConfigured}

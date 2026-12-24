@@ -1,6 +1,7 @@
 import type { AiSettingsSaveStatus } from '@/types/settings'
 
 export type AiSettingsActionsProps = {
+  readonly providerLabel: string
   readonly saveStatus: AiSettingsSaveStatus
   readonly isSaving: boolean
   readonly isConfigured: boolean
