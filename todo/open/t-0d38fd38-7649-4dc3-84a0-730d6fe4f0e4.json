@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-0d38fd38-7649-4dc3-84a0-730d6fe4f0e4",
   "title": "Retention settings",
-  "state": "pending",
+  "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "per data type (reports, events, mailbox, logs) with",
     "",
