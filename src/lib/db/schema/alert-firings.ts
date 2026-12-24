@@ -3,8 +3,8 @@ import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 import { alertRules } from './alert-rules'
 
 /**
- * The latest firings of each alert rule with what they fired for. A new-source
- * rule also reads them to announce an address only once.
+ * The latest firings of each alert rule with what they fired for. A rule also
+ * reads them, to announce an address only once or a domain once per window.
  */
 export const alertFirings = sqliteTable(
   'alert_firings',

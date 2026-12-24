@@ -6,7 +6,7 @@ import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core'
  * `windowDays` fell by at least `threshold` percentage points against the
  * window before it; `compliance_below` when it is under `threshold` percent.
  * Both skip a domain with fewer than `minMessages` messages in a window, and
- * fire at most once per window (`lastFiredAt`). `new_source` fires for each
+ * fire at most once per window for each domain (`alert_firings`). `new_source` fires for each
  * address first reported within the window that sent at least `minMessages`,
  * once per address, and ignores `threshold`.
  */

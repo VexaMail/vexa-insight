@@ -24,7 +24,7 @@ export function AlertRulesSection({
       icon={<BellRing />}
       iconTone="info"
       title="Alert rules"
-      description="Checked once a day. A compliance rule fires at most once per window, a new-source rule once per address. Each firing is kept and sent to your webhooks."
+      description="Checked once a day. A compliance rule fires at most once per window for each domain, a new-source rule once per address. Each firing is kept and sent to your webhooks."
       actions={
         <SectionAddButton label="Add rule" onClick={editor.openCreate} />
       }
