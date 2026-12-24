@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { register } from '../instrumentation'
+import { proxy } from '../proxy'
 import { publicSiteUrl } from '../src/constants/public-site'
 import { routePublicSite } from '../src/utils/proxy/routePublicSite'
 
@@ -43,6 +44,59 @@ describe('public website boundary', () => {
         new NextRequest(`https://insight.vexamail.com${path}`),
       )?.headers.get('x-middleware-next'),
     ).toBe('1')
+  })
+  it.each([
+    ['Host', { host: 'insight.vexamail.com' }],
+    ['Host with port and case', { host: 'Insight.VexaMail.com:443' }],
+    ['Host with the root dot', { host: 'insight.vexamail.com.' }],
+    [
+      'X-Forwarded-Host',
+      { host: '127.0.0.1:3000', 'x-forwarded-host': 'insight.vexamail.com' },
+    ],
+    [
+      'an appended X-Forwarded-Host',
+      {
+        host: '127.0.0.1:3000',
+        'x-forwarded-host': 'private.example.com, insight.vexamail.com',
+      },
+    ],
+  ])(
+    'recognizes the public hostname in %s when bound to every interface',
+    (_label, headers) => {
+      const bound = 'http://0.0.0.0:3000'
+      expect(
+        routePublicSite(new NextRequest(`${bound}/settings`, { headers }))
+          ?.status,
+      ).toBe(404)
+      expect(
+        routePublicSite(new NextRequest(`${bound}/`, { headers }))?.headers.get(
+          rewriteHeader,
+        ),
+      ).toBe(`${bound}/website`)
+    },
+  )
+  it('uses the configured public hostname', () => {
+    vi.stubEnv('PUBLIC_SITE_HOST', 'Checker.example.com')
+    const settingsFor = (host: string) =>
+      routePublicSite(
+        new NextRequest('http://0.0.0.0:3000/settings', { headers: { host } }),
+      )
+    expect(settingsFor('checker.example.com')?.status).toBe(404)
+    expect(settingsFor('private.example.com')).toBeUndefined()
+  })
+  it('applies the boundary to the forwarded host as received', async () => {
+    vi.stubEnv('VEXA_ALLOWED_ORIGINS', 'https://private.example.com')
+    const response = await proxy(
+      new NextRequest('http://0.0.0.0:3000/api/v1/domains', {
+        method: 'POST',
+        headers: {
+          host: '127.0.0.1:3000',
+          'x-forwarded-host': 'insight.vexamail.com',
+          origin: 'https://private.example.com',
+        },
+      }),
+    )
+    expect(response.status).toBe(404)
   })
   it('preserves private-host routing and allows local landing previews', () => {
     expect(

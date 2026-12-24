@@ -7,6 +7,10 @@ import { protectPublicResponse } from './src/utils/proxy/protectPublicResponse'
 import { routePublicSite } from './src/utils/proxy/routePublicSite'
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  // Decided on the headers as received, before the override below replaces the
+  // forwarded host.
+  const publicResponse = routePublicSite(request)
+
   // Server Actions from a runtime-allow-listed origin: rewrite the forwarded
   // host before anything downstream reads it, so Next's CSRF origin check
   // passes without the origin list being baked into the build.
@@ -17,7 +21,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     request = new NextRequest(request, { headers })
   }
 
-  const publicResponse = routePublicSite(request)
   if (publicResponse) return protectPublicResponse(request, publicResponse)
   if (
     request.nextUrl.pathname.startsWith('/api/') ||

@@ -28,10 +28,11 @@ PUBLIC_SITE_ONLY=true HOSTNAME=127.0.0.1 PORT=3137 node .next/standalone/server.
 ```
 
 An existing private instance also exposes a preview at `/website`. Requests
-whose hostname matches `PUBLIC_SITE_HOST` (default `insight.vexamail.com`)
-receive the public routing boundary. A separate process running with
-`PUBLIC_SITE_ONLY=true` provides the database-free deployment mode regardless of
-its incoming hostname.
+whose `Host` or `X-Forwarded-Host` header names `PUBLIC_SITE_HOST` (default
+`insight.vexamail.com`) receive the public routing boundary, whatever address
+the server is bound to, so the reverse proxy must forward the public hostname in
+one of the two. A separate process running with `PUBLIC_SITE_ONLY=true` provides
+the database-free deployment mode regardless of its incoming hostname.
 
 ## Checker behavior
 
