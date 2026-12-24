@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d30f742c-ebeb-44b8-b62d-c219a6c126ed",
   "title": "**P2 — PTR / forward-confirmed reverse DNS checks for sender IPs (app;",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
@@ -18,5 +18,10 @@
     "    check; attach changes to the sender timeline.",
     "2026-12-08 triage: PTR, FCrDNS and ASN already show on the source page (50b4d9b). Left: record resolver failures, last successful check and timeline changes; bot/623f98c9 was reviewed \"revise\" (five P2 findings).",
     "2026-12-17, landed 954649cb: forward-confirmed reverse DNS is stored with its last check, failures and changes, and the changes show on the address timeline. Migration drizzle/0046 runs at the next release. The public IP lookup remains."
+  ],
+  "closed": "2026-12-24",
+  "result": "**P2 — PTR / forward-confirmed reverse DNS checks for sender IPs (app;",
+  "evidence": [
+    "The public lookup, the last part left, is on main in 19aaa43c: /reverse-dns and GET /api/public/reverse-dns, with test/publicReverseDns.test.ts. Checked in a production build in public-only mode with simulated DNS. The page goes live with the next rollout of the public site."
   ]
 }
