@@ -65,6 +65,18 @@ signing secret is entered again.
 - The raw XML view renders the first 500,000 characters or 5,000 lines; the
   download is still complete.
 
+### Added
+
+- **`reports.reporter_stopped` webhook.** It fires once when a regular receiver
+  goes quiet on a domain that others still report on. Existing endpoints get it
+  only after it is ticked in Settings.
+
+### Changed
+
+- "Coverage by receiver" allows a receiver twice its usual gap between reports,
+  and at least three days, before calling it silent. One that reports every four
+  days is no longer flagged after three.
+
 ### Fixed
 
 - **A DNS failure is no longer read as a missing record.** SERVFAIL and refused

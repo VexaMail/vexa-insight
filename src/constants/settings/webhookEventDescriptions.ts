@@ -11,6 +11,8 @@ export const WEBHOOK_EVENT_DESCRIPTIONS: Record<WebhookEvent, string> = {
   'tls.failure_detected': 'A TLS-RPT report shows failed sessions.',
   'failure_report.received': 'A forensic (RUF) report arrived.',
   'reports.stopped': 'A domain stopped receiving reports.',
+  'reports.reporter_stopped':
+    'One receiver stopped reporting on a domain that others still report on.',
   'dns.record_changed': 'A DNS record changed since the last lookup.',
   'test.ping': 'Test deliveries sent from this page.',
 }

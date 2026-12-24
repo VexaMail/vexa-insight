@@ -1,6 +1,7 @@
 import type { ReportEndRow, ReporterCoverage } from '@/types/gaps'
 import { DAY_SECONDS } from '@/utils/dates'
-import { isReporterSilent } from './isReporterSilent'
+import { medianGapDays } from './medianGapDays'
+import { reporterSilenceThreshold } from './reporterSilenceThreshold'
 
 /** Per-receiver coverage from one row per report, newest receiver first. */
 export function summarizeReporterCoverage(
@@ -17,9 +18,14 @@ export function summarizeReporterCoverage(
   return [...byOrg]
     .map(([orgName, ends]) => {
       const lastReportEnd = Math.max(...ends)
-      const recentReportCount = ends.filter(
+      const recent = ends.filter(
         (end) => end > lastReportEnd - 30 * DAY_SECONDS,
-      ).length
+      )
+      const typicalGapDays = medianGapDays(recent)
+      const silentAfterDays = reporterSilenceThreshold(
+        recent.length,
+        typicalGapDays,
+      )
       const daysSilent = Math.max(
         0,
         Math.floor((nowSeconds - lastReportEnd) / DAY_SECONDS),
@@ -28,9 +34,11 @@ export function summarizeReporterCoverage(
         orgName,
         lastReportEnd,
         reportCount: ends.length,
-        recentReportCount,
+        recentReportCount: recent.length,
+        typicalGapDays,
         daysSilent,
-        silent: isReporterSilent(recentReportCount, daysSilent),
+        silentAfterDays,
+        silent: silentAfterDays !== null && daysSilent > silentAfterDays,
       }
     })
     .sort((a, b) => b.lastReportEnd - a.lastReportEnd)

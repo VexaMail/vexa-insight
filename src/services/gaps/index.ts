@@ -1,4 +1,5 @@
 export { checkReportCoverage } from './checkReportCoverage'
+export { checkReporterSilences } from './checkReporterSilences'
 export { getLastReportDays } from './getLastReportDays'
 export { getReporterCoverage } from './getReporterCoverage'
 export { runScheduledCoverageCheck } from './runScheduledCoverageCheck'

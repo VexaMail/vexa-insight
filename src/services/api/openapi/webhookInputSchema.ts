@@ -1,3 +1,5 @@
+import { ALL_WEBHOOK_EVENTS } from '@/types/notifications'
+
 export const webhookInputSchema = {
   type: 'object',
   required: ['name', 'url', 'events'],
@@ -10,18 +12,7 @@ export const webhookInputSchema = {
       minItems: 1,
       items: {
         type: 'string',
-        enum: [
-          'ingest.failed',
-          'unauthorized_source.detected',
-          'update.available',
-          'auth.fail_rate_spike',
-          'snds.reputation_alert',
-          'tls.failure_detected',
-          'failure_report.received',
-          'reports.stopped',
-          'dns.record_changed',
-          'test.ping',
-        ],
+        enum: ALL_WEBHOOK_EVENTS,
       },
     },
     secret: { type: 'string', minLength: 16, maxLength: 256, nullable: true },

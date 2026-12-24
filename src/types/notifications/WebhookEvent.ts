@@ -7,5 +7,6 @@ export type WebhookEvent =
   | 'tls.failure_detected'
   | 'failure_report.received'
   | 'reports.stopped'
+  | 'reports.reporter_stopped'
   | 'dns.record_changed'
   | 'test.ping'
