@@ -6,11 +6,13 @@ import { insertSeedEvents } from './setup/insertSeedEvents'
 import { insertSeedIp } from './setup/insertSeedIp'
 import { insertSeedReport } from './setup/insertSeedReport'
 import { resetDmarcDb } from './setup/resetDmarcDb'
+import { seedDailyReports } from './setup/seedDailyReports'
 import { setupTestDb } from './setup/setupTestDb'
 
 const NOW_MS = Date.UTC(2026, 0, 31)
 const NOW = Math.floor(NOW_MS / 1000)
 const DAY = 86_400
+const DOMAIN = 'example0.com'
 
 describe('getDomainHealthTimeline', () => {
   beforeAll(() => {
@@ -47,7 +49,7 @@ describe('getDomainHealthTimeline', () => {
     getDb()
       .insert(dnsSnapshots)
       .values({
-        domainName: 'example0.com',
+        domainName: DOMAIN,
         recordKind: 'dkim:mail',
         value: null,
         observedAt: NOW - 3600,
@@ -58,14 +60,14 @@ describe('getDomainHealthTimeline', () => {
       .insert(sourceReviews)
       .values({
         ip: '203.0.113.1',
-        domainName: 'example0.com',
+        domainName: DOMAIN,
         verdict: 'legitimate',
         note: 'billing platform',
         reviewedAt: NOW - 60,
       })
       .run()
 
-    const timeline = await getDomainHealthTimeline('example0.com', 30, NOW_MS)
+    const timeline = await getDomainHealthTimeline(DOMAIN, 30, NOW_MS)
 
     expect(timeline.days).toEqual([
       { day: Math.floor((NOW - DAY) / DAY), total: 3, aligned: 3 },
@@ -76,5 +78,23 @@ describe('getDomainHealthTimeline', () => {
       'New sending source',
     ])
     expect(timeline.events[2]?.href).toBe('/ips/203.0.113.1')
+  })
+
+  it('covers the whole UTC days its label names', async () => {
+    // Daily reports ending at 23:59:59 UTC, 20 to 30 January.
+    seedDailyReports(
+      Array.from({ length: 11 }, (_, i) =>
+        Date.UTC(2026, 0, 20 + i, 23, 59, 59),
+      ),
+    )
+    const noon = NOW_MS + 12 * 3_600_000
+    const messages = async (days: number): Promise<number> =>
+      (await getDomainHealthTimeline(DOMAIN, days, noon)).days.reduce(
+        (sum, day) => sum + day.total,
+        0,
+      )
+    // 25 to 31 January: six reports so far, ten messages each.
+    expect(await messages(7)).toBe(60)
+    expect(await messages(9999)).toBe(110)
   })
 })

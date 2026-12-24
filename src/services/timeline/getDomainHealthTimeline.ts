@@ -2,6 +2,7 @@ import { listDnsHistory } from '@/services/dns-history'
 import { listDomainIssueEvents } from '@/services/issues'
 import { listSourceReviews } from '@/services/source-reviews'
 import type { DomainHealthTimeline, TimelineEvent } from '@/types/timeline'
+import { getCutoffUnixSecondsFromDays } from '@/utils/dates'
 import {
   dnsChangeToTimelineEvent,
   issueEventToTimelineEvent,
@@ -20,7 +21,7 @@ export async function getDomainHealthTimeline(
   days: number,
   nowMs = Date.now(),
 ): Promise<DomainHealthTimeline> {
-  const since = Math.floor(nowMs / 1000) - days * 86_400
+  const since = getCutoffUnixSecondsFromDays(new Date(nowMs), days) ?? 0
   const [compliance, dns, newSources, reviews, actions] = await Promise.all([
     getComplianceDays(domainName, since),
     listDnsHistory(domainName),
