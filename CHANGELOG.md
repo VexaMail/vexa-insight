@@ -211,6 +211,9 @@ upgrade: reports are now unique by more than their id.
 
 ### Fixed
 
+- Reports with more than about 4,000 new source addresses are stored. They
+  failed as a whole. The same goes for a day of Microsoft SNDS data about more
+  than 2,000 addresses.
 - The sending sources page opens in about half the time when there are tens of
   thousands of them.
 - Checking the "new source" alert rules takes a fraction of a second on a large

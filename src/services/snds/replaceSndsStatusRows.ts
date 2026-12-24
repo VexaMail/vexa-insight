@@ -1,5 +1,6 @@
 import { getDb, sndsIpStatus } from '@/lib/db'
 import type { SndsStatusRow } from '@/types/snds'
+import { SQL_BATCH_ROWS, toBatches } from '@/utils/batches'
 
 /** Replaces the stored IP status list with the current one. */
 export function replaceSndsStatusRows(
@@ -8,9 +9,9 @@ export function replaceSndsStatusRows(
 ): number {
   getDb().transaction((tx) => {
     tx.delete(sndsIpStatus).run()
-    if (rows.length > 0) {
+    for (const batch of toBatches(rows, SQL_BATCH_ROWS)) {
       tx.insert(sndsIpStatus)
-        .values(rows.map((row) => ({ ...row, fetchedAt })))
+        .values(batch.map((row) => ({ ...row, fetchedAt })))
         .run()
     }
   })
