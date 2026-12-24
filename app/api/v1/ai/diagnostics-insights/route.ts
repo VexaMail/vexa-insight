@@ -2,6 +2,7 @@ import { generateDiagnosticsInsights } from '@/services/ai'
 import { withApiAuth } from '@/services/api'
 import { requirePermission } from '@/services/auth'
 import { getDomainSummary } from '@/services/reports'
+import { parseRangeEndDate } from '@/utils/dates'
 import { diagnosticsInsightsRequestSchema } from '@/validators/ai'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -48,7 +49,7 @@ export const POST = withApiAuth(
         domainName: summary.domainName,
         domainId,
         startDate: startDate ? new Date(startDate) : undefined,
-        endDate: endDate ? new Date(endDate) : undefined,
+        endDate: parseRangeEndDate(endDate),
       })
 
       return NextResponse.json({ data: result })

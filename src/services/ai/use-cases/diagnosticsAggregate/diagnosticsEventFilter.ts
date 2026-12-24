@@ -12,7 +12,7 @@ export function diagnosticsEventFilter(
   const conditions = [eq(normalizedEvents.domainId, domainId)]
   if (startDate) {
     conditions.push(
-      sql`${normalizedEvents.reportBeginDate} >= ${toUnixSeconds(startDate)}`,
+      sql`${normalizedEvents.reportEndDate} >= ${toUnixSeconds(startDate)}`,
     )
   }
   if (endDate) {

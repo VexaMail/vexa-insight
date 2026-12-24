@@ -1,6 +1,7 @@
 export { buildIpDateRange } from './buildIpDateRange'
 export { computeNextScheduledRun } from './computeNextScheduledRun'
 export { DAY_SECONDS } from './daySeconds'
+export { endOfUtcDayTimestamp } from './endOfUtcDayTimestamp'
 export { fromDateForDaysParam } from './fromDateForDaysParam'
 export { getCutoffUnixSecondsFromDays } from './getCutoffUnixSecondsFromDays'
 export { getFromDateFromDays } from './getFromDateFromDays'
