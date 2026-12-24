@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-cb69fad8-a9c2-478a-a4df-4acd3a51a1fe",
   "title": "P2 — Full sender-specific SPF evaluation and void-lookup diagnostics",
-  "state": "pending",
+  "state": "in_progress",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "    Public include/redirect expansion is implemented. Next: accept a verified",
     "    test message or explicit evaluation identity before evaluating macros,",
