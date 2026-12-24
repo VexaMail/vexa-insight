@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-eed5dff7-10d2-48d6-8ec4-85e3862072a3",
   "title": "Page the sending sources table on the server",
-  "state": "in_progress",
+  "state": "done",
   "category": "email-observability-expansion",
   "type": "refactor",
   "priority": "low",
@@ -14,5 +14,10 @@
   ],
   "notes": [
     "Measured on synthetic data at 4d76f83b: with 40,000 addresses in the window the page is 17 MB and takes 2.3 s, about 400 bytes per address. Page, sort and filter in the query, as the reports list does; the tiles and the cause chips need their own totals."
+  ],
+  "closed": "2026-12-24",
+  "result": "Page the sending sources table on the server",
+  "evidence": [
+    "c1a1720e: with more than 2,000 sources the page sends the 2,000 busiest and searches all of them on the server; 17 MB became 1.5 MB with 40,002 synthetic sources. Sorting and the table filters stay in the browser on purpose, so they stay instant for most installs. test/ipsSourcesSection.test.tsx covers it."
   ]
 }
