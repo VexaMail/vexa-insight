@@ -15,7 +15,7 @@ export const webhookEndpointInputSchema = z.object({
           return false
         }
       },
-      { message: 'URL must use http or https' },
+      { error: 'URL must use http or https' },
     ),
   enabled: z.boolean().default(true),
   events: z.array(z.enum(ALL_WEBHOOK_EVENTS as [string, ...string[]])).min(1),

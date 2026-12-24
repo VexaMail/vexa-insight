@@ -15,8 +15,8 @@ export const issueEventInputSchema = z
     note: z.string().trim().max(2000).optional(),
   })
   .refine((input) => input.action !== 'snooze' || input.snoozeHours, {
-    message: 'snoozeHours is required to snooze',
+    error: 'snoozeHours is required to snooze',
   })
   .refine((input) => input.action !== 'note' || input.note, {
-    message: 'note is required',
+    error: 'note is required',
   })
