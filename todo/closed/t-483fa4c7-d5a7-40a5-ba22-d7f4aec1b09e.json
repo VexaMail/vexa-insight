@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-483fa4c7-d5a7-40a5-ba22-d7f4aec1b09e",
   "title": "Judge damaged DMARC records the way receivers do",
-  "state": "in_progress",
+  "state": "done",
   "category": "public-website-follow-up-2026-10-21",
   "type": "bug",
   "priority": "low",
@@ -15,5 +15,10 @@
   "discovered_from": "t-4fc760c1-0ed5-4ece-9495-d63fe6951d4a",
   "notes": [
     "RFC 9989 sections 4.8 and 4.10.1: errors in optional tags (adkim, aspf, fo) are ignored, and an invalid or missing p, sp or np with a valid rua counts as p=none. The app calls all of them invalid and says receivers treat the record as no record. See docs/dmarc-compatibility.md."
+  ],
+  "closed": "2026-12-24",
+  "result": "Judge damaged DMARC records the way receivers do",
+  "evidence": [
+    "Damaged p/sp/np with a valid rua applies p=none, optional tag errors are notes, several records are reported, wildcard TXT answers are skipped (also for BIMI, MTA-STS and TLS-RPT). test/dmarcTagSemantics.test.ts and test/wildcardTxtRecords.test.ts; full check:ci parts exit 0 on 0ec9c67f."
   ]
 }
