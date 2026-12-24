@@ -668,11 +668,17 @@ with it. Back it up wherever you keep the rest of your secrets. Rotate it with
 the instance stopped:
 
 ```bash
-docker compose stop vexa
-docker compose run --rm vexa node dist/recovery.cjs rotate-key "$NEW_KEY"
+NEW_KEY=$(openssl rand -hex 32); echo "$NEW_KEY"
+docker compose stop web
+docker compose run --rm web node dist/recovery.cjs rotate-key "$NEW_KEY"
 # then set SECRET_KEY to the new value and start again
-docker compose up -d vexa
+docker compose up -d web
 ```
+
+For the container of the quick start, the middle step is
+`docker run --rm --volumes-from vexa -e SECRET_KEY="$OLD_KEY" ghcr.io/vexamail/vexa-insight:latest node dist/recovery.cjs rotate-key "$NEW_KEY"`
+after `docker stop vexa`; then remove the container and create it again with the
+new key.
 
 Releases up to and including 0.2.2 seeded the environment value into
 `app_settings.secret_key`, so every instance installed before 0.3.0 kept the key

@@ -104,8 +104,8 @@ docker compose pull
 docker compose up -d
 ```
 
-The container's entrypoint runs migrations before the server starts.
-Volume-mount `./data` (default) so the SQLite database survives the restart.
+The container's entrypoint runs migrations before the server starts. The SQLite
+database is in the `vexa-data` volume, so it survives the restart.
 
 ## Upgrading from source
 
@@ -156,10 +156,11 @@ reach a copy someone already has. Rotate once you are running, with the instance
 stopped:
 
 ```bash
-docker compose stop vexa
-docker compose run --rm vexa node dist/recovery.cjs rotate-key "$NEW_KEY"
+NEW_KEY=$(openssl rand -hex 32); echo "$NEW_KEY"
+docker compose stop web
+docker compose run --rm web node dist/recovery.cjs rotate-key "$NEW_KEY"
 # set SECRET_KEY to the new value, then
-docker compose up -d vexa
+docker compose up -d web
 ```
 
 **Every admin API token changes.** The token is now derived from `SECRET_KEY`

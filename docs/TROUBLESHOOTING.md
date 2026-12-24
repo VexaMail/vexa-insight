@@ -3,6 +3,9 @@
 Common failure modes encountered when running Vexa, with the most likely root
 cause first and a concrete check or fix you can run.
 
+The commands name the container `vexa`, as the quick start does. With Docker
+Compose, use `docker compose logs web` and `docker compose exec web …` instead.
+
 ## Container won't start
 
 **Most likely cause:** the data volume is not writable by the container user, or
@@ -76,7 +79,8 @@ sqlite3 data/vexa.db 'PRAGMA journal_mode;'
 # expected: wal
 ```
 
-Increase the busy timeout (in `src/lib/db/client.ts`, future setting):
+Increase the busy timeout. It is not a setting: change it in
+`src/lib/db/applyConnectionPragmas.ts` and build again.
 
 ```sql
 PRAGMA busy_timeout = 15000;
@@ -88,8 +92,9 @@ database.
 
 ## IMAP authentication fails
 
-Symptoms: poller logs show `AUTH FAILED`, `Invalid credentials`, or
-`Authentication mechanism not supported`.
+Symptoms: the **Mailbox connectivity** check of the **Ingestion** page shows the
+mailbox as failing, with the error its server gave. The same error is in the
+logs, in a line that begins with `[ingest]`.
 
 Checks, in order:
 
@@ -122,9 +127,9 @@ The dashboard shows zero reports even though IMAP credentials are valid.
 Checklist, in order:
 
 1. **Cron timing.** The poller runs every 60 minutes by default, and
-   `Settings > Ingestion interval` changes that. The first run starts within a
-   minute of saving credentials; after it, check `Settings > Polling status` for
-   the last run timestamp.
+   `Settings > Ingestion` changes that. The first run starts within a minute of
+   saving credentials; after it, the **Ingestion** page shows the last run and
+   the next one.
 
 2. **Mailbox path.** Most ESPs deliver DMARC reports to the `INBOX` folder; some
    users have a filter routing them to a sub-folder. Confirm by logging into the
@@ -141,9 +146,9 @@ Checklist, in order:
    Without an `rua=mailto:` field pointing at the polled mailbox, no reports
    will arrive.
 
-4. **Parser failures.** Check `Settings > Ingestion log` for rows in error
-   state. Parser failures keep the raw email in the mailbox; the poll advances
-   past them.
+4. **Parser failures.** The **Ingestion** page lists the messages whose report
+   could not be read, under **Mail that could not be read**, and can read them
+   again after an update. The poll goes on past them.
 
 ## Install token rotated / lost
 
@@ -152,7 +157,7 @@ completes. Once an instance is installed the token is gone, and what you do next
 depends on what you actually need.
 
 **You want to point it at a different mailbox.** You do not need the installer.
-Change the account under `Settings > Ingestion`; the wizard configures nothing
+Change the account under `Settings > Mailboxes`; the wizard configures nothing
 that page cannot.
 
 **You lost the admin password.** Reset it with the recovery CLI. It touches
@@ -248,7 +253,7 @@ If `Settings > Updates` reports "update check disabled":
 | ---------------------------------- | ------------------------------------------------------------------------------------------- |
 | Container crash on boot            | `docker logs vexa --tail=200`                                                               |
 | Migration failure                  | Same — look for `Migration` lines                                                           |
-| IMAP errors                        | UI: `Settings > Polling status`; logs: lines beginning `[imap]`                             |
-| Parser errors                      | UI: `Settings > Ingestion log`                                                              |
+| IMAP errors                        | UI: `Ingestion`, Mailbox connectivity; logs: lines beginning `[ingest]`                     |
+| Parser errors                      | UI: `Ingestion`, Mail that could not be read                                                |
 | Slow dashboard                     | Check `EXPLAIN QUERY PLAN` on suspect queries; verify indexes in `src/lib/db/schema/`       |
 | 4xx on Server Actions behind proxy | Verify `VEXA_ALLOWED_ORIGINS` matches the public origin (see `docs/DEPLOY-BEHIND-PROXY.md`) |
