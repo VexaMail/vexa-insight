@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-cdb3e148-5953-43f3-abe4-97c2a744f918",
   "title": "Named sender classification",
-  "state": "in_progress",
+  "state": "done",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
@@ -13,5 +13,10 @@
     "table (PTR first, then DKIM `d=`; 56-service JSON catalog). Still to do: the",
     "same column on `/ips` and the IP detail page, and a way to name the operator's",
     "own servers (they show as Unknown; ties into the source approval item below)."
+  ],
+  "closed": "2026-12-24",
+  "result": "Named sender classification",
+  "evidence": [
+    "Own servers named by IP or CIDR in settings (own_senders, migration 0050) and used by the source lists, the source page, exports and enforcement readiness. test/ownSenders.test.ts, ownSenderReadings.test.ts and ownSendersSection.test.tsx pass; full suite 1,536 tests, type-check and production build pass."
   ]
 }
