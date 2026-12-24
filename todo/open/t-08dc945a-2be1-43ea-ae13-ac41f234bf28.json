@@ -2,11 +2,15 @@
   "tadu": 2,
   "id": "t-08dc945a-2be1-43ea-ae13-ac41f234bf28",
   "title": "Keep raw mail and replay",
-  "state": "pending",
+  "state": "in_progress",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "after parser fixes, with a quarantine for",
     "",
