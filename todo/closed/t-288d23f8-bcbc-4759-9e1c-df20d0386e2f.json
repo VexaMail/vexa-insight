@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Count whole UTC days on the diagnostics page",
   "evidence": [
-    "Commit afef3bf, test/diagnosticsQueryWindow.test.ts"
+    "Commit fb3e94b5, test/diagnosticsQueryWindow.test.ts"
   ]
 }

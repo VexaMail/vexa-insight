@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Do not call an unchanged failure rate worsened",
   "evidence": [
-    "Commit 69a7453, test/failureRateChange.test.ts"
+    "Commit d0b7594b, test/failureRateChange.test.ts"
   ]
 }

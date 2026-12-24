@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Keep the week of 1 January in one weekly trend point",
   "evidence": [
-    "Commit 9a83cf9, test/weeklyTrend.test.ts"
+    "Commit 8708d752, test/weeklyTrend.test.ts"
   ]
 }

@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Keep a custom date range on the picked days west of UTC",
   "evidence": [
-    "Commit 8e2639d, test/pickedDateRange.test.ts"
+    "Commit 819561cf, test/pickedDateRange.test.ts"
   ]
 }

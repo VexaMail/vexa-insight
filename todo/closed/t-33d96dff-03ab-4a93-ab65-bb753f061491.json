@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Search and sort the whole reports list, not one page",
   "evidence": [
-    "Commit 1f82975, test/reportsListSearch.test.ts and test/reportsTableSearch.test.tsx"
+    "Commit a9df56f5, test/reportsListSearch.test.ts and test/reportsTableSearch.test.tsx"
   ]
 }

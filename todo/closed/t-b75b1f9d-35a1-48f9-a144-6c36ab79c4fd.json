@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Use the report end date in the source event timeline",
   "evidence": [
-    "Commit 7c9e169, test/ipLogsDateRange.test.ts"
+    "Commit 6ce36f8f, test/ipLogsDateRange.test.ts"
   ]
 }

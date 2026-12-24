@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Include the whole last day of a custom date range in reports and stats",
   "evidence": [
-    "Commit 1de869b, test/reportsWindowReconciliation.test.ts"
+    "Commit 2e896bc7, test/reportsWindowReconciliation.test.ts"
   ]
 }

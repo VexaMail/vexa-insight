@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Cover whole UTC days in the domain history timeline",
   "evidence": [
-    "Commit 392952f, test/domainHealthTimeline.test.ts"
+    "Commit 07d3f6d5, test/domainHealthTimeline.test.ts"
   ]
 }

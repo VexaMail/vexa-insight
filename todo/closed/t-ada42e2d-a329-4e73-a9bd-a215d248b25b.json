@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Compare the reports window with an equal previous period in whole days",
   "evidence": [
-    "Commit 75e93e1, test/previousReportsWindow.test.ts"
+    "Commit 3cedac43, test/previousReportsWindow.test.ts"
   ]
 }

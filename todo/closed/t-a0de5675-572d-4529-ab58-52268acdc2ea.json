@@ -19,6 +19,6 @@
   "closed": "2026-12-24",
   "result": "Decide the report rate verdict from message counts",
   "evidence": [
-    "Commit 8c38eb2, test/reportKpiTiles.test.ts"
+    "Commit 2a9a4255, test/reportKpiTiles.test.ts"
   ]
 }
