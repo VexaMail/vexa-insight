@@ -51,6 +51,18 @@ describe('expandSpfMacros', () => {
     )
   })
 
+  it.each([
+    ['%{l1r+}', 'a.b'],
+    ['%{lr+}', 'c.a.b'],
+    ['%{lr}', 'b+c.a'],
+  ])('splits a.b+c only on the delimiters of %s', (spec, expected) => {
+    const tagged = {
+      ...context,
+      identity: { ...context.identity, sender: 'a.b+c@example.com' },
+    }
+    expect(expandSpfMacros(spec, tagged)).toBe(expected)
+  })
+
   it('URL-encodes an upper-case macro', () => {
     const odd = {
       ...context,

@@ -10,9 +10,10 @@ export function transformSpfMacroValue(
   reverse: boolean,
   delimiters: string,
 ): string {
-  let dotted = value
-  for (const delimiter of delimiters) dotted = dotted.replaceAll(delimiter, '.')
-  const parts = dotted.split('.')
+  let parts = [value]
+  for (const delimiter of delimiters || '.') {
+    parts = parts.flatMap((part) => part.split(delimiter))
+  }
   if (reverse) parts.reverse()
   if (digits === '') return parts.join('.')
   const keep = Number(digits)

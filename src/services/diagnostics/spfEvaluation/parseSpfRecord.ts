@@ -3,6 +3,7 @@ import type {
   SpfModifierTerm,
   SpfParsedRecord,
 } from '@/types/diagnostics'
+import { assertSpfMacroSyntax } from './assertSpfMacroSyntax'
 import { parseSpfTerm } from './parseSpfTerm'
 import { SpfAbort } from './SpfAbort'
 
@@ -21,10 +22,13 @@ export function parseSpfRecord(record: string): SpfParsedRecord {
       throw new SpfAbort('permerror', `More than one ${name}= modifier`)
     }
   }
-  return {
-    mechanisms: terms.filter(
-      (term): term is SpfMechanismTerm => term.kind === 'mechanism',
-    ),
-    redirect: modifiers.find((term) => term.name === 'redirect')?.value ?? null,
+  const mechanisms = terms.filter(
+    (term): term is SpfMechanismTerm => term.kind === 'mechanism',
+  )
+  const redirect =
+    modifiers.find((term) => term.name === 'redirect')?.value ?? null
+  for (const { value } of [...mechanisms, { value: redirect }]) {
+    if (value !== null) assertSpfMacroSyntax(value)
   }
+  return { mechanisms, redirect }
 }

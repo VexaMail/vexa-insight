@@ -100,6 +100,16 @@ describe('evaluateSpf: errors and limits', () => {
     expect((await evaluate(zone)).result).toBe('permerror')
   })
 
+  it.each(['include:%{z}.example.com', 'redirect=%{z}.example.com'])(
+    'is a permerror for an invalid macro in %s, even past a match',
+    async (term) => {
+      const { result } = await evaluate({
+        'TXT example.com': [[`v=spf1 ip4:0.0.0.0/0 ${term} -all`]],
+      })
+      expect(result).toBe('permerror')
+    },
+  )
+
   it('is a temperror when a lookup fails, and inside an include', async () => {
     expect((await evaluate({ 'TXT example.com': 'ESERVFAIL' })).result).toBe(
       'temperror',
