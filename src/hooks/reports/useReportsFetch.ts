@@ -8,22 +8,36 @@ import type {
 import { buildReportsQuery } from '@/utils/reports'
 import { useEffect, type Dispatch } from 'react'
 
-/** Fetches a page of reports into the reducer whenever the query changes. */
+/**
+ * Fetches a page of reports into the reducer whenever the query
+ * changes; the answer to a query that was replaced meanwhile is dropped.
+ */
 export function useReportsFetch(
   dispatch: Dispatch<ReportsTableAction>,
   params: FetchReportsParams,
 ): void {
   useEffect(() => {
+    const ctrl = new AbortController()
     const run = async () => {
       dispatch({ type: 'FETCH_START' })
       try {
-        const res = await fetch(`/api/v1/reports?${buildReportsQuery(params)}`)
+        const res = await fetch(
+          `/api/v1/reports?${buildReportsQuery(params)}`,
+          { signal: ctrl.signal },
+        )
         const json = (await res.json()) as { data: PaginatedReports }
+        if (ctrl.signal.aborted) return
         dispatch({ type: 'FETCH_SUCCESS', payload: json.data })
+      } catch (e) {
+        if (!ctrl.signal.aborted) throw e
       } finally {
-        dispatch({ type: 'FETCH_END' })
+        if (!ctrl.signal.aborted) dispatch({ type: 'FETCH_END' })
       }
     }
     void run()
+
+    return () => {
+      ctrl.abort()
+    }
   }, [dispatch, params])
 }

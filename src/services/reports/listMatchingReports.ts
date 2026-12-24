@@ -2,7 +2,7 @@ import type { GetReportsInDateRangeParams, ReportRow } from '@/types/reports'
 import { getReportsInDateRange } from './getReportsInDateRange'
 
 /**
- * Every report the filters match, newest first, read in batches. Keyed by id,
+ * Every report the filters match, in the order asked for, read in batches. Keyed by id,
  * so a report that arrives between two batches does not repeat a row.
  */
 export async function listMatchingReports(

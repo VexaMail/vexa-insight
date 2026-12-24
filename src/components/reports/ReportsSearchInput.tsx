@@ -1,11 +1,17 @@
 import { Input } from '@/components/ui'
+import { useIpSectionSearch } from '@/hooks/ips'
 import { Search } from 'lucide-react'
 
-/** Free-text search over report id and organization. */
+/** Debounced search of the whole list by report id and organization. */
 export function ReportsSearchInput({
   value,
   onChange,
 }: Readonly<{ value: string; onChange: (value: string) => void }>) {
+  const { text, handleChange } = useIpSectionSearch({
+    value,
+    onSearch: onChange,
+  })
+
   return (
     <div className="relative flex-1">
       <Search
@@ -14,9 +20,9 @@ export function ReportsSearchInput({
       />
       <Input
         placeholder="Search by report ID or organization..."
-        value={value}
+        value={text}
         onChange={(e) => {
-          onChange(e.target.value)
+          handleChange(e.target.value)
         }}
         className="bg-card border-border h-10 pl-9"
       />

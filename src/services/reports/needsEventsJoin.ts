@@ -1,7 +1,7 @@
 import type { LatestReportsFilter } from '@/types/reports'
 
 /**
- * Every filter but `org` reads a column of normalizedEvents, so the join is
+ * Every filter but `org` and the search reads a column of normalizedEvents, so the join is
  * needed exactly when one of them is present.
  */
 export function needsEventsJoin(filter: LatestReportsFilter): boolean {

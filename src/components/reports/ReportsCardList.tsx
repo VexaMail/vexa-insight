@@ -9,6 +9,13 @@ export function ReportsCardList({
   domainName,
 }: Readonly<ReportsCardListProps>) {
   const scopeIds = rows.map((r) => r.id.toString())
+  if (rows.length === 0) {
+    return (
+      <p className="border-border text-muted-foreground rounded-lg border p-8 text-center text-sm xl:hidden">
+        No results found.
+      </p>
+    )
+  }
   return (
     <ul className="border-border divide-border divide-y rounded-lg border xl:hidden">
       {rows.map((row) => (

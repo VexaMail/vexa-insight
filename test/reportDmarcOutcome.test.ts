@@ -38,8 +38,8 @@ describe('report list DMARC outcome', () => {
   })
 
   it('separates DMARC failures from messages aligned on SPF or DKIM only', async () => {
-    const { getReports } = await import('@/services/reports')
-    const { items } = await getReports(1, 25)
+    const { getReportsInDateRange } = await import('@/services/reports')
+    const { items } = await getReportsInDateRange({ page: 1, pageSize: 25 })
     const byReportId = new Map(items.map((r) => [r.reportId, r.dmarcOutcome]))
 
     expect(byReportId.get('mixed-dmarc-outcome-2026-10')).toEqual({

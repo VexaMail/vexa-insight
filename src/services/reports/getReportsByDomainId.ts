@@ -1,9 +1,11 @@
 import { getDb, normalizedEvents, rawReports } from '@/lib/db'
 import { getAllowedDomainIds } from '@/services/auth'
-import type { ReportRow } from '@/types/reports'
-import { and, desc, eq, inArray } from 'drizzle-orm'
+import type { ReportRow, ReportsListQuery } from '@/types/reports'
+import { and, eq, inArray } from 'drizzle-orm'
 import { attachDmarcOutcome } from './mappers/attachDmarcOutcome'
 import { attachRelatedDomains } from './mappers/attachRelatedDomains'
+import { reportsListOrderBy } from './reportsListOrderBy'
+import { reportsSearchCondition } from './reportsSearchCondition'
 
 /**
  * Returns raw reports that contain events for the given domain, or none when
@@ -12,6 +14,7 @@ import { attachRelatedDomains } from './mappers/attachRelatedDomains'
 export async function getReportsByDomainId(
   domainId: number,
   org?: string,
+  listQuery: ReportsListQuery = {},
 ): Promise<ReportRow[]> {
   const allowedIds = await getAllowedDomainIds()
   if (allowedIds !== null && !allowedIds.includes(domainId)) return []
@@ -24,9 +27,11 @@ export async function getReportsByDomainId(
   const ids = eventRows.map((r) => r.rawReportId)
   if (ids.length === 0) return []
 
-  const whereClause = org
-    ? and(inArray(rawReports.id, ids), eq(rawReports.orgName, org))
-    : inArray(rawReports.id, ids)
+  const whereClause = and(
+    inArray(rawReports.id, ids),
+    org ? eq(rawReports.orgName, org) : undefined,
+    reportsSearchCondition(listQuery.search),
+  )
 
   let rows = await db
     .select({
@@ -40,7 +45,7 @@ export async function getReportsByDomainId(
     })
     .from(rawReports)
     .where(whereClause)
-    .orderBy(desc(rawReports.ingestedAt))
+    .orderBy(...reportsListOrderBy(listQuery))
 
   rows = await attachRelatedDomains(rows)
   return attachDmarcOutcome(rows)

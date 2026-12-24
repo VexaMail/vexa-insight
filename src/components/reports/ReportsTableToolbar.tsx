@@ -48,6 +48,7 @@ export function ReportsTableToolbar({
         />
       ) : null}
       <ReportsExportMenu
+        search={search}
         org={filterOrg}
         domain={filterDomain}
         domainName={domainName}

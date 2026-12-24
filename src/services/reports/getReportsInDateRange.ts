@@ -4,17 +4,18 @@ import type {
   GetReportsInDateRangeParams,
   PaginatedReports,
 } from '@/types/reports'
-import { and, desc, eq } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { countDistinctReports } from './countDistinctReports'
 import { latestReportsConditions } from './latestReportsConditions'
 import { attachDmarcOutcome } from './mappers/attachDmarcOutcome'
 import { attachRelatedDomains } from './mappers/attachRelatedDomains'
 import { needsEventsJoin } from './needsEventsJoin'
 import { reportListSelection } from './reportListSelection'
+import { reportsListOrderBy } from './reportsListOrderBy'
 import { resolveDomainIdByName } from './resolveDomainIdByName'
 
 /**
- * Returns one page of the reports list under a date range, with the total
+ * Returns one page of the reports list, under a date range when given, with the total
  * counted over the same conditions (list view: no rawXml).
  */
 export async function getReportsInDateRange({
@@ -24,6 +25,7 @@ export async function getReportsInDateRange({
   to,
   org,
   domain,
+  ...listQuery
 }: GetReportsInDateRangeParams): Promise<PaginatedReports> {
   const empty = { items: [], total: 0, page, pageSize }
 
@@ -37,7 +39,14 @@ export async function getReportsInDateRange({
   const countQuery = db.select({ count: countDistinctReports }).from(rawReports)
   const itemsQuery = db.selectDistinct(reportListSelection).from(rawReports)
 
-  const filter = { allowedIds, from, to, org, domainId }
+  const filter = {
+    allowedIds,
+    from,
+    to,
+    org,
+    domainId,
+    search: listQuery.search,
+  }
   if (needsEventsJoin(filter)) {
     const on = eq(rawReports.id, normalizedEvents.rawReportId)
     countQuery.innerJoin(normalizedEvents, on)
@@ -51,10 +60,8 @@ export async function getReportsInDateRange({
   }
 
   const [countResult] = await countQuery
-  // `ingestedAt` has one-second resolution, so the id breaks ties and keeps
-  // a report from appearing on two pages.
   const items = await itemsQuery
-    .orderBy(desc(rawReports.ingestedAt), desc(rawReports.id))
+    .orderBy(...reportsListOrderBy(listQuery))
     .limit(pageSize)
     .offset((page - 1) * pageSize)
 

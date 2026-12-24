@@ -3,6 +3,7 @@ import type { LatestReportsFilter } from '@/types/reports'
 import type { SQL } from 'drizzle-orm'
 import { eq, inArray } from 'drizzle-orm'
 import { getDateRangeConditions } from './formatters/dateRangeConditions'
+import { reportsSearchCondition } from './reportsSearchCondition'
 
 /** Where conditions of the latest-reports query, in join-dependency order. */
 export function latestReportsConditions(
@@ -22,6 +23,8 @@ export function latestReportsConditions(
   if (filter.org !== undefined && filter.org !== '') {
     conditions.push(eq(rawReports.orgName, filter.org))
   }
+
+  conditions.push(reportsSearchCondition(filter.search))
 
   return conditions
 }

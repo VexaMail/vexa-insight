@@ -13,20 +13,19 @@ export default function ReportsTable({
   domainId,
   domainName,
 }: ReportsTableProps = {}) {
-  const {
-    state,
-    dispatch,
-    orgOptions,
-    domainOptions,
-    filtered,
-    updateUrlParams,
-  } = useReportsTable({ domainId: domainId })
+  const { state, dispatch, orgOptions, domainOptions, updateUrlParams } =
+    useReportsTable({ domainId: domainId })
 
   const { data, loading, search, filterOrg, filterDomain, sortKey, sortDir } =
     state
 
   if (loading && data == null) return <ReportsTableLoading />
-  if (data == null || data.items.length === 0) return <ReportsTableEmpty />
+  // Filters that match nothing keep the toolbar, so they can be changed; so
+  // does the reload after one is cleared.
+  const isFiltered = loading || !!(search || filterOrg || filterDomain)
+  if (data == null || (data.items.length === 0 && !isFiltered)) {
+    return <ReportsTableEmpty />
+  }
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 space-y-4 duration-500">
@@ -46,12 +45,12 @@ export default function ReportsTable({
         dispatch={dispatch}
         sortKey={sortKey}
         sortDir={sortDir}
-        filtered={filtered}
+        filtered={data.items}
         domainName={domainName}
         loading={loading}
       />
 
-      <ReportsCardList rows={filtered} domainName={domainName} />
+      <ReportsCardList rows={data.items} domainName={domainName} />
 
       <ReportsTablePagination data={data} dispatch={dispatch} />
     </div>

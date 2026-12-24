@@ -1,7 +1,6 @@
 import { withApiAuth } from '@/services/api'
 import {
   attachPassRateTrend,
-  getReports,
   getReportsByDomainId,
   getReportsInDateRange,
 } from '@/services/reports'
@@ -10,6 +9,7 @@ import {
   domainIdQuerySchema,
   nonEmptyTextQuerySchema,
   pageQuerySchema,
+  reportsListQuerySchema,
   reportsPageSizeQuerySchema,
 } from '@/validators/query'
 import type { NextRequest } from 'next/server'
@@ -27,8 +27,12 @@ export const GET = withApiAuth(
     const org = nonEmptyTextQuerySchema.parse(searchParams.get('org'))
     const domain = nonEmptyTextQuerySchema.parse(searchParams.get('domain'))
 
+    const listQuery = reportsListQuerySchema.parse(
+      Object.fromEntries(searchParams),
+    )
+
     if (domainId) {
-      const rows = await getReportsByDomainId(domainId, org)
+      const rows = await getReportsByDomainId(domainId, org, listQuery)
       const start = (page - 1) * pageSize
       const paginated = rows.slice(start, start + pageSize)
       const data = {
@@ -43,19 +47,15 @@ export const GET = withApiAuth(
     const { from, to } = dateRangeQuerySchema.parse(
       Object.fromEntries(searchParams),
     )
-    if (from ?? to) {
-      const data = await getReportsInDateRange({
-        page,
-        pageSize,
-        from,
-        to,
-        org,
-        domain,
-      })
-      return NextResponse.json({ data: await attachPassRateTrend(data) })
-    }
-
-    const data = await getReports(page, pageSize, org, domain)
+    const data = await getReportsInDateRange({
+      page,
+      pageSize,
+      from,
+      to,
+      org,
+      domain,
+      ...listQuery,
+    })
     return NextResponse.json({ data: await attachPassRateTrend(data) })
   },
 )

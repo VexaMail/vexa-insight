@@ -1,5 +1,5 @@
 import type { ReportsTableAction, ReportsTableState } from '@/types/reports'
-import { toggledSortDir } from '@/utils/reports'
+import { toggledSortDir, withReportsFilter } from '@/utils/reports'
 
 export function reducer(
   state: ReportsTableState,
@@ -7,11 +7,11 @@ export function reducer(
 ): ReportsTableState {
   switch (action.type) {
     case 'SET_SEARCH':
-      return { ...state, search: action.payload }
+      return withReportsFilter(state, 'search', action.payload)
     case 'SET_FILTER_ORG':
-      return { ...state, filterOrg: action.payload, page: 1 }
+      return withReportsFilter(state, 'filterOrg', action.payload)
     case 'SET_FILTER_DOMAIN':
-      return { ...state, filterDomain: action.payload, page: 1 }
+      return withReportsFilter(state, 'filterDomain', action.payload)
     case 'SET_PAGE':
       return { ...state, page: action.payload }
     case 'SET_PAGE_SIZE':
@@ -21,6 +21,7 @@ export function reducer(
         ...state,
         sortKey: action.payload.key,
         sortDir: toggledSortDir(state, action.payload.key),
+        page: 1,
       }
     case 'FETCH_START':
       return { ...state, loading: true }

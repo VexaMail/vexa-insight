@@ -8,16 +8,27 @@ export const reportsExportPath = {
   get: {
     summary: 'Every aggregate report in a range',
     description:
-      'The aggregate reports about visible domains that match the range, `org` (reporting organization) and `domain`, newest first and without paging. Without a range it returns all of them.',
+      'The aggregate reports about visible domains that match the range, `org` (reporting organization), `domain` and `search` (part of the report ID or the organization), without paging. Latest received first, unless `sort` and `dir` ask for another order. Without a range it returns all of them.',
     parameters: [
       ...dateRangeParameters,
       { name: 'org', in: 'query', schema: { type: 'string' } },
       { name: 'domain', in: 'query', schema: { type: 'string' } },
+      { name: 'search', in: 'query', schema: { type: 'string' } },
+      {
+        name: 'sort',
+        in: 'query',
+        schema: { type: 'string', enum: ['reportId', 'orgName', 'beginDate'] },
+      },
+      {
+        name: 'dir',
+        in: 'query',
+        schema: { type: 'string', enum: ['asc', 'desc'] },
+      },
       csvParameter,
     ],
     responses: {
       '200': {
-        description: 'Reports, newest first',
+        description: 'Matching reports',
         content: {
           'application/json': {
             schema: dataWrapper({

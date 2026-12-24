@@ -9,7 +9,6 @@ import { initialReportsTableState } from '@/utils/reports'
 import { useSearchParams } from 'next/navigation'
 import { useReducer } from 'react'
 import { reducer } from './reportsReducer'
-import { useFilteredReports } from './useFilteredReports'
 import { useReportsDatePagination } from './useReportsDatePagination'
 import { useReportsFetch } from './useReportsFetch'
 import { useReportsFetchParams } from './useReportsFetchParams'
@@ -37,14 +36,11 @@ export function useReportsTable({
     domainId,
   )
 
-  const filtered = useFilteredReports(state)
-
   return {
     state,
     dispatch,
     orgOptions,
     domainOptions,
-    filtered,
     updateUrlParams,
   }
 }

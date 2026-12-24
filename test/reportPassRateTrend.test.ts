@@ -1,6 +1,6 @@
 import { getDb, normalizedEvents, runMigrations } from '@/lib/db'
 import { getAllowedDomainIds } from '@/services/auth'
-import { attachPassRateTrend, getReports } from '@/services/reports'
+import { attachPassRateTrend, getReportsInDateRange } from '@/services/reports'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { insertSeedDomains } from './setup/insertSeedDomains'
 import { insertSeedIp } from './setup/insertSeedIp'
@@ -53,7 +53,7 @@ describe('pass rate trend of a reports list row', () => {
 
   const trends = async (pageSize: number, domain: string) => {
     const page = await attachPassRateTrend(
-      await getReports(1, pageSize, undefined, domain),
+      await getReportsInDateRange({ page: 1, pageSize, domain }),
     )
     return page.items.map((item) => item.passRateTrend)
   }
@@ -93,7 +93,7 @@ describe('pass rate trend of a reports list row', () => {
 
   it('draws nothing from a domain the viewer may not see', async () => {
     seedDay(0, 0, 10)
-    const page = await getReports(1, 10)
+    const page = await getReportsInDateRange({ page: 1, pageSize: 10 })
     vi.mocked(getAllowedDomainIds).mockResolvedValue(domainIds.slice(1))
     const { items } = await attachPassRateTrend(page)
     expect(items[0]?.passRateTrend).toEqual([])

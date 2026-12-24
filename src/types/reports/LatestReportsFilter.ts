@@ -4,5 +4,6 @@ export type LatestReportsFilter = {
   from?: Date | undefined
   to?: Date | undefined
   org?: string | undefined
+  search?: string | undefined
   domainId?: number | undefined
 }
