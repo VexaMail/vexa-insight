@@ -1,7 +1,7 @@
 import { env } from '@/lib/env'
 import type { GeoipLookup } from '@/types/geoip'
-import { isMissingGeoipDataError } from '@/utils/geoip'
 import path from 'node:path'
+import { hasGeoipData } from './hasGeoipData'
 
 /**
  * Lazily imports geoip-lite on first use. The library reads GEODATADIR and
@@ -13,8 +13,9 @@ import path from 'node:path'
  * assigns it.
  *
  * When no database exists yet, ingestion must still work: country lookups
- * answer null until one is downloaded from Settings. The fallback is not
- * cached, so the real module is picked up on the next call after a download.
+ * answer null until one is downloaded from Settings. The library is not
+ * imported at all then, because Node remembers a failed import and would
+ * answer every later one with the same error, download or not.
  */
 export const getGeoip = (() => {
   let geoipModule: GeoipLookup | null = null
@@ -22,17 +23,11 @@ export const getGeoip = (() => {
 
   return async function getGeoip(): Promise<GeoipLookup> {
     if (geoipModule) return geoipModule
-    if (!env.GEODATADIR) {
-      process.env.GEODATADIR = path.join(
-        /* turbopackIgnore: true */ process.cwd(),
-        'data',
-        'geoip',
-      )
-    }
-    try {
-      geoipModule = await import('geoip-lite')
-    } catch (error) {
-      if (!isMissingGeoipDataError(error)) throw error
+    const dataDir =
+      env.GEODATADIR ??
+      path.join(/* turbopackIgnore: true */ process.cwd(), 'data', 'geoip')
+    process.env.GEODATADIR = dataDir
+    if (!hasGeoipData(dataDir)) {
       if (!warned) {
         warned = true
         console.warn(
@@ -41,6 +36,7 @@ export const getGeoip = (() => {
       }
       return { lookup: () => null }
     }
+    geoipModule = await import('geoip-lite')
     return geoipModule
   }
 })()
