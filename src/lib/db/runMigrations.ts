@@ -42,10 +42,11 @@ function runMigrations(): void {
     // Already present; SQLite has no ADD COLUMN IF NOT EXISTS.
   }
   const drizzleDir = path.join(process.cwd(), 'drizzle')
-  for (const entry of entries) {
-    applySqlFile(db, entry.tag, drizzleDir)
+  try {
+    for (const entry of entries) applySqlFile(db, entry.tag, drizzleDir)
+  } finally {
+    db.close()
   }
-  db.close()
 }
 
 export { runMigrations }

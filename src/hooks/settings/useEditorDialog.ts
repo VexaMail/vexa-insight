@@ -7,6 +7,7 @@ import type {
 } from '@/types/settings'
 import { saveAdminItem } from '@/utils/settings'
 import { useState } from 'react'
+import { useSavingSession } from './useSavingSession'
 
 /** Create/edit dialog over one admin collection: open, fill, validate, save. */
 export function useEditorDialog<F, T extends WithId>(
@@ -15,10 +16,11 @@ export function useEditorDialog<F, T extends WithId>(
   const [open, setOpen] = useState(false)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [form, setForm] = useState<F>(config.emptyForm)
-  const [saving, setSaving] = useState(false)
+  const { saving, begin, reset } = useSavingSession()
   const [error, setError] = useState<string | null>(null)
 
   const show = (id: number | null, next: F) => {
+    reset()
     setEditingId(id)
     setForm(next)
     setError(null)
@@ -31,13 +33,15 @@ export function useEditorDialog<F, T extends WithId>(
       setError(payload.message)
       return
     }
-    setSaving(true)
+    const isStillOpen = begin()
     const result = await saveAdminItem(config.basePath, editingId, payload.data)
-    setSaving(false)
-    setError(result.ok ? null : result.message)
-    if (!result.ok) return
-    setOpen(false)
-    await config.onSaved()
+    // The user may be in another dialog by now, which this must not touch.
+    if (isStillOpen()) {
+      reset()
+      setError(result.ok ? null : result.message)
+      setOpen(!result.ok)
+    }
+    if (result.ok) await config.onSaved()
   }
 
   return {
@@ -54,6 +58,7 @@ export function useEditorDialog<F, T extends WithId>(
       show(item.id, config.toForm(item))
     },
     close: () => {
+      reset()
       setOpen(false)
     },
     submit,

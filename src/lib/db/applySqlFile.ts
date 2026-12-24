@@ -1,10 +1,10 @@
 import type Database from 'better-sqlite3'
 import fs from 'node:fs'
 import path from 'node:path'
-import { isTolerableSqlError } from './isTolerableSqlError'
 import { markApplied } from './markApplied'
 import { migrationChecksum } from './migrationChecksum'
 import { readAppliedChecksum } from './readAppliedChecksum'
+import { runMigrationStatements } from './runMigrationStatements'
 
 /**
  * Applies one migration file, unless the ledger says it already ran.
@@ -42,20 +42,7 @@ export function applySqlFile(
     return
   }
 
-  const statements = sql
-    .split('--> statement-breakpoint')
-    .flatMap((s) => s.split(';\\n'))
-    .map((s) => s.trim())
-    .filter(Boolean)
-  let applied = false
-  for (const stmt of statements) {
-    try {
-      db.prepare(stmt).run()
-      applied = true
-    } catch (err: unknown) {
-      if (isTolerableSqlError(stmt, err)) applied = true
-      else throw err
-    }
-  }
-  if (applied) markApplied(db, tag, checksum)
+  runMigrationStatements(db, sql, () => {
+    markApplied(db, tag, checksum)
+  })
 }

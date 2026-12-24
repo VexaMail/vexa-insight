@@ -3,6 +3,7 @@ import { parseIngestionDaysBack } from '@/utils/install'
 import { parseEnvironmentName } from '@/utils/settings'
 import { eq } from 'drizzle-orm'
 import { getSettingsRow } from './getSettingsRow'
+import { isAwaitingInstall } from './isAwaitingInstall'
 import { SETTINGS_ID } from './settingsId'
 
 /**
@@ -15,7 +16,7 @@ import { SETTINGS_ID } from './settingsId'
  */
 function seedSettingsFromEnv(): void {
   const row = getSettingsRow()
-  if (!row || row.installedAt !== null) return
+  if (!row || !isAwaitingInstall(row)) return
   const env = process.env
   if (!env['SECRET_KEY'] || env['SECRET_KEY'].length < 32) return
   const db = getDb()
