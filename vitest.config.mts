@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   // The shared Next tsconfig sets `jsx: preserve`, which is what Next itself
@@ -13,6 +13,10 @@ export default defineConfig({
     },
   },
   test: {
+    reporters: [
+      ...configDefaults.reporters,
+      '@syntopica/test-quality/slow-tests',
+    ],
     environment: 'node',
     globals: true,
     // beforeAll runs every migration; 10 s is not enough on a busy machine.
