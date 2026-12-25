@@ -12,7 +12,7 @@ pre-commit:
       glob: '*.{js,jsx,ts,tsx,vue,astro,mjs,cjs,json,md,css,yml,yaml}'
       run: pnpm exec prettier --check {staged_files}
     test:affected:
-      exclude: ['*.md', 'docs/**', 'todo/**', 'TODO_HISTORY_INDEX.jsonl']
+      exclude: ['*.md', 'docs/**', '.tadu/**']
       glob: '*'
       run: pnpm run test:affected
 

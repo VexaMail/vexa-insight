@@ -18,5 +18,5 @@ drizzle/meta/_journal.json
 .claude/**
 
 # Task records use the canonical JSON written by tadu.
-/todo/open/*.json
-/todo/closed/*.json
+/.tadu/open/*.json
+/.tadu/closed/*.json

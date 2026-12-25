@@ -19,7 +19,7 @@
 set -euo pipefail
 
 STANDALONE="${STANDALONE:-.next/standalone}"
-FORBIDDEN=(src test docs data .git TODO.md TODO_LOG.md)
+FORBIDDEN=(src test docs data .git .tadu)
 UPDATER=node_modules/geoip-lite/scripts/updatedb.js
 
 if [[ ! -d "$STANDALONE" ]]; then

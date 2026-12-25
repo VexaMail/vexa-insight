@@ -124,8 +124,8 @@ infrastructure; broader deployment feedback is welcome.
 
 Blocklist monitoring, a real-message test inbox, controlled end-to-end delivery
 tests and inbox-placement testing are planned. They are not part of the public
-checker or the shipped app. The scoped backlog is in [`todo/`](todo/), one file
-per task.
+checker or the shipped app. The scoped backlog is in [`.tadu/`](.tadu/), one
+file per task.
 
 The full write-up, including what it cost to build and one release that shipped
 a signature nobody could verify, is at
@@ -526,7 +526,7 @@ real-message diagnostics. Planned work includes:
   testing treated as a separate future service.
 
 Each item, its reference and first implementation step is tracked in
-[`todo/`](todo/), one file per task. The
+[`.tadu/`](.tadu/), one file per task. The
 [competitive review](docs/checker-competitive-review.md) explains the observed
 tool flows and search strategy. OIDC sign-in, domain-scoped permissions,
 RUF/TLS-RPT ingestion, webhooks and metrics already exist; the roadmap
