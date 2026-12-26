@@ -1,16 +1,22 @@
 {
   "tadu": 2,
   "id": "t-aaac59bf-d187-4dab-b6a2-966e21d8928f",
-  "title": "DNSSEC, DANE/TLSA and MX STARTTLS/certificate",
+  "title": "Extend DNS and transport diagnostics beyond the existing checks",
   "state": "pending",
   "category": "deeper-dns-checks",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "mail-authentication"
+  ],
   "notes": [
     "    probing, BIMI VMC validation, `_report._dmarc` external authorization, SPF",
     "    void lookups, RFC 9989 tags (`np`/`psd`/`t`) and removed-tag warnings",
     "    (checkdmarc, Spoofy, YADT).",
     "2026-12-08 triage: umbrella; MX STARTTLS, SPF void lookups and RFC 9989 tags are tracked in their own items."
+  ],
+  "done_when": [
+    "List the remaining probes after excluding separately tracked work and give each supported, unsupported and indeterminate fixtures."
   ]
 }

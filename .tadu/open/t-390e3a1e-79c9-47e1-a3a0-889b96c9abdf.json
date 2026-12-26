@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-390e3a1e-79c9-47e1-a3a0-889b96c9abdf",
-  "title": "Make the domain score discriminate. Every domain with SPF + DKIM + DMARC",
+  "title": "Make domain scores distinguish partially configured domains",
   "state": "pending",
   "category": "open-source-launch",
   "type": "feature",
   "priority": "normal",
-  "kind": "task",
+  "kind": "decision",
+  "labels": [
+    "mail-authentication"
+  ],
   "related": [
     "t-524ac139-b9d7-45eb-8325-6b397268bda7"
   ],
@@ -22,5 +25,8 @@
     "    in `test/computeDomainScore.test.ts`.",
     "2026-12-08 triage: the rubric choice waits on the PowerDMARC parity item.",
     "2026-12-17: a proposed rubric is in docs/domain-score-rubric-proposal.md; it waits for the PowerDMARC parity decision."
+  ],
+  "done_when": [
+    "Compare the proposed rubric against examples that tie at 55 and document the expected ranking after the parity decision."
   ]
 }

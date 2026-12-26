@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-f2fc1a65-f3a0-4504-ab0c-da212685a1d1",
-  "title": "P1 — Real-message authentication test (app; landing test inbox later)",
+  "title": "Test real messages through an expiring test inbox",
   "state": "pending",
   "category": "email-observability-expansion",
   "type": "feature",
-  "priority": "normal",
+  "priority": "high",
   "kind": "task",
+  "labels": [
+    "mail-authentication"
+  ],
   "notes": [
     "    Reference: mail-tester and Red Sift Investigate. First step: design an",
     "    expiring per-test inbox address and receive a message from the user's",
@@ -16,5 +19,8 @@
     "    budgets before exposing a public inbox. A score must not claim inbox",
     "    placement.",
     "2026-12-17, landed 563758e0: design in docs/real-message-test.md and the header reader in src/utils/message-test. The storage table, the mail intake and the screen wait for the owner's decision."
+  ],
+  "done_when": [
+    "An expiring address accepts one test, displays the parsed verdicts for that test alone and removes retained content on expiry."
   ]
 }

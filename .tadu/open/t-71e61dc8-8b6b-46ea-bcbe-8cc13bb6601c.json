@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-71e61dc8-8b6b-46ea-bcbe-8cc13bb6601c",
-  "title": "Build a machine-first access surface so agents can query the instance",
+  "title": "Choose scoped read-only access and a CLI or MCP client",
   "state": "pending",
   "category": "agent-access",
   "type": "feature",
   "priority": "high",
   "kind": "decision",
+  "labels": [
+    "agent-access"
+  ],
   "related": [
     "t-b5583e84-9bda-4ad8-b0d1-dfafbc1285af"
   ],
@@ -35,5 +38,8 @@
     "2026-12-08 triage: layer (a) largely exists: `/api/v1` serves domains, ips, reports, sources, stats and issues with `openapi.json` and `/docs`. What remains is the scoped read-only key and an MCP or CLI layer.",
     "2026-12-08: decision brief docs/specs/2026-12-08-machine-access-surface.md; openapi.json documents only a few routes, and the shared token cannot be read-only today.",
     "2026-12-17, landed 563758e0: read-only routes for ingestion health, sources and the quarantine simulation, with docs/agent-access.md. The read-only key and the CLI or MCP layer remain."
+  ],
+  "done_when": [
+    "List the first consumers of the existing read routes, choose token scope and revocation, and decide which client ships first."
   ]
 }

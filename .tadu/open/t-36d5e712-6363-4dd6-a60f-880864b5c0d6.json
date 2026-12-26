@@ -1,14 +1,20 @@
 {
   "tadu": 2,
   "id": "t-36d5e712-6363-4dd6-a60f-880864b5c0d6",
-  "title": "Work through the privately tracked 2026-12-08 security findings",
+  "title": "Work through the privately tracked security findings from December 8",
   "state": "pending",
   "category": "security",
-  "type": "task",
+  "type": "security",
   "priority": "high",
   "kind": "task",
+  "labels": [
+    "verification"
+  ],
   "created": "2026-12-11",
   "notes": [
     "The findings and their tasks are kept in the owner's private backlog, not here; see the Data hygiene section of CLAUDE.md."
+  ],
+  "done_when": [
+    "Record the disposition of each finding privately. Keep only the aggregate completion status in this public backlog."
   ]
 }

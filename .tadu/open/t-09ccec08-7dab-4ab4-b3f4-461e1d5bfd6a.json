@@ -1,14 +1,20 @@
 {
   "tadu": 2,
   "id": "t-09ccec08-7dab-4ab4-b3f4-461e1d5bfd6a",
-  "title": "Microsoft Graph and Gmail API with OAuth (M365",
+  "title": "Add OAuth and file-based DMARC intake paths",
   "state": "pending",
   "category": "more-intake-paths",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "credential-management"
+  ],
   "notes": [
     "    blocks basic IMAP auth), IMAP IDLE, `.eml` upload with `message/rfc822`",
     "    unwrapping (parsedmarc, parse-dmarc)."
+  ],
+  "done_when": [
+    "For each selected intake path, import the same sample report twice and verify a single stored report and recoverable authentication errors."
   ]
 }

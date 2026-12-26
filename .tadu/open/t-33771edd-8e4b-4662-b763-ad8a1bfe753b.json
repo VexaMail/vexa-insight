@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-33771edd-8e4b-4662-b763-ad8a1bfe753b",
-  "title": "P1 — Controlled end-to-end send/receive checks (app)",
+  "title": "Check end-to-end delivery through approved test mailboxes",
   "state": "pending",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "mail-delivery"
+  ],
   "notes": [
     "Send only to",
     "",
@@ -17,5 +20,8 @@
     "    arbitrary visitor-supplied recipients. Public execution remains",
     "    unavailable until ownership verification and rate limits exist.",
     "2026-12-17, landed 563758e0: the specification is docs/delivery-checks.md, with pure types and functions under delivery-check. Nothing sends or reads mail yet."
+  ],
+  "done_when": [
+    "The report separates connection, acceptance, arrival, delay and timeout for each approved destination."
   ]
 }

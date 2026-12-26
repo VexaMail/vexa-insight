@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-e8463fb4-43a9-4d2f-8199-10d2bcb110b0",
-  "title": "P2 — Sender health overview combining evidence",
+  "title": "Combine sender evidence in a health overview",
   "state": "pending",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "sender-health"
+  ],
   "notes": [
     "Reuse existing source",
     "",
@@ -15,5 +18,8 @@
     "    transport observations, their timestamps and uncertainty; do not collapse",
     "    unrelated evidence into an unexplained deliverability grade.",
     "2026-12-17: the design is docs/sender-health-overview.md."
+  ],
+  "done_when": [
+    "A reviewed sender example links every signal to its source and distinguishes missing evidence from a clean result."
   ]
 }

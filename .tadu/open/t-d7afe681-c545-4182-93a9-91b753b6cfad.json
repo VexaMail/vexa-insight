@@ -1,17 +1,23 @@
 {
   "tadu": 2,
   "id": "t-d7afe681-c545-4182-93a9-91b753b6cfad",
-  "title": "Source issue keys changed from `source:<ip>:<domain>` to",
+  "title": "Decide whether to migrate legacy source issue acknowledgements",
   "state": "pending",
   "category": "ui-redesign-2026-10-19",
   "type": "bug",
   "priority": "normal",
   "kind": "decision",
+  "labels": [
+    "issue-history"
+  ],
   "notes": [
     "    `source:<domain>:<ip>` (c5138af) so per-domain permission checks work;",
     "    acknowledgements saved under the old key no longer match. Decide whether",
     "    to migrate existing `issue_events` rows.",
     "2026-12-08 triage: the closing branch bot/5ffc2c5a was rejected: nothing proves no old-format acknowledgements were stored.",
     "Finding from the unattended run of 2026-11-17, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: The old key existed for about 20 minutes on 2026-10-19 (2ab7cda to c5138af, same day `issue_events` was added) and both landed together in v0.5.0, so no release ever stored an old-format key. A SQL rewrite would also be ambiguous because IPv6 addresses contain colons. - Evidence: `git tag --contains` lists v0.5.0 for both 874740f and c5138af."
+  ],
+  "done_when": [
+    "Record whether any persisted acknowledgements use the old key, including IPv6 examples, and decide whether migration is necessary."
   ]
 }

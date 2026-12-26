@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-5591d48d-da6d-4128-ab49-e01b3ed41b66",
-  "title": "\"Since your last visit\" on the home reads \"since the previous period\":",
+  "title": "Compare the home dashboard with the actual prior visit",
   "state": "in_progress",
   "category": "ui-redesign-2026-10-19",
   "type": "feature",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "workflow-design"
+  ],
   "started": "2026-12-24",
   "assignees": [
     "agent:lane"
@@ -14,6 +17,10 @@
   "notes": [
     "    nothing records a user's last visit (needs a column on users).",
     "2026-12-08 triage: candidate bot/65a0b484 was reviewed \"revise\": the throttled write overwrites the previous visit, so a reload shows the new date.",
-    "An unfinished change for this exists (unattended run, 2026-11-16): branch bot/65a0b484-since-your-last-visit-on-the-hom, commit b38d92a689, kept in the owner's 2026-12-16 git archive as mini/vexa-insight.bundle; made before the history rewrite: take only its own commits, with git cherry-pick or git apply -3. Review verdict revise: app/(app)/TriageOverviewScreen.tsx:25-32,56 uses previousVisitAt from before recordHomeVisit updates it. On the second visit it shows the default period; on later visits it uses a visit too old. Reloading changes the window. A node -e harness executing the actual screen and recording function reproduced this failure. - Add a screen-level regression covering a returning visit and immediate reload. Existing tests check persistence and window calculation separately, missing the broken integration. TODO_LOG.md marks this behavior complete prematurely. - git diff --check and bash scripts/check-migrations.sh passed. Existing SQL migrations are unchanged; 0046 and 0047 are additions. Independent pnpm validation was blocked by the read-only sandbox's store-lock restriction."
+    "An unfinished change for this exists (unattended run, 2026-11-16): branch bot/65a0b484-since-your-last-visit-on-the-hom, commit b38d92a689, kept in the owner's 2026-12-16 git archive as mini/vexa-insight.bundle; made before the history rewrite: take only its own commits, with git cherry-pick or git apply -3. Review verdict revise: app/(app)/TriageOverviewScreen.tsx:25-32,56 uses previousVisitAt from before recordHomeVisit updates it. On the second visit it shows the default period; on later visits it uses a visit too old. Reloading changes the window. A node -e harness executing the actual screen and recording function reproduced this failure. - Add a screen-level regression covering a returning visit and immediate reload. Existing tests check persistence and window calculation separately, missing the broken integration. TODO_LOG.md marks this behavior complete prematurely. - git diff --check and bash scripts/check-migrations.sh passed. Existing SQL migrations are unchanged; 0046 and 0047 are additions. Independent pnpm validation was blocked by the read-only sandbox's store-lock restriction.",
+    "The local dashboard lacks the recorded previousVisitAt and recordHomeVisit integration. Cover the second visit and an immediate reload together before treating the separate persistence and window tests as sufficient."
+  ],
+  "done_when": [
+    "A returning user's second visit uses the first visit as baseline, immediate reload preserves the window and another user sees independent dates."
   ]
 }

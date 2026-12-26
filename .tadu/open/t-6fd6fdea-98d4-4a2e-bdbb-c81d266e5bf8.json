@@ -1,15 +1,21 @@
 {
   "tadu": 2,
   "id": "t-6fd6fdea-98d4-4a2e-bdbb-c81d266e5bf8",
-  "title": "Scheduled email digests",
+  "title": "Send scheduled weekly and monthly domain digests",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "mail-delivery"
+  ],
   "notes": [
     "Weekly/monthly summary mail per domain",
     "",
     "    (Postmark, dmarc-srg, EasyDMARC, Red Sift). Needs SMTP settings."
+  ],
+  "done_when": [
+    "Each schedule produces one domain-scoped digest for the correct period and reports SMTP refusal without duplicating successful deliveries."
   ]
 }

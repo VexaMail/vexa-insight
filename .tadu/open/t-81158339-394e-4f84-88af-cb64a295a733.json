@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-81158339-394e-4f84-88af-cb64a295a733",
-  "title": "P3 — Useful individual tool pages and an embeddable checker",
+  "title": "Create standalone diagnostic tool pages and an embeddable checker",
   "state": "pending",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "public-tools"
+  ],
   "notes": [
     "    Reference: EasyDMARC's free-tool library/widget and dmarcian's tool hub.",
     "    First step: add a dedicated page only when it has distinct behavior and",
@@ -15,5 +18,8 @@
     "    acquisition pages indexable while reports remain noindex.",
     "2026-12-08 triage: candidate bot/f8eea9f1 (/dkim-checker page) was reviewed \"revise\": two P2 issues and a broken link.",
     "2026-12-16: /dkim-checker is on main, indexable and in the sitemap. The embed still needs the shared request budget and the consent policy."
+  ],
+  "done_when": [
+    "A standalone check and embedded check agree for the same domain and show actionable results for invalid input."
   ]
 }

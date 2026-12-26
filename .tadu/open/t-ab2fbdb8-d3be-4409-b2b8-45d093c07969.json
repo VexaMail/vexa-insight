@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-ab2fbdb8-d3be-4409-b2b8-45d093c07969",
-  "title": "Revisit rollup-style pre-aggregation for `getTopIpSenders` once the",
+  "title": "Reassess pre-aggregation of top IP senders at scale",
   "state": "pending",
   "category": "performance",
   "type": "perf",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "runtime-reliability"
+  ],
   "notes": [
     "    dataset justifies it. Measured 2026-07-26 against the local dev DB (6,901",
     "    `normalized_events`, 2,178 `raw_reports`, 899 IPs, 51 domains): the query",
@@ -20,5 +23,8 @@
     "    `domain_id` in its key to stay compatible with the allow-list filter, plus",
     "    a migration, ingest-transaction maintenance, a backfill path, and an ADR",
     "    0008-style consistency test."
+  ],
+  "done_when": [
+    "Compare latency and result equivalence on a representative dataset against the recorded baseline before adopting a rollup."
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-5319241d-53be-4df8-bf44-7d90d1754a09",
+  "title": "Add expand and collapse controls to each protocol section",
+  "state": "done",
+  "category": "future-ideas",
+  "type": "feature",
+  "priority": "low",
+  "kind": "later",
+  "done_when": [
+    "Each protocol section exposes its own toggle and reflects the expanded state to assistive technology."
+  ],
+  "closed": "2026-12-26",
+  "result": "Add expand and collapse controls to each protocol section",
+  "evidence": [
+    "51cdf4be implements CollapsibleSectionToggle with aria-expanded, aria-controls and onToggle. Verified the shared section is wired into SPF, DKIM, DMARC, BIMI, MTA-STS and TLS-RPT detail components on local main."
+  ]
+}

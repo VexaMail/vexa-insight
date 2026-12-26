@@ -1,13 +1,19 @@
 {
   "tadu": 2,
   "id": "t-0635118b-7de0-492b-bbf0-fe33f5ff838c",
-  "title": "Discord and generic chat adapters",
+  "title": "Deliver issue notifications to Discord and generic chat endpoints",
   "state": "pending",
   "category": "competitive-gaps-2026-09-30-survey",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "notifications"
+  ],
   "notes": [
     "alongside the Slack/Teams issues."
+  ],
+  "done_when": [
+    "A redacted fixture reaches each chosen adapter once, with retry behavior and tenant isolation matching the existing adapters."
   ]
 }

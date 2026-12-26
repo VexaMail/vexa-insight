@@ -1,16 +1,22 @@
 {
   "tadu": 2,
   "id": "t-a6b496b9-74fd-4f1c-9af4-13af6c22a627",
-  "title": "SNDS: confirm the IP status CSV format",
+  "title": "Confirm the SNDS IP status CSV layout",
   "state": "pending",
   "category": "future-ideas",
   "type": "test",
   "priority": "low",
   "kind": "waiting",
+  "labels": [
+    "external-dependency"
+  ],
   "notes": [
     "The status endpoint has",
     "",
     "    returned no rows so far, so its parser is untested against real data.",
     "    Check it the first time an IP is listed as blocked, and add a fixture."
+  ],
+  "done_when": [
+    "A redacted nonempty export becomes a fixture that checks column mapping and malformed row handling."
   ]
 }

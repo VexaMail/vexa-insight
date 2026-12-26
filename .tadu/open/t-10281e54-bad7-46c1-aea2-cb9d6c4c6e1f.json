@@ -1,13 +1,19 @@
 {
   "tadu": 2,
   "id": "t-10281e54-bad7-46c1-aea2-cb9d6c4c6e1f",
-  "title": "Redesign the diagnostics page as one editorial narrative instead of",
+  "title": "Organize diagnostics around findings and next actions",
   "state": "pending",
   "category": "future-ideas",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "workflow-design"
+  ],
   "notes": [
     "    stacked cards."
+  ],
+  "done_when": [
+    "A sample report leads with the main finding and remediation, with protocol evidence still reachable and printable."
   ]
 }

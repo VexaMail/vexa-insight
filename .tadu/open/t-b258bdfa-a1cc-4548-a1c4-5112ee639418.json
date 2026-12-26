@@ -1,12 +1,15 @@
 {
   "tadu": 2,
   "id": "t-b258bdfa-a1cc-4548-a1c4-5112ee639418",
-  "title": "P3 — Inbox-placement testing across providers",
+  "title": "Assess inbox placement testing across providers",
   "state": "pending",
   "category": "email-observability-expansion",
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "inbox-placement"
+  ],
   "notes": [
     "First step: assess",
     "",
@@ -15,5 +18,8 @@
     "    for all recipients. This is broader than an accepted SMTP transaction or",
     "    one received authentication test.",
     "2026-12-17: the assessment is docs/inbox-placement-assessment.md."
+  ],
+  "done_when": [
+    "Document permitted seed accounts, retention and cost, plus how inbox, junk and missing deliveries will be distinguished."
   ]
 }
